@@ -1,0 +1,65 @@
+---
+import { absolute, brand, preview, pageCard, type StructuredData } from '../../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  image?: { src: string; alt: string };
+  published?: Date;
+  updated?: Date;
+  structuredData?: StructuredData[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  image = canonicalPath === '/' ? { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, DOC, IMG conversion tools' } : pageCard(canonicalPath || '/404', title),
+  published,
+  updated,
+  structuredData = [],
+} = Astro.props;
+
+const canonicalUrl = canonicalPath ? absolute(canonicalPath) : undefined;
+const ogImageUrl = absolute(image.src);
+const hideFromSearch = noindex || preview;
+const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u003c');
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#4a2057" />
+<meta name="application-name" content={brand} />
+<meta name="msapplication-TileColor" content="#4a2057" />
+<meta name="msapplication-config" content="/browserconfig.xml" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PMD Converter" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+<meta property="og:site_name" content={brand} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content={image.alt} />
+{ogType === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+{ogType === 'article' && updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />
+{structuredData.map(item => (
+  <script type="application/ld+json" set:html={safeJson(item)} />
+))}

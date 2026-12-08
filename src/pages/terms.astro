@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+
+const title = `Terms & Conditions — ${brand}`;
+const description = 'MIT open-source license terms, no-warranty disclaimer, local file ownership, and Adobe PageMaker 7 trademark notices for PMD Converter.';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'Terms', path: '/terms/' },
+];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: absolute('/terms/'),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/terms/" structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container page-narrow">
+      <Breadcrumbs items={crumbs} />
+      <header class="page-header">
+        <h1>Terms &amp; Conditions</h1>
+        <p class="page-lead">Open-source usage terms, browser-local responsibility, and trademark notices for {brand}.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. Open-Source MIT License</h2>
+        <p>
+          {brand} — including both the web application and its standalone JavaScript converter modules — is released under the permissive <strong>MIT License</strong> (see <code>LICENSE</code> in the source archive). You are free to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of the software provided that the copyright notice and MIT permission notice remain included.
+        </p>
+
+        <h2>2. Local Execution &amp; Your Documents</h2>
+        <ul>
+          <li><strong>You own your files:</strong> All PDF parsing, image decoding, blank template selection, and <code>.pmd</code>/<code>.zip</code> generation happen strictly in your browser memory. We claim no rights over your inputs or outputs.</li>
+          <li><strong>Lawful content responsibility:</strong> You are responsible for ensuring you hold the necessary copyright or permission to convert, adapt, or distribute any PDFs, fonts, or images you load into the converter.</li>
+          <li><strong>Zero server storage:</strong> Because no documents are uploaded to a remote server, we do not inspect, store, back up, or recover converted files after you close your tab.</li>
+        </ul>
+
+        <h2>3. Format Expectations &amp; Proofing Responsibility</h2>
+        <ul>
+          <li><strong>Raster frame behavior:</strong> Nonblank PDF pages and images are placed inside <code>.pmd</code> publications as embedded raster artwork (JFIF JPEG + RGB TIFF preview) rather than re-flowable editable PageMaker text frames.</li>
+          <li><strong>Pre-press verification:</strong> Always open critical print or commercial publications in Adobe PageMaker 7.0, inspect margin guides and page bounds, and proof output before plate-making or printing.</li>
+        </ul>
+
+        <h2>4. No Warranty &amp; Limitation of Liability</h2>
+        <p>
+          In accordance with the MIT License, the software and downloadable blank templates are provided <strong>"as is"</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, or non-infringement. In no event shall the authors or copyright holders be liable for any claim, damages, lost layout work, or other liability arising from the software or generated files.
+        </p>
+
+        <h2>5. Trademarks &amp; Third-Party Notices</h2>
+        <p>
+          <strong>Adobe</strong> and <strong>Adobe PageMaker</strong> are registered trademarks or trademarks of Adobe Inc. {brand} is an independent open-source interoperability project and is not affiliated with, sponsored by, or endorsed by Adobe Inc. Bundled runtime libraries such as Mozilla PDF.js (Apache-2.0) and helper assets remain subject to their respective open-source licenses listed in <code>THIRD_PARTY.md</code>.
+        </p>
+
+        <div class="callout-cta">
+          <p>Questions about how your files stay local or how PageMaker 7 opens exported files?</p>
+          <div class="toolbar-buttons">
+            <a class="btn-primary btn-compact" href="/privacy/">Read Privacy Policy</a>
+            <a class="btn-secondary btn-compact" href="/faq/">Browse FAQ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

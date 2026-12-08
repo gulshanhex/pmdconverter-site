@@ -1,0 +1,66 @@
+---
+import { faqEntries } from '../../data/faq';
+---
+<section class="faq-section" id="faq-section">
+  <div class="container faq-container">
+    <div class="section-head faq-head">
+      <div>
+        <div class="label-with-info">
+          <svg class="md3-icon section-head-icon" width="24" height="24" aria-hidden="true"><use href="#md3-quiz"/></svg>
+          <h2>Guide &amp; Frequently Asked Questions</h2>
+          <button type="button" class="info-btn" data-info="faq" aria-label="Info about Guide and FAQ" aria-expanded="false">
+            <svg class="md3-icon" width="15" height="15" aria-hidden="true"><use href="#md3-info"/></svg>
+          </button>
+        </div>
+        <p class="section-desc">Organized by topic — terms, presets, layout margins, and technical limits explained step by step.</p>
+      </div>
+      <button type="button" id="toggle-all-faq" class="link-btn">
+        <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-unfold"/></svg>
+        <span id="toggle-all-faq-label">Expand all</span>
+      </button>
+    </div>
+
+    <div class="faq-filters" role="group" aria-label="Filter guide topics">
+      <button type="button" class="chip-btn is-active" data-faq-filter="all">
+        <svg class="md3-icon" width="15" height="15" aria-hidden="true"><use href="#md3-grid"/></svg>
+        <span>All Topics</span>
+      </button>
+      <button type="button" class="chip-btn" data-faq-filter="terms">
+        <svg class="md3-icon" width="15" height="15" aria-hidden="true"><use href="#md3-schema"/></svg>
+        <span>Terms &amp; Formats</span>
+      </button>
+      <button type="button" class="chip-btn" data-faq-filter="workflow">
+        <svg class="md3-icon" width="15" height="15" aria-hidden="true"><use href="#md3-tune"/></svg>
+        <span>Presets &amp; Usage</span>
+      </button>
+      <button type="button" class="chip-btn" data-faq-filter="technical">
+        <svg class="md3-icon" width="15" height="15" aria-hidden="true"><use href="#md3-aspect"/></svg>
+        <span>Margins, Limits &amp; DPI</span>
+      </button>
+    </div>
+
+    <div class="accordion-list" id="faq-list">
+      {faqEntries.map(item => (
+        <div class="accordion-item" data-faq-cat={item.cat} id={`faq-${item.id}`}>
+          <h3>
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls={`faq-panel-${item.id}`}>
+              <span class="accordion-title-wrap">
+                <svg class="md3-icon accordion-cat-icon" width="18" height="18" aria-hidden="true"><use href={`#md3-${item.icon}`}/></svg>
+                <span>{item.question}</span>
+              </span>
+              <svg class="md3-icon accordion-chevron" width="20" height="20" aria-hidden="true"><use href="#md3-expand-more"/></svg>
+            </button>
+          </h3>
+          <div class="accordion-panel" id={`faq-panel-${item.id}`} aria-hidden="true">
+            <div class="accordion-panel-inner">
+              <p class="faq-lead" set:html={item.leadHtml} />
+              <ul class="faq-bullets">
+                {item.bulletsHtml.map(bullet => <li set:html={bullet} />)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+---
+<div id="site-search-dialog" class="search-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-open="false" aria-hidden="true" inert>
+  <div class="search-dialog-card">
+    <div class="search-dialog-head">
+      <div class="search-input-shell">
+        <Icon name="search" size={18} />
+        <label id="site-search-title" class="sr-only" for="site-search-input">Search tools, templates, tutorials, and FAQs</label>
+        <input id="site-search-input" type="search" placeholder="Search tools, templates (A4, NTSC…), tutorials, blog, FAQs…" autocomplete="off" />
+      </div>
+      <button type="button" id="site-search-close" class="popover-close" aria-label="Close search">
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+    <ul id="site-search-results" class="search-results-list" aria-live="polite"></ul>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+{
+  "name": "pmdconverter-site",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "The Astro/PWA website for PMD Converter.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gulshanhex/pmdconverter-site.git"
+  },
+  "homepage": "https://pmdconverter.app",
+  "bugs": {
+    "url": "https://github.com/gulshanhex/pmdconverter/issues"
+  },
+  "files": [
+    "src/",
+    "public/",
+    "astro.config.mjs",
+    "wrangler.toml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "pdf",
+    "pmd",
+    "pagemaker",
+    "adobe-pagemaker",
+    "ole2",
+    "cfb",
+    "browser",
+    "pdfjs"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test",
+    "check": "npm test && npm run build"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "sharp": "0.35.6",
+    "pmd-converter": "github:gulshanhex/pmdconverter#main"
+  }
+}

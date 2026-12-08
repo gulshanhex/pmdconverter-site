@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+
+const title = `About ${brand} — How the PDF to PageMaker 7 Converter Works`;
+const description = 'Learn how PMD Converter builds native PageMaker 7 (.pmd) publications inside your browser, including image-based output, twips limits, and 22 blank presets.';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'About', path: '/about/' },
+];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: title,
+    description,
+    url: absolute('/about/'),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/about/" structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container page-narrow">
+      <Breadcrumbs items={crumbs} />
+      <header class="page-header">
+        <h1>About {brand}</h1>
+        <p class="page-lead">{brand} converts PDF pages into Adobe PageMaker 7 (<code>.pmd</code>) publications directly in your browser using PDF.js and a local OLE2 Compound Binary writer.</p>
+      </header>
+
+      <div class="prose">
+        <h2>What the converter outputs</h2>
+        <p>Every selected PDF page becomes its own standalone one-page <code>.pmd</code> publication. Selecting five pages produces five individual <code>.pmd</code> downloads plus an optional ZIP archive containing all converted pages.</p>
+        <ul>
+          <li><strong>Nonblank pages:</strong> PDF text, tables, fonts, and vector graphics are rendered to a raster canvas and embedded inside the publication as a DPI-tagged JFIF JPEG paired with an uncompressed RGB TIFF preview. In Adobe PageMaker 7, you can select, move, resize, or crop that graphic frame, or place PageMaker text boxes on top of it; individual PDF text blocks are flattened rather than converted into editable text frames.</li>
+          <li><strong>Blank pages:</strong> Completely white PDF pages that match one of the 22 built-in PageMaker 7 page sizes export as compact 28,160-byte native blank publications. Custom blank dimensions fall back safely to a minimal low-resolution white image frame.</li>
+        </ul>
+
+        <h2>Format scope &amp; technical bounds</h2>
+        <ul>
+          <li><strong>Coordinate limit:</strong> Adobe PageMaker 7 stores page geometry as signed 16-bit twips (<code>20 twips = 1 pt</code>, <code>1,440 twips = 1 in</code>), capping dimensions at <code>32,767 × 65,534 twips</code> (<code>22.75 × 45.51 in</code>). Enabling <em>Auto-fit oversized pages</em> scales larger sheets proportionally inside those bounds.</li>
+          <li><strong>Stream capacity:</strong> This implementation enforces <code>fatCount ≤ 109</code> FAT sectors (~6.75 MB payload). The adaptive DPI solver automatically adjusts resolution or JPEG quality across passes when a dense page approaches that limit.</li>
+          <li><strong>Scope &amp; companions:</strong> Use <a href="/">PDF to PMD</a> for documents, <a href="/image-to-pmd/">Image to PMD</a> for PNG/JPG/WebP/SVG artwork, and <a href="/templates/">Blank Templates</a> for 22 empty starter files. Word-to-PMD, editable text reconstruction, and reverse PMD-to-PDF conversion remain outside this release. Review our <a href="/terms/">Terms &amp; Conditions</a> and <a href="/faq/">FAQ</a> for details.</li>
+        </ul>
+
+        <h2 id="open-source-modes">Three open-source ways to use PMD Converter</h2>
+        <p>The project is MIT-licensed and is maintained across two public repositories: the <a href="https://github.com/gulshanhex/pmdconverter-site">Astro/PWA site</a> and the <a href="https://github.com/gulshanhex/pmdconverter">engine, npm package, and CLI</a>. Use whichever entry point fits your workflow, or read the <a href="/contribute/">contributor guide</a> to get started.</p>
+        <div class="mode-grid">
+          <article class="mode-card">
+            <span class="eyebrow-badge">01 · CLI</span>
+            <h3>Convert images from a terminal</h3>
+            <p>Install dependencies, then run <code>npm run cli -- input.png --output output.pmd</code>. The CLI uses the same PMD writer and adaptive size safeguards as the web app.</p>
+            <a href="https://github.com/gulshanhex/pmdconverter/tree/main/cli">View CLI source &rarr;</a>
+          </article>
+          <article class="mode-card">
+            <span class="eyebrow-badge">02 · Web</span>
+            <h3>Use the simple browser UI</h3>
+            <p>Convert PDF pages and images locally with no upload. Open the <a href="/#converter-app">web converter</a> or deploy this static Astro site to your own domain.</p>
+            <a href="https://github.com/gulshanhex/pmdconverter-site">View site source &rarr;</a>
+          </article>
+          <article class="mode-card">
+            <span class="eyebrow-badge">03 · Module</span>
+            <h3>Embed it in your codebase</h3>
+            <p>Import <code>openPdf</code>, <code>convertImageToPmd</code>, or <code>buildZip</code> in a browser application. See the complete <a href="/tutorials/browser-module/">module guide</a>.</p>
+            <a href="/tutorials/browser-module/">Read module docs &rarr;</a>
+          </article>
+        </div>
+
+        <h2>Blank templates</h2>
+        <p>Preview dimensions, inspect margin guides, and download ready-to-open PageMaker 7 blank files from the <a href="/templates/">Templates directory</a>.</p>
+
+        <div class="callout-cta">
+          <p>Ready to convert a PDF or inspect the 22 supported PageMaker 7 presets?</p>
+          <a class="btn-primary btn-compact" href="/#converter-app">Open PDF to PMD Converter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

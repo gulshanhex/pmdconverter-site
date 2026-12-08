@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import Icon from '../../components/site/Icon.astro';
+import TemplatePreviewCard from '../../components/templates/TemplatePreviewCard.astro';
+import { templatesList, type TemplateEntry } from '../../data/templates';
+import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
+
+export function getStaticPaths() {
+  return templatesList.map((tpl, index) => ({
+    params: { slug: tpl.slug },
+    props: {
+      template: tpl,
+      prevTemplate: templatesList[(index - 1 + templatesList.length) % templatesList.length],
+      nextTemplate: templatesList[(index + 1) % templatesList.length],
+      sameCategory: templatesList.filter(item => item.cat === tpl.cat && item.slug !== tpl.slug),
+    },
+  }));
+}
+
+interface Props {
+  template: TemplateEntry;
+  prevTemplate: TemplateEntry;
+  nextTemplate: TemplateEntry;
+  sameCategory: TemplateEntry[];
+}
+
+const { template, prevTemplate, nextTemplate, sameCategory } = Astro.props;
+const title = `${template.name} PageMaker 7 Template (.pmd) — Download & Guide | ${brand}`;
+const description = `Download the verified 28 KB ${template.name} (${template.mmW} × ${template.mmH} mm / ${template.w} × ${template.h} twips) Adobe PageMaker 7 blank .pmd template with margin preview and usage guide.`;
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'Templates', path: '/templates/' },
+  { label: template.name, path: template.pagePath },
+];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: absolute(template.pagePath),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: template.faqs.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath={template.pagePath} structuredData={structuredData}>
+  <article class="page-section">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="tpl-detail-hero">
+        <div class="tpl-detail-copy">
+          <div class="article-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="template-cat">{template.catLabel}</span>
+            <span>{template.orientation} ({template.pagemakerMode})</span>
+            <span>28,160 bytes &middot; Native PageMaker 7</span>
+          </div>
+          <header class="page-header" style="margin-bottom:18px;">
+            <h1>{template.name} PageMaker 7 Blank Template</h1>
+            <p class="page-lead">{template.summary}</p>
+          </header>
+
+          <div class="toolbar-buttons">
+            <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
+              <Icon name="download" size={18} />
+              <span class="sr-only">Download {template.name} (.pmd)</span>
+            </a>
+            <a class="btn-secondary" href="/#converter-app">
+              Convert a PDF to {template.name}
+            </a>
+          </div>
+
+          <div class="tpl-specs-grid">
+            <div class="inspector-item">
+              <span class="inspector-label">Millimeters</span>
+              <strong class="inspector-value">{template.mmW} &times; {template.mmH} mm</strong>
+            </div>
+            <div class="inspector-item">
+              <span class="inspector-label">Inches</span>
+              <strong class="inspector-value">{template.inW} &times; {template.inH} in</strong>
+            </div>
+            <div class="inspector-item">
+              <span class="inspector-label">PDF Points</span>
+              <strong class="inspector-value">{template.ptW} &times; {template.ptH} pt</strong>
+            </div>
+            <div class="inspector-item">
+              <span class="inspector-label">PageMaker Twips</span>
+              <strong class="inspector-value">{template.w} &times; {template.h} twips</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tpl-detail-preview">
+          <TemplatePreviewCard template={template} />
+          <p class="tpl-preview-note">
+            Proportional sheet frame showing PageMaker 7 pink (top/bottom) and blue (left/right) margin guides in <strong>{template.pagemakerMode}</strong> mode.
+          </p>
+        </aside>
+      </div>
+
+      <div class="page-narrow" style="margin-inline:0;">
+        <div class="prose">
+          <h2>About the {template.name} Template</h2>
+          <p>
+            This downloadable <code>.pmd</code> file is a clean, empty Adobe PageMaker 7.0 publication built directly from our verified 22-template PageMaker corpus. Its OLE2/Compound File Binary container stores valid Document Setup extents (<code>{template.w} &times; {template.h} twips</code>, <code>{template.pagemakerMode}</code> orientation), master spread margins, and zero placed shapes or external file links.
+          </p>
+
+          <h2>Where It Can Be Used</h2>
+          <ul>
+            {template.whereUsed.map(item => <li>{item}</li>)}
+          </ul>
+
+          <h2>Why We Provide This Template</h2>
+          <ul>
+            {template.whyProvided.map(item => <li>{item}</li>)}
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          {template.faqs.map(item => (
+            <div class="qa-item" style="margin-bottom:10px;">
+              <p class="qa-q">{item.q}</p>
+              <p class="qa-a">{item.a}</p>
+            </div>
+          ))}
+        </div>
+
+        <nav class="article-pager" aria-label="Switch template">
+          <a class="pager-card" href={prevTemplate.pagePath}>
+            <span class="pager-label">&larr; Previous template</span>
+            <strong>{prevTemplate.name}</strong>
+          </a>
+          <a class="pager-card pager-card-next" href={nextTemplate.pagePath}>
+            <span class="pager-label">Next template &rarr;</span>
+            <strong>{nextTemplate.name}</strong>
+          </a>
+        </nav>
+
+        {sameCategory.length > 0 && (
+          <section class="article-switcher" aria-label={`More ${template.catLabel} templates`}>
+            <div class="switcher-head">
+              <h2>More {template.catLabel} Templates</h2>
+              <a href="/templates/">All 22 templates &rarr;</a>
+            </div>
+            <div class="switcher-list">
+              {sameCategory.map(item => (
+                <a class="switcher-link" href={item.pagePath}>
+                  <span>{item.name}</span>
+                  <small>{item.mmW} &times; {item.mmH} mm</small>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

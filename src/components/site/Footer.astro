@@ -1,0 +1,78 @@
+---
+import { brand } from '../../config/site';
+import Icon from './Icon.astro';
+
+type FooterLink = { label: string; href: string; info?: string; infoLabel?: string };
+const groups: { label: string; links: FooterLink[] }[] = [
+  {
+    label: 'Convert',
+    links: [
+      { label: 'PDF to PMD', href: '/#converter-app', info: 'single-multi-pdf', infoLabel: 'Info about single and multi-page PDFs' },
+      { label: 'Image to PMD', href: '/image-to-pmd/', info: 'img-upload', infoLabel: 'Info about Image to PMD converter' },
+      { label: 'Adaptive 300 DPI', href: '/#converter-app', info: 'dpi-solver', infoLabel: 'Info about adaptive 300 DPI solver' },
+      { label: 'Batch ZIP export', href: '/#converter-app', info: 'batch-zip', infoLabel: 'Info about batch ZIP packaging' },
+      { label: 'Blank page sizes', href: '/templates/', info: 'templates', infoLabel: 'Info about 22 blank PageMaker presets' },
+      { label: 'FAQ & Help', href: '/faq/' },
+    ],
+  },
+  {
+    label: 'Learn',
+    links: [
+      { label: 'Tutorials', href: '/tutorials/' },
+      { label: 'Batch export', href: '/tutorials/export-selected-pages/' },
+      { label: 'Browser module', href: '/tutorials/browser-module/' },
+      { label: 'Blog', href: '/blog/' },
+    ],
+  },
+  {
+    label: 'Project',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Contribute', href: '/contribute/' },
+      { label: 'Site source (Astro/PWA)', href: 'https://github.com/gulshanhex/pmdconverter-site' },
+      { label: 'Engine + CLI source', href: 'https://github.com/gulshanhex/pmdconverter' },
+      { label: 'Privacy Policy', href: '/privacy/' },
+      { label: 'Terms & Conditions', href: '/terms/' },
+      { label: 'OLE2 / CFB format', href: '/faq/#faq-ole2-tiff-jfif', info: 'ole2-cfb', infoLabel: 'Info about OLE2 CFB binary stream' },
+      { label: 'RGB TIFF + JFIF', href: '/faq/#faq-ole2-tiff-jfif', info: 'tiff-jfif', infoLabel: 'Info about uncompressed RGB TIFF and JFIF' },
+    ],
+  },
+];
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-line">
+          <a class="brand" href="/"><img width="36" height="36" src="/favicon.svg" alt="" /><span class="brand-name">{brand}</span></a>
+          <button type="button" class="info-btn info-btn-sm" data-info="pdf-to-pmd" aria-label="About PMD Converter">
+            <Icon name="info" size={14} />
+          </button>
+        </div>
+        <p>Make a PageMaker 7 publication from each PDF page you select.</p>
+      </div>
+      {groups.map(group => (
+        <nav class="footer-col" aria-label={group.label}>
+          <strong>{group.label}</strong>
+          <ul>
+            {group.links.map(item => (
+              <li class={item.info ? 'footer-item-info' : undefined}>
+                <a href={item.href}>{item.label}</a>
+                {item.info && (
+                  <button type="button" class="info-btn info-btn-sm" data-info={item.info} aria-label={item.infoLabel}>
+                    <Icon name="info" size={14} />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="footer-bottom">
+      <span>All PDF conversion runs locally in your browser.</span>
+      <span>Built with PDF.js (Apache-2.0) and a browser-local Compound Binary writer.</span>
+    </div>
+  </div>
+</footer>
+<style>.footer-col strong { display:block; font-size:0.875rem; margin-bottom:0.75rem; }</style>

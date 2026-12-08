@@ -1,0 +1,91 @@
+---
+import '../styles/tokens.css';
+import '../styles/site-chrome.css';
+import '../styles/buttons.css';
+import '../styles/upload-hero.css';
+import '../styles/info-popover.css';
+import '../styles/workbench.css';
+import '../styles/preview.css';
+import '../styles/templates-catalog.css';
+import '../styles/faq.css';
+import '../styles/responsive.css';
+import '../styles/editorial.css';
+import type { StructuredData } from '../config/site';
+import SeoHead from '../components/site/SeoHead.astro';
+import IconSprite from '../components/site/IconSprite.astro';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+import SearchModal from '../components/site/SearchModal.astro';
+import InfoPopover from '../components/converter/InfoPopover.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  image?: { src: string; alt: string };
+  published?: Date;
+  updated?: Date;
+  structuredData?: StructuredData[];
+  home?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  image,
+  published,
+  updated,
+  structuredData = [],
+  home = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <SeoHead
+    title={title}
+    description={description}
+    canonicalPath={canonicalPath}
+    noindex={noindex}
+    ogType={ogType}
+    image={image}
+    published={published}
+    updated={updated}
+    structuredData={structuredData}
+  />
+  <script is:inline>
+    (() => {
+      try {
+        const saved = localStorage.getItem('pdf-pmd-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : 'light');
+      } catch {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href={home ? '#converter-app' : '#main-content'}>{home ? 'Skip to converter' : 'Skip to content'}</a>
+  <IconSprite home={home} />
+  <Header />
+  <main id="main-content">
+    <slot />
+  </main>
+  <Footer />
+  <SearchModal />
+  <InfoPopover />
+  <script>
+    import { setupFloatingInfoPopovers } from '../features/converter/help-popover.js';
+    import { initSiteSearch } from '../features/site/search.js';
+    import { registerPwa } from '../features/site/pwa.js';
+    setupFloatingInfoPopovers();
+    initSiteSearch();
+    registerPwa();
+  </script>
+</body>
+</html>

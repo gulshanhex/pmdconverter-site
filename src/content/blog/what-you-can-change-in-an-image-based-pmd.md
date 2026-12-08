@@ -1,0 +1,27 @@
+---
+title: "What You Can Change in an Image-Based .pmd File (and What Stays Flattened)"
+description: "Understand how rasterized PDF pages behave as placed graphic frames in Adobe PageMaker 7, what layout edits work smoothly, and when to edit the source PDF first."
+slug: "what-you-can-change-in-an-image-based-pmd"
+draft: false
+published: 2026-12-07
+---
+
+**Quick answer:** When the [PDF to PMD Converter](/#converter-app) converts a nonblank PDF page, all original text, fonts, tables, and vector drawings are flattened into one embedded raster artwork frame inside the `.pmd` publication. In Adobe PageMaker 7, you can freely manipulate that artwork as a graphic frame and add new PageMaker elements on top, while individual PDF paragraphs remain flattened pixels.
+
+## What you CAN change in PageMaker 7
+
+- **Move, resize, and crop the page frame:** Click the page artwork with PageMaker's Pointer tool to drag it across the pasteboard, scale it proportionally inside margins, or trim margins with the Cropping tool.
+- **Adjust document setup and margin guides:** Open **File → Document Setup** or drag pink/blue margin and ruler guides to line up print plates, bleed marks, or facing spreads.
+- **Layer new PageMaker 7 objects on top:** Draw new native PageMaker text frames, page numbers, headers, rules, boxes, or callouts directly over the placed PDF plate.
+- **Save As cleanly without external links:** Because both the DPI-tagged JFIF JPEG and the uncompressed RGB TIFF preview are embedded directly inside the `.pmd` stream with an empty external path, **File → Save As** preserves the artwork even when the original PDF is moved or deleted.
+
+## What stays flattened (cannot be edited as native text)
+
+- **Individual PDF words and fonts:** You cannot click into converted PDF paragraphs with PageMaker's Text tool to retype sentences or swap fonts.
+- **Vector paths and tables:** Charts, borders, and mathematical equations render as pixels at the chosen export DPI (up to 300 DPI under the stream budget) so PageMaker 7 never substitutes missing fonts or breaks table alignment.
+
+## When to use blank templates vs. source edits
+
+- If you need to rewrite body paragraphs or change table values, edit the original document and re-export the PDF before running the [PDF to PMD Converter](/#converter-app).
+- If a PDF page is completely empty white, leave **Smart blank-page detection** enabled so pages matching any of the 22 PageMaker presets export as native 28,160-byte blank `.pmd` layouts with zero raster artwork.
+- Follow the [PDF to PageMaker 7 conversion tutorial](/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/) to walk through a full conversion and guide check.

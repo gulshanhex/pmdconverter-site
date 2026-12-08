@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import Icon from '../../components/site/Icon.astro';
+import TemplatePreviewCard from '../../components/templates/TemplatePreviewCard.astro';
+import { TEMPLATE_CATEGORIES } from '../../features/converter/template-catalog.js';
+import { templatesList, type TemplateCategory } from '../../data/templates';
+import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
+
+const title = `22 Adobe PageMaker 7 Blank Templates (.pmd) — Free Download & Specs | ${brand}`;
+const description = 'Download any of the 22 verified Adobe PageMaker 7 (.pmd) blank templates across Print, Magazine & Disc, and Screen & Video formats with exact twips, guides, and previews.';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'Templates', path: '/templates/' },
+];
+
+const categories: TemplateCategory[] = ['print', 'magazine', 'screen'];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: absolute('/templates/'),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/templates/" structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <header class="page-header">
+        <h1>22 Adobe PageMaker 7 Blank Templates</h1>
+        <p class="page-lead">
+          Every preset below is a verified 28,160-byte Adobe PageMaker 7 (<code>.pmd</code>) blank publication. Download any template directly, inspect its proportional margin preview, or open its dedicated guide page.
+        </p>
+      </header>
+
+      <div class="template-catalog">
+        {categories.map(catKey => {
+          const catMeta = TEMPLATE_CATEGORIES[catKey];
+          const items = templatesList.filter(t => t.cat === catKey);
+          return (
+            <section class="template-group" aria-label={catMeta.title}>
+              <div class="template-group-head">
+                <div class="template-group-title">
+                  <h2>{catMeta.title}</h2>
+                  <span class="template-group-count">{items.length} presets</span>
+                </div>
+                <p class="template-group-desc">{catMeta.desc}</p>
+              </div>
+              <div class="tpl-directory-grid">
+                {items.map(tpl => (
+                  <article class="tpl-directory-card">
+                    <a class="tpl-card-hit-area" href={tpl.pagePath} aria-label={`Open ${tpl.name} template details`}>
+                      <div class="tpl-directory-top">
+                      <TemplatePreviewCard template={tpl} compact={true} />
+                      <div class="tpl-directory-meta">
+                        <span class="template-cat">{tpl.catLabel} &middot; {tpl.orientation}</span>
+                        <h3>{tpl.name}</h3>
+                        <div class="template-dims">{tpl.mmW} &times; {tpl.mmH} mm &middot; {tpl.inW} &times; {tpl.inH} in</div>
+                        <div class="template-twips">{tpl.w}, {tpl.h} twips ({tpl.ptW} &times; {tpl.ptH} pt)</div>
+                      </div>
+                      </div>
+                      <p class="tpl-directory-desc">{tpl.summary}</p>
+                      <span class="tpl-open-hint">Preview &amp; specs <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <div class="template-card-footer">
+                      <a
+                        class="tpl-dl-icon-btn"
+                        href={tpl.downloadHref}
+                        download={tpl.downloadFilename}
+                        aria-label={`Download ${tpl.name} blank .pmd`}
+                        title={`Download ${tpl.name} (.pmd)`}
+                      >
+                        <Icon name="download" size={16} />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <div class="callout-cta">
+        <p>Have an existing PDF? Convert single or multi-page PDFs into matching <code>.pmd</code> publications locally.</p>
+        <a class="btn-primary btn-compact" href="/#converter-app">Open PDF to PMD Converter</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

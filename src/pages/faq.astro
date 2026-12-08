@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import Icon from '../components/site/Icon.astro';
+import { faqEntries, faqPlainText } from '../data/faq';
+import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+
+const title = `Frequently Asked Questions (FAQ) — ${brand}`;
+const description = 'Answers about converting PDF and image files to Adobe PageMaker 7 (.pmd), 22 blank templates, twips limits, adaptive DPI, privacy, and MIT ES module usage.';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'FAQ', path: '/faq/' },
+];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    name: title,
+    url: absolute('/faq/'),
+    mainEntity: faqEntries.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faqPlainText(item),
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/faq/" structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container faq-container">
+      <Breadcrumbs items={crumbs} />
+      <header class="page-header">
+        <div class="label-with-info" style="margin-bottom:8px;">
+          <Icon name="quiz" size={26} class="section-head-icon" />
+          <h1 style="margin:0;">Frequently Asked Questions</h1>
+        </div>
+        <p class="page-lead">
+          Everything about converting PDFs and images to PageMaker 7 (<code>.pmd</code>), using the 22 blank templates, twips bounds, MIT module integration, and browser-local privacy.
+        </p>
+      </header>
+
+      <div class="section-head faq-head" style="margin-bottom:18px;">
+        <div class="faq-filters" role="group" aria-label="Filter FAQ topics">
+          <button type="button" class="chip-btn is-active" data-faq-filter="all">
+            <Icon name="grid" size={15} />
+            <span>All Topics ({faqEntries.length})</span>
+          </button>
+          <button type="button" class="chip-btn" data-faq-filter="terms">
+            <Icon name="schema" size={15} />
+            <span>Terms &amp; Formats</span>
+          </button>
+          <button type="button" class="chip-btn" data-faq-filter="workflow">
+            <Icon name="tune" size={15} />
+            <span>Workflow &amp; Tools</span>
+          </button>
+          <button type="button" class="chip-btn" data-faq-filter="technical">
+            <Icon name="aspect" size={15} />
+            <span>Margins, Limits &amp; Privacy</span>
+          </button>
+        </div>
+
+        <button type="button" id="toggle-all-faq" class="link-btn">
+          <Icon name="unfold" size={16} />
+          <span id="toggle-all-faq-label">Expand all</span>
+        </button>
+      </div>
+
+      <div class="accordion-list" id="faq-list">
+        {faqEntries.map((item, index) => {
+          const isOpen = index === 0;
+          return (
+            <div class="accordion-item" data-faq-cat={item.cat} id={`faq-${item.id}`}>
+              <h2>
+                <button type="button" class="accordion-trigger" aria-expanded={isOpen ? 'true' : 'false'} aria-controls={`faq-panel-${item.id}`}>
+                  <span class="accordion-title-wrap">
+                    <Icon name={item.icon} size={18} class="accordion-cat-icon" />
+                    <span>{item.question}</span>
+                  </span>
+                  <Icon name="expand-more" size={20} class="accordion-chevron" />
+                </button>
+              </h2>
+              <div class={`accordion-panel${isOpen ? ' is-open' : ''}`} id={`faq-panel-${item.id}`} aria-hidden={isOpen ? 'false' : 'true'}>
+                <div class="accordion-panel-inner">
+                  <p class="faq-lead" set:html={item.leadHtml} />
+                  <ul class="faq-bullets">
+                    {item.bulletsHtml.map(bullet => <li set:html={bullet} />)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="callout-cta">
+        <p>Still need help or want to inspect a PageMaker 7 workflow step by step?</p>
+        <div class="toolbar-buttons">
+          <a class="btn-primary btn-compact" href="/#converter-app">Open PDF to PMD</a>
+          <a class="btn-secondary btn-compact" href="/image-to-pmd/">Open Image to PMD</a>
+          <a class="btn-secondary btn-compact" href="/tutorials/">Read Tutorials</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { setupAccordion } from '../features/converter/faq-controls.js';
+    setupAccordion();
+  </script>
+</BaseLayout>

@@ -1,0 +1,143 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ArticleNav from './ArticleNav.astro';
+import { absolute, brand, pageCard, type Crumb, type StructuredData } from '../../config/site';
+import { dateLabel, pathFor, sections, type Entry } from '../../config/editorial';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const section = sections[entry.collection];
+const path = pathFor(entry);
+const pageUrl = absolute(path);
+const published = entry.data.published!;
+const updated = entry.data.updated;
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: section.label, path: `/${entry.collection}/` },
+  { label: entry.data.title, path },
+];
+
+const imageMeta = entry.data.image
+  ? { src: entry.data.image.src, alt: entry.data.image.alt }
+  : pageCard(path, entry.data.title);
+
+const articleSchema: StructuredData = {
+  '@context': 'https://schema.org',
+  '@type': entry.collection === 'tutorials' ? 'TechArticle' : 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  datePublished: published.toISOString(),
+  ...(updated ? { dateModified: updated.toISOString() } : {}),
+  image: absolute(imageMeta.src),
+  ...(entry.data.author ? { author: { '@type': 'Person', name: entry.data.author.name } } : {}),
+  publisher: {
+    '@type': 'Organization',
+    name: brand,
+    url: absolute('/'),
+  },
+};
+
+const breadcrumbSchema: StructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    item: absolute(item.path),
+  })),
+};
+
+const structuredData: StructuredData[] = [articleSchema, breadcrumbSchema];
+
+if (entry.data.video?.verified) {
+  const v = entry.data.video;
+  structuredData.push({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: v.title,
+    description: v.description,
+    contentUrl: absolute(v.src),
+    thumbnailUrl: absolute(v.poster!),
+    uploadDate: v.uploaded!.toISOString(),
+    duration: v.duration!,
+  });
+}
+---
+<BaseLayout
+  title={`${entry.data.title} — ${brand}`}
+  description={entry.data.description}
+  canonicalPath={path}
+  ogType="article"
+  image={imageMeta}
+  published={published}
+  updated={updated}
+  structuredData={structuredData}
+>
+  <article class="page-section">
+    <div class="container">
+      <div class="editorial-layout">
+        <ArticleNav entry={entry} placement="sidebar" />
+
+        <div class="editorial-main">
+          <Breadcrumbs items={crumbs} />
+          <header class="page-header">
+            <h1>{entry.data.title}</h1>
+            <p class="page-lead">{entry.data.description}</p>
+            <div class="article-meta">
+              <span>Published <time datetime={published.toISOString()}>{dateLabel(published)}</time></span>
+              {updated && <span>Updated <time datetime={updated.toISOString()}>{dateLabel(updated)}</time></span>}
+              {entry.data.author && <span>By {entry.data.author.name}</span>}
+            </div>
+          </header>
+
+          <ArticleNav entry={entry} placement="mobile" />
+
+          {entry.data.image && (
+            <figure class="media-figure">
+              <img src={entry.data.image.src} alt={entry.data.image.alt} loading="eager" />
+              <figcaption>{entry.data.image.caption}</figcaption>
+            </figure>
+          )}
+
+          {entry.data.video && (
+            <figure class="media-figure">
+              <video controls preload="metadata" poster={entry.data.video.poster}>
+                <source src={entry.data.video.src} />
+                {entry.data.video.captions && (
+                  <track kind="captions" src={entry.data.video.captions} srclang={entry.data.video.language} label="Captions" default />
+                )}
+              </video>
+              <figcaption>{entry.data.video.description}</figcaption>
+              {entry.data.video.transcript && (
+                <details class="media-transcript">
+                  <summary>Read video transcript</summary>
+                  <p>{entry.data.video.transcript}</p>
+                </details>
+              )}
+            </figure>
+          )}
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          <ArticleNav entry={entry} placement="bottom" />
+
+          <div class="callout-cta">
+            <p>Convert a PDF into individual PageMaker 7 <code>.pmd</code> publications locally in your browser.</p>
+            <a class="btn-primary btn-compact" href="/#converter-app">Open PDF to PMD Converter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

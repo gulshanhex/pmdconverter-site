@@ -1,0 +1,25 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Section = 'blog' | 'tutorials';
+export type Entry = CollectionEntry<Section>;
+export const sections = {
+  blog: {
+    title: 'PageMaker notes',
+    label: 'Blog',
+    description: 'Read about working with an image-based PMD, from selecting a graphic frame to making corrections in the source document.',
+  },
+  tutorials: {
+    title: 'PageMaker tutorials',
+    label: 'Tutorials',
+    description: 'Follow a PDF page from the browser preview to its own PageMaker publication, then check the artwork and page size in PageMaker 7.',
+  },
+} as const;
+export const pathFor = (entry: Entry) => `/${entry.collection}/${entry.data.slug}/`;
+export const dateLabel = (date: Date) => new Intl.DateTimeFormat('en', { timeZone: 'UTC', dateStyle: 'long' }).format(date);
+
+export async function publishedEntries(section: Section) {
+  const entries = await getCollection(section, entry => !entry.data.draft);
+  const slugs = entries.map(entry => entry.data.slug);
+  if (new Set(slugs).size !== slugs.length) throw new Error(`Duplicate published slug in ${section}.`);
+  return entries.sort((a, b) => b.data.published!.getTime() - a.data.published!.getTime());
+}

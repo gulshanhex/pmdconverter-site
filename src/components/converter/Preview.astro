@@ -1,0 +1,92 @@
+<aside class="workbench-preview" aria-label="Live page preview">
+  <div class="preview-shell">
+    <div class="preview-toolbar">
+      <div class="preview-nav">
+        <button type="button" id="prev-page-btn" class="icon-btn" aria-label="Previous page">
+          <svg class="md3-icon" width="18" height="18"><use href="#md3-chevron-left"/></svg>
+        </button>
+        <span id="preview-page-indicator" class="preview-indicator">Page 1 of 1</span>
+        <button type="button" id="next-page-btn" class="icon-btn" aria-label="Next page">
+          <svg class="md3-icon" width="18" height="18"><use href="#md3-chevron-right"/></svg>
+        </button>
+        <button type="button" class="info-btn info-btn-sm" data-info="preview-nav" aria-label="Info about page preview and zoom">
+          <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+        </button>
+      </div>
+      <div class="preview-tools">
+        <div class="label-with-info">
+          <label class="guide-toggle" for="toggle-guides">
+            <input id="toggle-guides" type="checkbox" checked>
+            <svg class="md3-icon" width="15" height="15"><use href="#md3-border-outer"/></svg>
+            <span>PMD bounds</span>
+          </label>
+          <button type="button" class="info-btn info-btn-sm" data-info="bounds" aria-label="Info about PMD bounds preview overlay">
+            <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+          </button>
+        </div>
+        <button type="button" id="zoom-toggle-btn" class="chip-mini">
+          <svg class="md3-icon" width="14" height="14"><use href="#md3-zoom"/></svg>
+          <span id="zoom-toggle-label">100%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-mockup-frame">
+      <div id="preview-stage" class="preview-stage">
+        <div id="preview-paper" class="preview-paper">
+          <canvas id="preview-canvas"></canvas>
+          <div id="preview-guide-overlay" class="preview-guide-overlay" aria-hidden="true">
+            <div id="preview-margin-box" class="preview-margin-box"></div>
+            <div id="preview-guide-box" class="preview-guide-box">
+              <span id="preview-guide-tag" class="preview-guide-tag">Inside Margin Box</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Inspector Readout -->
+    <div class="inspector-grid">
+      <div class="inspector-item">
+        <div class="label-with-info">
+          <svg class="md3-icon inspector-icon" width="14" height="14"><use href="#md3-ruler"/></svg>
+          <span class="inspector-label">Page Size</span>
+          <button type="button" class="info-btn info-btn-sm" data-info="meta-size" aria-label="Info about Page Size readout">
+            <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+          </button>
+        </div>
+        <strong id="meta-size" class="inspector-value">—</strong>
+      </div>
+      <div class="inspector-item">
+        <div class="label-with-info">
+          <svg class="md3-icon inspector-icon" width="14" height="14"><use href="#md3-aspect"/></svg>
+          <span class="inspector-label">Dimensions (pt / twips)</span>
+          <button type="button" class="info-btn info-btn-sm" data-info="meta-twips" aria-label="Info about points and twips dimensions">
+            <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+          </button>
+        </div>
+        <strong id="meta-twips" class="inspector-value">—</strong>
+      </div>
+      <div class="inspector-item">
+        <div class="label-with-info">
+          <svg class="md3-icon inspector-icon" width="14" height="14"><use href="#md3-hd"/></svg>
+          <span class="inspector-label">Estimated Output</span>
+          <button type="button" class="info-btn info-btn-sm" data-info="meta-dpi" aria-label="Info about Estimated Output DPI and pixels">
+            <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+          </button>
+        </div>
+        <strong id="meta-dpi" class="inspector-value">—</strong>
+      </div>
+      <div class="inspector-item">
+        <div class="label-with-info">
+          <svg class="md3-icon inspector-icon" width="14" height="14"><use href="#md3-verified"/></svg>
+          <span class="inspector-label">Page Status</span>
+          <button type="button" class="info-btn info-btn-sm" data-info="meta-status" aria-label="Info about Page Status readout">
+            <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+          </button>
+        </div>
+        <strong id="meta-status" class="inspector-value">—</strong>
+      </div>
+    </div>
+  </div>
+</aside>

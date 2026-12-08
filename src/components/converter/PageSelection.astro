@@ -1,0 +1,53 @@
+<div class="panel-card">
+  <div class="card-header">
+    <div>
+      <div class="label-with-info">
+        <svg class="md3-icon card-head-icon" width="20" height="20"><use href="#md3-doc"/></svg>
+        <h2>Document &amp; Pages</h2>
+        <button type="button" class="info-btn" data-info="doc-pages" aria-label="Info about Document and Pages panel">
+          <svg class="md3-icon" width="15" height="15"><use href="#md3-info"/></svg>
+        </button>
+      </div>
+      <p id="doc-summary" class="card-subtitle"></p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="add-more-btn" class="btn-secondary btn-compact" title="Append additional PDF files without clearing your current selection">
+        <svg class="md3-icon" width="16" height="16"><use href="#md3-add"/></svg>
+        <span>Add PDF(s)</span>
+      </button>
+      <button type="button" id="clear-btn" class="btn-ghost btn-compact">
+        <svg class="md3-icon" width="16" height="16"><use href="#md3-delete"/></svg>
+        <span>Clear</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Multi-File Tabs -->
+  <div id="file-tabs" class="file-tabs" hidden></div>
+
+  <!-- Page Selection Toolbar -->
+  <div id="page-toolbar" class="page-toolbar" hidden>
+    <div class="toolbar-buttons">
+      <button type="button" id="select-all-btn" class="chip-mini">
+        <svg class="md3-icon" width="14" height="14"><use href="#md3-select-all"/></svg>
+        <span>Select all</span>
+      </button>
+      <button type="button" id="select-none-btn" class="chip-mini">
+        <svg class="md3-icon" width="14" height="14"><use href="#md3-deselect"/></svg>
+        <span>Select none</span>
+      </button>
+      <span id="selection-count" class="selection-count"></span>
+    </div>
+    <div class="range-input-wrap">
+      <label for="page-range" class="sr-only">Page range e.g. 1-3, 5</label>
+      <input id="page-range" type="text" placeholder="Range e.g. 1-3, 5" title="Type page numbers or ranges and press Enter">
+      <button type="button" id="apply-range-btn" class="chip-mini">Apply</button>
+      <button type="button" class="info-btn info-btn-sm" data-info="page-range" aria-label="Info about page selection and range">
+        <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Thumbnail Grid -->
+  <div id="page-thumbs" class="page-thumbs" role="list" aria-label="PDF pages"></div>
+</div>

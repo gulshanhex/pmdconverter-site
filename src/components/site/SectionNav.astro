@@ -1,0 +1,89 @@
+---
+import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const otherSection: Section = section === 'tutorials' ? 'blog' : 'tutorials';
+const entries = await publishedEntries(section);
+const sectionMeta = sections[section];
+const otherMeta = sections[otherSection];
+---
+<aside class="editorial-sidebar" aria-label={`${sectionMeta.label} and ${otherMeta.label} navigation`}>
+  <div class="sidebar-card">
+    <div class="sidebar-group">
+      <div class="sidebar-group-head">
+        <span class="sidebar-eyebrow">{sectionMeta.label}</span>
+        <span class="sidebar-count">{entries.length} items</span>
+      </div>
+      <ul class="sidebar-list">
+        {entries.map((item, idx) => (
+          <li>
+            <a href={pathFor(item)} class="sidebar-link">
+              <span class="sidebar-link-title">{idx + 1}. {item.data.title}</span>
+              <small>{dateLabel(item.data.published!)}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="sidebar-group sidebar-group-divided">
+      <div class="sidebar-group-head">
+        <span class="sidebar-eyebrow">Switch section</span>
+      </div>
+      <div class="sidebar-quick-links">
+        <a href="/tutorials/" aria-current={section === 'tutorials' ? 'page' : undefined}>Tutorials</a>
+        <a href="/blog/" aria-current={section === 'blog' ? 'page' : undefined}>Blog</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+    </div>
+
+    <div class="sidebar-group sidebar-group-divided">
+      <span class="sidebar-eyebrow">Open source</span>
+      <div class="sidebar-quick-links">
+        <a href="/about/#open-source-modes">CLI</a>
+        <a href="/tutorials/browser-module/">Module</a>
+        <a href="https://github.com/gulshanhex/pmdconverter">Engine GitHub</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<details class="mobile-topic-drawer">
+  <summary class="mobile-topic-summary">
+    <span>
+      <strong>Browse {sectionMeta.label}</strong>
+      <small>{entries.length} {sectionMeta.label.toLowerCase()} · Switch to {otherMeta.label}</small>
+    </span>
+    <svg class="md3-icon mobile-drawer-chevron" width="18" height="18" aria-hidden="true"><use href="#md3-expand-more" /></svg>
+  </summary>
+  <div class="mobile-drawer-body">
+    <div class="sidebar-group">
+      <div class="sidebar-group-head">
+        <span class="sidebar-eyebrow">{sectionMeta.label}</span>
+        <a class="sidebar-all-link" href={`/${section}/`}>View all</a>
+      </div>
+      <ul class="sidebar-list">
+        {entries.map((item, idx) => (
+          <li>
+            <a href={pathFor(item)} class="sidebar-link">
+              <span class="sidebar-link-title">{idx + 1}. {item.data.title}</span>
+              <small>{dateLabel(item.data.published!)}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="sidebar-group sidebar-group-divided">
+      <div class="sidebar-group-head"><span class="sidebar-eyebrow">Switch section</span></div>
+      <div class="sidebar-quick-links">
+        <a href={`/${otherSection}/`}>{otherMeta.label}</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/templates/">Templates</a>
+      </div>
+    </div>
+  </div>
+</details>

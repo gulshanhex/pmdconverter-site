@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+
+const title = `Contribute to ${brand} — Open Source Guide`;
+const description = 'Clone, verify, improve, and contribute to PMD Converter across the CLI, Web UI, reusable module, and documentation.';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'Contribute', path: '/contribute/' },
+];
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: absolute('/contribute/'),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/contribute/" structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container page-narrow">
+      <Breadcrumbs items={crumbs} />
+      <header class="page-header">
+        <span class="eyebrow-badge">Open source · MIT</span>
+        <h1>Build the next useful PMD workflow</h1>
+        <p class="page-lead">{brand} is developed in public across a browser-local Web UI, an image-focused CLI, a reusable JavaScript module, and documentation that explains the format honestly.</p>
+      </header>
+
+      <div class="prose">
+        <h2>Start from a clean checkout</h2>
+        <pre><code>{`git clone https://github.com/gulshanhex/pmdconverter-site.git\ncd pmdconverter-site\nnpm ci\nnpm run check\nnpm run dev`}</code></pre>
+        <p>Use the Node version recorded in <code>.nvmrc</code>. This site repository owns Astro routes, PWA behavior, content, and browser UI. The reusable engine and CLI have their own checkout at <a href="https://github.com/gulshanhex/pmdconverter">pmdconverter</a>.</p>
+
+        <h2>Choose a contribution surface</h2>
+        <div class="mode-grid">
+          <article class="mode-card"><span class="eyebrow-badge">Web UI</span><h3>Improve the workflow</h3><p>Work in the Astro routes and components. Keep PDF and image processing browser-local and test responsive behavior on desktop and phone widths.</p><a href="https://github.com/gulshanhex/pmdconverter-site/tree/main/src">Browse site source &rarr;</a></article>
+          <article class="mode-card"><span class="eyebrow-badge">CLI</span><h3>Make automation useful</h3><p>Run <code>npm run cli -- input.png --output output.pmd</code>. Keep CLI behavior deterministic and document supported inputs and limitations.</p><a href="/tutorials/cli/">Read CLI guide &rarr;</a></article>
+          <article class="mode-card"><span class="eyebrow-badge">Module</span><h3>Help other codebases</h3><p>Improve <code>openPdf</code>, <code>convertImageToPmd</code>, ZIP packaging, writer helpers, TypeScript declarations, or asset hosting guidance.</p><a href="/tutorials/browser-module/">Read module guide &rarr;</a></article>
+        </div>
+
+        <h2>Before opening a pull request</h2>
+        <p>Run <code>npm ci</code>, <code>npm run check</code>, and any relevant CLI or browser reproduction. Explain the user-visible change, reproduction steps, and compatibility impact. Use synthetic documents only; never commit personal files, credentials, VM files, generated <code>dist/</code>, or <code>node_modules/</code>.</p>
+        <p>Read the <a href="https://github.com/gulshanhex/pmdconverter-site/blob/main/CONTRIBUTING.md">site contribution guide</a> or the <a href="https://github.com/gulshanhex/pmdconverter/blob/main/CONTRIBUTING.md">engine contribution guide</a>, plus the engine repository's <a href="https://github.com/gulshanhex/pmdconverter/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>, <a href="https://github.com/gulshanhex/pmdconverter/blob/main/SECURITY.md">Security Policy</a>, and <a href="https://github.com/gulshanhex/pmdconverter/blob/main/SUPPORT.md">Support Guide</a>. Use the matching repository's GitHub issue forms for bugs and feature requests; report vulnerabilities privately.</p>
+
+        <div class="callout-cta"><p>Ready to contribute or inspect the implementation?</p><div class="toolbar-buttons"><a class="btn-primary btn-compact" href="https://github.com/gulshanhex/pmdconverter-site">Open site repository</a><a class="btn-secondary btn-compact" href="https://github.com/gulshanhex/pmdconverter-site/issues">Browse site issues</a></div></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,98 @@
+import type { APIRoute } from 'astro';
+import { pathFor, publishedEntries } from '../config/editorial';
+import { templatesList } from '../data/templates';
+import { faqEntries, stripHtml } from '../data/faq';
+
+export type SearchItem = {
+  title: string;
+  description: string;
+  url: string;
+  kind: 'Tool' | 'Template' | 'Tutorial' | 'Blog' | 'FAQ' | 'Page';
+  keywords?: string;
+};
+
+export const GET: APIRoute = async () => {
+  const [tutorials, blog] = await Promise.all([
+    publishedEntries('tutorials'),
+    publishedEntries('blog'),
+  ]);
+
+  const items: SearchItem[] = [
+    {
+      title: 'PDF to PMD Converter',
+      description: 'Convert single or multi-page PDFs into native Adobe PageMaker 7 (.pmd) files locally in your browser.',
+      url: '/#converter-app',
+      kind: 'Tool',
+      keywords: 'pdf pmd pagemaker converter batch zip multipage password',
+    },
+    {
+      title: 'Image to PMD Converter',
+      description: 'Convert PNG, JPG, WebP, GIF, BMP, or SVG images into native Adobe PageMaker 7 (.pmd) publications locally.',
+      url: '/image-to-pmd/',
+      kind: 'Tool',
+      keywords: 'image png jpg jpeg webp svg gif bmp avif pmd pagemaker photo picture',
+    },
+    {
+      title: '22 Blank PageMaker 7 Templates',
+      description: 'Preview margins and download ready-to-open 28 KB native .pmd templates for Print, Magazine, and Screen.',
+      url: '/templates/',
+      kind: 'Tool',
+      keywords: 'blank templates a4 a3 a5 letter legal magazine cd vga ntsc pal',
+    },
+    {
+      title: 'Frequently Asked Questions (FAQ)',
+      description: 'Answers about PDF to PMD, Image to PMD, blank templates, twips bounds, MIT library use, and PageMaker 7 compatibility.',
+      url: '/faq/',
+      kind: 'Page',
+      keywords: 'faq help questions answers pagemaker twips dpi limit',
+    },
+    {
+      title: 'About PMD Converter',
+      description: 'How the browser-local PDF and Image to PageMaker 7 converter works, twips bounds, and open-source scope.',
+      url: '/about/',
+      kind: 'Page',
+    },
+    {
+      title: 'Privacy & Browser-Local Processing',
+      description: 'Zero uploads: how PDFs, images, passwords, and generated .pmd files stay strictly in browser memory.',
+      url: '/privacy/',
+      kind: 'Page',
+    },
+    {
+      title: 'Terms & Conditions',
+      description: 'MIT open-source license, as-is disclaimer, file ownership, and Adobe PageMaker trademark notices.',
+      url: '/terms/',
+      kind: 'Page',
+      keywords: 'terms conditions legal mit license warranty disclaimer',
+    },
+    ...templatesList.map(tpl => ({
+      title: `${tpl.name} (${tpl.mmW} × ${tpl.mmH} mm)`,
+      description: tpl.summary,
+      url: tpl.pagePath,
+      kind: 'Template' as const,
+      keywords: `${tpl.catLabel} ${tpl.orientation} ${tpl.w} ${tpl.h} twips ${tpl.inW} ${tpl.inH} ${tpl.ptW} ${tpl.ptH}`,
+    })),
+    ...tutorials.map(entry => ({
+      title: entry.data.title,
+      description: entry.data.description,
+      url: pathFor(entry),
+      kind: 'Tutorial' as const,
+    })),
+    ...blog.map(entry => ({
+      title: entry.data.title,
+      description: entry.data.description,
+      url: pathFor(entry),
+      kind: 'Blog' as const,
+    })),
+    ...faqEntries.map(entry => ({
+      title: entry.question,
+      description: stripHtml(entry.leadHtml),
+      url: `/faq/#faq-${entry.id}`,
+      kind: 'FAQ' as const,
+    })),
+  ];
+
+  return new Response(JSON.stringify(items), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+};

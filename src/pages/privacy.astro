@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+
+const title = `Privacy Policy — ${brand} Browser-Local Processing`;
+const description = 'How PMD Converter handles PDFs, filenames, passwords, and static engine assets locally in your browser without server uploads or tracking.';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'Privacy', path: '/privacy/' },
+];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: absolute('/privacy/'),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/privacy/" structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container page-narrow">
+      <Breadcrumbs items={crumbs} />
+      <header class="page-header">
+        <h1>Privacy &amp; Browser-Local Processing</h1>
+        <p class="page-lead">Your PDF files, filenames, passwords, and generated PageMaker publications stay strictly in your browser memory.</p>
+      </header>
+
+      <div class="prose">
+        <h2>What happens on the network</h2>
+        <ul>
+          <li><strong>Initial page visit:</strong> Loading the homepage or reading <a href="/tutorials/">tutorials</a> and <a href="/blog/">blog articles</a> downloads only static HTML, CSS, and lightweight UI scripts from this same origin. Editorial pages never load PDF.js, WebAssembly decoders, or PMD templates.</li>
+          <li><strong>When you choose a PDF:</strong> The converter lazily fetches the local PDF.js engine (<code>pdf.mjs</code>, Web Worker, and any needed CMaps, standard fonts, ICC profile, or WASM image decoders) and the PageMaker 7 template binaries from this same origin.</li>
+          <li><strong>Zero file uploads:</strong> There is no conversion API or upload endpoint. PDF decoding, canvas rendering, OLE2 binary packaging, and ZIP creation all execute inside your browser tab.</li>
+        </ul>
+
+        <h2>What is stored locally</h2>
+        <ul>
+          <li><strong>Theme preference:</strong> Your Light/Dark mode choice is saved locally in browser <code>localStorage</code> under the key <code>pdf-pmd-theme</code>.</li>
+          <li><strong>Session data:</strong> Loaded PDFs, entered passwords for encrypted PDFs, and generated <code>.pmd</code>/<code>.zip</code> blobs remain only in memory for your active tab and are released when cleared or when you close the page.</li>
+          <li><strong>No third-party analytics:</strong> {brand} does not send filenames, document content, or PDF passwords to external analytics, logging services, or remote CDNs.</li>
+        </ul>
+
+        <div class="callout-cta">
+          <p>Start converting PDFs locally in your browser.</p>
+          <a class="btn-primary btn-compact" href="/#converter-app">Go to Converter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

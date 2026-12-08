@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import SectionNav from './SectionNav.astro';
+import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
+import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const meta = sections[section];
+const entries = await publishedEntries(section);
+const indexPath = `/${section}/`;
+const title = `${meta.title} — ${brand}`;
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: meta.label, path: indexPath },
+];
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: meta.description,
+    url: absolute(indexPath),
+    isPartOf: { '@id': absolute('/#website') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: absolute(item.path),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={meta.description} canonicalPath={indexPath} structuredData={structuredData}>
+  <section class="page-section">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="editorial-layout editorial-index-layout">
+        <SectionNav section={section} />
+        <div class="editorial-main">
+          <header class="page-header">
+            <h1>{meta.title}</h1>
+            <p class="page-lead">{meta.description}</p>
+            <nav class="section-switch-tabs" aria-label="Browse sections">
+              <a class={`section-tab${section === 'tutorials' ? ' is-active' : ''}`} href="/tutorials/" aria-current={section === 'tutorials' ? 'page' : undefined}>Tutorials</a>
+              <a class={`section-tab${section === 'blog' ? ' is-active' : ''}`} href="/blog/" aria-current={section === 'blog' ? 'page' : undefined}>Blog Notes</a>
+              <a class="section-tab" href="/templates/">22 Templates</a>
+              <a class="section-tab" href="/faq/">FAQ</a>
+            </nav>
+          </header>
+
+          {entries.length === 0 ? (
+            <div class="empty-state"><p>No published entries yet.</p></div>
+          ) : (
+            <div class="editorial-grid">
+              {entries.map(entry => (
+                <article class="editorial-card">
+                  <div>
+                    <h2><a href={pathFor(entry)}>{entry.data.title}</a></h2>
+                    <p>{entry.data.description}</p>
+                  </div>
+                  <div class="article-meta">
+                    <span><time datetime={entry.data.published!.toISOString()}>{dateLabel(entry.data.published!)}</time></span>
+                    <a href={pathFor(entry)}>Read more &rarr;</a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

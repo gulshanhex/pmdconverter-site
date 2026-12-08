@@ -1,0 +1,144 @@
+---
+import { dateLabel, pathFor, publishedEntries, sections, type Entry, type Section } from '../../config/editorial';
+
+interface Props {
+  entry: Entry;
+  placement: 'sidebar' | 'mobile' | 'bottom';
+}
+
+const { entry, placement } = Astro.props;
+const currentSection = entry.collection as Section;
+const otherSection: Section = currentSection === 'tutorials' ? 'blog' : 'tutorials';
+const entries = await publishedEntries(currentSection);
+const otherEntries = await publishedEntries(otherSection);
+const currentIndex = entries.findIndex(item => item.data.slug === entry.data.slug);
+const prevEntry = entries.length > 1 ? entries[(currentIndex - 1 + entries.length) % entries.length] : null;
+const nextEntry = entries.length > 1 ? entries[(currentIndex + 1) % entries.length] : null;
+const sectionMeta = sections[currentSection];
+const otherMeta = sections[otherSection];
+---
+{placement === 'sidebar' && (
+  <aside class="editorial-sidebar" aria-label={`${sectionMeta.label} and ${otherMeta.label} navigation`}>
+    <div class="sidebar-card">
+      <div class="sidebar-group">
+        <div class="sidebar-group-head">
+          <span class="sidebar-eyebrow">{sectionMeta.label}</span>
+          <a class="sidebar-all-link" href={`/${currentSection}/`}>All ({entries.length})</a>
+        </div>
+        <ul class="sidebar-list">
+          {entries.map((item, idx) => {
+            const href = pathFor(item);
+            const isCurrent = item.data.slug === entry.data.slug;
+            return (
+              <li>
+                <a
+                  href={href}
+                  class={`sidebar-link${isCurrent ? ' is-current' : ''}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                >
+                  <span class="sidebar-link-title">{idx + 1}. {item.data.title}</span>
+                  <small>{isCurrent ? 'Reading now' : dateLabel(item.data.published!)}</small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div class="sidebar-group sidebar-group-divided">
+        <div class="sidebar-group-head">
+          <span class="sidebar-eyebrow">{otherMeta.label}</span>
+          <a class="sidebar-all-link" href={`/${otherSection}/`}>All ({otherEntries.length})</a>
+        </div>
+        <ul class="sidebar-list">
+          {otherEntries.map(item => (
+            <li>
+              <a href={pathFor(item)} class="sidebar-link sidebar-link-compact">
+                <span class="sidebar-link-title">{item.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sidebar-group sidebar-group-divided">
+        <span class="sidebar-eyebrow">Quick Tools</span>
+        <div class="sidebar-quick-links">
+          <a href="/#converter-app">PDF to PMD</a>
+          <a href="/image-to-pmd/">Image to PMD</a>
+          <a href="/templates/">22 Templates</a>
+          <a href="/faq/">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+)}
+
+{placement === 'mobile' && (
+  <details class="mobile-topic-drawer">
+    <summary class="mobile-topic-summary">
+      <span>
+        <strong>Switch {sectionMeta.label.toLowerCase().slice(0, -1) || sectionMeta.label}</strong>
+        <small>{currentIndex + 1} of {entries.length} &middot; {otherMeta.label}</small>
+      </span>
+      <svg class="md3-icon mobile-drawer-chevron" width="18" height="18" aria-hidden="true"><use href="#md3-expand-more"/></svg>
+    </summary>
+    <div class="mobile-drawer-body">
+      <div class="sidebar-group">
+        <div class="sidebar-group-head">
+          <span class="sidebar-eyebrow">{sectionMeta.label}</span>
+          <a class="sidebar-all-link" href={`/${currentSection}/`}>View all</a>
+        </div>
+        <ul class="sidebar-list">
+          {entries.map((item, idx) => {
+            const href = pathFor(item);
+            const isCurrent = item.data.slug === entry.data.slug;
+            return (
+              <li>
+                <a
+                  href={href}
+                  class={`sidebar-link${isCurrent ? ' is-current' : ''}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                >
+                  <span class="sidebar-link-title">{idx + 1}. {item.data.title}</span>
+                  <small>{isCurrent ? 'Reading now' : dateLabel(item.data.published!)}</small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div class="sidebar-group sidebar-group-divided">
+        <div class="sidebar-group-head">
+          <span class="sidebar-eyebrow">{otherMeta.label}</span>
+          <a class="sidebar-all-link" href={`/${otherSection}/`}>View all</a>
+        </div>
+        <ul class="sidebar-list">
+          {otherEntries.map(item => (
+            <li>
+              <a href={pathFor(item)} class="sidebar-link sidebar-link-compact">
+                <span class="sidebar-link-title">{item.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </details>
+)}
+
+{placement === 'bottom' && prevEntry && nextEntry && (
+  <div class="article-nav-stack">
+    <nav class="article-pager" aria-label={`Previous and next ${sectionMeta.label.toLowerCase()}`}>
+      <a class="pager-card" href={pathFor(prevEntry)}>
+        <span class="pager-label">&larr; Previous {entry.collection === 'tutorials' ? 'tutorial' : 'article'}</span>
+        <strong>{prevEntry.data.title}</strong>
+      </a>
+      <a class="pager-card pager-card-next" href={pathFor(nextEntry)}>
+        <span class="pager-label">Next {entry.collection === 'tutorials' ? 'tutorial' : 'article'} &rarr;</span>
+        <strong>{nextEntry.data.title}</strong>
+      </a>
+    </nav>
+  </div>
+)}

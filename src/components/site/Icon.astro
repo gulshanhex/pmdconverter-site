@@ -1,0 +1,6 @@
+---
+const { name, size = 17 } = Astro.props;
+---
+<svg class="md3-icon" width={size} height={size} aria-hidden="true" focusable="false">
+  <use href={`#md3-${name}`}></use>
+</svg>

@@ -1,0 +1,15 @@
+---
+import ArticlePage from '../../components/site/ArticlePage.astro';
+import { publishedEntries } from '../../config/editorial';
+
+export async function getStaticPaths() {
+  const entries = await publishedEntries('blog');
+  return entries.map(entry => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+<ArticlePage entry={entry} />

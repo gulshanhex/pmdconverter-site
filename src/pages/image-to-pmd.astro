@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageFilePicker from '../components/image-converter/ImageFilePicker.astro';
+import ImageWorkbench from '../components/image-converter/ImageWorkbench.astro';
+import FaqSection from '../components/converter/FaqSection.astro';
+import { absolute, brand, type StructuredData } from '../config/site';
+
+const title = `Image to PMD Converter — Convert PNG, JPG, WebP, SVG to PageMaker 7 | ${brand}`;
+const description = 'Convert PNG, JPG, JPEG, WebP, GIF, BMP, or SVG images directly into native Adobe PageMaker 7 (.pmd) publications in your browser with zero uploads.';
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Image to PMD — ${brand}`,
+    url: absolute('/image-to-pmd/'),
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    browserRequirements: 'Modern web browser with JavaScript and HTML5 Canvas',
+    description,
+    featureList: [
+      'Convert PNG, JPG, WebP, GIF, BMP, SVG, and AVIF images into Adobe PageMaker 7 (.pmd) publications',
+      'Pure browser-local OLE2/CFB writer with embedded JFIF JPEG + RGB TIFF preview',
+      'Fit image to custom aspect ratio or any of 22 PageMaker 7 paper presets',
+      'Batch multi-image conversion with local ZIP archive download',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+      { '@type': 'ListItem', position: 2, name: 'Image to PMD', item: absolute('/image-to-pmd/') },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={description} canonicalPath="/image-to-pmd/" structuredData={structuredData} home={true}>
+  <ImageFilePicker />
+  <ImageWorkbench />
+  <FaqSection />
+
+  <script>
+    import { initImageConverterPage } from '../features/image-converter/controller.js';
+    initImageConverterPage();
+  </script>
+</BaseLayout>

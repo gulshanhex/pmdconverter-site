@@ -1,0 +1,34 @@
+---
+import type { TemplateEntry } from '../../data/templates';
+
+interface Props {
+  template: TemplateEntry;
+  compact?: boolean;
+}
+
+const { template, compact = false } = Astro.props;
+const maxBox = compact ? 96 : 260;
+const scale = Math.min(maxBox / template.w, maxBox / template.h);
+const paperW = Math.max(24, Math.round(template.w * scale));
+const paperH = Math.max(24, Math.round(template.h * scale));
+const m = template.marginPct;
+---
+<div class={compact ? 'tpl-mini-stage' : 'preview-mockup-frame tpl-preview-mockup'} aria-label={`Proportional page preview for ${template.name}`}>
+  <div class={compact ? 'tpl-mini-stage-inner' : 'preview-stage tpl-preview-stage'}>
+    <div
+      class="preview-paper tpl-preview-paper"
+      style={`width:${paperW}px;height:${paperH}px;`}
+    >
+      <div
+        class="preview-margin-box"
+        style={`left:${m.left.toFixed(2)}%;right:${m.right.toFixed(2)}%;top:${m.top.toFixed(2)}%;bottom:${m.bottom.toFixed(2)}%;`}
+      ></div>
+      {!compact && (
+        <div class="tpl-paper-caption">
+          <span>{template.name}</span>
+          <small>{template.mmW} &times; {template.mmH} mm &middot; {template.pagemakerMode}</small>
+        </div>
+      )}
+    </div>
+  </div>
+</div>

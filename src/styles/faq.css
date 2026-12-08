@@ -1,0 +1,140 @@
+/* FAQ Accordion & Topic Filter */
+.faq-section {
+  padding: clamp(44px, 6vw, 72px) 0;
+}
+
+.faq-container {
+  max-width: 900px;
+}
+
+.faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion-item[hidden] {
+  display: none;
+}
+
+.accordion-item h3 {
+  margin: 0;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 14px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.01rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: var(--radius-input);
+}
+
+.accordion-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.accordion-cat-icon {
+  color: var(--link);
+}
+
+:root[data-theme="dark"] .accordion-cat-icon {
+  color: var(--accent);
+}
+
+.accordion-trigger:hover {
+  background: var(--surface);
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  color: var(--ink-muted);
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 14px;
+  transition: padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel.is-open .accordion-panel-inner {
+  padding: 0 14px 20px;
+}
+
+.accordion-panel p {
+  margin: 0;
+  max-width: 74ch;
+}
+
+.faq-lead {
+  font-size: 0.94rem;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 10px !important;
+}
+
+.faq-bullets {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 74ch;
+  font-size: 0.915rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.faq-bullets li::marker {
+  color: var(--link);
+}
+
+:root[data-theme="dark"] .faq-bullets li::marker {
+  color: var(--accent);
+}
+
+.faq-bullets strong {
+  color: var(--ink);
+}
+

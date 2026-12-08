@@ -1,0 +1,92 @@
+---
+import { brand, primaryLinks } from '../../config/site';
+import ThemeToggle from './ThemeToggle.astro';
+import Icon from './Icon.astro';
+const isActive = (href: string) => href.startsWith('/#') ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
+const toolLinks = [
+  { href: '/#converter-app', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
+  { href: '/image-to-pmd/', label: 'Image to PMD Converter', desc: 'Convert PNG, JPG, WebP, SVG & more to .pmd', icon: 'image' },
+  { href: '/templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'grid' },
+] as const;
+---
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label={`${brand} home`}>
+      <img width="40" height="40" src="/favicon.svg" alt="" fetchpriority="high" />
+      <span class="brand-text"><span class="brand-name">{brand}</span></span>
+    </a>
+    <nav id="topnav" class="topnav" aria-label="Main">
+      <div class="nav-dropdown">
+        <button
+          id="tools-menu-btn"
+          class="nav-dropdown-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="menu"
+          aria-controls="tools-dropdown-menu"
+        >
+          <span>Tools</span>
+          <Icon name="expand-more" size={16} />
+        </button>
+        <div id="tools-dropdown-menu" class="nav-dropdown-menu" role="menu" data-open="false" inert>
+          {toolLinks.map(tool => (
+            <a role="menuitem" class="nav-dropdown-item" href={tool.href}>
+              <Icon name={tool.icon} size={18} />
+              <span>
+                <strong>{tool.label}</strong>
+                <small>{tool.desc}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+      {primaryLinks.filter(link => link.label !== 'Converter').map(link => (
+        <a href={link.href} aria-current={isActive(link.href) ? 'location' : undefined}>
+          <Icon name={link.icon} />
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" id="search-open-btn" class="search-trigger-btn" data-open-search aria-label="Search site" aria-haspopup="dialog" aria-controls="site-search-dialog">
+        <Icon name="search" size={17} />
+        <span class="search-trigger-label">Search</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="inline-control topbar-privacy-control">
+        <a class="privacy-pill" href="/privacy/"><Icon name="shield" size={16} />Browser-local</a>
+        <button type="button" class="info-btn" data-info="local-engine" aria-label="Info about browser-local engine"><Icon name="info" size={15} /></button>
+      </div>
+      <div class="inline-control">
+        <ThemeToggle />
+        <button type="button" class="info-btn" data-info="theme" aria-label="Info about Light and Dark theme"><Icon name="info" size={15} /></button>
+      </div>
+      <button id="menu-toggle" class="menu-btn" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" size={20} /></button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" inert>
+    <div class="mobile-nav-inner">
+      <span class="mobile-nav-section">Tools</span>
+      {toolLinks.map(tool => (
+        <a href={tool.href} aria-current={isActive(tool.href) ? 'location' : undefined}>
+          <Icon name={tool.icon} size={18} />
+          {tool.label}
+        </a>
+      ))}
+      <span class="mobile-nav-section">Resources</span>
+      <a href="/tutorials/" aria-current={isActive('/tutorials/') ? 'location' : undefined}><Icon name="doc" size={18} />Tutorials</a>
+      <a href="/blog/" aria-current={isActive('/blog/') ? 'location' : undefined}><Icon name="edit-note" size={18} />Blog</a>
+      <a href="/faq/" aria-current={isActive('/faq/') ? 'location' : undefined}><Icon name="quiz" size={18} />FAQ</a>
+      <a href="/about/" aria-current={isActive('/about/') ? 'location' : undefined}><Icon name="info" size={18} />About</a>
+      <a href="/contribute/" aria-current={isActive('/contribute/') ? 'location' : undefined}><Icon name="doc" size={18} />Contribute</a>
+      <a href="/privacy/" aria-current={isActive('/privacy/') ? 'location' : undefined}><Icon name="shield" size={18} />Privacy</a>
+      <a href="/terms/" aria-current={isActive('/terms/') ? 'location' : undefined}><Icon name="doc" size={18} />Terms &amp; Conditions</a>
+    </div>
+  </nav>
+</header>
+<script>
+  import { initMobileNav } from '../../features/site/mobile-nav.js';
+  import { initToolsMenu } from '../../features/site/tools-menu.js';
+  initMobileNav();
+  initToolsMenu();
+</script>

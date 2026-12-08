@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+---
+<button id="theme-toggle" class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false">
+  <span class="theme-icon theme-icon-sun"><Icon name="sun" /></span>
+  <span class="theme-icon theme-icon-moon"><Icon name="moon" /></span>
+  <span id="theme-label" aria-hidden="true"><span class="switch-dark">Dark mode</span><span class="switch-light">Light mode</span></span>
+</button>
+<style>
+  :global([data-theme="light"]) .switch-light, :global([data-theme="dark"]) .switch-dark { display: none; }
+</style>
+<script>
+  import { initThemeToggle } from '../../features/site/theme-toggle.js';
+  initThemeToggle();
+</script>

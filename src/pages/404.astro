@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/site/Icon.astro';
+import { brand } from '../config/site';
+
+const title = `Page Not Found (404) — ${brand}`;
+const description = 'The requested page could not be found. Search tools, PageMaker 7 blank templates, tutorials, or open the PDF/Image to PMD converters.';
+---
+<BaseLayout title={title} description={description} noindex={true}>
+  <section class="page-section">
+    <div class="container">
+      <div class="notfound-hero">
+        <div class="notfound-code" aria-hidden="true">404</div>
+        <span class="eyebrow-badge">Page not found</span>
+        <h1>This PageMaker page went missing</h1>
+        <p class="page-lead">
+          The link may have moved or contains a typo. Search the site or jump straight back to a converter, template, guide, FAQ, or the open-source project.
+        </p>
+
+        <div class="inline-search-box" data-inline-search>
+          <div class="search-input-shell">
+            <Icon name="search" size={18} />
+            <label class="sr-only" for="notfound-search-input">Search PMD Converter</label>
+            <input id="notfound-search-input" type="search" placeholder="Search PDF to PMD, Image to PMD, A4 template, module…" autocomplete="off" />
+          </div>
+          <ul class="search-results-list inline-search-results" data-inline-search-results aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <div class="notfound-tools-grid">
+        <a class="notfound-card" href="/#converter-app">
+          <div class="notfound-card-head">
+            <Icon name="swap" size={20} />
+            <h2>PDF to PMD Converter</h2>
+          </div>
+          <p>Convert single or multi-page PDFs into native PageMaker 7 publications locally.</p>
+        </a>
+
+        <a class="notfound-card" href="/image-to-pmd/">
+          <div class="notfound-card-head">
+            <Icon name="image" size={20} />
+            <h2>Image to PMD Converter</h2>
+          </div>
+          <p>Convert PNG, JPG, WebP, GIF, BMP, or SVG images straight into .pmd files.</p>
+        </a>
+
+        <a class="notfound-card" href="/templates/">
+          <div class="notfound-card-head">
+            <Icon name="grid" size={20} />
+            <h2>22 Blank PMD Templates</h2>
+          </div>
+          <p>Preview margins and download ready-to-open PageMaker 7 presets.</p>
+        </a>
+
+        <a class="notfound-card" href="/tutorials/">
+          <div class="notfound-card-head">
+            <Icon name="doc" size={20} />
+            <h2>Tutorials &amp; Module Guide</h2>
+          </div>
+          <p>Step-by-step PageMaker 7, batch export, and JS library docs.</p>
+        </a>
+
+        <a class="notfound-card" href="/faq/">
+          <div class="notfound-card-head">
+            <Icon name="quiz" size={20} />
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <p>Read answers on twips bounds, PageMaker 7 guides, adaptive DPI, and open-source module setup.</p>
+        </a>
+
+        <a class="notfound-card" href="/about/#open-source-modes">
+          <div class="notfound-card-head">
+            <Icon name="info" size={20} />
+            <h2>Open source project</h2>
+          </div>
+          <p>Choose the CLI, web UI, or reusable module—and visit the public GitHub repository.</p>
+        </a>
+      </div>
+
+      <div class="callout-cta">
+        <p>Looking for legal policies or project notes? Jump straight to our documentation links.</p>
+        <div class="toolbar-buttons">
+          <a class="btn-secondary btn-compact" href="/blog/">Blog Notes</a>
+          <a class="btn-secondary btn-compact" href="/privacy/">Privacy Policy</a>
+          <a class="btn-secondary btn-compact" href="/terms/">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

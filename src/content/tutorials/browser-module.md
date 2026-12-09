@@ -138,4 +138,4 @@ If you only need binary `.pmd` assembly, twips geometry, or encoding helpers wit
 - `pmd-converter/tiff` & `pmd-converter/jpeg`: `encodeTiff`, `jpegBytes`
 - `pmd-converter/zip`: `buildZip`
 
-Read [Export a page range from several PDFs](/tutorials/export-selected-pages/) for multi-document batch UI workflows, or browse the [22 downloadable blank PageMaker 7 templates](/templates/).
+Read [Export a page range from several PDFs](/tutorials/export-selected-pages/) for multi-document batch UI workflows, or browse the [22 downloadable blank PageMaker 7 templates](/pagemaker-7-blank-templates/).

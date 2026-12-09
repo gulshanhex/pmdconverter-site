@@ -11,7 +11,7 @@ const title = `22 Adobe PageMaker 7 Blank Templates (.pmd) — Free Download & S
 const description = 'Download any of the 22 verified Adobe PageMaker 7 (.pmd) blank templates across Print, Magazine & Disc, and Screen & Video formats with exact twips, guides, and previews.';
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
-  { label: 'Templates', path: '/templates/' },
+  { label: 'Templates', path: '/pagemaker-7-blank-templates/' },
 ];
 
 const categories: TemplateCategory[] = ['print', 'magazine', 'screen'];
@@ -22,7 +22,7 @@ const structuredData: StructuredData[] = [
     '@type': 'CollectionPage',
     name: title,
     description,
-    url: absolute('/templates/'),
+    url: absolute('/pagemaker-7-blank-templates/'),
     isPartOf: { '@id': absolute('/#website') },
   },
   {
@@ -37,7 +37,7 @@ const structuredData: StructuredData[] = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} canonicalPath="/templates/" structuredData={structuredData}>
+<BaseLayout title={title} description={description} canonicalPath="/pagemaker-7-blank-templates/" structuredData={structuredData}>
   <section class="page-section">
     <div class="container">
       <Breadcrumbs items={crumbs} />
@@ -78,7 +78,7 @@ const structuredData: StructuredData[] = [
                       <span class="tpl-open-hint">Preview &amp; specs <span aria-hidden="true">&rarr;</span></span>
                     </a>
                     <div class="template-card-footer">
-                      <a class="chip-mini" href={`/studio/?template=${tpl.slug}`}>Start designing</a>
+                      <a class="chip-mini" href={`/pmd-design-studio/?template=${tpl.slug}`}>Start designing</a>
                       <a
                         class="tpl-dl-icon-btn"
                         href={tpl.downloadHref}

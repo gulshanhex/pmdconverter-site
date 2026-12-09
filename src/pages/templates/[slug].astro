@@ -30,7 +30,7 @@ const title = `${template.name} PageMaker 7 Template (.pmd) — Download & Guide
 const description = `Download the verified 28 KB ${template.name} (${template.mmW} × ${template.mmH} mm / ${template.w} × ${template.h} twips) Adobe PageMaker 7 blank .pmd template with margin preview and usage guide.`;
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
-  { label: 'Templates', path: '/templates/' },
+  { label: 'Templates', path: '/pagemaker-7-blank-templates/' },
   { label: template.name, path: template.pagePath },
 ];
 
@@ -82,7 +82,7 @@ const structuredData: StructuredData[] = [
           </header>
 
           <div class="toolbar-buttons">
-            <a class="btn-primary" href={`/studio/?template=${template.slug}`}>Start designing on {template.name}</a>
+            <a class="btn-primary" href={`/pmd-design-studio/?template=${template.slug}`}>Start designing on {template.name}</a>
             <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
               <Icon name="download" size={18} />
               <span class="sr-only">Download {template.name} (.pmd)</span>
@@ -161,7 +161,7 @@ const structuredData: StructuredData[] = [
           <section class="article-switcher" aria-label={`More ${template.catLabel} templates`}>
             <div class="switcher-head">
               <h2>More {template.catLabel} Templates</h2>
-              <a href="/templates/">All 22 templates &rarr;</a>
+              <a href="/pagemaker-7-blank-templates/">All 22 templates &rarr;</a>
             </div>
             <div class="switcher-list">
               {sameCategory.map(item => (

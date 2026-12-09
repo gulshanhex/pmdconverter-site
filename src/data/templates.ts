@@ -108,7 +108,7 @@ export const templatesList: TemplateEntry[] = TEMPLATE_CATALOG.map(tpl => {
     pagemakerMode,
     downloadHref: `/downloads/templates/${tpl.slug}.pmd`,
     downloadFilename: `${tpl.slug}-pagemaker-7.pmd`,
-    pagePath: `/templates/${tpl.slug}/`,
+    pagePath: `/pagemaker-7-blank-templates/${tpl.slug}/`,
     summary,
     whereUsed: [...extraWhereUsed(tpl.slug, summary), ...USE_CASES_BY_CAT[cat](tpl.name).slice(1)],
     whyProvided: [

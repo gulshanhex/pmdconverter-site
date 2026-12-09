@@ -12,7 +12,7 @@ Most online converters upload documents to remote servers or wrap incompatible f
 
 Adobe PageMaker 7 publications use Microsoft's **Compound File Binary (CFB / OLE2)** container format (`D0 CF 11 E0 A1 B1 1A E1`), organized into 512-byte sectors with a `PageMaker` stream inside the root directory.
 
-- For **matching blank white PDF pages**, the converter verifies the integrity manifest (`integrity.json`) against one of the [22 PageMaker 7 blank templates](/templates/), updates its commit state flags, and outputs a clean 28,160-byte `.pmd` file.
+- For **matching blank white PDF pages**, the converter verifies the integrity manifest (`integrity.json`) against one of the [22 PageMaker 7 blank templates](/pagemaker-7-blank-templates/), updates its commit state flags, and outputs a clean 28,160-byte `.pmd` file.
 - For **nonblank PDF pages**, the writer builds the page setup record, spread margin guides, placed graphic frame record (`shape`), link record with an empty external path, chunked image tables, and FAT chain in memory.
 
 ## 2. Signed 16-bit twips and coordinate scaling
@@ -32,4 +32,4 @@ Why does each nonblank `.pmd` store two image streams?
 
 This CFB writer intentionally keeps every publication within **109 FAT sectors (~6.75 MB total stream capacity)**. Before rendering, the solver computes `maxSafeDpi` from the page area (up to 300 DPI). If a dense page still exceeds the stream budget, it steps down DPI and JPEG quality across up to six passes automatically.
 
-Want to integrate this same engine into your own web app? Follow the [JavaScript module tutorial](/tutorials/browser-module/) or inspect the MIT-licensed source code.
+Want to integrate this same engine into your own web app? Follow the [JavaScript module tutorial](/tutorials/javascript-pmd-converter-module/) or inspect the MIT-licensed source code.

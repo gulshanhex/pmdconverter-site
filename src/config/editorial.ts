@@ -1,3 +1,4 @@
+import { canonicalPath } from '../seo/routes.mjs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Section = 'blog' | 'tutorials';
@@ -14,7 +15,7 @@ export const sections = {
     description: 'Follow a PDF page from the browser preview to its own PageMaker publication, then check the artwork and page size in PageMaker 7.',
   },
 } as const;
-export const pathFor = (entry: Entry) => `/${entry.collection}/${entry.data.slug}/`;
+export const pathFor = (entry: Entry) => canonicalPath(`/${entry.collection}/${entry.data.slug}/`);
 export const dateLabel = (date: Date) => new Intl.DateTimeFormat('en', { timeZone: 'UTC', dateStyle: 'long' }).format(date);
 
 export async function publishedEntries(section: Section) {

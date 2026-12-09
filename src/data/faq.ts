@@ -110,10 +110,10 @@ export const faqEntries: FaqEntry[] = [
     cat: 'workflow',
     icon: 'doc',
     question: 'How does Smart Blank-Page Detection work, and can I download blank templates directly?',
-    leadHtml: 'Yes — you can <a href="/templates/">browse and download all 22 blank templates</a> directly, and empty white PDF pages automatically use the matching template.',
+    leadHtml: 'Yes — you can <a href="/pagemaker-7-blank-templates/">browse and download all 22 blank templates</a> directly, and empty white PDF pages automatically use the matching template.',
     bulletsHtml: [
       '<strong>22 matched presets (~28 KB):</strong> When a white page matches A4, Letter, Legal, Magazine, CD, or Screen dimensions, it exports PageMaker 7’s 28,160-byte native blank template.',
-      '<strong>Individual template pages:</strong> Every preset has its own page under <a href="/templates/">Templates</a> with a proportional margin preview, usage notes, twips specs, and a direct <code>.pmd</code> download.',
+      '<strong>Individual template pages:</strong> Every preset has its own page under <a href="/pagemaker-7-blank-templates/">Templates</a> with a proportional margin preview, usage notes, twips specs, and a direct <code>.pmd</code> download.',
       '<strong>Custom-size fallback:</strong> Blank pages with unusual custom dimensions build a clean custom-sized publication using a minimal low-resolution (24 DPI) white image frame instead of failing.'
     ]
   },
@@ -122,7 +122,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'workflow',
     icon: 'aspect',
     question: 'Can I convert PNG, JPG, WebP, or SVG images directly to .pmd?',
-    leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/image-to-pmd/">Image to PMD Converter</a>, or drop any image file onto the PDF converter to auto-redirect in 5 seconds with your image attached.',
+    leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/image-to-pmd-converter/">Image to PMD Converter</a>, or drop any image file onto the PDF converter to auto-redirect in 5 seconds with your image attached.',
     bulletsHtml: [
       '<strong>Supported formats:</strong> Any browser-decodable image (<code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>BMP</code>, <code>SVG</code>, <code>AVIF</code>) converts locally without uploading.',
       '<strong>Paper sizing:</strong> Keep your image’s natural aspect ratio or fit it cleanly inside any of the 22 PageMaker 7 paper sizes with pink/blue margin guides.',
@@ -138,7 +138,7 @@ export const faqEntries: FaqEntry[] = [
     bulletsHtml: [
       '<strong>Browser ES module:</strong> Import <code>openPdf</code> and <code>buildZip</code> with custom <code>pdfjsPath</code> and <code>templatesPath</code> options, TypeScript declarations, and <code>File | Blob | ArrayBuffer | Uint8Array</code> inputs.',
       '<strong>Low-level writers:</strong> Use subpath imports like <code>pmd-converter/writer</code>, <code>pmd-converter/image-writer</code>, and <code>pmd-converter/geometry</code> independently of the Astro UI.',
-      '<strong>Developer guide:</strong> Follow the step-by-step <a href="/tutorials/browser-module/">JavaScript module integration tutorial</a> for installation and batch examples.'
+      '<strong>Developer guide:</strong> Follow the step-by-step <a href="/tutorials/javascript-pmd-converter-module/">JavaScript module integration tutorial</a> for installation and batch examples.'
     ]
   },
   {
@@ -196,8 +196,8 @@ export const faqEntries: FaqEntry[] = [
     question: 'When should I download a blank template vs. converting a PDF or image?',
     leadHtml: 'Download one of the <strong>22 blank PageMaker 7 templates</strong> when starting a fresh layout from scratch, and use the converters when bringing existing PDFs or images into PageMaker.',
     bulletsHtml: [
-      '<strong>Starting from scratch:</strong> Visit <a href="/templates/">Blank Templates</a> or click the download icon on any card to grab a verified 28 KB <code>.pmd</code> starter sheet with proper bounds and margins.',
-      '<strong>Converting artwork or scans:</strong> Use <a href="/#converter-app">PDF to PMD</a> for multi-page documents or <a href="/image-to-pmd/">Image to PMD</a> for standalone PNG, JPG, WebP, or SVG artwork.',
+      '<strong>Starting from scratch:</strong> Visit <a href="/pagemaker-7-blank-templates/">Blank Templates</a> or click the download icon on any card to grab a verified 28 KB <code>.pmd</code> starter sheet with proper bounds and margins.',
+      '<strong>Converting artwork or scans:</strong> Use <a href="/#converter-app">PDF to PMD</a> for multi-page documents or <a href="/image-to-pmd-converter/">Image to PMD</a> for standalone PNG, JPG, WebP, or SVG artwork.',
       '<strong>Automatic matching:</strong> Empty white pages inside PDFs also reuse the matching 28 KB blank template automatically.'
     ]
   },

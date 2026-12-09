@@ -41,7 +41,7 @@ Drafts autosave into IndexedDB using versioned documents and atomic metadata/ima
 
 The hosted PWA requires live same-origin verification immediately before PDF/image conversion and Studio export. Editing and saving stay on the device even if export cannot reach the server. The installed app bundled by the module repo runs on loopback, skips hosted verification and service workers, and works offline after installation. Studio still requires a browser for visual editing in either runtime.
 
-Drafts are scoped to the browser’s origin; changing from the temporary domain to the permanent domain does not migrate IndexedDB automatically. Download a project backup and import it on the new origin. `SITE_ORIGIN` controls canonical URLs; internal tool links use route paths rather than a hard-coded workers.dev domain.
+Drafts are scoped to the browser’s origin; changing from the temporary domain to the permanent domain does not migrate IndexedDB automatically. Download a project backup and import it on the new origin. `site.config.json` records the current temporary hosting origin; `SITE_ORIGIN` overrides it for a custom domain. This controls canonical URLs; internal tool links use route paths rather than a hard-coded workers.dev domain.
 
 ## Docs, screenshots and designs
 

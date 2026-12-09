@@ -23,10 +23,10 @@ You do not need separate templates for rotated PDFs. Every page's effective Crop
 
 ## 3. Standalone blank templates across 22 PageMaker sizes
 
-Need a clean starting publication in PageMaker 7 without converting a PDF first? Visit the [22 Blank PageMaker 7 Templates directory](/templates/) to inspect proportional previews, exact millimeter/inch/twips measurements, and download ready-to-open `.pmd` files across:
+Need a clean starting publication in PageMaker 7 without converting a PDF first? Visit the [22 Blank PageMaker 7 Templates directory](/pagemaker-7-blank-templates/) to inspect proportional previews, exact millimeter/inch/twips measurements, and download ready-to-open `.pmd` files across:
 
-- **Print & Paper (10):** [A4 Portrait](/templates/a4-portrait/), [A3 Portrait](/templates/a3-portrait/), [A5 Portrait](/templates/a5-portrait/), [US Letter](/templates/us-letter-portrait/), [US Legal](/templates/us-legal-portrait/), Tabloid, B5, Custom 173 × 241 mm, Letter Half, and Legal Half.
-- **Magazine & Disc (5):** Magazine Standard, Narrow, Wide, Broad, and square [Compact Disc Insert](/templates/compact-disc-insert/).
-- **Screen & Video (7):** Browser Small/Large, VGA, SVGA, XGA, plus static broadcast title-card canvases [NTSC Video 648 × 486](/templates/ntsc-video-648x486/) and [PAL Video 768 × 576](/templates/pal-video-768x576/) (PageMaker builds static page layouts, not moving video).
+- **Print & Paper (10):** [A4 Portrait](/pagemaker-7-blank-templates/a4-portrait/), [A3 Portrait](/pagemaker-7-blank-templates/a3-portrait/), [A5 Portrait](/pagemaker-7-blank-templates/a5-portrait/), [US Letter](/pagemaker-7-blank-templates/us-letter-portrait/), [US Legal](/pagemaker-7-blank-templates/us-legal-portrait/), Tabloid, B5, Custom 173 × 241 mm, Letter Half, and Legal Half.
+- **Magazine & Disc (5):** Magazine Standard, Narrow, Wide, Broad, and square [Compact Disc Insert](/pagemaker-7-blank-templates/compact-disc-insert/).
+- **Screen & Video (7):** Browser Small/Large, VGA, SVGA, XGA, plus static broadcast title-card canvases [NTSC Video 648 × 486](/pagemaker-7-blank-templates/ntsc-video-648x486/) and [PAL Video 768 × 576](/pagemaker-7-blank-templates/pal-video-768x576/) (PageMaker builds static page layouts, not moving video).
 
 Ready to convert a multi-page document? Try the [PDF to PMD Converter](/#converter-app) or read the [batch page-range export guide](/tutorials/export-selected-pages/).

@@ -7,7 +7,7 @@
     "type": "git",
     "url": "https://github.com/gulshanhex/pmdconverter-site.git"
   },
-  "homepage": "https://pmdconverter.app",
+  "homepage": "https://pmdconverter-site.joanyadams3.workers.dev",
   "bugs": {
     "url": "https://github.com/gulshanhex/pmdconverter/issues"
   },
@@ -18,7 +18,8 @@
     "wrangler.toml",
     "README.md",
     "LICENSE",
-    "scripts/"
+    "scripts/",
+    "site.config.json"
   ],
   "keywords": [
     "pdf",
@@ -44,6 +45,6 @@
   "dependencies": {
     "astro": "7.4.14",
     "sharp": "0.35.6",
-    "pmd-converter": "git+https://github.com/gulshanhex/pmdconverter.git#a0c1e5ebf4be1022cb9996385703414023d1056d"
+    "pmd-converter": "git+https://github.com/gulshanhex/pmdconverter.git#16572f982c129fe69fee96b07e9d5a342888e57b"
   }
 }

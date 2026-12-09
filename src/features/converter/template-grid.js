@@ -40,7 +40,7 @@ export function renderTemplateGrid(container, filter = "all") {
       const ptW = (tpl.w / 20).toFixed(0);
       const ptH = (tpl.h / 20).toFixed(0);
       const cardIcon = tpl.file.includes("compact-disc") ? "md3-album" : catMeta.cardIcon;
-      const pageUrl = `/templates/${tpl.slug}/`;
+      const pageUrl = `/pagemaker-7-blank-templates/${tpl.slug}/`;
       const dlUrl = `/downloads/templates/${tpl.slug}.pmd`;
 
       card.innerHTML = `
@@ -58,7 +58,7 @@ export function renderTemplateGrid(container, filter = "all") {
         </div>
         <div class="template-dims">${mmW} × ${mmH} mm · ${ptW} × ${ptH} pt</div>
         <div class="template-card-footer">
-          <a class="chip-mini" href="/studio/?template=${tpl.slug}">Start designing</a>
+          <a class="chip-mini" href="/pmd-design-studio/?template=${tpl.slug}">Start designing</a>
           <span class="template-twips">${tpl.w}, ${tpl.h} twips</span>
           <a class="tpl-dl-icon-btn" href="${dlUrl}" download="${tpl.slug}-pagemaker-7.pmd" aria-label="Download ${tpl.name} blank .pmd" title="Download ${tpl.name} (.pmd)">
             <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-download"/></svg>

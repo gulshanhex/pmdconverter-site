@@ -32,7 +32,7 @@ export function cancelImageRedirect() {
 }
 
 /** Announces an image upload on the PDF page, saves files locally, and redirects in 5 seconds. */
-export async function startImageRedirect(imageFiles, targetUrl = '/image-to-pmd/') {
+export async function startImageRedirect(imageFiles, targetUrl = '/image-to-pmd-converter/') {
   cancelImageRedirect();
 
   try {

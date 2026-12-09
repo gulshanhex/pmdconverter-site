@@ -59,6 +59,6 @@ python -m pmd_converter input.png --output output.pmd
 
 For Android/Termux, install the available Node.js, Git and curl packages, run the shell installer, and check `pmd-converter doctor`. Native decoder availability depends on the device/build environment. See the engine repository’s [Termux guide](https://github.com/gulshanhex/pmdconverter/blob/main/docs/termux.md). The local browser launcher supports `--no-open` for opening its printed URL manually.
 
-See the [CLI tutorial](/tutorials/cli/) and [Studio tutorial](/tutorials/design-studio/) for the complete workflow.
+See the [CLI tutorial](/tutorials/pmd-converter-terminal-cli/) and [Studio tutorial](/tutorials/design-studio/) for the complete workflow.
 
 Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The local browser frontend is shipped as static HTML, CSS and JavaScript; Node only serves those files on loopback.

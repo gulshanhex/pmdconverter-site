@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
   ]);
 
   const items: SearchItem[] = [
-    { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/studio/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },
+    { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/pmd-design-studio/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },
     {
       title: 'PDF to PMD Converter',
       description: 'Convert single or multi-page PDFs into native Adobe PageMaker 7 (.pmd) files locally in your browser.',
@@ -29,14 +29,14 @@ export const GET: APIRoute = async () => {
     {
       title: 'Image to PMD Converter',
       description: 'Convert PNG, JPG, WebP, GIF, BMP, or SVG images into native Adobe PageMaker 7 (.pmd) publications locally.',
-      url: '/image-to-pmd/',
+      url: '/image-to-pmd-converter/',
       kind: 'Tool',
       keywords: 'image png jpg jpeg webp svg gif bmp avif pmd pagemaker photo picture',
     },
     {
       title: '22 Blank PageMaker 7 Templates',
       description: 'Preview margins and download ready-to-open 28 KB native .pmd templates for Print, Magazine, and Screen.',
-      url: '/templates/',
+      url: '/pagemaker-7-blank-templates/',
       kind: 'Tool',
       keywords: 'blank templates a4 a3 a5 letter legal magazine cd vga ntsc pal',
     },

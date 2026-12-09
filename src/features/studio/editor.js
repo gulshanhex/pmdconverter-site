@@ -295,7 +295,7 @@ export async function initStudio() {
     window.history.replaceState(
       {},
       "",
-      `/studio/?project=${encodeURIComponent(doc.id)}`,
+      `/pmd-design-studio/?project=${encodeURIComponent(doc.id)}`,
     );
     zoom = Math.min(
       1,
@@ -343,7 +343,7 @@ export async function initStudio() {
     $("home").hidden = false;
     $("create").hidden = true;
     $("presets").hidden = false;
-    window.history.replaceState({}, "", "/studio/");
+    window.history.replaceState({}, "", "/pmd-design-studio/");
     await renderDrafts();
   }
   async function renderDrafts() {
@@ -363,7 +363,7 @@ export async function initStudio() {
         const content = document.createElement("div"),
           a = document.createElement("a"),
           p = document.createElement("p");
-        a.href = `/studio/?project=${encodeURIComponent(draft.id)}`;
+        a.href = `/pmd-design-studio/?project=${encodeURIComponent(draft.id)}`;
         a.textContent = draft.title;
         p.textContent = `${new Date(draft.lastSaved).toLocaleString()} · ${draft.pages.length} page${draft.pages.length > 1 ? "s" : ""}`;
         a.onclick = async (e) => {

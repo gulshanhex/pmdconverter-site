@@ -1,31 +1,34 @@
 import type { AstroIntegration } from 'astro';
+import deployment from '../../site.config.json';
 import { writeFile } from 'node:fs/promises';
+import { canonicalPath } from '../seo/routes.mjs';
+import { buildRouteAliases } from '../seo/build.mjs';
 import { buildServiceWorker } from '../pwa/build.mjs';
 
 export const brand = 'PMD Converter';
-const configured = new URL(process.env.SITE_ORIGIN || 'https://pmdconverter.app');
+const configured = new URL(process.env.SITE_ORIGIN || deployment.origin);
 if (configured.protocol !== 'https:' || configured.pathname !== '/' || configured.search || configured.hash || configured.username || configured.password) {
   throw new Error('SITE_ORIGIN must be an HTTPS origin without a path, credentials, query or fragment.');
 }
 export const origin = configured.origin;
-export const absolute = (path: string) => new URL(path, origin).href;
+export const absolute = (path: string) => new URL(canonicalPath(path), origin).href;
 export const preview = process.env.SITE_ENV === 'preview' ||
   (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== (process.env.PRODUCTION_BRANCH || 'main'));
 export function pageCard(path: string, title: string) {
-  const key = path.split('/').filter(Boolean).join('--') || 'home';
+  const key = canonicalPath(path).split('/').filter(Boolean).join('--') || 'home';
   return { src: `/media/cards/${key}.png`, alt: `${title} · PMD Converter` };
 }
-export const socialCard = { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, DOC, IMG conversion tools' };
+export const socialCard = { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, image and design tools' };
 export const primaryLinks = [
   { href: '/#converter-app', label: 'Converter', icon: 'swap' },
-  { href: '/templates/', label: 'Templates', icon: 'grid' },
+  { href: '/pagemaker-7-blank-templates/', label: 'Templates', icon: 'grid' },
   { href: '/tutorials/', label: 'Tutorials', icon: 'doc' },
   { href: '/blog/', label: 'Blog', icon: 'edit-note' },
   { href: '/faq/', label: 'FAQ', icon: 'quiz' },
   { href: '/contribute/', label: 'Contribute', icon: 'doc' },
   { href: '/terms/', label: 'Terms', icon: 'doc' },
 ] as const;
-export const staticPages = ['/', '/image-to-pmd/', '/templates/', '/studio/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
+export const staticPages = ['/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/pmd-design-studio/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
 export type Crumb = { label: string; path: string };
 export type StructuredData = Record<string, unknown>;
 
@@ -46,10 +49,19 @@ export const discoveryHeaders: AstroIntegration = {
         '  Cache-Control: no-cache, max-age=0, must-revalidate',
         '/manifest.webmanifest',
         '  Cache-Control: no-cache, max-age=0, must-revalidate',
+        '/llms.txt',
+        '  Content-Type: text/plain; charset=utf-8',
+        '/llms.md',
+        '  Content-Type: text/markdown; charset=utf-8',
+        '/llms-full.txt',
+        '  Content-Type: text/plain; charset=utf-8',
+        '/sitemap-index.xml',
+        '  Content-Type: application/xml; charset=utf-8',
         '/assets/*',
         '  Cache-Control: public, max-age=0, must-revalidate',
       ];
       await writeFile(new URL('_headers', dir), lines.join('\n') + '\n');
+      await buildRouteAliases(dir);
       await buildServiceWorker(dir);
     },
   },

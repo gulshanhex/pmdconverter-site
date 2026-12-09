@@ -1,5 +1,6 @@
 import type { AstroIntegration } from 'astro';
 import { writeFile } from 'node:fs/promises';
+import { buildServiceWorker } from '../pwa/build.mjs';
 
 export const brand = 'PMD Converter';
 const configured = new URL(process.env.SITE_ORIGIN || 'https://pmdconverter.app');
@@ -41,10 +42,15 @@ export const discoveryHeaders: AstroIntegration = {
         ...(preview ? ['  X-Robots-Tag: noindex, nofollow'] : []),
         '/_astro/*',
         '  Cache-Control: public, max-age=31536000, immutable',
+        '/sw.js',
+        '  Cache-Control: no-cache, max-age=0, must-revalidate',
+        '/manifest.webmanifest',
+        '  Cache-Control: no-cache, max-age=0, must-revalidate',
         '/assets/*',
         '  Cache-Control: public, max-age=0, must-revalidate',
       ];
       await writeFile(new URL('_headers', dir), lines.join('\n') + '\n');
+      await buildServiceWorker(dir);
     },
   },
 };

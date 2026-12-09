@@ -1,0 +1,67 @@
+<div class="app-controls container" data-app-controls hidden>
+  <div class="app-controls__identity">
+    <span class="app-controls__label">PMD Converter app</span>
+    <span class="app-controls__status" data-app-status role="status"></span>
+  </div>
+  <div class="app-controls__buttons">
+    <button type="button" class="app-controls__button" data-app-install>Install app</button>
+    <button type="button" class="app-controls__button" data-app-update hidden>Restart to update</button>
+  </div>
+  <dialog class="app-install-dialog" data-app-dialog aria-labelledby="app-install-title">
+    <form method="dialog">
+      <button class="app-install-dialog__close" aria-label="Close installation instructions">×</button>
+    </form>
+    <h2 id="app-install-title">Install PMD Converter</h2>
+    <p>Open the converter in its own window or launch it from your Home Screen.</p>
+    <ol>
+      <li><strong>Android:</strong> Chrome menu → Add to Home screen → Install, if offered.</li>
+      <li><strong>iPhone or iPad:</strong> in Safari use Share → Add to Home Screen. Enable <em>Open as Web App</em> if shown.</li>
+      <li><strong>Desktop:</strong> look for the install icon in Chrome or Edge. In Safari on supported Macs, use File → Add to Dock.</li>
+    </ol>
+    <p>Stay online until you see “Ready offline.” Only app files are stored for offline use, not your documents.</p>
+  </dialog>
+</div>
+
+<script>
+  import { initAppControls } from '../../features/site/install-app.js';
+  initAppControls();
+</script>
+
+<style>
+  .app-controls[hidden], .app-controls button[hidden] { display: none !important; }
+  .app-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    padding-block: .6rem; font-size: .875rem; line-height: 1.35;
+  }
+  .app-controls__identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; }
+  .app-controls__label { font-weight: 680; }
+  .app-controls__status { opacity: .8; }
+  .app-controls__buttons { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+  .app-controls__button {
+    min-height: 44px; padding: .35rem .85rem; border-radius: .6rem;
+    border: 1px solid #60729b; color: inherit; background: transparent; cursor: pointer;
+    font: inherit; font-weight: 680;
+  }
+  .app-controls__button:hover { background: #657cb121; }
+  .app-controls__button:focus-visible, .app-install-dialog__close:focus-visible {
+    outline: 2px solid #5984e8; outline-offset: 3px;
+  }
+  .app-install-dialog {
+    box-sizing: border-box; position: fixed; inset: 0; margin: auto; border: 1px solid #60729b;
+    border-radius: 1rem; padding: 1.5rem; width: min(30rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem); color: #17223d; background: #f8faff; line-height: 1.55;
+  }
+  :global(html[data-theme="dark"]) .app-install-dialog { color: #f2f6ff; background: #192542; }
+  .app-install-dialog::backdrop { background: #0b142eb0; }
+  .app-install-dialog h2 { margin: 0; padding-inline-end: 2rem; }
+  .app-install-dialog ol { padding-inline-start: 1.45rem; }
+  .app-install-dialog li + li { margin-block-start: .5rem; }
+  .app-install-dialog__close {
+    position: absolute; right: .65rem; top: .5rem;
+    width: 44px; height: 44px; border: 0; border-radius: .5rem; background: none;
+    color: inherit; font-size: 1.6rem; cursor: pointer;
+  }
+  @media (display-mode: standalone) {
+    .app-controls { padding-inline-start: max(1rem, env(safe-area-inset-left)); padding-inline-end: max(1rem, env(safe-area-inset-right)); }
+  }
+</style>

@@ -31,6 +31,10 @@ npm install pmd-converter@1.0.0
 
 The site serves the module's browser assets from `public/assets/pdfjs/` and `public/assets/templates/`. The converter UI remains in this repository; PMD writing, geometry, encoders, and the public API remain in the module repository.
 
+## Installable app behavior
+
+Production builds include Android/tablet install guidance, iPhone/iPad Add to Home Screen guidance, Windows/Chrome/Edge install controls, supported macOS Safari Add to Dock guidance, update controls, maskable and tool shortcut icons, and an explicit offline fallback. The service worker caches only fixed application assets; user PDFs, images, passwords, and generated PMD files are never cached. Conversion still requires a live same-origin `/llm.txt` verification immediately before processing.
+
 ## Deployment
 
 ```bash

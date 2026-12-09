@@ -32,6 +32,7 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#4a2057" />
@@ -53,6 +54,11 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:alt" content={image.alt} />
+{image.src.startsWith('/media/cards/') && <>
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+</>}
 {ogType === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
 {ogType === 'article' && updated && <meta property="article:modified_time" content={updated.toISOString()} />}
 <meta name="twitter:card" content="summary_large_image" />

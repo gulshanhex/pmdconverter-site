@@ -1,19 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PMD Converter">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>PMD Converter: PDF, DOC, and IMG folded sheets around PMD</title>
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd84d"/><stop offset="1" stop-color="#f4a900"/></linearGradient>
-    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b3f78"/><stop offset="1" stop-color="#32133f"/></linearGradient>
-    <linearGradient id="lavender" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b9ff"/><stop offset="1" stop-color="#8552bd"/></linearGradient>
+    <linearGradient id="gold-paper" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f8c634"/><stop offset="1" stop-color="#d79710"/>
+    </linearGradient>
+    <linearGradient id="plum-paper" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#82506f"/><stop offset="1" stop-color="#4c2749"/>
+    </linearGradient>
+    <linearGradient id="lilac-paper" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#c5a7ed"/><stop offset="1" stop-color="#936ac6"/>
+    </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="28" fill="#241126"/>
-  <path d="M17 35 31 17h55l25 26-17 49-38 18-40-30z" fill="url(#gold)" stroke="#f2b41b" stroke-width="2"/>
-  <path d="M18 35 47 49 42 109 21 86z" fill="url(#purple)"/>
-  <path d="m47 49 39 14-13 46-31 1z" fill="#4f245b"/>
-  <path d="m86 63 25-20 2 29-21 35-19 2z" fill="url(#lavender)"/>
-  <path d="M87 17h12v16" fill="#fff1a8" stroke="#f2b41b" stroke-width="2"/>
-  <circle cx="64" cy="67" r="25" fill="#4a2057" stroke="#8d4a86" stroke-width="4"/>
-  <path d="M48 62a18 18 0 0 1 28-8l-3-7 13 8-13 8 2-7a12 12 0 0 0-19 6" fill="#c878bf"/>
-  <text x="64" y="75" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" fill="#fff" stroke="#fff" stroke-width=".4">PMD</text>
-  <text x="39" y="39" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" fill="#3b123f">DOC</text>
-  <text x="84" y="38" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" fill="#3b123f">PDF</text>
-  <text x="89" y="92" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" fill="#3b123f">IMG</text>
+  <g id="mark" stroke-linejoin="round">
+    <path d="M17 21 29 26l-5.5 11.6 13.8 12.1L32 55l-15 3.8q-1.1.3-2-.8L5 47.3q-1-1.1-1.3-2.7L.9 32.7q-.4-1.5.7-2.8L7.4 23q1-1.2 3.1-1.6Z" fill="url(#plum-paper)" stroke="#613657" stroke-width=".6" transform="translate(4 0)"/>
+    <path d="m5.2 30.6 12.5-8.8-4.6 30.1-4.1-5q-.8-.9-1-2.4Z" fill="#9f6986" opacity=".37"/>
+    <path d="m17.7 22.3 1.5 6.4q.4 1.9-1.3 2.5L5.5 35.4l6.7-9.2Z" fill="#502b4b"/>
+    <path d="M17 35.2 16 54.5l6.1 3.2 12.5-2.9 5-4.5-14.9-6Z" fill="#462644" opacity=".50"/>
+    <path d="m43.4 21.1 12.2 9.5 4.9 6.2q1 1.3.5 3L56.8 53q-.4 1.3-1.7 2.4l-5.2 4.1q-1.1.8-2.6.8H33.1L24 51.4l16-7.8L44 29Z" fill="url(#lilac-paper)" stroke="#9b72c7" stroke-width=".6"/>
+    <path d="m44.7 29 15 9.4-11.8 3.1-9.2 2.8 7.3-6.7Z" fill="#7852a8" opacity=".55"/>
+    <path d="M24 51.4 40 43.6l20-5.8-3.3 14.4q-.4 1.7-1.8 2.9l-5.2 4.2-2.5.9-4.4-4.5q-1-1.1-2.4 0l-6.8 4.5Z" fill="#c4a5ec" opacity=".65"/>
+    <path d="M27 21.5 42 24l2.8 10-3.8 10-8 4-12-6-2-10Z" fill="#fdf4e6"/>
+    <path d="M19.1 6.4q1-1.6 3.1-1.6h20.4q1.4 0 2.4 1l8.4 8.1q1 1 1 2.6l-1.7 19.1-16.2-14.8L29.8 24 20 25.5l1.1-7.7-5.8 1.6Z" fill="url(#gold-paper)" stroke="#ecb125" stroke-width=".55"/>
+    <path d="m19.1 6.4 17.4 14.4-5.8 3.5-11.9 4.2 2.3-10.7-5.8 1.6Z" fill="#d9970f"/>
+    <path d="M43.9 5.2 54.1 15l-8.6-1.2q-1.3-.2-1.3-1.7Z" fill="#ffe28a"/>
+    <path d="M52.7 35.6 36.5 20.8l7 3.7Z" fill="#ffd66a" opacity=".36"/>
+    <path d="M39.4 29.8A10 10 0 1 0 41.2 38.2" fill="none" stroke="#773d6b" stroke-width="2.65" stroke-linecap="round"/>
+    <path d="m36.8 29.9 5 2.2-.4-5.4Z" fill="#773d6b"/>
+    <g aria-label="PDF" fill="#36233b">
+      <path d="M188 1493H827Q1112 1493 1264.5 1366.5Q1417 1240 1417 1006Q1417 771 1264.5 644.5Q1112 518 827 518H573V0H188ZM573 1214V797H786Q898 797 959.0 851.5Q1020 906 1020 1006Q1020 1106 959.0 1160.0Q898 1214 786 1214Z" transform="translate(25.6648 16.5) scale(0.00371094 -0.00371094)"/>
+      <path d="M573 1202V291H711Q947 291 1071.5 408.0Q1196 525 1196 748Q1196 970 1072.0 1086.0Q948 1202 711 1202ZM188 1493H594Q934 1493 1100.5 1444.5Q1267 1396 1386 1280Q1491 1179 1542.0 1047.0Q1593 915 1593 748Q1593 579 1542.0 446.5Q1491 314 1386 213Q1266 97 1098.0 48.5Q930 0 594 0H188Z" transform="translate(31.2350 16.5) scale(0.00371094 -0.00371094)"/>
+      <path d="M188 1493H1227V1202H573V924H1188V633H573V0H188Z" transform="translate(37.5436 16.5) scale(0.00371094 -0.00371094)"/>
+    </g>
+    <g aria-label="DOC" fill="#fff6e5" transform="rotate(-15 14.8 43.3)">
+      <path d="M573 1202V291H711Q947 291 1071.5 408.0Q1196 525 1196 748Q1196 970 1072.0 1086.0Q948 1202 711 1202ZM188 1493H594Q934 1493 1100.5 1444.5Q1267 1396 1386 1280Q1491 1179 1542.0 1047.0Q1593 915 1593 748Q1593 579 1542.0 446.5Q1491 314 1386 213Q1266 97 1098.0 48.5Q930 0 594 0H188Z" transform="translate(7.6785 43.3) scale(0.00288086 -0.00288086)"/>
+      <path d="M870 1241Q694 1241 597.0 1111.0Q500 981 500 745Q500 510 597.0 380.0Q694 250 870 250Q1047 250 1144.0 380.0Q1241 510 1241 745Q1241 981 1144.0 1111.0Q1047 1241 870 1241ZM870 1520Q1230 1520 1434.0 1314.0Q1638 1108 1638 745Q1638 383 1434.0 177.0Q1230 -29 870 -29Q511 -29 306.5 177.0Q102 383 102 745Q102 1108 306.5 1314.0Q511 1520 870 1520Z" transform="translate(12.5760 43.3) scale(0.00288086 -0.00288086)"/>
+      <path d="M1372 82Q1266 27 1151.0 -1.0Q1036 -29 911 -29Q538 -29 320.0 179.5Q102 388 102 745Q102 1103 320.0 1311.5Q538 1520 911 1520Q1036 1520 1151.0 1492.0Q1266 1464 1372 1409V1100Q1265 1173 1161.0 1207.0Q1057 1241 942 1241Q736 1241 618.0 1109.0Q500 977 500 745Q500 514 618.0 382.0Q736 250 942 250Q1057 250 1161.0 284.0Q1265 318 1372 391Z" transform="translate(17.5916 43.3) scale(0.00288086 -0.00288086)"/>
+    </g>
+    <g aria-label="IMG" fill="#36233b" transform="rotate(-15 45.7 53.6)">
+      <path d="M188 1493H573V0H188Z" transform="translate(38.4796 53.6) scale(0.00322266 -0.00322266)"/>
+      <path d="M188 1493H678L1018 694L1360 1493H1849V0H1485V1092L1141 287H897L553 1092V0H188Z" transform="translate(40.9353 53.6) scale(0.00322266 -0.00322266)"/>
+      <path d="M1530 111Q1386 41 1231.0 6.0Q1076 -29 911 -29Q538 -29 320.0 179.5Q102 388 102 745Q102 1106 324.0 1313.0Q546 1520 932 1520Q1081 1520 1217.5 1492.0Q1354 1464 1475 1409V1100Q1350 1171 1226.5 1206.0Q1103 1241 979 1241Q749 1241 624.5 1112.5Q500 984 500 745Q500 508 620.0 379.0Q740 250 961 250Q1021 250 1072.5 257.5Q1124 265 1165 281V571H930V829H1530Z" transform="translate(47.5031 53.6) scale(0.00322266 -0.00322266)"/>
+    </g>
+    <g aria-label="PMD" fill="#592d50">
+      <path d="M188 1493H827Q1112 1493 1264.5 1366.5Q1417 1240 1417 1006Q1417 771 1264.5 644.5Q1112 518 827 518H573V0H188ZM573 1214V797H786Q898 797 959.0 851.5Q1020 906 1020 1006Q1020 1106 959.0 1160.0Q898 1214 786 1214Z" transform="translate(24.3357 37) scale(0.00292969 -0.00292969)"/>
+      <path d="M188 1493H678L1018 694L1360 1493H1849V0H1485V1092L1141 287H897L553 1092V0H188Z" transform="translate(28.5231 37) scale(0.00292969 -0.00292969)"/>
+      <path d="M573 1202V291H711Q947 291 1071.5 408.0Q1196 525 1196 748Q1196 970 1072.0 1086.0Q948 1202 711 1202ZM188 1493H594Q934 1493 1100.5 1444.5Q1267 1396 1386 1280Q1491 1179 1542.0 1047.0Q1593 915 1593 748Q1593 579 1542.0 446.5Q1491 314 1386 213Q1266 97 1098.0 48.5Q930 0 594 0H188Z" transform="translate(34.2838 37) scale(0.00292969 -0.00292969)"/>
+    </g>
+  </g>
 </svg>

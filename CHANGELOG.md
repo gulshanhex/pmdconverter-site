@@ -8,6 +8,13 @@ All notable project changes are documented here.
 - Added a fresh-clone verification command and documented CLI, Web, and Module entry points.
 - Improved blog/tutorial navigation, template card links, Terms/FAQ discoverability, and the branded 404 page.
 
+## 1.0.1 — 2026-12-08
+
+- Added the selected logo's ICO, Apple touch, maskable, and tool shortcut icon family.
+- Added production install/update controls with Android, iOS/iPadOS, Windows, and macOS guidance.
+- Added deterministic versioned offline precaching with an offline fallback while keeping live `/llm.txt` verification mandatory before conversion.
+- Added PWA regression tests, browser smoke-test guidance, branding documentation, and deployment details.
+
 ## 1.0.0 — 2026-12-07
 
 - Initial public release of the browser-local PDF and image to Adobe PageMaker 7 PMD converter.

@@ -1,6 +1,6 @@
 # PMD Converter Site
 
-The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdconverter.app). The shared engine, color terminal dashboard, Node API, installers and packaged offline app live in [pmdconverter](https://github.com/gulshanhex/pmdconverter).
+The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdconverter-site.joanyadams3.workers.dev/). The shared engine, color terminal dashboard, Node API, installers and packaged offline app live in [pmdconverter](https://github.com/gulshanhex/pmdconverter).
 
 ![PMD Design Studio with an editable two-sided card](public/media/docs/studio-desktop.png)
 
@@ -25,13 +25,17 @@ Use the Node version in `.nvmrc` or newer supported Node. `predev` / `prebuild` 
 | Navigation / responsive behavior | `src/components/site/Header.astro`, `src/styles/responsive.css` |
 | PWA / runtime policy | `src/features/site/pwa.js`, `src/pwa/` |
 
-Studio code loads only on `/studio/`. Tools → Studio first asks for a blank size; “Start designing” on a template carries that size directly into a separate new project. Existing draft links resume by stable ID.
+Open Studio at `/pmd-design-studio/`. Tools → Studio first asks for a blank size; “Start designing” on a template carries that size directly into a separate new project. Existing draft links resume by stable ID.
 
 ## Design Studio
 
+Choose **Text** to type on the canvas. Double-click an existing text frame or select it and choose **Edit text**. Use **Ctrl/Cmd+Enter** to finish. Choose a system font or import a local TTF/OTF file to carry it with the draft and backup.
+
+Use **Line** for solid, dashed or dotted rules. Enable **Transparent fill** for outline-only shapes. Layer opacity runs from 0% to 100%. **Fit page** and zoom up to 500% change the view while preserving print dimensions.
+
 Ten publication categories, independently editable pages / card sides, text formatting, original imported image Blobs, shapes, dragging/resizing, numeric coordinates, alignment, layer ordering, duplicate/delete, undo/redo, guides, preview and PMD/ZIP export.
 
-Drafts autosave into IndexedDB using versioned documents and atomic metadata/image transactions. A save status becomes **Saved on this device** only when the current revision commits. Storage errors preserve the previous revision and offer Retry / Backup. Browser locks plus revision checks prevent silent cross-tab overwrites. Backups include editable documents and images and import as new drafts, including on another origin.
+Drafts autosave into IndexedDB using versioned documents and atomic metadata/image transactions. A save status becomes **Saved on this device** only when the current revision commits. Storage errors preserve the previous revision and offer Retry / Backup. Browser locks plus revision checks prevent silent cross-tab overwrites. Backups include editable documents, imported fonts and images and import as new drafts, including on another origin.
 
 **Each PMD export page contains one image.** Editing elements remains possible in the Studio draft. Finished card size and selected sheet size are shown separately; a two-sided visiting card exports `front.pmd` and `back.pmd` at 85 × 55 mm.
 

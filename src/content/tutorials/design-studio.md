@@ -20,19 +20,29 @@ Newspaper and newsletter guides mark columns, headline and photo areas. Brochure
 
 ## Add and arrange elements
 
-Use Text, Photo, Rectangle and Ellipse. Select a layer on the canvas or in the layers panel. Drag to move it and drag near its bottom-right corner to resize; the Properties panel also offers numeric X, Y, width and height in points. Arrow keys move a selected canvas layer by 1 pt; Shift uses 10 pt.
+Use Text, Photo, Rectangle, Ellipse and Line. Select a layer on the canvas or in the layers panel. Drag to move it and drag near its bottom-right corner to resize; the Properties panel also offers numeric X, Y, width and height in points. Arrow keys move a selected canvas layer by 1 pt; Shift uses 10 pt.
 
-Edit text while it is focused, choose a system font, font size, color, bold/italic and alignment. Crop photos using percentages of the original image. Use alignment controls, layer order, duplicate/delete and undo/redo. Pages/sides have their own layers. Zoom only changes the view, not physical output size.
+## Type on the canvas
+
+Choose **Text** and type over the selected placeholder. Double-click an existing frame, or select its layer and choose **Edit text**. On a phone, tap **Edit text** to open the keyboard. Press **Ctrl/Cmd+Enter** or tap outside to finish. Undo restores the previous text.
+
+Set font size in points, line spacing, alignment, bold and italic in Properties. The font list uses families available on your device. For an exact match, select **Import TTF / OTF font** and choose a local font file up to 10 MB. Studio saves a copy in the draft and project backup.
+
+## Draw rules and transparent frames
+
+Choose **Line**, then set its width, rotation, border color, thickness and stroke style. Use 90° for a vertical rule. For an outline, add a rectangle or ellipse and check **Transparent fill**. Adjust **Layer opacity** to fade the entire object, including any border. Set it to 100% for an opaque photo or filled box.
+
+Use **Bring to front** or **Send to back** to move a layer across the stack. Press **Ctrl/Cmd+D** to duplicate the selected layer outside a text field. Crop photos by percentage of their original dimensions. Zoom up to **500%** for detail, then use **Fit page** to see the layout at its original print dimensions in the preview.
 
 ## Let autosave protect your work
 
-Wait for **Saved on this device**. Metadata, layer order, active side and original image Blobs commit together into IndexedDB. Reloading or reopening that project URL restores the latest complete revision. Studio home lists drafts with their titles and last-saved times.
+Wait for **Saved on this device**. Metadata, layer order, active side and original images and fonts commit together into IndexedDB. Reloading or reopening that project URL restores the latest complete revision. Studio home lists drafts with their titles and last-saved times.
 
 Pending or failed saves trigger the native reload/close warning where supported. Mobile browsers can skip that warning, so regular autosave is the main recovery mechanism. If storage fails, the previous complete revision stays intact: use Retry, or **Download project backup** to preserve the latest edits. Two tabs cannot silently overwrite the same draft; open a separate copy to keep both.
 
 ## Back up and move domains
 
-**Project backup** downloads an editable JSON document containing its original image assets. Import it from Studio home to create a new local draft. This is also how to move from the temporary domain to the permanent domain or between browsers and devices. Browser storage never transfers automatically across origins.
+**Project backup** downloads an editable JSON document containing its original images and imported font files. Import it from Studio home to create a new local draft. This is also how to move from the temporary domain to the permanent domain or between browsers and devices. Browser storage never transfers automatically across origins.
 
 Deleting a draft requires confirmation. Exporting PMDs or creating a second project does not delete earlier drafts. Keep backups for work you cannot afford to lose; clearing browser site storage also removes its local drafts.
 

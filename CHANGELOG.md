@@ -4,6 +4,12 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 1.1.1 — 2026-12-09
+
+- Edit text directly on the canvas and keep layer selection through undo and redo.
+- Add 500% zoom, Fit page, transparent fills, opacity controls, dashed and dotted lines, line spacing and layer shortcuts.
+- Import TTF and OTF fonts locally, include them in project backups and upgrade older drafts on open.
+
 ## 1.0.4 — 2026-12-09
 
 - Added a self-hosted tools tutorial for GitHub, curl, terminal UI, standalone web, Python, and Android Termux.

@@ -50,7 +50,7 @@ export async function loadDraft(id) {
         db.transaction("assets").objectStore("assets").get(`${id}/${assetId}`),
       );
       if (!a)
-        throw Error("An image is missing from this draft. Restore a backup.");
+        throw Error("An asset is missing from this draft. Restore a backup.");
       assets.set(assetId, a.blob);
     }
     return { doc, assets };

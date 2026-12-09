@@ -1,3 +1,4 @@
+import { validateFont } from "./fonts.js";
 import { validateProject, forkProject } from "./model.js";
 export function downloadBlob(blob, name) {
   const url = URL.createObjectURL(blob),
@@ -18,7 +19,7 @@ export async function backupBlob(doc, assets) {
   const encoded = {};
   for (const key of Object.keys(doc.assets)) {
     const blob = assets.get(key);
-    if (!blob) throw Error("Cannot back up: an image is missing.");
+    if (!blob) throw Error("Cannot back up: an asset is missing.");
     encoded[key] = await dataUrl(blob);
   }
   return new Blob(
@@ -48,22 +49,26 @@ export async function importBackup(file, presets) {
       !value.startsWith(`data:${meta.type};base64,`) ||
       value.length > 36 * 1024 * 1024
     )
-      throw Error("Invalid or missing backup image.");
+      throw Error("Invalid or missing backup asset.");
     let bytes;
     try {
       bytes = Uint8Array.from(atob(value.split(",")[1]), (c) =>
         c.charCodeAt(0),
       );
     } catch {
-      throw Error("Invalid image encoding.");
+      throw Error("Invalid asset encoding.");
     }
     const blob = new Blob([bytes], { type: meta.type });
-    const bitmap = await createImageBitmap(blob);
-    if (!bitmap.width || bitmap.width * bitmap.height > 40_000_000) {
+    if (meta.kind === "font") {
+      await validateFont(meta.family, blob);
+    } else {
+      const bitmap = await createImageBitmap(blob);
+      if (!bitmap.width || bitmap.width * bitmap.height > 40_000_000) {
+        bitmap.close();
+        throw Error("Image dimensions are too large.");
+      }
       bitmap.close();
-      throw Error("Image dimensions are too large.");
     }
-    bitmap.close();
     assets.set(key, blob);
   }
   return { doc: forkProject(backup.document), assets };

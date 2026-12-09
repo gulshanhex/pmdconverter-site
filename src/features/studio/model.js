@@ -1,5 +1,5 @@
 export const FORMAT = "pmd-studio-project",
-  SCHEMA = 1;
+  SCHEMA = 2;
 export const CATEGORIES = [
   ["newspaper", "Newspaper article / front page"],
   ["visiting-card", "Visiting card"],
@@ -18,6 +18,16 @@ export const FONTS = [
   "Courier New",
   "Verdana",
   "Times New Roman",
+  "Helvetica",
+  "Tahoma",
+  "Arial Black",
+  "Bookman Old Style",
+  "Century Gothic",
+  "Palatino Linotype",
+  "Garamond",
+  "Courier",
+  "Trebuchet MS",
+  "Impact",
 ];
 export const clone = (value) => structuredClone(value);
 export const uid = () => crypto.randomUUID();
@@ -87,6 +97,8 @@ export function layer(type, page) {
         ? { assetId: "", crop: { x: 0, y: 0, width: 1, height: 1 } }
         : {
             shape: "rect",
+            fillEnabled: true,
+            strokeDash: "solid",
             fill: "#537fea",
             stroke: "#537fea",
             strokeWidth: 0,
@@ -108,7 +120,7 @@ export function validateProject(doc, presets) {
   if (
     !doc ||
     doc.format !== FORMAT ||
-    doc.schemaVersion !== SCHEMA ||
+    ![1, SCHEMA].includes(doc.schemaVersion) ||
     !id(doc.id) ||
     !Number.isSafeInteger(doc.revision) ||
     doc.revision < 0 ||
@@ -135,11 +147,19 @@ export function validateProject(doc, presets) {
     Object.keys(doc.assets).length > 100
   )
     fail();
-  for (const [key, a] of Object.entries(doc.assets))
-    if (
-      !id(key) ||
-      !a ||
-      !text(a.name, 250) ||
+  const customFonts = new Set();
+  for (const [key, a] of Object.entries(doc.assets)) {
+    if (!id(key) || !a || !text(a.name, 250)) fail();
+    if (a.kind === "font") {
+      if (
+        !["font/ttf", "font/otf"].includes(a.type) ||
+        typeof a.family !== "string" ||
+        !/^PMDStudio-[a-zA-Z0-9_-]+$/.test(a.family)
+      )
+        fail();
+      customFonts.add(a.family);
+    } else if (
+      (a.kind && a.kind !== "image") ||
       ![
         "image/png",
         "image/jpeg",
@@ -149,6 +169,7 @@ export function validateProject(doc, presets) {
       ].includes(a.type)
     )
       fail();
+  }
   const ids = new Set();
   for (const page of doc.pages) {
     if (
@@ -178,7 +199,7 @@ export function validateProject(doc, presets) {
       if (
         l.type === "text" &&
         (!text(l.text, 50000) ||
-          !FONTS.includes(l.fontFamily) ||
+          (!FONTS.includes(l.fontFamily) && !customFonts.has(l.fontFamily)) ||
           !finite(l.fontSize, 1, 500) ||
           !finite(l.lineHeight, 1, 3) ||
           !color(l.fill) ||
@@ -189,15 +210,19 @@ export function validateProject(doc, presets) {
         fail();
       if (
         l.type === "shape" &&
-        (!["rect", "ellipse"].includes(l.shape) ||
+        (!["rect", "ellipse", "line"].includes(l.shape) ||
           !color(l.fill) ||
           !color(l.stroke) ||
-          !finite(l.strokeWidth, 0, 30))
+          !finite(l.strokeWidth, 0, 30) ||
+          (l.fillEnabled !== undefined && typeof l.fillEnabled !== "boolean") ||
+          (l.strokeDash !== undefined &&
+            !["solid", "dashed", "dotted"].includes(l.strokeDash)))
       )
         fail();
       if (
         l.type === "image" &&
         (!Object.hasOwn(doc.assets, l.assetId) ||
+          doc.assets[l.assetId].kind === "font" ||
           !finite(l.crop?.x, 0, 0.99) ||
           !finite(l.crop?.y, 0, 0.99) ||
           !finite(l.crop?.width, 0.01, 1) ||
@@ -212,10 +237,23 @@ export function validateProject(doc, presets) {
   return doc;
 }
 export function forkProject(project) {
-  const copy = clone(project);
+  const copy = upgradeProject(project);
   copy.id = uid();
   copy.revision = 0;
   copy.lastSaved = null;
   copy.title = `${project.title} (copy)`.slice(0, 200);
   return copy;
+}
+
+export function upgradeProject(project) {
+  const result = clone(project);
+  result.schemaVersion = SCHEMA;
+  for (const a of Object.values(result.assets)) a.kind ||= "image";
+  for (const p of result.pages)
+    for (const l of p.layers)
+      if (l.type === "shape") {
+        l.fillEnabled ??= true;
+        l.strokeDash ||= "solid";
+      }
+  return result;
 }

@@ -1,5 +1,8 @@
 import {
   CATEGORIES,
+  FONTS,
+  SCHEMA,
+  upgradeProject,
   createProject,
   layer,
   activePage,
@@ -17,6 +20,8 @@ import {
   autosaver,
   ConflictError,
 } from "./storage.js";
+import { createTextEditor } from "./text-editing.js";
+import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
 import { exportProject } from "./export.js";
@@ -43,6 +48,25 @@ export async function initStudio() {
   const current = () => doc && activePage(doc);
   const selectedLayer = () => current()?.layers.find((l) => l.id === selected);
   const snapshot = () => clone(doc);
+  const inlineEditor = createTextEditor({
+    element: $("inline-text"),
+    getLayer: (id) => current()?.layers.find((l) => l.id === id),
+    getZoom: () => zoom,
+    getSnapshot: snapshot,
+    canEdit: () => !blocked,
+    onInput: (l) => {
+      doc.revision++;
+      saver.schedule();
+      $("text").value = l.text;
+      draw();
+    },
+    onCommit: (before) => {
+      remember(before);
+      saver.flush();
+      updateDisabled();
+    },
+    onPaint: () => draw(),
+  });
   const dirty = () => Boolean(doc && saver && (saver.dirty() || saver.failed));
   let unloadAttached = false;
   function warnBeforeUnload(event) {
@@ -92,6 +116,16 @@ export async function initStudio() {
     if (blocked || !doc) return;
     const before = snapshot();
     fn();
+    try {
+      validateProject(doc, presets);
+    } catch {
+      doc = before;
+      message(
+        "That change exceeded the document limits. Your previous edit is preserved.",
+      );
+      render();
+      return;
+    }
     changed(before, { immediate });
   }
   function updateDisabled() {
@@ -100,6 +134,10 @@ export async function initStudio() {
       "image",
       "add-rect",
       "add-ellipse",
+      "add-line",
+      "font-file",
+      "to-front",
+      "to-back",
       "delete",
       "duplicate",
       "forward",
@@ -109,6 +147,7 @@ export async function initStudio() {
     ])
       $(id).disabled = blocked;
     $("title").disabled = blocked;
+    $("edit-text").disabled = blocked || selectedLayer()?.type !== "text";
     document
       .querySelectorAll(
         "#studio-inspector input,#studio-inspector select,#studio-inspector textarea,#studio-inspector button",
@@ -121,19 +160,35 @@ export async function initStudio() {
   async function draw() {
     const token = ++paintToken;
     try {
+      await loadFonts(doc, assets);
       images = await loadImages(assets);
       if (token !== paintToken || !doc) return;
       const dpr = Math.min(3, window.devicePixelRatio || 1),
         w = doc.item.width * zoom,
         h = doc.item.height * zoom;
+      // Zoom changes CSS geometry; cap the backing bitmap so 500% stays usable on phones.
+      const pixelScale = Math.min(
+        zoom * dpr,
+        8192 / Math.max(doc.item.width, doc.item.height),
+        Math.sqrt(12_000_000 / (doc.item.width * doc.item.height)),
+      );
       const canvas = $("canvas");
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      canvas.width = Math.max(1, Math.round(doc.item.width * pixelScale));
+      canvas.height = Math.max(1, Math.round(doc.item.height * pixelScale));
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       $("paper").style.width = `${w}px`;
       $("paper").style.height = `${h}px`;
-      paintPage(canvas.getContext("2d"), doc, current(), images, zoom * dpr);
+      const viewPage = inlineEditor.activeId
+        ? {
+            ...current(),
+            layers: current().layers.filter(
+              (l) => l.id !== inlineEditor.activeId,
+            ),
+          }
+        : current();
+      paintPage(canvas.getContext("2d"), doc, viewPage, images, pixelScale);
+      inlineEditor.sync();
       drawSelection();
       drawGuides();
     } catch (error) {
@@ -196,6 +251,8 @@ export async function initStudio() {
     $("no-selection").hidden = !!l;
     if (!l) return;
     $("layer-name").value = l.name;
+    $("layer-opacity").value = String(Math.round(l.opacity * 100));
+    $("opacity-value").textContent = `${Math.round(l.opacity * 100)}%`;
     for (const input of document.querySelectorAll("[data-prop]"))
       input.value = String(
         input.dataset.prop === "opacity"
@@ -205,11 +262,27 @@ export async function initStudio() {
     $("text-properties").hidden = l.type !== "text";
     $("shape-properties").hidden = l.type !== "shape";
     $("image-properties").hidden = l.type !== "image";
-    $("fill-label").hidden = l.type === "image";
+    $("fill-label").hidden = l.type === "image" || l.shape === "line" || l.fillEnabled === false;
+    $("transparent").closest("label").hidden = l.shape === "line";
     if (l.fill) $("fill").value = l.fill;
     if (l.type === "text") {
       $("text").value = l.text;
+      $("font").replaceChildren();
+      for (const name of [
+        ...FONTS,
+        ...Object.values(doc.assets)
+          .filter((a) => a.kind === "font")
+          .map((a) => a.family),
+      ]) {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent =
+          Object.values(doc.assets).find((a) => a.family === name)?.name ||
+          name;
+        $("font").append(option);
+      }
       $("font").value = l.fontFamily;
+      $("line-height").value = l.lineHeight;
       $("font-size").value = l.fontSize;
       $("text-align").value = l.align;
       $("bold").setAttribute("aria-pressed", String(l.bold));
@@ -218,6 +291,8 @@ export async function initStudio() {
     if (l.type === "shape") {
       $("stroke").value = l.stroke;
       $("stroke-width").value = l.strokeWidth;
+      $("transparent").checked = l.fillEnabled === false;
+      $("stroke-dash").value = l.strokeDash || "solid";
     }
     if (l.type === "image")
       for (const input of document.querySelectorAll("[data-crop]"))
@@ -266,12 +341,18 @@ export async function initStudio() {
     draw();
   }
   async function openProject(project, projectAssets, existing = false) {
+    inlineEditor.finish();
+    const storedRevision = project.revision,
+      migrated = project.schemaVersion !== SCHEMA;
+    project = upgradeProject(project);
+    if (existing && migrated) project.revision++;
     if (saver) {
       await saver.flush();
       saver.dispose();
     }
     lock?.release();
     releaseImages();
+    releaseFonts();
     assets = projectAssets;
     doc = project;
     selected = null;
@@ -286,11 +367,11 @@ export async function initStudio() {
       getAssets: () => assets,
       onStatus: saveState,
       onError: showError,
-      initialRevision: existing ? doc.revision : -1,
+      initialRevision: existing ? storedRevision : -1,
     });
     $("save-error").hidden = true;
     if (blocked) showError(new ConflictError());
-    else if (existing) saveState("Saved on this device");
+    else if (existing && !migrated) saveState("Saved on this device");
     else saver.schedule();
     window.history.replaceState(
       {},
@@ -339,6 +420,7 @@ export async function initStudio() {
     syncUnload();
     selected = null;
     releaseImages();
+    releaseFonts();
     $("editor").hidden = true;
     $("home").hidden = false;
     $("create").hidden = true;
@@ -470,9 +552,24 @@ export async function initStudio() {
       $("import").value = "";
     }
   };
-  $("add-text").onclick = () =>
+  $("add-text").onclick = () => {
     mutate(() => {
       const l = layer("text", doc.item);
+      current().layers.push(l);
+      selected = l.id;
+    });
+    inlineEditor.begin(selected, { selectAll: true });
+  };
+  $("edit-text").onclick = () => inlineEditor.begin(selected);
+  $("add-line").onclick = () =>
+    mutate(() => {
+      const l = layer("shape", doc.item);
+      l.shape = "line";
+      l.name = "Line";
+      l.width = Math.min(150, doc.item.width - 24);
+      l.height = 6;
+      l.strokeWidth = 2;
+      l.fillEnabled = false;
       current().layers.push(l);
       selected = l.id;
     });
@@ -487,9 +584,67 @@ export async function initStudio() {
         current().layers.push(l);
         selected = l.id;
       });
+  $("font-file").onchange = async () => {
+    try {
+      if (blocked) return;
+      const target = selectedLayer();
+      const file = $("font-file").files[0];
+      if (!file) return;
+      if (!/\.(ttf|otf)$/i.test(file.name))
+        throw Error("Choose a TTF or OTF font.");
+      if (
+        Object.keys(doc.assets).length >= 100 ||
+        [...assets.values()].reduce((n, b) => n + b.size, 0) + file.size >
+          50 * 1024 * 1024
+      )
+        throw Error("This project has reached its asset limit.");
+      const key = uid(),
+        family = `PMDStudio-${key}`,
+        type = /\.otf$/i.test(file.name) ? "font/otf" : "font/ttf",
+        blob = new Blob([await file.arrayBuffer()], { type });
+      await validateFont(family, blob);
+      if (!target || target !== selectedLayer()) return;
+      mutate(() => {
+        doc.assets[key] = {
+          name: file.name.slice(0, 250),
+          type,
+          kind: "font",
+          family,
+        };
+        assets.set(key, blob);
+        const l = selectedLayer();
+        if (l?.type === "text") l.fontFamily = family;
+      });
+      message(`Font imported on this device: ${file.name}`);
+    } catch (error) {
+      message(error.message);
+    } finally {
+      $("font-file").value = "";
+    }
+  };
+  $("transparent").onchange = () =>
+    mutate(() => {
+      const l = selectedLayer();
+      if (l?.type !== "shape") return;
+      l.fillEnabled = !$("transparent").checked;
+      if (!l.fillEnabled && !l.strokeWidth) l.strokeWidth = 1;
+    });
+  for (const [id, toFront] of [
+    ["to-front", true],
+    ["to-back", false],
+  ])
+    $(id).onclick = () =>
+      mutate(() => {
+        const a = current().layers,
+          i = a.findIndex((l) => l.id === selected);
+        if (i < 0) return;
+        const [l] = a.splice(i, 1);
+        toFront ? a.push(l) : a.unshift(l);
+      });
   $("image").onchange = async () => {
     try {
       if (blocked) return;
+      const page = current();
       const file = $("image").files[0];
       if (!file) return;
       if (
@@ -498,7 +653,7 @@ export async function initStudio() {
           50 * 1024 * 1024
       )
         throw Error(
-          "This project has reached its image storage limit (100 images / 50 MB). Start another project or remove unused originals from a backup.",
+          "This project has reached its asset storage limit (100 assets / 50 MB). Start another project or remove unused originals from a backup.",
         );
       if (
         ![
@@ -518,9 +673,14 @@ export async function initStudio() {
       }
       const ratio = bitmap.width / bitmap.height;
       bitmap.close();
+      if (page !== current()) return;
       mutate(() => {
         const key = uid();
-        doc.assets[key] = { name: file.name.slice(0, 250), type: file.type };
+        doc.assets[key] = {
+          name: file.name.slice(0, 250),
+          type: file.type,
+          kind: "image",
+        };
         assets.set(key, file);
         const l = layer("image", doc.item);
         l.width = Math.min(doc.item.width - 24, 150);
@@ -586,7 +746,7 @@ export async function initStudio() {
     const revision = doc.revision;
     doc = value;
     doc.revision = revision + 1;
-    selected = null;
+    if (!selectedLayer()) selected = null;
     saver.schedule();
     saver.flush();
     render();
@@ -640,8 +800,11 @@ export async function initStudio() {
       const k = el.dataset.prop,
         n = Number(el.value);
       if (!Number.isFinite(n) || el.value === "") return;
-      if (k === "opacity") l[k] = Math.max(0, Math.min(100, n)) / 100;
-      else if (k === "rotation") l[k] = Math.max(-360, Math.min(360, n));
+      if (k === "opacity") {
+        l[k] = Math.max(0, Math.min(100, n)) / 100;
+        $("layer-opacity").value = String(Math.round(l[k] * 100));
+        $("opacity-value").textContent = `${Math.round(l[k] * 100)}%`;
+      } else if (k === "rotation") l[k] = Math.max(-360, Math.min(360, n));
       else if (k === "width" || k === "height")
         l[k] = Math.max(0.1, Math.min(10000, n));
       else l[k] = Math.max(-10000, Math.min(10000, n));
@@ -653,6 +816,7 @@ export async function initStudio() {
     ["text-align", "align"],
     ["fill", "fill"],
     ["stroke", "stroke"],
+    ["stroke-dash", "strokeDash"],
   ])
     bindInput(id, (input) => {
       const l = selectedLayer();
@@ -664,7 +828,22 @@ export async function initStudio() {
   });
   bindInput("stroke-width", (input) => {
     const l = selectedLayer();
-    if (l) l.strokeWidth = Math.max(0, Math.min(30, Number(input.value) || 0));
+    if (l) {
+      l.strokeWidth = Math.max(0, Math.min(30, Number(input.value) || 0));
+      if (l.shape === "line") l.height = Math.max(l.height, l.strokeWidth + 2);
+    }
+  });
+  bindInput("line-height", (input) => {
+    const l = selectedLayer();
+    if (l?.type === "text")
+      l.lineHeight = Math.max(1, Math.min(3, Number(input.value) || 1));
+  });
+  bindInput("layer-opacity", (input) => {
+    const l = selectedLayer();
+    if (!l) return;
+    l.opacity = Number(input.value) / 100;
+    $("prop-opacity").value = input.value;
+    $("opacity-value").textContent = `${input.value}%`;
   });
   for (const input of document.querySelectorAll("[data-crop]"))
     bindInput(input.id.slice(7), (el) => {
@@ -705,7 +884,31 @@ export async function initStudio() {
     $("align-layer").value = "";
   };
   $("zoom").onchange = () => {
+    inlineEditor.finish();
     zoom = Number($("zoom").value);
+    draw();
+  };
+  $("fit").onclick = () => {
+    inlineEditor.finish();
+    const stage = $("stage");
+    const style = getComputedStyle(stage);
+    const width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const height = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    zoom = Math.max(
+      0.05,
+      Math.min(
+        5,
+        width / doc.item.width,
+        height / doc.item.height,
+      ),
+    );
+    $("zoom").querySelector("[data-fit]")?.remove();
+    const option = document.createElement("option");
+    option.dataset.fit = "true";
+    option.value = String(zoom);
+    option.textContent = `Fit (${Math.round(zoom * 100)}%)`;
+    $("zoom").append(option);
+    $("zoom").value = String(zoom);
     draw();
   };
   $("guides").onchange = drawGuides;
@@ -716,6 +919,7 @@ export async function initStudio() {
       y: ((event.clientY - b.top) * doc.item.height) / b.height,
     };
   };
+  $("canvas").ondblclick = () => inlineEditor.begin(selected);
   $("canvas").onpointerdown = (event) => {
     if (blocked || !doc) return;
     const point = coords(event),
@@ -766,6 +970,11 @@ export async function initStudio() {
     if (blocked) return;
     const l = selectedLayer();
     if (!l) return;
+    if (event.key === "Enter" && l.type === "text") {
+      event.preventDefault();
+      inlineEditor.begin(selected);
+      return;
+    }
     if (
       ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)
     ) {
@@ -785,12 +994,23 @@ export async function initStudio() {
   });
   document.addEventListener("keydown", (event) => {
     if (!doc || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+    if (
+      (event.ctrlKey || event.metaKey) &&
+      event.key.toLowerCase() === "d" &&
+      selectedLayer()
+    ) {
+      event.preventDefault();
+      $("duplicate").click();
+      return;
+    }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
       event.preventDefault();
       $(event.shiftKey ? "redo" : "undo").click();
     }
   });
   async function preview() {
+    inlineEditor.finish();
+    await loadFonts(doc, assets);
     await document.fonts.ready;
     images = await loadImages(assets);
     const c = $("preview-canvas"),

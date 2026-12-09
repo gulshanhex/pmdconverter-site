@@ -9,8 +9,8 @@ Each entry contains:
 - `format: "pmd-studio-design"`, `version: 1`, a stable lowercase `id`, a publication `category`, and `status: "draft" | "published"`.
 - `compatibleTemplates`: validated identifiers from the existing 22-size preset catalog.
 - `compatibleItemSizes`: allowed finished dimensions in points, such as `{ "width": 240.9448818897638, "height": 155.90551181102364 }` for an 85 × 55 mm card.
-- `sideCount`, a local `/media/designs/...` thumbnail path, and a full editable `document` matching schema version 1.
-- `assets`: image IDs mapped to base64 data URLs. The document’s `assets` metadata and image-layer `assetId` fields reference those IDs. Original image content must be included so a new draft can work offline.
+- `sideCount`, a local `/media/designs/...` thumbnail path, and a full editable `document` matching schema version 2. Studio upgrades version 1 documents when opening a draft or importing a backup.
+- `assets`: image and font IDs mapped to base64 data URLs. Imported font entries carry `kind: "font"`, a unique `PMDStudio-` family, a filename and a `font/ttf` or `font/otf` MIME type. The document’s `assets` metadata and image-layer `assetId` fields reference those IDs. Original image content must be included so a new draft can work offline.
 
 The loader validates the schema, compatible sizes, category, side count, geometry, fonts/colors, layers, referenced assets and publication status. Only published entries are shown. A design loads through the validated backup path into a separate local draft; it never overwrites a student’s existing draft.
 

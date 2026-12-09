@@ -6,17 +6,21 @@ Studio loads only on `/studio/`; converters do not import its editor. The preset
 | --- | --- |
 | `model.js` | Versioned document model, ten categories, points/twips sizes, validation and independent draft copies |
 | `editor.js` | UI, selection, pointer/keyboard editing, numeric properties, page/side state, undo/redo, lifecycle guards |
+| `text-editing.js` | Inline text editing, focus, keyboard controls and undo boundaries |
+| `fonts.js` | Validate local font files, register project fonts and release them when switching drafts |
 | `storage.js` | IndexedDB projects/assets, atomic commits, serialized autosave, revision comparison, browser locks |
-| `backup.js` | Editable JSON plus original image data; strict import validation and new-draft identity |
+| `backup.js` | Editable JSON plus original images and font files; strict import validation and new-draft identity |
 | `renderer.js` | One Canvas2D implementation for preview/export; clipping, text wrapping, crops, rotations and stacking |
 | `export.js` | Hosted verification policy, physical-size render, public image-to-PMD API, shared ZIP helper |
 | `catalog.js` | Versioned ready-made design validation, publication filtering and new-draft loading |
 
 ## Save protocol
 
+Studio opens schema 1 projects with their original image assets and filled shapes. It saves the upgrade as schema 2 using the previous revision for conflict detection. The backup envelope stays at version 1.
+
 A completed edit increments the revision and schedules a short coalesced save. Text inputs save even while focused; changes/blur/pointer-up flush promptly. Hiding the page also attempts a flush. The beforeunload listener is attached only while pending/failed and removed after a current successful save. Native warnings are supplementary and are not guaranteed on mobile.
 
-A single readwrite transaction checks the stored revision, writes referenced original image Blobs and commits a document snapshot. Failure aborts the transaction and preserves the previous complete version. Saves are serialized; an older asynchronous save cannot overwrite a newer snapshot. The UI reports success only if its current revision has committed.
+A single readwrite transaction checks the stored revision, writes referenced image and font Blobs and commits a document snapshot. Failure aborts the transaction and preserves the previous complete version. Saves are serialized; an older asynchronous save cannot overwrite a newer snapshot. The UI reports success only if its current revision has committed.
 
 Web Locks give one active editor per draft when available. Atomic revision comparisons remain in effect without Web Locks. A second tab is offered a separate copy. Backups work even after a save failure and include the current in-memory edits.
 

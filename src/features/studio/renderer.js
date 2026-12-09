@@ -2,6 +2,7 @@ const cache = new Map();
 export async function loadImages(assets) {
   const images = new Map();
   for (const [id, blob] of assets) {
+    if (!blob.type.startsWith("image/")) continue;
     let entry = cache.get(blob);
     if (!entry) {
       entry = await createImageBitmap(blob);
@@ -73,8 +74,19 @@ export function paintPage(ctx, doc, page, images, scale = 1) {
       ctx.fillStyle = layer.fill;
       ctx.strokeStyle = layer.stroke;
       ctx.lineWidth = layer.strokeWidth;
+      ctx.setLineDash(
+        layer.strokeDash === "dashed"
+          ? [6, 4]
+          : layer.strokeDash === "dotted"
+            ? [1, 3]
+            : [],
+      );
+      ctx.lineCap = layer.strokeDash === "dotted" ? "round" : "butt";
       ctx.beginPath();
-      if (layer.shape === "ellipse")
+      if (layer.shape === "line") {
+        ctx.moveTo(layer.strokeWidth / 2, layer.height / 2);
+        ctx.lineTo(layer.width - layer.strokeWidth / 2, layer.height / 2);
+      } else if (layer.shape === "ellipse")
         ctx.ellipse(
           layer.width / 2,
           layer.height / 2,
@@ -91,7 +103,7 @@ export function paintPage(ctx, doc, page, images, scale = 1) {
           layer.width - layer.strokeWidth,
           layer.height - layer.strokeWidth,
         );
-      ctx.fill();
+      if (layer.shape !== "line" && layer.fillEnabled !== false) ctx.fill();
       if (layer.strokeWidth) ctx.stroke();
     } else {
       const image = images.get(layer.assetId);

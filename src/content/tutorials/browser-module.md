@@ -22,7 +22,7 @@ npm run check
 To consume the module from another JavaScript application, install the public GitHub package:
 
 ```sh
-npm install github:gulshanhex/pmdconverter#v1.2.0
+npm install github:gulshanhex/pmdconverter#v1.2.1
 ```
 
 Copy these two static directories from `node_modules/pmd-converter/public/` so your web server serves them from the **same origin** over HTTPS or `localhost`:

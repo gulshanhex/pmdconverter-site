@@ -15,6 +15,104 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT/'dist'))
 def stored(page):return page.evaluate('''() => new Promise((resolve,reject)=>{const r=indexedDB.open('pmd-design-studio-v1',1);r.onsuccess=()=>{const db=r.result;const t=db.transaction('projects');const q=t.objectStore('projects').get(new URLSearchParams(location.search).get('project'));q.onsuccess=()=>{resolve(q.result);db.close()};q.onerror=()=>reject(q.error)}})''')
 def saved(page):expect(page.locator('#studio-save-state')).to_have_text('Saved on this device',timeout=10000)
 def text(page,value):page.locator('#studio-add-text').click();page.locator('#studio-text').fill(value);saved(page)
+def editing_checks(page):
+    def control(name):
+        return page.locator('#studio-' + name)
+
+    page.goto(base + '/pmd-design-studio/?template=a4-portrait')
+    page.get_by_role('button', name='Create from scratch').click()
+    saved(page)
+    control('zoom').select_option('1')
+    control('add-text').click()
+    editor = control('inline-text')
+    expect(editor).to_be_focused()
+    editor.fill('Editable headline')
+    saved(page)
+    assert stored(page)['pages'][0]['layers'][0]['text'] == 'Editable headline'
+    editor.press('Escape')
+    control('canvas').dblclick(position={'x': 30, 'y': 30})
+    expect(editor).to_be_focused()
+    editor.fill('Second headline')
+    editor.press('Control+Enter')
+    control('undo').click()
+    expect(control('text')).to_have_value('Editable headline')
+    control('redo').click()
+    control('edit-text').click()
+    expect(editor).to_have_value('Second headline')
+    editor.press('Escape')
+    control('line-height').fill('1.5')
+    control('font').select_option('Garamond')
+    control('font-file').set_input_files(ROOT/'public/assets/pdfjs/standard_fonts/LiberationSans-Regular.ttf')
+    expect(control('font').locator('option:checked')).to_have_text('LiberationSans-Regular.ttf')
+    saved(page)
+    family = control('font').input_value()
+    page.reload()
+    saved(page)
+    page.wait_for_function('family => [...document.fonts].some(face => face.family === family && face.status === "loaded")', arg=family)
+    control('zoom').select_option('5')
+    expect(control('canvas')).to_have_css('width', '2976.5px')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    control('fit').click()
+    assert float(control('zoom').input_value()) < 5
+    control('zoom').select_option('1')
+    control('add-rect').click()
+    control('prop-x').fill('220')
+    control('prop-opacity').fill('50')
+    expect(control('opacity-value')).to_have_text('50%')
+    pixel = 'canvas => [...canvas.getContext("2d").getImageData(240,40,1,1).data]'
+    assert control('canvas').evaluate(pixel)[0] in (168,169,170)
+    control('transparent').check()
+    assert control('canvas').evaluate(pixel) == [255,255,255,255]
+    control('add-line').click()
+    control('stroke-dash').select_option('dashed')
+    control('stroke-width').fill('4')
+    control('prop-rotation').fill('45')
+    control('to-back').click()
+    saved(page)
+    assert stored(page)['pages'][0]['layers'][0]['shape'] == 'line'
+    control('to-front').click()
+    control('image').set_input_files({'name':'photo.png','mimeType':'image/png','buffer':png((0,0,0))})
+    expect(control('image-properties')).to_be_visible()
+    control('layer-opacity').focus()
+    control('layer-opacity').press('Home')
+    expect(control('prop-opacity')).to_have_value('0')
+    control('layer-opacity').press('End')
+    expect(control('prop-opacity')).to_have_value('100')
+    saved(page)
+    with page.expect_download() as download:
+        control('backup').click()
+    backup = OUT/'editing-backup.json'
+    download.value.save_as(backup)
+    page.goto(base + '/pmd-design-studio/')
+    control('import').set_input_files(backup)
+    saved(page)
+    layers = stored(page)['pages'][0]['layers']
+    assert layers[0]['fontFamily'] == family and layers[0]['lineHeight'] == 1.5
+    assert not layers[1]['fillEnabled'] and layers[1]['opacity'] == 0.5
+    assert layers[2]['strokeDash'] == 'dashed' and layers[2]['rotation'] == 45
+    control('export').click()
+    with page.expect_download() as download:
+        control('confirm-export').click()
+    assert download.value.suggested_filename.endswith('.pmd')
+    report['inline_edit_font_zoom_opacity_line_export'] = True
+
+    legacy = json.loads((ROOT/'test/fixtures/studio-design.json').read_text())['document']
+    page.evaluate('''doc => new Promise((resolve, reject) => {
+        const request = indexedDB.open('pmd-design-studio-v1', 1)
+        request.onsuccess = () => {
+            const db = request.result
+            const tx = db.transaction('projects','readwrite')
+            tx.objectStore('projects').put(doc)
+            tx.oncomplete = () => { db.close(); resolve() }
+            tx.onabort = () => reject(tx.error)
+        }
+    })''', legacy)
+    page.goto(base + '/pmd-design-studio/?project=' + legacy['id'])
+    saved(page)
+    migrated = stored(page)
+    assert migrated['schemaVersion'] == 2 and migrated['pages'] == legacy['pages']
+    report['legacy_draft_upgrade'] = True
+
 report={}
 try:
  with sync_playwright() as p:
@@ -55,6 +153,8 @@ try:
   page.screenshot(path=OUT/'mobile-navigation.png',full_page=True)
   report['page_errors']=errors;assert not errors,errors
   fresh_server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT/'dist'));Thread(target=fresh_server.serve_forever,daemon=True).start();fresh=browser.new_context(accept_downloads=True);q=fresh.new_page();q.goto(f'http://127.0.0.1:{fresh_server.server_port}/studio/');q.locator('#studio-import').set_input_files(backup);saved(q);imported=stored(q);assert imported['id']!=before['id'] and len(imported['assets'])==2;report['backup_import_fresh_origin']=True;fresh_server.shutdown();fresh_server.server_close()
+  editing_checks(page)
+  assert not errors, errors
   browser.close()
 except Exception:report['error']=traceback.format_exc()
 finally:

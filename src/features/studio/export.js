@@ -1,4 +1,5 @@
 import { convertImageToPmd, buildZip } from "pmd-converter";
+import { loadFonts } from "./fonts.js";
 import { paintPage, loadImages } from "./renderer.js";
 import { verifyOnline, offlineConversionMessage } from "../site/pwa.js";
 export async function exportProject(doc, assets, onStage = () => {}) {
@@ -6,12 +7,21 @@ export async function exportProject(doc, assets, onStage = () => {}) {
     throw Error(
       offlineConversionMessage() + " Your Studio draft is safe on this device.",
     );
+  await loadFonts(doc, assets);
   await document.fonts.ready;
   const images = await loadImages(assets),
     entries = [];
   for (let i = 0; i < doc.pages.length; i++) {
     const page = doc.pages[i],
-      dpi = 150,
+      dpi = Math.min(
+        150,
+        Math.max(
+          36,
+          Math.floor(
+            72 * Math.sqrt(2_180_000 / (doc.item.width * doc.item.height)),
+          ),
+        ),
+      ),
       scale = dpi / 72;
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(doc.item.width * scale);

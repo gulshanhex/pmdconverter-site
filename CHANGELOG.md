@@ -4,6 +4,13 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 1.0.3 — 2026-12-09
+
+- Replaced generated branding artwork with the supplied PMD Converter logo.
+- Trimmed transparent outer padding so the favicon and app icons remain clearly recognizable in browser/search surfaces.
+- Updated OG artwork and explicit social metadata for reliable sharing.
+
+
 - Added contributor governance documents, issue forms, pull request guidance, and security/support workflows.
 - Added a fresh-clone verification command and documented CLI, Web, and Module entry points.
 - Improved blog/tutorial navigation, template card links, Terms/FAQ discoverability, and the branded 404 page.

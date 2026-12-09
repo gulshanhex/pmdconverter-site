@@ -7,10 +7,11 @@ const source = await readFile(sourcePath);
 const sourceImage = sharp(source).ensureAlpha();
 const sourceMetadata = await sourceImage.metadata();
 if (!sourceMetadata.width || !sourceMetadata.height) throw new Error('Uploaded logo has no readable dimensions');
+const artworkImage = sourceImage.clone().trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } });
 
 const bg = '#f7ead5';
 const square = async (size, logoSize = Math.round(size * 0.86), radius = Math.round(size * 0.16)) => {
-  const logo = await sourceImage.clone().resize(logoSize, logoSize, { fit: 'contain' }).png().toBuffer();
+  const logo = await artworkImage.clone().resize(logoSize, logoSize, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
   const background = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${bg}"/></svg>`);
   return sharp(background).composite([{ input: logo, gravity: 'center' }]).png().toBuffer();
 };

@@ -1,0 +1,66 @@
+{
+  "format": "pmd-studio-design",
+  "version": 1,
+  "id": "fixture-flyer",
+  "category": "flyer",
+  "compatibleTemplates": [
+    "a4-portrait"
+  ],
+  "compatibleItemSizes": [
+    {
+      "width": 595.3,
+      "height": 841.9
+    }
+  ],
+  "sideCount": 1,
+  "thumbnail": "/media/designs/fixture-flyer.png",
+  "status": "draft",
+  "document": {
+    "format": "pmd-studio-project",
+    "schemaVersion": 1,
+    "id": "fixture-project",
+    "revision": 0,
+    "lastSaved": null,
+    "title": "Development fixture",
+    "templateId": "a4-portrait",
+    "sheet": {
+      "width": 595.3,
+      "height": 841.9
+    },
+    "item": {
+      "width": 595.3,
+      "height": 841.9
+    },
+    "category": "flyer",
+    "pages": [
+      {
+        "id": "fixture-page",
+        "name": "Page 1",
+        "layers": [
+          {
+            "id": "fixture-headline",
+            "type": "text",
+            "name": "Text",
+            "x": 40,
+            "y": 60,
+            "width": 400,
+            "height": 70,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Make a page of your own",
+            "fontFamily": "Arial",
+            "fontSize": 32,
+            "bold": true,
+            "italic": false,
+            "align": "left",
+            "fill": "#17233b",
+            "lineHeight": 1.25
+          }
+        ]
+      }
+    ],
+    "activePageId": "fixture-page",
+    "assets": {}
+  },
+  "assets": {}
+}

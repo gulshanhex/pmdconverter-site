@@ -1,48 +1,9 @@
-# Standalone tools
+# Installed tools
 
-PMD Converter can be used without the hosted website. The public module repository contains the reusable JavaScript engine, terminal UI, standalone HTML/CSS/JS web tool, and Python bridge.
+The module repository ships a color terminal dashboard, native PDF/image conversion, templates, batch ZIP, inspection, a setup doctor, the existing Python bridge, and a prebuilt local browser/Studio app.
 
-## One-line install
+Use the [current installation tutorial](../src/content/tutorials/install-self-hosted-tools.md) and [CLI guide](../src/content/tutorials/cli.md). The supported local launcher is `pmd-converter web` or `pmd-converter studio`; the older source `web/` entry point remains in the module repo for compatibility.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/gulshanhex/pmdconverter/main/install.sh | bash
-export PATH="$HOME/.local/bin:$PATH"
-pmd-converter
-```
+Installed conversion and Studio export work offline after dependencies/assets are installed. Hosted PWA conversion/export still verifies its online endpoint. Visual Studio editing always requires a browser.
 
-## GitHub install
-
-```bash
-git clone https://github.com/gulshanhex/pmdconverter.git
-cd pmdconverter
-npm install
-pmd-converter
-```
-
-## Android Termux
-
-```bash
-pkg update && pkg install nodejs git python curl
-curl -fsSL https://raw.githubusercontent.com/gulshanhex/pmdconverter/main/install.sh | bash
-export PATH="$HOME/.local/bin:$PATH"
-pmd-converter
-```
-
-## Local web tool
-
-```bash
-./start-web.sh 8000
-```
-
-Open `http://localhost:8000/web/`. The tool is plain HTML, CSS, and JavaScript. It does not require Astro or a hosted server.
-
-## Python bridge
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install ./python
-python -m pmd_converter input.png --output output.pmd
-```
-
-See the [module repository](https://github.com/gulshanhex/pmdconverter) for the full API and installer documentation.
+Each site release pins an exact tested engine commit in both `package.json` and `package-lock.json`. Verify it with a clean `npm ci`; do not rely on a moving `#main` declaration with an older lockfile.

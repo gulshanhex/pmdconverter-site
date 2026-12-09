@@ -1,5 +1,5 @@
 export function registerPwa() {
-  if (!('serviceWorker' in navigator)) return;
+  if (isInstalledRuntime() || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
       // PWA support is progressive; conversion remains fully functional without it.
@@ -10,7 +10,12 @@ export function registerPwa() {
   }, { once: true });
 }
 
+export function isInstalledRuntime() {
+  return ['127.0.0.1','localhost','[::1]'].includes(location.hostname) && document.querySelector('meta[name="pmd-runtime"]')?.content === 'installed';
+}
+
 export async function verifyOnline() {
+  if (isInstalledRuntime()) return true;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
   try {
     const response = await fetch(`/llm.txt?verify=${Date.now()}`, {

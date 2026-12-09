@@ -179,3 +179,39 @@
   }
 }
 
+
+/* Keep the complete tool menu usable on tablets and narrow phones. */
+@media (max-width: 1280px) {
+  .topnav { display: none; }
+  .menu-btn { display: inline-flex; }
+  .mobile-nav-inner { max-height: calc(100dvh - 64px); overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 480px) {
+  .topbar-inner { gap: 8px; }
+  .topbar .brand { gap: 7px; }
+  .topbar .brand img { width: 32px; height: 32px; }
+  .topbar .brand-name { font-size: .9rem; }
+  .topbar-actions { gap: 5px; }
+  .topbar-actions .info-btn { display: none; }
+  .topbar-actions .theme-btn { padding: 0 10px; }
+  .topbar-actions .inline-control { gap: 0; }
+}
+
+@media (max-width: 768px) {
+  .mobile-nav {
+    position: fixed;
+    top: 64px;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 75vw;
+    max-width: none;
+    border-left: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 16px 0 0 0;
+    box-shadow: -12px 12px 30px rgba(0, 0, 0, .16);
+  }
+  .mobile-nav-inner { padding-inline: 12px; }
+  .mobile-nav[data-open="true"] .mobile-nav-inner { padding: 16px 12px 24px; }
+  .mobile-nav a { font-size: .86rem; padding-inline: 10px; }
+}

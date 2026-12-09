@@ -1,4 +1,5 @@
 export function initAppControls() {
+  if (document.querySelector('meta[name="pmd-runtime"]')?.content === 'installed') return;
   const root = document.querySelector('[data-app-controls]');
   if (!root) return;
   const install = root.querySelector('[data-app-install]');

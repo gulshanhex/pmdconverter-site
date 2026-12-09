@@ -33,3 +33,12 @@ All notable project changes are documented here.
 
 - Initial public release of the browser-local PDF and image to Adobe PageMaker 7 PMD converter.
 - Added 22 blank PMD templates, ZIP export, reusable browser module, tutorials, FAQ, and static Astro site.
+
+## 1.1.0 — 2026-12-09
+
+- Add browser-only PMD Design Studio, 10 publication categories, template-to-design entry points and independent card sides.
+- Add versioned editable drafts, original image persistence, atomic autosave, reload recovery, two-tab conflict copies and portable project backups.
+- Reuse one preview/export renderer and shared PMD/ZIP code with exact physical dimensions and no duplicate margins.
+- Prepare a validated, unpublished ready-made design catalog foundation.
+- Improve narrow-phone/tablet navigation, add actual screenshots/tutorials, automate engine asset sync, and remove the invalid site CLI check.
+- Keep hosted online verification while supporting the installed app’s offline runtime.

@@ -82,6 +82,7 @@ const structuredData: StructuredData[] = [
           </header>
 
           <div class="toolbar-buttons">
+            <a class="btn-primary" href={`/studio/?template=${template.slug}`}>Start designing on {template.name}</a>
             <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
               <Icon name="download" size={18} />
               <span class="sr-only">Download {template.name} (.pmd)</span>

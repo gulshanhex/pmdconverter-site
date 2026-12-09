@@ -1,0 +1,44 @@
+import { CATEGORIES, validateProject, forkProject } from "./model.js";
+export function validateDesign(d, presets) {
+  if (
+    d?.format !== "pmd-studio-design" ||
+    d.version !== 1 ||
+    typeof d.id !== "string" ||
+    !/^[a-z0-9-]+$/.test(d.id) ||
+    !CATEGORIES.some(([id]) => id === d.category) ||
+    !Array.isArray(d.compatibleTemplates) ||
+    !d.compatibleTemplates.length ||
+    !d.compatibleTemplates.every((id) => presets.some((p) => p.slug === id)) ||
+    !Array.isArray(d.compatibleItemSizes) ||
+    !d.compatibleItemSizes.length ||
+    !d.compatibleItemSizes.some(
+      (s) =>
+        s.width === d.document?.item?.width &&
+        s.height === d.document?.item?.height,
+    ) ||
+    !["draft", "published"].includes(d.status) ||
+    typeof d.thumbnail !== "string" ||
+    !/^\/media\/designs\/[a-z0-9._/-]+$/.test(d.thumbnail) ||
+    d.thumbnail.includes("..") ||
+    !Number.isInteger(d.sideCount) ||
+    d.sideCount !== d.document?.pages?.length ||
+    d.category !== d.document?.category
+  )
+    throw Error("Invalid design catalog entry.");
+  validateProject(d.document, presets);
+  return d;
+}
+export async function loadCatalog(presets) {
+  const r = await fetch("/assets/designs/catalog.json");
+  if (!r.ok) throw Error("Design catalog is unavailable.");
+  const data = await r.json();
+  if (data.version !== 1 || !Array.isArray(data.designs))
+    throw Error("Unsupported design catalog.");
+  return data.designs
+    .map((d) => validateDesign(d, presets))
+    .filter((d) => d.status === "published");
+}
+export function draftFromDesign(design, presets) {
+  validateDesign(design, presets);
+  return forkProject(design.document);
+}

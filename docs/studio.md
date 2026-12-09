@@ -1,0 +1,27 @@
+# Studio architecture and recovery
+
+Studio loads only on `/studio/`; converters do not import its editor. The preset catalog is shared with the 22-template library. Template links use validated slugs; project links use stable local IDs.
+
+| Module | Responsibility |
+| --- | --- |
+| `model.js` | Versioned document model, ten categories, points/twips sizes, validation and independent draft copies |
+| `editor.js` | UI, selection, pointer/keyboard editing, numeric properties, page/side state, undo/redo, lifecycle guards |
+| `storage.js` | IndexedDB projects/assets, atomic commits, serialized autosave, revision comparison, browser locks |
+| `backup.js` | Editable JSON plus original image data; strict import validation and new-draft identity |
+| `renderer.js` | One Canvas2D implementation for preview/export; clipping, text wrapping, crops, rotations and stacking |
+| `export.js` | Hosted verification policy, physical-size render, public image-to-PMD API, shared ZIP helper |
+| `catalog.js` | Versioned ready-made design validation, publication filtering and new-draft loading |
+
+## Save protocol
+
+A completed edit increments the revision and schedules a short coalesced save. Text inputs save even while focused; changes/blur/pointer-up flush promptly. Hiding the page also attempts a flush. The beforeunload listener is attached only while pending/failed and removed after a current successful save. Native warnings are supplementary and are not guaranteed on mobile.
+
+A single readwrite transaction checks the stored revision, writes referenced original image Blobs and commits a document snapshot. Failure aborts the transaction and preserves the previous complete version. Saves are serialized; an older asynchronous save cannot overwrite a newer snapshot. The UI reports success only if its current revision has committed.
+
+Web Locks give one active editor per draft when available. Atomic revision comparisons remain in effect without Web Locks. A second tab is offered a separate copy. Backups work even after a save failure and include the current in-memory edits.
+
+## Rendering and export
+
+Coordinates are points; the selected sheet is independent of a small finished card. The shared renderer draws the same text wrapping, fonts, crop, rotation, opacity and layer order into preview and export. Guides/selection boxes are separate DOM overlays. Export passes exact twips into the public image API using full-page placement, so print margins are not applied twice. A PMD page contains one image; it is not an editable text/frame reconstruction.
+
+The hosted runtime verifies the same-origin endpoint at export. The packaged loopback runtime has an installed marker and does not require internet. Drafts stay in IndexedDB in both cases and never enter the service-worker cache.

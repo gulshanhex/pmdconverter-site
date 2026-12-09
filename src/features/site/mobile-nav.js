@@ -24,5 +24,5 @@ export function initMobileNav() {
       setOpen(false);
     }
   });
-  matchMedia('(min-width: 769px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(min-width: 1281px)').addEventListener('change', () => setOpen(false));
 }

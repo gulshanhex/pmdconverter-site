@@ -25,7 +25,7 @@ export const primaryLinks = [
   { href: '/contribute/', label: 'Contribute', icon: 'doc' },
   { href: '/terms/', label: 'Terms', icon: 'doc' },
 ] as const;
-export const staticPages = ['/', '/image-to-pmd/', '/templates/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
+export const staticPages = ['/', '/image-to-pmd/', '/templates/', '/studio/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
 export type Crumb = { label: string; path: string };
 export type StructuredData = Record<string, unknown>;
 

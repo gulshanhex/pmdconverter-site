@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
   ]);
 
   const items: SearchItem[] = [
+    { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/studio/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },
     {
       title: 'PDF to PMD Converter',
       description: 'Convert single or multi-page PDFs into native Adobe PageMaker 7 (.pmd) files locally in your browser.',

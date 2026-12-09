@@ -1,0 +1,221 @@
+export const FORMAT = "pmd-studio-project",
+  SCHEMA = 1;
+export const CATEGORIES = [
+  ["newspaper", "Newspaper article / front page"],
+  ["visiting-card", "Visiting card"],
+  ["id-card", "ID card"],
+  ["brochure", "Brochure"],
+  ["flyer", "Flyer"],
+  ["poster", "Poster"],
+  ["certificate", "Certificate"],
+  ["invitation", "Invitation"],
+  ["letterhead", "Letterhead"],
+  ["newsletter", "Newsletter"],
+];
+export const FONTS = [
+  "Arial",
+  "Georgia",
+  "Courier New",
+  "Verdana",
+  "Times New Roman",
+];
+export const clone = (value) => structuredClone(value);
+export const uid = () => crypto.randomUUID();
+export const mm = (pt) => (pt / 72) * 25.4;
+export const pt = (mm) => (mm / 25.4) * 72;
+export function createProject(
+  preset,
+  category,
+  { doubleSided = false, title } = {},
+) {
+  if (!CATEGORIES.some(([id]) => id === category))
+    throw Error("Choose a publication type.");
+  const item =
+    category === "visiting-card"
+      ? { width: pt(85), height: pt(55) }
+      : category === "id-card"
+        ? { width: pt(85.6), height: pt(54) }
+        : { width: preset.w / 20, height: preset.h / 20 };
+  const names =
+    category === "visiting-card" && doubleSided
+      ? ["Front", "Back"]
+      : ["Page 1"];
+  const pages = names.map((name) => ({ id: uid(), name, layers: [] }));
+  return {
+    format: FORMAT,
+    schemaVersion: SCHEMA,
+    id: uid(),
+    revision: 0,
+    lastSaved: null,
+    title:
+      title ||
+      `Untitled ${CATEGORIES.find(([id]) => id === category)[1].toLowerCase()}`,
+    templateId: preset.slug,
+    sheet: { width: preset.w / 20, height: preset.h / 20 },
+    item,
+    category,
+    pages,
+    activePageId: pages[0].id,
+    assets: {},
+  };
+}
+export function layer(type, page) {
+  const w = Math.min(page.width - 12, type === "text" ? 190 : 100),
+    h = Math.min(page.height - 12, type === "text" ? 70 : 80);
+  return {
+    id: uid(),
+    type,
+    name: type === "text" ? "Text" : type === "image" ? "Photo" : "Shape",
+    x: 12,
+    y: 12,
+    width: Math.max(2, w),
+    height: Math.max(2, h),
+    rotation: 0,
+    opacity: 1,
+    ...(type === "text"
+      ? {
+          text: "Your story starts here",
+          fontFamily: "Arial",
+          fontSize: 20,
+          bold: false,
+          italic: false,
+          align: "left",
+          fill: "#17233b",
+          lineHeight: 1.25,
+        }
+      : type === "image"
+        ? { assetId: "", crop: { x: 0, y: 0, width: 1, height: 1 } }
+        : {
+            shape: "rect",
+            fill: "#537fea",
+            stroke: "#537fea",
+            strokeWidth: 0,
+          }),
+  };
+}
+export const activePage = (project) =>
+  project.pages.find((p) => p.id === project.activePageId) || project.pages[0];
+const finite = (v, min, max) =>
+  typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
+const id = (value) =>
+  typeof value === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
+const text = (v, n) => typeof v === "string" && v.length <= n;
+const color = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
+export function validateProject(doc, presets) {
+  const fail = () => {
+    throw Error("Invalid or unsupported Studio document.");
+  };
+  if (
+    !doc ||
+    doc.format !== FORMAT ||
+    doc.schemaVersion !== SCHEMA ||
+    !id(doc.id) ||
+    !Number.isSafeInteger(doc.revision) ||
+    doc.revision < 0 ||
+    !text(doc.title, 200) ||
+    !CATEGORIES.some(([v]) => v === doc.category) ||
+    !Array.isArray(doc.pages) ||
+    doc.pages.length < 1 ||
+    doc.pages.length > 50
+  )
+    fail();
+  if (!presets.some((p) => p.slug === doc.templateId)) fail();
+  const preset = presets.find((p) => p.slug === doc.templateId);
+  if (doc.sheet?.width !== preset.w / 20 || doc.sheet?.height !== preset.h / 20)
+    fail();
+  if (
+    !finite(doc.item?.width, 1, 32767 / 20) ||
+    !finite(doc.item?.height, 1, 65534 / 20)
+  )
+    fail();
+  if (
+    !doc.assets ||
+    typeof doc.assets !== "object" ||
+    Array.isArray(doc.assets) ||
+    Object.keys(doc.assets).length > 100
+  )
+    fail();
+  for (const [key, a] of Object.entries(doc.assets))
+    if (
+      !id(key) ||
+      !a ||
+      !text(a.name, 250) ||
+      ![
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif",
+        "image/avif",
+      ].includes(a.type)
+    )
+      fail();
+  const ids = new Set();
+  for (const page of doc.pages) {
+    if (
+      !id(page.id) ||
+      ids.has(page.id) ||
+      !text(page.name, 100) ||
+      !Array.isArray(page.layers) ||
+      page.layers.length > 500
+    )
+      fail();
+    ids.add(page.id);
+    for (const l of page.layers) {
+      if (
+        !id(l.id) ||
+        ids.has(l.id) ||
+        !["text", "image", "shape"].includes(l.type) ||
+        !text(l.name, 100) ||
+        !finite(l.x, -10000, 10000) ||
+        !finite(l.y, -10000, 10000) ||
+        !finite(l.width, 0.1, 10000) ||
+        !finite(l.height, 0.1, 10000) ||
+        !finite(l.rotation, -360, 360) ||
+        !finite(l.opacity, 0, 1)
+      )
+        fail();
+      ids.add(l.id);
+      if (
+        l.type === "text" &&
+        (!text(l.text, 50000) ||
+          !FONTS.includes(l.fontFamily) ||
+          !finite(l.fontSize, 1, 500) ||
+          !finite(l.lineHeight, 1, 3) ||
+          !color(l.fill) ||
+          !["left", "center", "right"].includes(l.align) ||
+          typeof l.bold !== "boolean" ||
+          typeof l.italic !== "boolean")
+      )
+        fail();
+      if (
+        l.type === "shape" &&
+        (!["rect", "ellipse"].includes(l.shape) ||
+          !color(l.fill) ||
+          !color(l.stroke) ||
+          !finite(l.strokeWidth, 0, 30))
+      )
+        fail();
+      if (
+        l.type === "image" &&
+        (!Object.hasOwn(doc.assets, l.assetId) ||
+          !finite(l.crop?.x, 0, 0.99) ||
+          !finite(l.crop?.y, 0, 0.99) ||
+          !finite(l.crop?.width, 0.01, 1) ||
+          !finite(l.crop?.height, 0.01, 1) ||
+          l.crop.x + l.crop.width > 1.00001 ||
+          l.crop.y + l.crop.height > 1.00001)
+      )
+        fail();
+    }
+  }
+  if (!doc.pages.some((p) => p.id === doc.activePageId)) fail();
+  return doc;
+}
+export function forkProject(project) {
+  const copy = clone(project);
+  copy.id = uid();
+  copy.revision = 0;
+  copy.lastSaved = null;
+  copy.title = `${project.title} (copy)`.slice(0, 200);
+  return copy;
+}

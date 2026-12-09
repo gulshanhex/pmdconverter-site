@@ -3,3 +3,8 @@ dist/
 .astro/
 .wrangler/
 .DS_Store
+
+work/
+.venv/
+__pycache__/
+*.py[cod]

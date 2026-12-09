@@ -1,75 +1,64 @@
 ---
-title: "Install PMD Converter from GitHub, curl, or Termux"
-description: "Run the PMD Converter terminal UI, standalone web tool, Python bridge, and Android Termux workflow without depending on the hosted website."
+title: "Install PMD Converter with Clear Setup Feedback"
+description: "Install the terminal toolbox, packaged offline web app, Design Studio and Python bridge with visible progress and verification."
 slug: "install-self-hosted-tools"
 draft: false
 published: 2026-12-09
+updated: 2026-12-09
 ---
 
-The PMD Converter tools are open source. You can install them from GitHub or curl and run them on your computer or Android phone. Internet is needed for the first dependency install; conversion runs locally after installation.
+Internet is needed for the first download and dependency installation. The installed CLI, reusable module, browser converters and local Design Studio then work offline. The hosted PWA has its own online verification policy.
 
-## Install with curl
+## macOS and Linux
 
-On Linux, macOS, or Termux after installing Node.js, Git, Python, and curl:
+Install Node.js 24.22.3 or newer, npm and Git, then:
 
-```bash
+```sh
 curl -fsSL https://raw.githubusercontent.com/gulshanhex/pmdconverter/main/install.sh | bash
 export PATH="$HOME/.local/bin:$PATH"
+pmd-converter doctor
 pmd-converter
 ```
 
-The command without arguments opens the guided terminal UI. It asks for an image path, output path, DPI, and JPEG quality.
+The installer shows four numbered steps, dependency logs, the detected version and **INSTALLATION COMPLETE**. It prints the exact command path and checks whether its folder is on PATH. If a step fails, fix that error and rerun; no false success message is shown.
 
-## Install with GitHub
+![Real installation progress and verification](/media/docs/cli-setup.png)
 
-```bash
+## A Git checkout or Windows
+
+```sh
 git clone https://github.com/gulshanhex/pmdconverter.git
 cd pmdconverter
-npm install
-pmd-converter
+node scripts/setup.mjs
+npm run cli
 ```
 
-The direct command remains available:
+Setup reports elapsed time and a heartbeat during slow commands. `npm run cli` works immediately inside the checkout. To add a global `pmd-converter` command, use `npm install --global . --foreground-scripts`.
 
-```bash
-pmd-converter input.png --output output.pmd --dpi 150 --quality 92
+Windows PowerShell can use the repository’s `install.ps1`; a local checkout also includes `install.cmd`. Read the launcher/PATH message printed at the end rather than assuming the command is globally available.
+
+## Open the offline browser workspace
+
+```sh
+pmd-converter web --port 4177
+pmd-converter studio --port 4178
 ```
 
-## Run the standalone web tool
+Open the printed loopback URL. Keep the terminal running. Studio is a browser editor; its installed runtime does not need internet. Drafts belong to that browser, host and port. Use project backups to move drafts.
 
-This tool is plain HTML, CSS, and JavaScript. It does not require Astro.
+## Python and Android
 
-```bash
-cd pmdconverter
-./start-web.sh 8000
-```
+The preserved Python bridge calls the installed `pmd-converter` command:
 
-Open `http://localhost:8000/web/`. PDF pages and images are converted in the browser. Files are not uploaded by the standalone tool.
-
-## Use Android with Termux
-
-```bash
-pkg update && pkg install nodejs git python curl
-curl -fsSL https://raw.githubusercontent.com/gulshanhex/pmdconverter/main/install.sh | bash
-export PATH="$HOME/.local/bin:$PATH"
-termux-setup-storage
-pmd-converter /sdcard/Download/input.png --output /sdcard/Download/output.pmd
-```
-
-To use the phone browser, run `~/.local/share/pmd-converter/start-web.sh 8765` and open `http://127.0.0.1:8765/web/`.
-
-## Use Python
-
-```bash
-cd pmdconverter
+```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install ./python
 python -m pmd_converter input.png --output output.pmd
 ```
 
-The Python bridge calls the installed `pmd-converter` executable, so Node.js is installed once and Python scripts can use the same tested writer.
+For Android/Termux, install the available Node.js, Git and curl packages, run the shell installer, and check `pmd-converter doctor`. Native decoder availability depends on the device/build environment. See the engine repository’s [Termux guide](https://github.com/gulshanhex/pmdconverter/blob/main/docs/termux.md). The local browser launcher supports `--no-open` for opening its printed URL manually.
 
-## Copy commands
+See the [CLI tutorial](/tutorials/cli/) and [Studio tutorial](/tutorials/design-studio/) for the complete workflow.
 
-Every command block on this site has a Copy button. The module repository also contains [complete installation instructions](https://github.com/gulshanhex/pmdconverter#readme), [Termux notes](https://github.com/gulshanhex/pmdconverter/blob/main/docs/termux.md), and the [Python bridge guide](https://github.com/gulshanhex/pmdconverter/blob/main/python/README.md).
+Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The local browser frontend is shipped as static HTML, CSS and JavaScript; Node only serves those files on loopback.

@@ -1,50 +1,76 @@
 # PMD Converter Site
 
-Astro/PWA website for [PMD Converter](https://pmdconverter.app). The reusable conversion engine, npm package, and CLI live in the separate [pmdconverter](https://github.com/gulshanhex/pmdconverter) repository.
+The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdconverter.app). The shared engine, color terminal dashboard, Node API, installers and packaged offline app live in [pmdconverter](https://github.com/gulshanhex/pmdconverter).
 
-## Local development
+![PMD Design Studio with an editable two-sided card](public/media/docs/studio-desktop.png)
 
-```bash
+## Run and verify
+
+```sh
 npm ci
+npm run check
 npm run dev
 ```
 
-Run the full validation before deployment:
+Use the Node version in `.nvmrc` or newer supported Node. `predev` / `prebuild` copy PDF.js and template assets from the pinned engine package, so the runtime and its assets stay aligned. The engine dependency is pinned to a specific Git commit. There is no CLI command in this repo’s CI; CLI tests belong to the engine repo.
 
-```bash
-npm run check
-```
+## Tools and source ownership
 
-## Module connection
+| Surface | Source |
+| --- | --- |
+| PDF converter | `src/features/converter/` — UI, selection, previews; engine adapters re-export the package |
+| Image converter | `src/features/image-converter/` — UI/preview, public package API for export |
+| PMD Design Studio | `src/features/studio/` — model, editor, persistence, backup, renderer, export, catalog |
+| Template entry points | `src/components/converter/TemplateCatalog.astro`, template directory/detail routes |
+| Navigation / responsive behavior | `src/components/site/Header.astro`, `src/styles/responsive.css` |
+| PWA / runtime policy | `src/features/site/pwa.js`, `src/pwa/` |
 
-The site consumes the public module through the GitHub dependency in `package.json`:
+Studio code loads only on `/studio/`. Tools → Studio first asks for a blank size; “Start designing” on a template carries that size directly into a separate new project. Existing draft links resume by stable ID.
 
-```json
-"pmd-converter": "github:gulshanhex/pmdconverter#main"
-```
+## Design Studio
 
-After the module is published to npm, pin a released version instead:
+Ten publication categories, independently editable pages / card sides, text formatting, original imported image Blobs, shapes, dragging/resizing, numeric coordinates, alignment, layer ordering, duplicate/delete, undo/redo, guides, preview and PMD/ZIP export.
 
-```bash
-npm install pmd-converter@1.0.0
-```
+Drafts autosave into IndexedDB using versioned documents and atomic metadata/image transactions. A save status becomes **Saved on this device** only when the current revision commits. Storage errors preserve the previous revision and offer Retry / Backup. Browser locks plus revision checks prevent silent cross-tab overwrites. Backups include editable documents and images and import as new drafts, including on another origin.
 
-The site serves the module's browser assets from `public/assets/pdfjs/` and `public/assets/templates/`. The converter UI remains in this repository; PMD writing, geometry, encoders, and the public API remain in the module repository.
+**Each PMD export page contains one image.** Editing elements remains possible in the Studio draft. Finished card size and selected sheet size are shown separately; a two-sided visiting card exports `front.pmd` and `back.pmd` at 85 × 55 mm.
 
-## Installable app behavior
+![Mobile Studio navigation](public/media/docs/mobile-navigation.png)
 
-Production builds include Android/tablet install guidance, iPhone/iPad Add to Home Screen guidance, Windows/Chrome/Edge install controls, supported macOS Safari Add to Dock guidance, update controls, maskable and tool shortcut icons, and an explicit offline fallback. The service worker caches only fixed application assets; user PDFs, images, passwords, and generated PMD files are never cached. Conversion still requires a live same-origin `/llm.txt` verification immediately before processing.
+## Hosted PWA versus installed tools
 
-## Deployment
+The hosted PWA requires live same-origin verification immediately before PDF/image conversion and Studio export. Editing and saving stay on the device even if export cannot reach the server. The installed app bundled by the module repo runs on loopback, skips hosted verification and service workers, and works offline after installation. Studio still requires a browser for visual editing in either runtime.
 
-```bash
+Drafts are scoped to the browser’s origin; changing from the temporary domain to the permanent domain does not migrate IndexedDB automatically. Download a project backup and import it on the new origin. `SITE_ORIGIN` controls canonical URLs; internal tool links use route paths rather than a hard-coded workers.dev domain.
+
+## Docs, screenshots and designs
+
+- [Studio tutorial](src/content/tutorials/design-studio.md)
+- [CLI tutorial](src/content/tutorials/cli.md)
+- [Installation / offline tools](src/content/tutorials/install-self-hosted-tools.md)
+- [Studio architecture and recovery](docs/studio.md)
+- [How to add the first five designs per category](docs/design-format.md)
+- [Verification and changed-file map](docs/verification.md)
+- [Screenshot provenance](docs/screenshots/README.md)
+
+The ready-made catalog is intentionally empty in production. A draft fixture exercises the versioned format; finished artwork is future work. Unpublished designs never appear in the selectable gallery.
+
+## Browser checks
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install playwright
+python -m playwright install chromium
 npm run build
-npx wrangler deploy
+python test/browser/studio-smoke.py
+python test/browser/pwa-smoke.py
 ```
 
-The checked-in `wrangler.toml` deploys the static `dist/` directory. The PWA shell can be browsed offline, but PDF/image processing requires live same-origin verification before conversion.
+Use `PMD_TEST_CHROMIUM=/absolute/path/to/chromium` for an existing executable and `PMD_TEST_OUTPUT` to choose the Studio test’s output folder. Browser tests use synthetic files. They inspect PMD bytes and dimensions; they do not open Adobe PageMaker.
 
-## Related repositories
+## Deployment and local app snapshots
 
-- Engine, npm package, and CLI: https://github.com/gulshanhex/pmdconverter
-- Live site: https://pmdconverter.app
+Build with `npm run build`. Deploy `dist/` with the checked-in Wrangler configuration when ready. This change does not invoke a production deploy. To refresh the installed app, run the engine repo’s `npm run bundle:web -- ../pmdconverter-site/dist` after building the site. Preserve licenses for engine assets and supplied templates.
+
+Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The local browser frontend is shipped as static HTML, CSS and JavaScript; Node only serves those files on loopback.

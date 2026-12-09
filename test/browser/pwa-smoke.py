@@ -116,11 +116,9 @@ def main():
         desktop.set_offline(True)
         phone.set_offline(True)
         page.reload()
-        run_conversion(page, "application/pdf", "blank.pdf", test_pdf(False),
-                       "#pdf-input", "#convert-btn", "#results-list a[download]")
-        page.reload()
-        run_conversion(page, "application/pdf", "with-image.pdf", test_pdf(True),
-                       "#pdf-input", "#convert-btn", "#results-list a[download]")
+        page.locator("#pdf-input").set_input_files({"name":"offline.pdf","mimeType":"application/pdf","buffer":test_pdf(False)})
+        expect(page.locator("#status-text")).to_contain_text("Internet verification is required")
+        expect(page.locator("#convert-btn")).to_be_disabled()
         keys = page.evaluate("async () => { const names=await caches.keys(); const found=await caches.open(names.find(n=>n.startsWith('pmd-converter-offline-'))); return (await found.keys()).map(r=>r.url); }")
         assert not any("with-image.pdf" in k or "blank.pdf" in k or k.startswith("blob:") for k in keys)
         page.goto(base + "/about/")
@@ -129,8 +127,9 @@ def main():
 
         page = phone_page
         page.reload()
-        run_conversion(page, "image/png", "color-test.png", test_image(),
-                       "#img-input", "#img-convert-btn", "#img-results-list a[download]")
+        page.locator("#img-input").set_input_files({"name":"offline.png","mimeType":"image/png","buffer":test_image()})
+        expect(page.locator("#img-status-text")).to_contain_text("Internet verification is required")
+        expect(page.locator("#img-convert-btn")).to_be_disabled()
         page.goto(base + "/templates/")
         assert page.locator("h1").is_visible()
         with page.expect_download() as saved:
@@ -138,7 +137,7 @@ def main():
         assert Path(saved.value.path()).read_bytes().startswith(CFB_SIGNATURE)
         phone.close()
         browser.close()
-        print("Installability, offline PDF/image conversions, app-cache scope and template download passed.")
+        print("Installability, hosted offline conversion gate, app-cache scope and template download passed.")
 
 
 if __name__ == "__main__":

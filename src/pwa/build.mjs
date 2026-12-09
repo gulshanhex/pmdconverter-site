@@ -15,7 +15,7 @@ async function* tree(root, relative = '') {
 
 function shouldStore(path) {
   return /^(?:_astro\/|assets\/(?:pdfjs|templates)\/|icons\/|templates\/|downloads\/templates\/)/.test(path) ||
-    ['index.html', 'image-to-pmd/index.html', 'offline.html', 'manifest.webmanifest',
+    ['index.html', 'image-to-pmd/index.html', 'studio/index.html', 'assets/designs/catalog.json', 'offline.html', 'manifest.webmanifest',
      'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'search-index.json'].includes(path);
 }
 

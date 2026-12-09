@@ -239,6 +239,7 @@
 }
 
 .prose pre {
+  position: relative;
   margin: 1rem 0 1.25rem;
   padding: 14px 16px;
   border-radius: var(--radius-input);
@@ -256,6 +257,21 @@
   background: transparent;
   border-radius: 0;
   font-size: inherit;
+}
+
+.copy-code-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 /* Section Index Cross-Switch Tabs */

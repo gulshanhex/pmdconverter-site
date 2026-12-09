@@ -4,6 +4,13 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 1.0.4 — 2026-12-09
+
+- Added a self-hosted tools tutorial for GitHub, curl, terminal UI, standalone web, Python, and Android Termux.
+- Added one-click Copy buttons to tutorial and documentation command blocks.
+- Added standalone-tools documentation linking the module repository and its installers.
+
+
 ## 1.0.3 — 2026-12-09
 
 - Replaced generated branding artwork with the supplied PMD Converter logo.

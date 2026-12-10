@@ -24,6 +24,7 @@ import {
   ConflictError,
 } from "./storage.js";
 import { createTextEditor } from "./text-editing.js";
+import { createQuickActions } from "./quick-actions.js";
 import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
@@ -47,6 +48,7 @@ export async function initStudio() {
     focusSnapshot = null,
     paintToken = 0;
   let chosen = null;
+  let layerClipboard = null;
   function sizeFields(prefix, onEdit = () => {}) {
     const field = suffix => $(`${prefix}-${suffix}`);
     const factors = { mm: 72 / 25.4, in: 72, pt: 1 };
@@ -212,6 +214,7 @@ export async function initStudio() {
     for (const id of ["to-front", "to-back", "delete", "duplicate", "forward", "backward"])
       $(id).disabled = blocked || !selectedLayer() || selectedLocked;
     $("duplicate-page").disabled = blocked || doc.pages.length >= 50;
+    $("add-page").disabled = blocked || doc.pages.length >= 50;
     $("remove-page").disabled = blocked || doc.pages.length <= 1;
     $("undo").disabled = blocked || !history.length;
     $("redo").disabled = blocked || !future.length;
@@ -380,6 +383,7 @@ export async function initStudio() {
     for (const page of doc.pages) {
       const b = document.createElement("button");
       b.className = "studio-page-button";
+      b.oncontextmenu = event => showQuickActions(event, { pageId: page.id });
       b.textContent = page.name;
       b.setAttribute("aria-pressed", String(page.id === doc.activePageId));
       b.onclick = () =>
@@ -394,6 +398,7 @@ export async function initStudio() {
     for (const l of [...current().layers].reverse()) {
       const b = document.createElement("button");
       b.className = "studio-layer-button";
+      b.oncontextmenu = event => showQuickActions(event, { layerId: l.id });
       b.textContent = `${l.locked ? "🔒 " : ""}${l.hidden ? "○ " : ""}${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
       b.setAttribute("aria-pressed", String(selected === l.id));
       b.onclick = () => {
@@ -774,6 +779,9 @@ export async function initStudio() {
       }
       const ratio = bitmap.width / bitmap.height;
       bitmap.close();
+      // Keep an owned in-memory Blob: WebKit can reject file-backed File data
+      // when an IndexedDB transaction prepares the imported asset for storage.
+      const original = new Blob([await file.arrayBuffer()], { type: file.type });
       if (page !== current()) return;
       mutate(() => {
         const key = uid();
@@ -782,7 +790,7 @@ export async function initStudio() {
           type: file.type,
           kind: "image",
         };
-        assets.set(key, file);
+        assets.set(key, original);
         const l = layer("image", doc.item);
         l.width = Math.min(doc.item.width - 24, 150);
         l.height = Math.min(doc.item.height - 24, l.width / ratio);
@@ -1042,9 +1050,66 @@ export async function initStudio() {
       y: ((event.clientY - b.top) * doc.item.height) / b.height,
     };
   };
+  function copyLayer(cut = false) {
+    inlineEditor.finish();
+    const l = selectedLayer();
+    if (!l || blocked || l.locked) return;
+    layerClipboard = { projectId: doc.id, layer: clone(l), offset: 0 };
+    if (cut) $("delete").click();
+    message(cut ? "Layer cut. Paste it on any page in this draft." : "Layer copied. Paste it on any page in this draft.");
+  }
+  function pasteLayer() {
+    if (blocked || layerClipboard?.projectId !== doc?.id) return;
+    mutate(() => {
+      const copy = clone(layerClipboard.layer);
+      layerClipboard.offset += 8;
+      copy.id = uid(); copy.x += layerClipboard.offset; copy.y += layerClipboard.offset;
+      current().layers.push(copy); selected = copy.id;
+    });
+  }
+  const quickActions = createQuickActions({
+    trigger: $("quick-actions"),
+    getGroups: () => {
+      inlineEditor.finish();
+      updateDisabled();
+      const l = selectedLayer();
+      const control = (id, label, danger = false) => ({ id, label, danger, disabled: $(id).disabled, run: () => $(id).click() });
+      return [
+        { label: l ? l.name : "Layer", actions: [
+          ...(l ? [control("edit-text", "Edit text"),
+            { id: "copy-layer", label: "Copy layer", disabled: blocked || l.locked, run: () => copyLayer() },
+            { id: "cut-layer", label: "Cut layer", disabled: blocked || l.locked, run: () => copyLayer(true) },
+            control("duplicate", "Duplicate layer"), control("lock", l.locked ? "Unlock layer" : "Lock layer"),
+            control("hide", l.hidden ? "Show layer" : "Hide layer"), control("to-front", "Bring to front"),
+            control("to-back", "Send to back"), control("delete", "Delete layer", true)] : []),
+          { id: "paste-layer", label: "Paste layer", disabled: blocked || layerClipboard?.projectId !== doc?.id, run: pasteLayer },
+        ] },
+        { label: "Insert", actions: [control("add-text", "Add text"), control("image", "Add photo"), control("add-rect", "Add rectangle"), control("add-ellipse", "Add ellipse"), control("add-line", "Add line")] },
+        { label: "Page", actions: [control("page-setup", "Page size & orientation"), control("duplicate-page", "Duplicate page"), control("add-page", "Add page")] },
+        { label: "Workspace", actions: [control("undo", "Undo"), control("redo", "Redo"), control("fit", "Fit page"), control("preview", "Print preview"), control("export", "Export PMD"), control("backup", "Save editable backup")] },
+      ];
+    },
+  });
+  function showQuickActions(event, { layerId, pageId, canvas = false } = {}) {
+    if (!doc || $("editor").hidden) return;
+    event.preventDefault();
+    endGesture();
+    inlineEditor.finish();
+    if (pageId && pageId !== doc.activePageId && !blocked) mutate(() => { doc.activePageId = pageId; selected = null; });
+    if (layerId) selected = layerId;
+    else if (canvas && event.clientX && event.clientY) {
+      const point = coords(event);
+      selected = hitTest(current(), point.x, point.y, { includeLocked: true })?.id || null;
+    }
+    render();
+    quickActions.open({ x: event.clientX || undefined, y: event.clientY || undefined, focus: $("canvas") });
+  }
+  $("canvas").oncontextmenu = event => showQuickActions(event, { canvas: true });
+  $("stage").oncontextmenu = event => { if (event.target === $("stage")) showQuickActions(event, { canvas: true }); };
   $("canvas").ondblclick = () => inlineEditor.begin(selected);
   $("canvas").onpointerdown = (event) => {
-    if (blocked || !doc) return;
+    if (event.button !== 0 || blocked || !doc) return;
+    quickActions.close();
     const point = coords(event),
       hit = hitTest(current(), point.x, point.y);
     selected = hit?.id || null;
@@ -1091,6 +1156,12 @@ export async function initStudio() {
   $("canvas").onpointerup = endGesture;
   $("canvas").onpointercancel = endGesture;
   $("canvas").addEventListener("keydown", (event) => {
+    if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+      event.preventDefault();
+      const box = $("canvas").getBoundingClientRect();
+      quickActions.open({ x: Math.max(8, box.left + 20), y: Math.max(8, box.top + 20), focus: $("canvas") });
+      return;
+    }
     if (blocked) return;
     const l = selectedLayer();
     if (!l || l.locked || l.hidden) return;
@@ -1118,6 +1189,14 @@ export async function initStudio() {
   });
   document.addEventListener("keydown", (event) => {
     if (!doc || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+    if ((event.ctrlKey || event.metaKey) && event.target.closest?.("#studio-canvas,#studio-layers,#studio-pages")) {
+      const key = event.key.toLowerCase();
+      if (["c", "x", "v"].includes(key)) {
+        event.preventDefault();
+        key === "v" ? pasteLayer() : copyLayer(key === "x");
+        return;
+      }
+    }
     if (
       (event.ctrlKey || event.metaKey) &&
       event.key.toLowerCase() === "d" &&
@@ -1129,6 +1208,7 @@ export async function initStudio() {
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
       event.preventDefault();
+      quickActions.close();
       $(event.shiftKey ? "redo" : "undo").click();
     }
   });

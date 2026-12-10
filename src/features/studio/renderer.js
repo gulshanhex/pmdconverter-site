@@ -134,9 +134,9 @@ export function paintPage(ctx, doc, page, images, scale = 1) {
   }
   ctx.restore();
 }
-export function hitTest(page, x, y) {
+export function hitTest(page, x, y, { includeLocked = false } = {}) {
   return [...page.layers].reverse().find((l) => {
-    if (l.hidden || l.locked) return false;
+    if (l.hidden || (l.locked && !includeLocked)) return false;
     const angle = (-l.rotation * Math.PI) / 180,
       dx = x - l.x - l.width / 2,
       dy = y - l.y - l.height / 2;

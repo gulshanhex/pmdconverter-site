@@ -5,6 +5,8 @@
 - Add browser-local Word DOC/DOCX conversion through shared PDF preview/export, bounded ZIP decoding and Hindi fallback fonts. Reject legacy text-only recovery instead of discarding formatting silently.
 - Carry actual files between PDF, image and Word tools through browse/drop/paste, including mixed groups and recoverable storage failures.
 - Add custom page dimensions in mm, inches or points, orientation, page resizing with optional artwork scaling, undo and recovery.
+- Add contextual Studio quick actions for canvas, layers and pages, a touch button, keyboard navigation and layer copy/cut/paste across a draft's pages.
+- Store newly imported image/font originals as bytes and keep legacy Blob drafts readable, fixing repeated image saves in WebKit while retaining atomic revision checks.
 - Ship 50 editable starter designs across ten categories, layer lock/hide, page duplication and phone workspace panels.
 - Simplify template cards to a name, one size line and equal Design/Download buttons. Keep technical measurements on detail pages and help panels; apply the same layout after filtering.
 - Prioritize phone file pickers, collapse conversion options on narrow layouts, remove empty workbench spacing and fit navigation at larger device text sizes.

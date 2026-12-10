@@ -51,7 +51,10 @@ export async function loadDraft(id) {
       );
       if (!a)
         throw Error("An asset is missing from this draft. Restore a backup.");
-      assets.set(assetId, a.blob);
+      const blob = a.blob instanceof Blob ? a.blob : a.bytes instanceof ArrayBuffer
+        ? new Blob([a.bytes], { type: a.type || doc.assets[assetId].type }) : null;
+      if (!blob) throw Error("An asset is missing from this draft. Restore a backup.");
+      assets.set(assetId, blob);
     }
     return { doc, assets };
   } finally {
@@ -61,6 +64,16 @@ export async function loadDraft(id) {
 export async function saveDraft(doc, assets, expectedRevision) {
   const db = await openStore();
   try {
+    // Asset IDs are immutable. Prepare only newly referenced originals before
+    // the write transaction; awaiting Blob reads inside it closes it in Safari.
+    // Byte records avoid WebKit's repeated Blob/File preparation failures.
+    const previous = await request(db.transaction("projects").objectStore("projects").get(doc.id));
+    const records = [];
+    for (const key of Object.keys(doc.assets)) {
+      const blob = assets.get(key);
+      if (!(blob instanceof Blob)) throw Error("Image data is missing. Download a backup before leaving.");
+      if (!previous?.assets?.[key]) records.push({ key: `${doc.id}/${key}`, type: blob.type, bytes: await blob.arrayBuffer() });
+    }
     return await new Promise((resolve, reject) => {
       const tx = db.transaction(["projects", "assets"], "readwrite"),
         projects = tx.objectStore("projects"),
@@ -85,14 +98,7 @@ export async function saveDraft(doc, assets, expectedRevision) {
           return;
         }
         try {
-          for (const key of Object.keys(doc.assets)) {
-            const blob = assets.get(key);
-            if (!(blob instanceof Blob))
-              throw Error(
-                "Image data is missing. Download a backup before leaving.",
-              );
-            images.put({ key: `${doc.id}/${key}`, blob });
-          }
+          for (const record of records) images.put(record);
           projects.put(doc);
         } catch (e) {
           error = e;

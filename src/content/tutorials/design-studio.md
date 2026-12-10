@@ -78,3 +78,9 @@ Choose **Custom page size** from Studio home, or choose any blank preset and adj
 In an existing draft, choose **Page setup**. Resizing applies to every page/side. Keep artwork positions or enable **Scale artwork to the new page**. Review content near the edges; anything beyond the page is cropped on export. Undo restores the previous dimensions and artwork. Backups preserve custom sizes, and geometry is rounded once to PageMaker twips so preview and export agree.
 
 Turn on **Snap** to align dragging/resizing to a 1, 5 or 10 pt grid. Hold Alt to bypass snapping temporarily. The grid and guides do not appear in exported artwork. Use arrow keys to nudge a selected layer; Shift moves 10 pt. Layer locks also protect against these movements.
+
+## Right-click quick actions
+
+Right-click a canvas element, a layer in the list or a page tab. The menu selects that item and offers editing actions: copy/cut/paste, duplicate, lock/unlock, hide/show, bring to front/back and delete. Copied layers can be pasted onto any page in the same draft, including their existing photo and font references. Locked layers must be unlocked before changing them.
+
+Use **Quick actions** in the toolbar on a phone. The same menu inserts text, photos, rectangles, ellipses and lines, opens page setup, adds/duplicates pages, fits the view, undoes/redoes edits and opens preview/export or an editable backup. The menu stays inside the screen and scrolls on small devices; its Close button stays visible. Shift+F10 opens it from the canvas; use arrow keys and Escape. Text fields retain the browser's regular text-editing menu.

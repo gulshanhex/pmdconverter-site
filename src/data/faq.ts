@@ -17,7 +17,7 @@ export const faqEntries: FaqEntry[] = [
     bulletsHtml: [
       '<strong>Local PDF engine:</strong> When you choose a PDF, bundled PDF.js modules, WASM decoders, standard fonts, CMap tables, and ICC profiles load from the same origin to open your PDF without any server upload.',
       '<strong>Pure browser writer:</strong> Selected pages render to HTML canvas and assemble into a Microsoft OLE2/CFB <code>.pmd</code> container in browser memory.',
-      '<strong>Ready to open:</strong> Exported publications include valid setup geometry, pink/blue guides, DPI-tagged JPEG data, and RGB TIFF previews.'
+      '<strong>Generated structure (native opening unverified):</strong> Exported publications include valid setup geometry, pink/blue guides, DPI-tagged JPEG data, and RGB TIFF previews.'
     ]
   },
   {
@@ -39,8 +39,8 @@ export const faqEntries: FaqEntry[] = [
     question: 'Can I edit PDF text inside PageMaker 7 after converting to .pmd?',
     leadHtml: 'Nonblank converted PDF pages are placed inside PageMaker 7 as an embedded raster graphic frame, not editable native PageMaker text blocks.',
     bulletsHtml: [
-      '<strong>Individual PDF text &amp; vectors are flattened:</strong> Fonts, tables, math, and regional/CJK scripts are rasterized faithfully so PageMaker never prompts for missing fonts or reflows layout.',
-      '<strong>What you can change in PageMaker 7:</strong> Select, move, resize, crop, stack, or layer the placed frame, adjust guides, or draw new PageMaker text boxes on top.',
+      '<strong>Individual PDF text &amp; vectors are flattened:</strong> Fonts, tables, math, and regional/CJK scripts are rendered to pixels rather than reconstructed as editable text. Review the rendered pages; native PageMaker opening and font prompts remain unverified.',
+      '<strong>Expected image-frame workflow (native opening unverified):</strong> Select, move, resize, crop, stack, or layer the placed frame, adjust guides, or draw new PageMaker text boxes on top.',
       '<strong>Learn more:</strong> Read <a href="/blog/what-you-can-change-in-an-image-based-pmd/">what you can change in an image-based PMD</a>.'
     ]
   },
@@ -61,7 +61,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'terms',
     icon: 'schema',
     question: 'What are OLE2 / CFB Binary Stream and Uncompressed RGB TIFF + JFIF?',
-    leadHtml: 'These are the internal storage layers written by the converter so each <code>.pmd</code> file opens reliably in Adobe PageMaker 7.',
+    leadHtml: 'These are the internal storage layers written by the converter to represent a PageMaker publication. Native opening in Adobe PageMaker 7 remains unverified.',
     bulletsHtml: [
       '<strong>OLE2 / CFB container:</strong> PageMaker 7 files use Microsoft’s Compound File Binary structure organized into 512-byte sectors (this writer enforces up to 109 FAT sectors, ~6.75 MB capacity).',
       '<strong>JFIF JPEG image stream:</strong> Stores the compressed page artwork along with physical DPI tags in its APP0 header.',

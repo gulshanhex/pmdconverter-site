@@ -1,3 +1,5 @@
+import { detailedGuide } from './ai-guide.mjs';
+import {faqEntries,faqPlainText}from'../data/faq';
 import {absolute,brand,staticPages}from'../config/site';
 import {templatesList}from'../data/templates';
 import {publishedEntries,pathFor}from'../config/editorial';
@@ -19,6 +21,9 @@ export async function siteGuide(full=false){
  '## Project sources','- [Engine, CLI and offline app](https://github.com/gulshanhex/pmdconverter)','- [Website and Studio source](https://github.com/gulshanhex/pmdconverter-site)',
  `- [FAQ](${absolute('/faq/')})`,`- [Privacy](${absolute('/privacy/')})`,`- [Sitemap index](${absolute('/sitemap-index.xml')})`,
  `- [Full Markdown guide](${absolute('/llms.md')})`];
- if(full)lines.push('','## Template reference',...templatesList.map(t=>`- [${t.name}](${absolute(t.pagePath)}): ${t.mmW} × ${t.mmH} mm; ${t.w} × ${t.h} twips.`));
+ if(full)lines.push(detailedGuide,'','## Website FAQ reference',
+ ...faqEntries.flatMap(item=>[`### ${item.question}`,faqPlainText(item),'']),
+ '## Template reference',...templatesList.map(t=>`- [${t.name}](${absolute(t.pagePath)}): ${t.mmW} × ${t.mmH} mm; ${t.w} × ${t.h} twips.`),
+ '','## Public page index',...staticPages.map(path=>`- ${absolute(path)}`));
  return lines.join('\n')+'\n';
 }

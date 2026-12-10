@@ -1,6 +1,6 @@
 {
   "name": "pmdconverter-site",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "MIT",
   "description": "The Astro/PWA website for PMD Converter.",
   "repository": {

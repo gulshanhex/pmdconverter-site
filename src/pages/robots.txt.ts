@@ -7,7 +7,8 @@ export const GET: APIRoute = () => new Response(preview
     '# Wildcard also covers Manus, xAI/Grok, DeepSeek and future/unnamed agents.',
     '# Product names are not invented user-agent tokens. Twitterbot is a link-preview bot, not proof of Grok access.',
     'User-agent: *',
-    ...['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User',
+    ...['Googlebot','Googlebot-Image','Googlebot-News','Google-Extended','bingbot',
+      'GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User',
       'MistralAI-User','MistralAI-Index','MistralAI-Training',
       'meta-externalagent','meta-externalfetcher','meta-webindexer','facebookexternalhit','Twitterbot']
       .map(agent => `User-agent: ${agent}`),

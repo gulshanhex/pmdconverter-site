@@ -87,3 +87,17 @@ test('partial cache is deleted when first install fails', async () => {
   await assert.rejects(app.dispatch('install'), /network/);
   assert.deepEqual(app.removed, [cacheName]);
 });
+
+test('host clean-URL redirects stay usable for cached navigation and offline fallback', async () => {
+  const app = simulate();
+  for (const [cached, path] of [['/image-to-pmd/', '/image-to-pmd/'], ['/offline.html', '/about/']]) {
+    const response = new Response('<h1>Cached page</h1>', { headers: { 'Content-Type': 'text/html' } });
+    Object.defineProperty(response, 'redirected', { value: true });
+    app.cached.set(cached, response);
+    const result = await app.dispatch('fetch', { request: request(path) });
+    assert.equal(response.redirected, true);
+    assert.equal(result.redirected, false);
+    assert.equal(result.headers.get('Content-Type'), 'text/html');
+    assert.equal(await result.text(), '<h1>Cached page</h1>');
+  }
+});

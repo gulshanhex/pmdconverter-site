@@ -21,11 +21,30 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def copyfile(self, source, output):
+        try:
+            super().copyfile(source, output)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # Expected when the browser is switched offline mid-request.
+
+    def do_GET(self):
+        # Match Cloudflare's clean-URL redirect: the cached response carries
+        # redirected=True, which must be normalized before navigation reuse.
+        if self.path == '/offline.html':
+            self.send_response(307)
+            self.send_header('Location', '/offline')
+            self.end_headers()
+            return
+        if self.path == '/offline':
+            self.path = '/offline.html'
+        super().do_GET()
+
 
 def serve_dist():
     directory = Path(__file__).resolve().parents[2] / "dist"
     assert (directory / "sw.js").is_file(), "Run npm run build first."
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=directory))
+    server.daemon_threads = True
     Thread(target=server.serve_forever, daemon=True).start()
     return server, f"http://127.0.0.1:{server.server_port}"
 

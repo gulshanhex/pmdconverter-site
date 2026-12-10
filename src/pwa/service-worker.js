@@ -45,6 +45,15 @@ function cachedPath(url, isNavigation) {
   return null;
 }
 
+function navigationResponse(response) {
+  // Static hosts may redirect /offline.html or legacy routes to clean URLs.
+  // Navigation requests use manual redirects, so a followed-redirect response
+  // cannot be returned directly from CacheStorage for those requests.
+  return response?.redirected ? new Response(response.body, {
+    status: response.status, statusText: response.statusText, headers: response.headers,
+  }) : response;
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || request.headers.has('range')) return;
@@ -57,13 +66,13 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(activeCache);
     if (path) {
       const cached = await cache.match(path);
-      if (cached) return cached;
+      if (cached) return navigation ? navigationResponse(cached) : cached;
     }
     try {
       return await fetch(request);
     } catch (error) {
       if (!navigation) throw error;
-      return await cache.match('/offline.html') ||
+      return navigationResponse(await cache.match('/offline.html')) ||
         new Response('Offline. Reconnect to load this page.', { status: 503 });
     }
   })());

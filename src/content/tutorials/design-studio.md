@@ -38,7 +38,7 @@ On a phone, three workspace buttons keep the panels close to the canvas. Use **P
 
 Use **Bring to front** or **Send to back** to move a layer across the stack. Press **Ctrl/Cmd+D** to duplicate the selected layer outside a text field. Crop photos by percentage of their original dimensions. Zoom up to **500%** for detail, then use **Fit page** to see the layout at its original print dimensions in the preview.
 
-![A fitted portrait flyer on a phone, captured from the actual Studio canvas](/media/docs/studio-mobile-canvas.png)
+![A fitted visiting card on a phone, captured from the actual Studio canvas](/media/docs/studio-mobile-canvas.png)
 
 ## Let autosave protect your work
 
@@ -60,7 +60,7 @@ Preview uses the same renderer, wrapping, fonts, crops and layer order as export
 
 The hosted PWA verifies its online engine at export time. If the connection drops, the draft remains on the device and you can retry. The installed local web/Studio version works offline after installation. All layout, image decoding, saves, backups and PMD generation run on your device.
 
-![Mobile navigation with the third creation tool](/media/docs/mobile-navigation.png)
+![Current phone navigation with PDF, image, Word and Studio tools](/media/docs/mobile-navigation.png)
 
 ## Ready-made designs
 
@@ -84,3 +84,5 @@ Turn on **Snap** to align dragging/resizing to a 1, 5 or 10 pt grid. Hold Alt to
 Right-click a canvas element, a layer in the list or a page tab. The menu selects that item and offers editing actions: copy/cut/paste, duplicate, lock/unlock, hide/show, bring to front/back and delete. Copied layers can be pasted onto any page in the same draft, including their existing photo and font references. Locked layers must be unlocked before changing them.
 
 Use **Quick actions** in the toolbar on a phone. The same menu inserts text, photos, rectangles, ellipses and lines, opens page setup, adds/duplicates pages, fits the view, undoes/redoes edits and opens preview/export or an editable backup. The menu stays inside the screen and scrolls on small devices; its Close button stays visible. Shift+F10 opens it from the canvas; use arrow keys and Escape. Text fields retain the browser's regular text-editing menu.
+
+![Current Studio right-click quick actions](/media/docs/studio-quick-actions.png)

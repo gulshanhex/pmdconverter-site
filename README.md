@@ -85,3 +85,15 @@ Use `PMD_TEST_CHROMIUM=/absolute/path/to/chromium` for an existing executable an
 Build with `npm run build`. Deploy `dist/` with the checked-in Wrangler configuration when ready. The GitHub-connected Cloudflare build publishes pushed main changes; check its deployed version before declaring a release live. To refresh the installed app, run the engine repo’s `npm run bundle:web -- ../pmdconverter-site/dist` after building the site. Preserve licenses for engine assets and supplied templates.
 
 Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The local browser frontend is shipped as static HTML, CSS and JavaScript; Node only serves those files on loopback.
+
+## Current interface captures
+
+![Current PDF web workspace](public/media/docs/site-home.png)
+
+![Image converter](public/media/docs/image-tool.png)
+
+![Word converter](public/media/docs/word-tool.png)
+
+![Studio quick actions](public/media/docs/studio-quick-actions.png)
+
+Web/Studio images are actual interface captures using synthetic sample content. CLI images preserve actual PTY output rendered in a terminal, rather than invented transcripts.

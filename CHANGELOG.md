@@ -2,6 +2,8 @@
 
 ## 1.2.1 — 2026-12-10
 
+- Document and capture the new terminal Word/DOC/DOCX browser launcher.
+
 - Make crawler permissions explicit for documented AI agents while allowing every other crawler through the wildcard policy. Preserve private-draft/verification query exclusions and preview disallow.
 - Expand llms.md and llms-full.txt with complete tool workflows, Studio authoring, APIs/CLI/Python, FAQs, all template dimensions and source references.
 

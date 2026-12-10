@@ -97,3 +97,7 @@ Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The loc
 ![Studio quick actions](public/media/docs/studio-quick-actions.png)
 
 Web/Studio images are actual interface captures using synthetic sample content. CLI images preserve actual PTY output rendered in a terminal, rather than invented transcripts.
+
+Choose **Word → PMD (DOC / DOCX)** in the CLI toolbox or run `pmd-converter word` to open the bundled local Word browser tool.
+
+![Actual Word converter launcher](public/media/docs/cli-word.png)

@@ -70,3 +70,9 @@ Keep the terminal running and open the printed loopback URL. The local app inclu
 The [Studio guide](/tutorials/design-studio/) covers editable layouts, autosave and two-sided cards. Read the [installation guide](/tutorials/install-self-hosted-tools/) for curl, Windows, Python and Termux entry points.
 
 Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The local browser frontend is shipped as static HTML, CSS and JavaScript; Node only serves those files on loopback.
+
+## Open the local Word converter
+
+Choose **Word → PMD (DOC / DOCX)** in the interactive toolbox, or run `pmd-converter word`. Select DOC/DOCX files in the opened local browser tool, review the PDF pages and export PMD/ZIP. This launcher does not perform native command-line Word rendering.
+
+![Actual terminal Word converter launcher](/media/docs/cli-word.png)

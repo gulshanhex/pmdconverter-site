@@ -16,6 +16,7 @@ def stored(page):return page.evaluate('''() => new Promise((resolve,reject)=>{co
 def saved(page):expect(page.locator('#studio-save-state')).to_have_text('Saved on this device',timeout=10000)
 def text(page,value):page.locator('#studio-add-text').click();page.locator('#studio-text').fill(value);saved(page)
 def editing_checks(page):
+    page.set_viewport_size({"width":1440,"height":1050})
     def control(name):
         return page.locator('#studio-' + name)
 

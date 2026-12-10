@@ -1,22 +1,12 @@
 import { setShellOpen } from '../converter/collapse-shell.js';
 import { setupAccordion } from '../converter/faq-controls.js';
-import { consumePendingImages } from '../site/image-handoff.js';
+import { consumePendingImages, routeIncomingFiles } from '../site/image-handoff.js';
 import { imgDom, imgState } from './state.js';
 import { decodeImageSource } from './decode-image.js';
 import { showImagePreview } from './preview.js';
 import { renderImageThumbs, updateImageSelectionSummary } from './thumbs.js';
 import { convertSelectedImages, hideImageProgress, revokeImageOutputs, setImageStatus } from './batch.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
-
-const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|gif|bmp|svg|avif|ico|tiff?|heic|heif|jfif|apng)$/i;
-
-function isImage(file) {
-  return Boolean(file && ((file.type && file.type.startsWith('image/')) || IMAGE_EXT_RE.test(file.name || '')));
-}
-
-function isPdf(file) {
-  return Boolean(file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '')));
-}
 
 function clearLoadedImages() {
   for (const item of imgState.items) {
@@ -37,17 +27,8 @@ async function loadImageFiles(fileList, { append = false, fromRedirect = false }
     setImageStatus(offlineConversionMessage(), 'error');
     return;
   }
-  const raw = Array.from(fileList || []);
-  const images = raw.filter(isImage);
-
-  if (!images.length) {
-    if (raw.some(isPdf)) {
-      setImageStatus('PDF file detected. Open the PDF to PMD Converter (/) for multi-page PDF documents.', 'error');
-      return;
-    }
-    setImageStatus('Please select or drop valid image files (PNG, JPG, WebP, GIF, BMP, SVG, AVIF).', 'error');
-    return;
-  }
+  const images = await routeIncomingFiles('image', fileList, setImageStatus);
+  if (!images.length) return;
 
   const decodedItems = [];
   try {
@@ -101,7 +82,7 @@ async function loadImageFiles(fileList, { append = false, fromRedirect = false }
 
   setImageStatus(
     fromRedirect
-      ? `Transferred ${imgState.items.length} image${imgState.items.length > 1 ? 's' : ''} from the PDF converter. Ready to convert to .pmd.`
+      ? `Transferred ${imgState.items.length} image${imgState.items.length > 1 ? 's' : ''} from another converter. Ready to convert to .pmd.`
       : `Ready: loaded ${imgState.items.length} image${imgState.items.length > 1 ? 's' : ''}.`,
     'success'
   );
@@ -218,5 +199,7 @@ export async function initImageConverterPage() {
   const transferred = await consumePendingImages();
   if (transferred.length) {
     await loadImageFiles(transferred, { fromRedirect: true });
+  } else if (new URLSearchParams(location.search).has('handoff')) {
+    setImageStatus('The transferred files expired or browser storage is unavailable. Return to the original tool and retry the selection.', 'error');
   }
 }

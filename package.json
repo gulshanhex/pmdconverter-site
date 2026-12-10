@@ -1,6 +1,6 @@
 {
   "name": "pmdconverter-site",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "license": "MIT",
   "description": "The Astro/PWA website for PMD Converter.",
   "repository": {
@@ -43,8 +43,15 @@
     "test:browser": "python3 test/browser/studio-smoke.py"
   },
   "dependencies": {
+    "@fontsource/noto-sans-devanagari": "5.2.8",
+    "@quirekit/lit-doc": "0.3.2",
     "astro": "7.4.14",
-    "pmd-converter": "github:gulshanhex/pmdconverter#86c3ca6ff59a49d38244bf03766205cec13f3318",
+    "docx-preview": "0.4.1",
+    "fflate": "0.8.3",
+    "html-to-image": "1.11.13",
+    "jszip": "3.10.1",
+    "pdf-lib": "1.17.1",
+    "pmd-converter": "github:gulshanhex/pmdconverter#190eefcb59c0eccfeb6dd17c1866342ffbbcee85",
     "sharp": "0.35.6"
   }
 }

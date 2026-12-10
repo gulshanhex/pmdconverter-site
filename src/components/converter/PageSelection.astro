@@ -1,3 +1,7 @@
+---
+const { kind = 'pdf' } = Astro.props;
+const word = kind === 'word';
+---
 <div class="panel-card">
   <div class="card-header">
     <div>
@@ -11,9 +15,9 @@
       <p id="doc-summary" class="card-subtitle"></p>
     </div>
     <div class="header-actions">
-      <button type="button" id="add-more-btn" class="btn-secondary btn-compact" title="Append additional PDF files without clearing your current selection">
+      <button type="button" id="add-more-btn" class="btn-secondary btn-compact" title={word ? "Append additional Word files" : "Append additional PDF files without clearing your current selection"}>
         <svg class="md3-icon" width="16" height="16"><use href="#md3-add"/></svg>
-        <span>Add PDF(s)</span>
+        <span>{word ? "Add Word files" : "Add PDF(s)"}</span>
       </button>
       <button type="button" id="clear-btn" class="btn-ghost btn-compact">
         <svg class="md3-icon" width="16" height="16"><use href="#md3-delete"/></svg>
@@ -49,5 +53,5 @@
   </div>
 
   <!-- Thumbnail Grid -->
-  <div id="page-thumbs" class="page-thumbs" role="list" aria-label="PDF pages"></div>
+  <div id="page-thumbs" class="page-thumbs" role="list" aria-label={word ? "Rendered Word pages" : "PDF pages"}></div>
 </div>

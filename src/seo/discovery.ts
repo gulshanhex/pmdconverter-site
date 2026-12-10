@@ -3,9 +3,10 @@ import {templatesList}from'../data/templates';
 import {publishedEntries,pathFor}from'../config/editorial';
 export async function siteGuide(full=false){
  const [tutorials,blog]=await Promise.all([publishedEntries('tutorials'),publishedEntries('blog')]);
- const lines=[`# ${brand}`,'','> Browser-local PDF and image to Adobe PageMaker 7 PMD conversion, blank page templates, and an editable PMD Design Studio. Open-source MIT tools.','',
+ const lines=[`# ${brand}`,'','> Browser-local PDF, Word DOC/DOCX and image to Adobe PageMaker 7 PMD conversion, blank page templates, and an editable PMD Design Studio. Open-source MIT tools.','',
  'The hosted web application processes documents in the browser. Each exported PMD page contains one image; PDF text is not reconstructed as editable PageMaker text. Studio drafts retain editable text, shapes, image crops, pages and sides.','',
  '## Tools',`- [PDF to PMD converter](${absolute('/')}): Select PDF pages, preview, export individual PMDs or a ZIP.`,
+ `- [Word to PMD converter](${absolute('/word-to-pmd-converter/')}): Convert DOC and DOCX locally to PDF preview, select pages and export PMDs or ZIP.`,
  `- [Image to PMD converter](${absolute('/image-to-pmd-converter/')}): Convert images into PageMaker publications.`,
  `- [PMD Design Studio](${absolute('/pmd-design-studio/')}): Create newspaper, visiting card, ID card, brochure, flyer, poster, certificate, invitation, letterhead and newsletter layouts.`,
  `- [22 PageMaker 7 blank templates](${absolute('/pagemaker-7-blank-templates/')}): Verified page sizes, exact twips and direct PMD downloads.`,'',
@@ -13,8 +14,8 @@ export async function siteGuide(full=false){
  '## Guides',...blog.map(e=>`- [${e.data.title}](${absolute(pathFor(e))}): ${e.data.description}`),'',
  '## Privacy, storage and offline tools',
  'No document-upload conversion endpoint is used. Studio projects and original images autosave in IndexedDB on the current browser origin. Project backups include editable data and image assets and import as new drafts. Use backups to move from a temporary hosting domain to a permanent domain.',
- 'The hosted PWA verifies a live same-origin endpoint before conversion/export. Installed CLI, module, local static HTML/CSS/JS workspace and local Studio work offline after installation. The visual editor requires a browser. Both pmdconverter and pmd-converter launch the terminal toolbox.',
- 'A double-sided visiting card exports front.pmd and back.pmd at 85 × 55 mm. Each side remains editable in its Studio draft. Ready-made artwork is future work; only published designs can enter the gallery.','',
+ 'The hosted PWA verifies a live same-origin endpoint before conversion/export. Installed CLI, module, local static HTML/CSS/JS workspace and local Studio work offline after installation. Native Python image/PDF conversion uses Pillow and PDFium without Node. Word conversion and the visual editor require a browser. Both pmdconverter and pmd-converter launch the terminal toolbox.',
+ 'A double-sided visiting card exports front.pmd and back.pmd at 85 × 55 mm. Each side remains editable in its Studio draft. The gallery includes 50 editable starter designs across ten categories; placeholder contact details must be replaced before printing.','',
  '## Project sources','- [Engine, CLI and offline app](https://github.com/gulshanhex/pmdconverter)','- [Website and Studio source](https://github.com/gulshanhex/pmdconverter-site)',
  `- [FAQ](${absolute('/faq/')})`,`- [Privacy](${absolute('/privacy/')})`,`- [Sitemap index](${absolute('/sitemap-index.xml')})`,
  `- [Full Markdown guide](${absolute('/llms.md')})`];

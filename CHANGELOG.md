@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-12-10
+
+- Add browser-local Word DOC/DOCX conversion through shared PDF preview/export, bounded ZIP decoding and Hindi fallback fonts. Reject legacy text-only recovery instead of discarding formatting silently.
+- Carry actual files between PDF, image and Word tools through browse/drop/paste, including mixed groups and recoverable storage failures.
+- Add custom page dimensions in mm, inches or points, orientation, page resizing with optional artwork scaling, undo and recovery.
+- Ship 50 editable starter designs across ten categories, layer lock/hide, page duplication and phone workspace panels.
+- Keep template actions inside static/dynamic cards and prioritize phone file pickers.
+- Add a recognizable vector favicon, concise evidence-based PDF/PMD/Word/JPG/PNG titles and consistent discovery metadata, social cards and AI-readable guides.
+- Add linked Wiki guides, real cropped screenshots and build-version metadata for live verification.
+
+
 All notable project changes are documented here.
 
 ## Unreleased

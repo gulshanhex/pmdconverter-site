@@ -11,6 +11,9 @@ import {
   mm,
   validateProject,
   forkProject,
+  pageSize,
+  resizeProject,
+  pt,
 } from "./model.js";
 import {
   listDrafts,
@@ -25,7 +28,7 @@ import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
 import { exportProject } from "./export.js";
-import { loadCatalog, draftFromDesign } from "./catalog.js";
+import { loadCatalog } from "./catalog.js";
 import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
 
 export async function initStudio() {
@@ -44,6 +47,56 @@ export async function initStudio() {
     focusSnapshot = null,
     paintToken = 0;
   let chosen = null;
+  function sizeFields(prefix, onEdit = () => {}) {
+    const field = suffix => $(`${prefix}-${suffix}`);
+    const factors = { mm: 72 / 25.4, in: 72, pt: 1 };
+    let unit = "mm";
+    const read = () => {
+      if (!field("width").value.trim() || !field("height").value.trim()) throw Error("Enter both page dimensions.");
+      return pageSize(Number(field("width").value), Number(field("height").value), field("unit").value);
+    };
+    const format = value => String(Number(value.toFixed(7)));
+    const set = size => {
+      field("width").value = format(size.width / factors[unit]);
+      field("height").value = format(size.height / factors[unit]);
+      const match = presets.find(p => p.w === Math.round(size.width * 20) && p.h === Math.round(size.height * 20));
+      field("preset").value = match?.slug || "custom";
+      field("orientation").value = size.width > size.height ? "landscape" : "portrait";
+    };
+    field("unit").onchange = () => {
+      const next = field("unit").value;
+      for (const key of ["width", "height"]) if (field(key).value) field(key).value = format(Number(field(key).value) * factors[unit] / factors[next]);
+      unit = next;
+    };
+    for (const key of ["width", "height"]) field(key).oninput = () => {
+      field("preset").value = "custom";
+      field("orientation").value = Number(field("width").value) > Number(field("height").value) ? "landscape" : "portrait";
+      onEdit(null);
+    };
+    field("preset").onchange = () => {
+      const preset = presets.find(p => p.slug === field("preset").value);
+      if (preset) set({ width: preset.w / 20, height: preset.h / 20 });
+      onEdit(preset || null);
+    };
+    field("orientation").onchange = () => {
+      const wide = Number(field("width").value) > Number(field("height").value);
+      if (wide !== (field("orientation").value === "landscape")) {
+        const value = field("width").value;
+        field("width").value = field("height").value;
+        field("height").value = value;
+        field("preset").value = "custom";
+        onEdit(null);
+      }
+    };
+    return { read, set };
+  }
+  const customPreset = size => ({ slug: "custom", name: "Custom page", w: Math.round(size.width * 20), h: Math.round(size.height * 20) });
+  const newSize = sizeFields("new-size", preset => {
+    chosen = preset || { slug: "custom", name: "Custom page" };
+    $("selected-preset").textContent = preset ? `${preset.name} page` : "Custom page dimensions";
+    $("size-note").textContent = "Your dimensions set the canvas and PMD output size.";
+  });
+  const editSize = sizeFields("page-size");
   const message = (text) => ($("message").textContent = text);
   const current = () => doc && activePage(doc);
   const selectedLayer = () => current()?.layers.find((l) => l.id === selected);
@@ -53,7 +106,7 @@ export async function initStudio() {
     getLayer: (id) => current()?.layers.find((l) => l.id === id),
     getZoom: () => zoom,
     getSnapshot: snapshot,
-    canEdit: () => !blocked,
+    canEdit: () => !blocked && !selectedLayer()?.locked && !selectedLayer()?.hidden,
     onInput: (l) => {
       doc.revision++;
       saver.schedule();
@@ -144,15 +197,21 @@ export async function initStudio() {
       "backward",
       "add-page",
       "remove-page",
+      "duplicate-page",
+      "page-setup",
     ])
       $(id).disabled = blocked;
     $("title").disabled = blocked;
-    $("edit-text").disabled = blocked || selectedLayer()?.type !== "text";
+    const selectedLocked = selectedLayer()?.locked;
+    $("edit-text").disabled = blocked || selectedLocked || selectedLayer()?.hidden || selectedLayer()?.type !== "text";
     document
       .querySelectorAll(
         "#studio-inspector input,#studio-inspector select,#studio-inspector textarea,#studio-inspector button",
       )
-      .forEach((el) => (el.disabled = blocked));
+      .forEach((el) => (el.disabled = blocked || (selectedLocked && !["studio-lock", "studio-hide"].includes(el.id))));
+    for (const id of ["to-front", "to-back", "delete", "duplicate", "forward", "backward"])
+      $(id).disabled = blocked || !selectedLayer() || selectedLocked;
+    $("duplicate-page").disabled = blocked || doc.pages.length >= 50;
     $("remove-page").disabled = blocked || doc.pages.length <= 1;
     $("undo").disabled = blocked || !history.length;
     $("redo").disabled = blocked || !future.length;
@@ -198,7 +257,7 @@ export async function initStudio() {
   function drawSelection() {
     const l = selectedLayer(),
       box = $("selection");
-    box.hidden = !l;
+    box.hidden = !l || l.hidden;
     if (l) {
       box.style.left = `${l.x * zoom}px`;
       box.style.top = `${l.y * zoom}px`;
@@ -210,8 +269,13 @@ export async function initStudio() {
   function drawGuides() {
     const root = $("guide-overlay");
     root.replaceChildren();
-    root.hidden = !$("guides").checked;
+    root.hidden = !$("guides").checked && !$("snap").checked;
     if (root.hidden) return;
+    const grid = Number($("grid-step").value) * zoom;
+    root.style.backgroundImage = $("snap").checked && grid >= 4
+      ? "linear-gradient(to right,rgba(128,128,128,.18) 1px,transparent 1px),linear-gradient(to bottom,rgba(128,128,128,.18) 1px,transparent 1px)" : "none";
+    root.style.backgroundSize = `${grid}px ${grid}px`;
+    if (!$("guides").checked) return;
     function guide(x, y, w, h, label) {
       const box = document.createElement("div");
       box.className = "studio-guide";
@@ -250,6 +314,10 @@ export async function initStudio() {
     $("inspector").hidden = !l;
     $("no-selection").hidden = !!l;
     if (!l) return;
+    $("lock").setAttribute("aria-pressed", String(Boolean(l.locked)));
+    $("lock").textContent = l.locked ? "Unlock layer" : "Lock layer";
+    $("hide").setAttribute("aria-pressed", String(Boolean(l.hidden)));
+    $("hide").textContent = l.hidden ? "Show layer" : "Hide layer";
     $("layer-name").value = l.name;
     $("layer-opacity").value = String(Math.round(l.opacity * 100));
     $("opacity-value").textContent = `${Math.round(l.opacity * 100)}%`;
@@ -305,7 +373,7 @@ export async function initStudio() {
     if (document.activeElement !== $("title")) $("title").value = doc.title;
     const preset = presets.find((p) => p.slug === doc.templateId);
     $("dimension-bar").textContent =
-      `Sheet: ${preset.name} · ${mm(doc.sheet.width).toFixed(1)} × ${mm(doc.sheet.height).toFixed(1)} mm  |  PMD output: ${mm(doc.item.width).toFixed(2)} × ${mm(doc.item.height).toFixed(2)} mm`;
+      `Page: ${mm(doc.item.width).toFixed(2)} × ${mm(doc.item.height).toFixed(2)} mm · ${preset?.name || "Custom size"}${doc.item.width !== doc.sheet.width || doc.item.height !== doc.sheet.height ? " reference sheet" : ""}`;
     $("page-label").textContent =
       `${current().name} · ${doc.pages.length} page${doc.pages.length > 1 ? "s" : ""} · revision ${doc.revision}`;
     $("pages").replaceChildren();
@@ -326,7 +394,7 @@ export async function initStudio() {
     for (const l of [...current().layers].reverse()) {
       const b = document.createElement("button");
       b.className = "studio-layer-button";
-      b.textContent = `${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
+      b.textContent = `${l.locked ? "🔒 " : ""}${l.hidden ? "○ " : ""}${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
       b.setAttribute("aria-pressed", String(selected === l.id));
       b.onclick = () => {
         selected = l.id;
@@ -390,13 +458,19 @@ export async function initStudio() {
       0.5,
     );
     $("zoom").value = String(zoom);
+    $("editor").dataset.mobilePanel = "canvas";
+    document.querySelectorAll("[data-studio-panel]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.studioPanel === "canvas")));
     render();
+    await new Promise(requestAnimationFrame);
+    $("fit").click();
   }
   function selectPreset(slug) {
-    chosen = presets.find((p) => p.slug === slug);
+    chosen = slug === "custom" ? customPreset({ width: pt(210), height: pt(297) }) : presets.find((p) => p.slug === slug);
     if (!chosen) throw Error("Unknown blank sheet preset.");
     $("presets").hidden = true;
     $("create").hidden = false;
+    newSize.set({ width: chosen.w / 20, height: chosen.h / 20 });
+    $("create-error").textContent = "";
     $("selected-preset").textContent =
       `Selected sheet: ${chosen.name} · ${mm(chosen.w / 20).toFixed(1)} × ${mm(chosen.h / 20).toFixed(1)} mm`;
     $("category").dispatchEvent(new Event("change"));
@@ -491,7 +565,8 @@ export async function initStudio() {
     const card = $("category").value === "visiting-card",
       id = $("category").value === "id-card";
     $("sided-label").hidden = !card;
-    $("size-note").textContent = card
+    if (chosen && chosen.slug !== "custom") newSize.set(card ? { width: pt(85), height: pt(55) } : id ? { width: pt(85.6), height: pt(54) } : { width: chosen.w / 20, height: chosen.h / 20 });
+    $("size-note").textContent = chosen?.slug === "custom" ? "Custom dimensions apply to every page and side." : card
       ? "Finished card: 85 × 55 mm. Each side exports at this size; the selected sheet is a reference."
       : id
         ? "Finished ID: 85.6 × 54 mm. The selected sheet is a reference."
@@ -502,13 +577,39 @@ export async function initStudio() {
   $("create").onsubmit = async (event) => {
     event.preventDefault();
     if (!chosen) return;
-    await openProject(
-      createProject(chosen, $("category").value, {
+    try {
+      const size = newSize.read();
+      await openProject(
+      createProject(chosen.slug === "custom" ? customPreset(size) : chosen, $("category").value, {
         doubleSided: $("double").checked,
         title: $("new-title").value.trim() || undefined,
+        itemSize: size,
       }),
       new Map(),
     );
+    } catch (error) { $("create-error").textContent = error.message; }
+  };
+  $("custom-size").onclick = () => selectPreset("custom");
+  $("page-setup").onclick = () => {
+    inlineEditor.finish();
+    editSize.set(doc.item);
+    $("scale-artwork").checked = false;
+    $("page-setup-error").textContent = "";
+    $("page-setup-dialog").showModal();
+  };
+  $("page-setup-cancel").onclick = () => $("page-setup-dialog").close();
+  $("page-setup-form").onsubmit = event => {
+    event.preventDefault();
+    if (blocked) return;
+    try {
+      const next = clone(doc);
+      resizeProject(next, editSize.read(), presets, { scaleArtwork: $("scale-artwork").checked });
+      validateProject(next, presets);
+      mutate(() => { doc = next; });
+      $("page-setup-dialog").close();
+      $("fit").click();
+      message("Page size updated. Review the preview before exporting.");
+    } catch (error) { $("page-setup-error").textContent = error.message; }
   };
   $("home-btn").onclick = home;
   async function backup() {
@@ -704,6 +805,26 @@ export async function initStudio() {
       doc.activePageId = p.id;
       selected = null;
     });
+  $("duplicate-page").onclick = () =>
+    mutate(() => {
+      if (doc.pages.length >= 50) return;
+      inlineEditor.finish();
+      const page = clone(current());
+      page.id = uid();
+      page.name = `${page.name} copy`.slice(0, 100);
+      page.layers.forEach((l) => (l.id = uid()));
+      doc.pages.splice(doc.pages.indexOf(current()) + 1, 0, page);
+      doc.activePageId = page.id;
+      selected = null;
+    });
+  for (const [control, key] of [["lock", "locked"], ["hide", "hidden"]])
+    $(control).onclick = () => {
+      inlineEditor.finish();
+      mutate(() => {
+        const l = selectedLayer();
+        if (l) l[key] = !l[key];
+      });
+    };
   $("remove-page").onclick = () => {
     if (
       doc.pages.length > 1 &&
@@ -769,7 +890,7 @@ export async function initStudio() {
       focusSnapshot = doc ? snapshot() : null;
     });
     input.addEventListener("input", () => {
-      if (blocked || !doc) return;
+      if (blocked || !doc || (id !== "title" && selectedLayer()?.locked)) return;
       try {
         apply(input);
         changed(null, { inspector: false });
@@ -912,6 +1033,8 @@ export async function initStudio() {
     draw();
   };
   $("guides").onchange = drawGuides;
+  $("snap").onchange = drawGuides;
+  $("grid-step").onchange = drawGuides;
   const coords = (event) => {
     const b = $("canvas").getBoundingClientRect();
     return {
@@ -945,12 +1068,13 @@ export async function initStudio() {
       dx = point.x - gesture.point.x,
       dy = point.y - gesture.point.y;
     if (!l) return;
+    const snap = value => $("snap").checked && !event.altKey ? Math.round(value / Number($("grid-step").value)) * Number($("grid-step").value) : value;
     if (gesture.resize) {
-      l.width = Math.max(2, gesture.layer.width + dx);
-      l.height = Math.max(2, gesture.layer.height + dy);
+      l.width = Math.max(2, snap(gesture.layer.width + dx));
+      l.height = Math.max(2, snap(gesture.layer.height + dy));
     } else {
-      l.x = gesture.layer.x + dx;
-      l.y = gesture.layer.y + dy;
+      l.x = snap(gesture.layer.x + dx);
+      l.y = snap(gesture.layer.y + dy);
     }
     if (!gesture.moved) doc.revision++;
     gesture.moved = true;
@@ -969,7 +1093,7 @@ export async function initStudio() {
   $("canvas").addEventListener("keydown", (event) => {
     if (blocked) return;
     const l = selectedLayer();
-    if (!l) return;
+    if (!l || l.locked || l.hidden) return;
     if (event.key === "Enter" && l.type === "text") {
       event.preventDefault();
       inlineEditor.begin(selected);
@@ -1067,6 +1191,14 @@ export async function initStudio() {
     )
       location.assign(a.href);
   });
+  document.querySelectorAll("[data-studio-panel]").forEach((button) => {
+    button.onclick = () => {
+      inlineEditor.finish();
+      $("editor").dataset.mobilePanel = button.dataset.studioPanel;
+      document.querySelectorAll("[data-studio-panel]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      if (button.dataset.studioPanel === "canvas") $("fit").click();
+    };
+  });
   const query = new URLSearchParams(location.search);
   try {
     if (query.has("project")) {
@@ -1084,29 +1216,42 @@ export async function initStudio() {
     .then((designs) => {
       if (!designs.length) return;
       $("designs").hidden = false;
-      for (const design of designs) {
-        const button = document.createElement("button");
-        button.textContent = `Start ${design.id}`;
-        button.onclick = async () => {
-          const d = draftFromDesign(design, presets),
-            data = await importBackup(
-              new File(
-                [
-                  JSON.stringify({
-                    format: "pmd-studio-backup",
-                    version: 1,
-                    document: d,
-                    assets: design.assets || {},
-                  }),
-                ],
-                "design.json",
-              ),
-              presets,
-            );
-          await openProject(data.doc, data.assets);
-        };
-        $("design-list").append(button);
+      function showDesigns() {
+        const category = $("design-category").value;
+        $("design-list").replaceChildren();
+        for (const design of designs.filter((d) => category === "all" || d.category === category)) {
+          const card = document.createElement("article"),
+            image = document.createElement("img"),
+            title = document.createElement("h3"),
+            detail = document.createElement("p"),
+            button = document.createElement("button");
+          card.className = "studio-design-card";
+          image.src = design.thumbnail;
+          image.alt = `${design.document.title} editable layout preview`;
+          image.loading = "lazy";
+          image.width = 400;
+          image.height = 320;
+          title.textContent = design.document.title;
+          detail.textContent = `${CATEGORIES.find(([id]) => id === design.category)[1]} · ${design.sideCount} ${design.sideCount === 1 ? "page" : "sides"}`;
+          button.textContent = "Use this design";
+          button.setAttribute("aria-label", `Use ${design.document.title} design`);
+          button.onclick = async () => {
+            button.disabled = true;
+            try {
+              const data = await importBackup(
+                  new File([JSON.stringify({ format: "pmd-studio-backup", version: 1, document: design.document, assets: design.assets || {} })], "design.json"), presets);
+              data.doc.title = design.document.title;
+              await openProject(data.doc, data.assets);
+              $("editor").scrollIntoView({ block: "start" });
+            } catch (error) { message(error.message); }
+            finally { button.disabled = false; }
+          };
+          card.append(image, title, detail, button);
+          $("design-list").append(card);
+        }
       }
+      $("design-category").onchange = showDesigns;
+      showDesigns();
     })
     .catch(() => {});
 }

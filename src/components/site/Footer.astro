@@ -9,8 +9,8 @@ const groups: { label: string; links: FooterLink[] }[] = [
     links: [
       { label: 'PDF to PMD', href: '/#converter-app', info: 'single-multi-pdf', infoLabel: 'Info about single and multi-page PDFs' },
       { label: 'Image to PMD', href: '/image-to-pmd-converter/', info: 'img-upload', infoLabel: 'Info about Image to PMD converter' },
-      { label: 'Adaptive 300 DPI', href: '/#converter-app', info: 'dpi-solver', infoLabel: 'Info about adaptive 300 DPI solver' },
-      { label: 'Batch ZIP export', href: '/#converter-app', info: 'batch-zip', infoLabel: 'Info about batch ZIP packaging' },
+      { label: 'Word to PMD', href: '/word-to-pmd-converter/' },
+      { label: 'Design Studio', href: '/pmd-design-studio/' },
       { label: 'Blank page sizes', href: '/pagemaker-7-blank-templates/', info: 'templates', infoLabel: 'Info about 22 blank PageMaker presets' },
       { label: 'FAQ & Help', href: '/faq/' },
     ],
@@ -33,8 +33,6 @@ const groups: { label: string; links: FooterLink[] }[] = [
       { label: 'Engine + CLI source', href: 'https://github.com/gulshanhex/pmdconverter' },
       { label: 'Privacy Policy', href: '/privacy/' },
       { label: 'Terms & Conditions', href: '/terms/' },
-      { label: 'OLE2 / CFB format', href: '/faq/#faq-ole2-tiff-jfif', info: 'ole2-cfb', infoLabel: 'Info about OLE2 CFB binary stream' },
-      { label: 'RGB TIFF + JFIF', href: '/faq/#faq-ole2-tiff-jfif', info: 'tiff-jfif', infoLabel: 'Info about uncompressed RGB TIFF and JFIF' },
     ],
   },
 ];
@@ -49,11 +47,11 @@ const groups: { label: string; links: FooterLink[] }[] = [
             <Icon name="info" size={14} />
           </button>
         </div>
-        <p>Make a PageMaker 7 publication from each PDF page you select.</p>
+        <p>Convert PDF, Word and images to PageMaker 7 on your device.</p>
       </div>
       {groups.map(group => (
         <nav class="footer-col" aria-label={group.label}>
-          <strong>{group.label}</strong>
+          <details class="footer-details" open><summary>{group.label}</summary>
           <ul>
             {group.links.map(item => (
               <li class={item.info ? 'footer-item-info' : undefined}>
@@ -65,14 +63,23 @@ const groups: { label: string; links: FooterLink[] }[] = [
                 )}
               </li>
             ))}
-          </ul>
+          </ul></details>
         </nav>
       ))}
     </div>
     <div class="footer-bottom">
-      <span>All PDF conversion runs locally in your browser.</span>
+      <span>Document conversion runs locally in your browser.</span>
       <span>Built with PDF.js (Apache-2.0) and a browser-local Compound Binary writer.</span>
     </div>
   </div>
 </footer>
-<style>.footer-col strong { display:block; font-size:0.875rem; margin-bottom:0.75rem; }</style>
+<style>
+.footer-details summary { font-size: .875rem; font-weight: 650; margin-bottom: .75rem; cursor: pointer; }
+@media (max-width: 540px) { .footer-details summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 0; margin: 0; border-bottom: 1px solid var(--border); } .footer-details summary::after { content: "+"; } .footer-details[open] summary::after { content: "−"; } .footer-details[open] ul { padding-top: 12px; } }
+</style>
+<script>
+ const media = window.matchMedia('(max-width: 540px)');
+ const syncFooter = () => document.querySelectorAll<HTMLDetailsElement>('.footer-details').forEach(group => { group.open = !media.matches; });
+ syncFooter();
+ media.addEventListener('change', syncFooter);
+</script>

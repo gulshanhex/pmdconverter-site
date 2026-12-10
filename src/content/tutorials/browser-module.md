@@ -22,8 +22,10 @@ npm run check
 To consume the module from another JavaScript application, install the public GitHub package:
 
 ```sh
-npm install github:gulshanhex/pmdconverter#v1.2.1
+npm install github:gulshanhex/pmdconverter#v1.3.0
 ```
+
+Alternatively, download the release tarball and run `npm install /path/to/pmd-converter-1.3.0.tgz` in your application folder. Use a local installation for module imports; the global installation provides CLI commands.
 
 Copy these two static directories from `node_modules/pmd-converter/public/` so your web server serves them from the **same origin** over HTTPS or `localhost`:
 

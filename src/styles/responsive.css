@@ -215,3 +215,29 @@
   .mobile-nav[data-open="true"] .mobile-nav-inner { padding: 16px 12px 24px; }
   .mobile-nav a { font-size: .86rem; padding-inline: 10px; }
 }
+
+/* Keep the file picker above secondary presets on a phone. */
+@media (max-width: 640px) {
+  .hero-section { padding-top: 20px; }
+  .hero-layout { gap: 18px; }
+  .hero-copy h1 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .hero-copy { display: contents; }
+  .hero-eyebrow { display: none; }
+  .hero-subtitle { margin: 0; font-size: .94rem; }
+  .hero-copy h1 { order: 0; margin: 0; }
+  .hero-subtitle { order: 1; }
+  .upload-panel { order: 2; }
+  .preset-block { order: 3; }
+  .dropzone-meta-row { display: none; }
+  .chip-pair .info-btn { display: none; }
+  .preset-caption-row { display: none; }
+  .preset-group { gap: 6px; }
+  .chip-btn { min-height: 36px; }
+}
+
+.file-handoff-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
+.file-handoff-options button { min-height: 40px; max-width: 100%; white-space: normal; }
+
+@media (max-width: 640px) {
+  .hero-copy > .toolbar-buttons { order: 3; }
+}

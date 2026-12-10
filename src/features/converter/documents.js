@@ -8,7 +8,8 @@ import { loadPdfJs, createDocumentTask } from './pdf-loader.js';
 import { renderActiveDocument } from './workbench.js';
 import { releasePreviewCanvas } from './preview.js';
 import { releaseThumbCanvases } from './thumbnails.js';
-import { isImageFile, startImageRedirect, cancelImageRedirect } from './image-redirect.js';
+import { cancelImageRedirect } from './image-redirect.js';
+import { routeIncomingFiles } from '../site/image-handoff.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
 
 let activeOpenToken = 0;
@@ -33,7 +34,7 @@ export async function destroyLoadedDocs() {
   state.activeDocIndex = -1;
 }
 
-export async function openPdfFiles(fileList, { append = false } = {}) {
+export async function openPdfFiles(fileList, { append = false, prepared = false } = {}) {
   if (state.isOpening || state.isConverting) {
     return;
   }
@@ -43,20 +44,9 @@ export async function openPdfFiles(fileList, { append = false } = {}) {
     return;
   }
 
-  const rawFiles = Array.from(fileList || []);
-  const files = rawFiles.filter(
-    f => f.type === "application/pdf" || /\.pdf$/i.test(f.name)
-  );
-  if (!files.length) {
-    const imageFiles = rawFiles.filter(isImageFile);
-    if (imageFiles.length) {
-      await startImageRedirect(imageFiles);
-      return;
-    }
-    cancelImageRedirect();
-    setStatus("Please choose or drop one or more valid PDF files (.pdf).", "error");
-    return;
-  }
+  const currentKind = document.body.dataset.converterKind || 'pdf';
+  const files = prepared ? Array.from(fileList || []) : await routeIncomingFiles(currentKind, fileList, setStatus);
+  if (!files.length) return;
   cancelImageRedirect();
 
   state.isOpening = true;
@@ -164,6 +154,7 @@ export async function openPdfFiles(fileList, { append = false } = {}) {
 
     setStatus(`Ready: loaded ${state.docs.length} PDF${state.docs.length > 1 ? "s" : ""} (${totalPages} page${totalPages > 1 ? "s" : ""}).`, "success");
     renderActiveDocument();
+    return true;
   } catch (error) {
     await destroyDocsList(newlyLoadedDocs);
     if (myOpenToken !== activeOpenToken) return;

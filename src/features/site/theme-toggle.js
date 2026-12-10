@@ -5,7 +5,12 @@ export function initThemeToggle() {
   button.dataset.bound = 'true';
 
   const root = document.documentElement;
-  const sync = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0c1117' : '#ffffff');
+  };
   sync();
 
   button.addEventListener('click', () => {

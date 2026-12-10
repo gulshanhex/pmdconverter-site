@@ -18,20 +18,21 @@ export const GET: APIRoute = async () => {
   ]);
 
   const items: SearchItem[] = [
+    { title: 'Word to PMD Converter', description: 'Convert DOC and DOCX to PageMaker locally through PDF preview, then download PMDs or ZIP.', url: '/word-to-pmd-converter/', kind: 'Tool', keywords: 'word to pagemaker converter online free doc to pmd docx to pmd microsoft word' },
     { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/pmd-design-studio/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },
     {
       title: 'PDF to PMD Converter',
       description: 'Convert single or multi-page PDFs into native Adobe PageMaker 7 (.pmd) files locally in your browser.',
       url: '/#converter-app',
       kind: 'Tool',
-      keywords: 'pdf pmd pagemaker converter batch zip multipage password',
+      keywords: 'pdf to pmd converter online free pdf to pagemaker converter pdf to pagemaker 7.0 batch zip multipage password',
     },
     {
       title: 'Image to PMD Converter',
       description: 'Convert PNG, JPG, WebP, GIF, BMP, or SVG images into native Adobe PageMaker 7 (.pmd) publications locally.',
       url: '/image-to-pmd-converter/',
       kind: 'Tool',
-      keywords: 'image png jpg jpeg webp svg gif bmp avif pmd pagemaker photo picture',
+      keywords: 'jpg to pmd converter png to pmd jpg to pagemaker converter image jpeg webp svg gif bmp avif photo picture',
     },
     {
       title: '22 Blank PageMaker 7 Templates',

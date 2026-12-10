@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilePicker from '../components/converter/FilePicker.astro';
+import PageSelection from '../components/converter/PageSelection.astro';
+import Settings from '../components/converter/Settings.astro';
+import Results from '../components/converter/Results.astro';
+import Preview from '../components/converter/Preview.astro';
+import { absolute, type StructuredData } from '../config/site';
+import '@fontsource/noto-sans-devanagari/400.css';
+import '@fontsource/noto-sans-devanagari/700.css';
+import '../styles/word-converter.css';
+const title = 'Word to PMD Converter — DOC/DOCX to PageMaker | PMD Converter';
+const description = 'Convert Word DOC and DOCX files to PageMaker 7 PMD locally. Preview pages, select a range and download PMD files or a ZIP. No document uploads.';
+const structuredData: StructuredData[] = [{
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Word to PMD Converter',
+  url: absolute('/word-to-pmd-converter/'), description, applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any modern web browser', featureList: ['Local DOC and DOCX to PDF rendering', 'Page preview and selection', 'PageMaker 7 PMD and ZIP downloads', 'Bundled Hindi font'],
+}];
+---
+<BaseLayout title={title} description={description} canonicalPath="/word-to-pmd-converter/" structuredData={structuredData} home={true}>
+  <FilePicker kind="word" />
+  <section class="workbench-section collapse-shell" id="workbench" data-open="false" aria-hidden="true" inert>
+    <div class="collapse-inner"><div class="container workbench-grid">
+      <div class="workbench-controls"><PageSelection kind="word" /><Settings /><Results /></div>
+      <Preview />
+    </div></div>
+  </section>
+  <section class="container word-notes">
+    <h2>Word to PageMaker: review before exporting</h2>
+    <p>Word pages are rendered in your browser through a local PDF, then exported as an image per PMD page. Original text is not separately editable in PageMaker. Fonts and page breaks can differ from Word; inspect the preview, especially complex tables and layouts.</p>
+    <p>DOC means Word 97–2003; encrypted DOC, Word 6/95 and macros are unsupported. Limits: 20 MB per document, 80 MB per batch and 100 rendered pages. Split larger documents or save them as PDF in Word.</p>
+    <a href="/tutorials/word-to-pmd-converter/">Word to PMD tutorial →</a>
+  </section>
+  <script>
+    import { initConverterPage } from '../features/converter/controller.js';
+    import { openWordFiles } from '../features/word-converter/controller.js';
+    document.body.dataset.converterKind = 'word';
+    initConverterPage(openWordFiles);
+  </script>
+</BaseLayout>

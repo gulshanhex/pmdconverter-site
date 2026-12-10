@@ -22,3 +22,9 @@ Every indexable page has a title, description, canonical, social preview, robots
 `src/seo/build.mjs` generates canonical static copies and Cloudflare 301 rules. Old files remain in the installed bundle for backward compatibility. Navigation, cards, search, canonical links and sitemaps point to descriptive routes. The homepage remains the primary PDF converter and uses a specific PDF-to-PageMaker title and description.
 
 Crawler files and structured data improve discovery and clarity. They do not guarantee search positions or inclusion in AI answers. Validate published responses and submit the sitemap index in the relevant webmaster tools after deployment.
+
+## Keyword evidence (9 December 2026)
+
+The supplied Ahrefs screenshots inform wording; they are historical, regional snapshots, not verified current traffic forecasts. Primary clusters are **PDF to PMD converter**, **PDF to PageMaker converter**, **PDF to PageMaker 7.0**, **JPG to PMD**, **convert PNG to PMD**, **JPG to PageMaker**, **Word to PMD converter**, **DOC to PMD**, **DOCX to PMD** and **Word to PageMaker converter online free**. Screenshots include India, United States and Pakistan variants, mostly below 100 searches, with some Indian PDF terms above 100. No precise search volume or rank promises appear in the product.
+
+Use one concise primary title per tool and natural supporting language in descriptions, search keywords, FAQs and tutorials. Do not create duplicate regional doorway pages. DOC/DOCX support and flattened output limitations belong in answer text and structured data. Search/answer/AI discovery (SEO, AEO, AGO and GEO) share the same factual canonical pages, social cards, sitemap and generated `llms` guide.

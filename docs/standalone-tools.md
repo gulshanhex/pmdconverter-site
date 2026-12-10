@@ -1,6 +1,6 @@
 # Installed tools
 
-The module repository ships a color terminal dashboard, native PDF/image conversion, templates, batch ZIP, inspection, a setup doctor, the existing Python bridge, and a prebuilt local browser/Studio app.
+The module repository ships a color terminal dashboard, native PDF/image conversion, templates, batch ZIP, inspection, a setup doctor, the native Python package, and a prebuilt local browser/Studio app.
 
 Use the [current installation tutorial](../src/content/tutorials/install-self-hosted-tools.md) and [CLI guide](../src/content/tutorials/cli.md). The supported local launcher is `pmd-converter web` or `pmd-converter studio`; the older source `web/` entry point remains in the module repo for compatibility.
 

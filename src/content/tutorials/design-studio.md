@@ -32,7 +32,13 @@ Set font size in points, line spacing, alignment, bold and italic in Properties.
 
 Choose **Line**, then set its width, rotation, border color, thickness and stroke style. Use 90° for a vertical rule. For an outline, add a rectangle or ellipse and check **Transparent fill**. Adjust **Layer opacity** to fade the entire object, including any border. Set it to 100% for an opaque photo or filled box.
 
+Use **Lock layer** to keep an object fixed while you work around it. Select it in Pages & layers to unlock it. **Hide layer** removes it from both preview and exported artwork; **Show layer** restores it. Lock and visibility states remain in autosave and project backups. **Duplicate this page** copies every element into a new page with independent layer IDs. Undo also restores a duplicated or changed page.
+
+On a phone, three workspace buttons keep the panels close to the canvas. Use **Pages & layers** or **Properties** when you need them, and **Canvas** to close the panels. Swipe the tool strip sideways for more tools. **Fit page** brings the whole page into view.
+
 Use **Bring to front** or **Send to back** to move a layer across the stack. Press **Ctrl/Cmd+D** to duplicate the selected layer outside a text field. Crop photos by percentage of their original dimensions. Zoom up to **500%** for detail, then use **Fit page** to see the layout at its original print dimensions in the preview.
+
+![A fitted portrait flyer on a phone, captured from the actual Studio canvas](/media/docs/studio-mobile-canvas.png)
 
 ## Let autosave protect your work
 
@@ -58,4 +64,17 @@ The hosted PWA verifies its online engine at export time. If the connection drop
 
 ## Ready-made designs
 
-Finished artwork is being prepared separately. Unpublished categories do not appear as selectable designs. Contributors can use the versioned format and example in the site repository’s `docs/design-format.md`; loading a published design creates a new editable draft.
+Studio includes 50 editable starter designs, five in each publication category. Filter the gallery, preview a layout and choose **Use this design**. It opens as a separate draft with editable text and shapes. Visiting cards have separate front and back designs; brochures have outside and inside panels. Replace the sample details before printing.
+
+The thumbnails are rendered from the actual editable layouts. Fonts use families available on your device; import a local font for an exact match. Blank presets remain separate from the design gallery. Contributors can reproduce or extend the catalog using `docs/design-format.md`.
+
+
+![Five editable flyer starters, rendered from the actual Studio documents](/media/docs/starter-designs.png)
+
+## Custom page dimensions
+
+Choose **Custom page size** from Studio home, or choose any blank preset and adjust its width/height before creating. Use millimetres, inches or points and switch portrait/landscape. The fields describe the actual canvas and PMD output, including a custom visiting card or ID card size.
+
+In an existing draft, choose **Page setup**. Resizing applies to every page/side. Keep artwork positions or enable **Scale artwork to the new page**. Review content near the edges; anything beyond the page is cropped on export. Undo restores the previous dimensions and artwork. Backups preserve custom sizes, and geometry is rounded once to PageMaker twips so preview and export agree.
+
+Turn on **Snap** to align dragging/resizing to a 1, 5 or 10 pt grid. Hold Alt to bypass snapping temporarily. The grid and guides do not appear in exported artwork. Use arrow keys to nudge a selected layer; Shift moves 10 pt. Layer locks also protect against these movements.

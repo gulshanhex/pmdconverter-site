@@ -1,3 +1,7 @@
+---
+const { kind = 'pdf' } = Astro.props;
+const word = kind === 'word';
+---
 <section class="hero-section" id="converter-app">
   <div class="container hero-layout">
     <div class="hero-copy">
@@ -11,11 +15,11 @@
             <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
           </button>
         </span>
-        <span class="eyebrow-note">Single &amp; multi-page PDFs</span>
+        <span class="eyebrow-note">{word ? 'DOC and DOCX documents' : 'Single & multi-page PDFs'}</span>
       </div>
 
-      <h1>Convert PDF pages to PageMaker 7 publications</h1>
-      <p class="hero-subtitle">Create one native <span class="inline-term"><code>.pmd</code><button type="button" class="info-btn info-btn-sm" data-info="publications" aria-label="What PageMaker publications are"><svg class="md3-icon" width="14" height="14" aria-hidden="true"><use href="#md3-info"/></svg></button></span> for each selected PDF page. Text and graphics on a nonblank page become one embedded image you can move or resize in PageMaker 7.</p>
+      <h1>{word ? 'Word to PMD Converter' : 'PDF to PMD Converter'}</h1>
+      <p class="hero-subtitle">{word ? 'Convert DOC and DOCX to PageMaker 7. Review locally rendered pages, then download one PMD per page or a ZIP.' : 'Convert selected PDF pages to PageMaker 7. Download one PMD per page or a ZIP. Files stay on your device.'}</p>
 
       <!-- Preset Chips with per-preset (i) explanations -->
       <div class="preset-block">
@@ -88,26 +92,26 @@
       <div class="dropzone-header-row">
         <span class="dropzone-caption">
           <svg class="md3-icon" width="16" height="16"><use href="#md3-upload"/></svg>
-          <span>Step 1: Add your PDF document</span>
+          <span>{word ? 'Choose a Word document' : 'Choose a PDF document'}</span>
         </span>
-        <button type="button" class="info-btn" data-info="upload" aria-label="Info about uploading and dropping PDFs">
+        <button type="button" class="info-btn" data-info="upload" aria-label={word ? "Word file size and compatibility information" : "Info about uploading and dropping PDFs"}>
           <svg class="md3-icon" width="15" height="15"><use href="#md3-info"/></svg>
         </button>
       </div>
 
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop PDF files to convert">
-        <input id="pdf-input" aria-label="Choose PDFs" type="file" accept=".pdf,application/pdf,image/*" multiple hidden>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label={word ? "Select or drop Word files to convert" : "Select or drop PDF files to convert"}>
+        <input id="pdf-input" aria-label={word ? "Choose Word documents" : "Choose PDFs"} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" multiple hidden>
         <div class="dropzone-hero-icon" aria-hidden="true">
           <svg class="md3-icon" width="32" height="32"><use href="#md3-upload"/></svg>
         </div>
         <div class="dropzone-pill">
           <span class="dropzone-pill-text">
-            <strong id="dropzone-title">Drag &amp; drop PDF file(s) here</strong>
-            <span id="dropzone-hint">Click or drop single &amp; multi-page PDFs (supports password unlock &amp; ZIP)</span>
+            <strong id="dropzone-title">{word ? 'Choose DOC or DOCX files' : 'Choose PDF files'}</strong>
+            <span id="dropzone-hint">{word ? 'Browse, drop or paste · Up to 20 MB per Word file' : 'Browse, drop or paste · Multi-page PDFs supported'}</span>
           </span>
           <span class="pill-cta">
             <svg class="md3-icon" width="16" height="16"><use href="#md3-folder-open"/></svg>
-            <span>Browse PDF</span>
+            <span>{word ? 'Browse Word' : 'Browse PDF'}</span>
           </span>
         </div>
         <div class="dropzone-meta-row">

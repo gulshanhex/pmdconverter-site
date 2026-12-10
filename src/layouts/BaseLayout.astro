@@ -67,6 +67,7 @@ const {
       } catch {
         document.documentElement.setAttribute('data-theme', 'light');
       }
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#0c1117' : '#ffffff');
     })();
   </script>
 </head>

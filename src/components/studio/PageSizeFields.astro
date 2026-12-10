@@ -1,0 +1,11 @@
+---
+import { TEMPLATE_CATALOG } from '../../features/converter/template-catalog.js';
+const { prefix } = Astro.props;
+---
+<div class="studio-size-fields" data-size-fields={prefix}>
+  <label class="studio-size-choice">Page size<select id={`studio-${prefix}-preset`}><option value="custom">Custom dimensions</option>{TEMPLATE_CATALOG.map(p => <option value={p.slug}>{p.name}</option>)}</select></label>
+  <label>Units<select id={`studio-${prefix}-unit`}><option value="mm">Millimetres (mm)</option><option value="in">Inches (in)</option><option value="pt">Points (pt)</option></select></label>
+  <label>Width<input id={`studio-${prefix}-width`} type="number" min="0.01" step="any" required inputmode="decimal" /></label>
+  <label>Height<input id={`studio-${prefix}-height`} type="number" min="0.01" step="any" required inputmode="decimal" /></label>
+  <label>Orientation<select id={`studio-${prefix}-orientation`}><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+</div>

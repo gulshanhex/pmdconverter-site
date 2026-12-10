@@ -1,0 +1,43 @@
+"""Render the catalog with Studio's actual canvas renderer (requires Playwright)."""
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+import base64, json
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT))
+Thread(target=server.serve_forever,daemon=True).start()
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch(headless=True)
+  page=browser.new_page()
+  page.goto(f'http://127.0.0.1:{server.server_port}')
+  page.evaluate('''async () => {
+   const {paintPage,wrapText} = await import('/src/features/studio/renderer.js');
+   window.renderDesign = d => {
+    const doc=d.document, canvas=document.createElement('canvas'), scale=600/Math.max(doc.item.width,doc.item.height);
+    canvas.width=Math.round(doc.item.width*scale); canvas.height=Math.round(doc.item.height*scale);
+    const context=canvas.getContext('2d'); paintPage(context,doc,doc.pages[0],new Map(),scale);
+    const clipped=[];
+    for(const page of doc.pages)for(const l of page.layers)if(l.type==='text'){
+     context.font=`${l.italic?'italic ':''}${l.bold?'bold ':''}${l.fontSize}px "${l.fontFamily}"`;
+     const lines=wrapText(context,l.text,l.width), height=(lines.length-1)*l.fontSize*l.lineHeight+l.fontSize;
+     if(height>l.height+1)clipped.push({name:l.name,text:l.text,height,frame:l.height});
+    }
+    return {image:canvas.toDataURL('image/png').split(',')[1],clipped};
+   };
+  }''')
+  issues=[]
+  for design in json.loads((ROOT/'public/assets/designs/catalog.json').read_text())['designs']:
+   result=page.evaluate('d=>window.renderDesign(d)',design)
+   target=ROOT/'public'/design['thumbnail'].lstrip('/')
+   target.parent.mkdir(parents=True,exist_ok=True)
+   target.write_bytes(base64.b64decode(result['image']))
+   if result['clipped']: issues.append({'id':design['id'],'clipped':result['clipped']})
+  browser.close()
+  print(json.dumps({'rendered':50,'clipping':issues},indent=2))
+  if issues: raise SystemExit(1)
+finally: server.shutdown();server.server_close()

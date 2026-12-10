@@ -1,6 +1,6 @@
 ---
 title: "Install PMD Converter with Clear Setup Feedback"
-description: "Install the terminal toolbox, packaged offline web app, Design Studio and Python bridge with visible progress and verification."
+description: "Install the terminal toolbox, packaged offline web app, Design Studio and native Python package with visible progress and verification."
 slug: "install-self-hosted-tools"
 draft: false
 published: 2026-12-09
@@ -48,7 +48,7 @@ Open the printed loopback URL. Keep the terminal running. Studio is a browser ed
 
 ## Python and Android
 
-The preserved Python bridge calls the installed `pmd-converter` command:
+The native Python package uses Pillow/PDFium without Node or a JavaScript subprocess:
 
 ```sh
 python3 -m venv .venv

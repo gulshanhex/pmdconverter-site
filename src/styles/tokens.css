@@ -6,7 +6,8 @@
 
 :root,
 :root[data-theme="light"] {
-  color-scheme: light;
+  /* Keep light mode light even when Android's automatic darkening is enabled. */
+  color-scheme: only light;
   --canvas: #FFFFFF;
   --surface: #F5F5F0;
   --surface-elevated: #FFFFFF;
@@ -60,7 +61,7 @@
   --preview-stage: #0C1117;
   --ink: #FFFFFF;
   --ink-muted: #8B949E;
-  --ink-dim: #6E7681;
+  --ink-dim: #919BA6;
   --accent: #FFD21E;
   --accent-hover: #FFE55C;
   --accent-ink: #0C1117;
@@ -109,6 +110,8 @@ section[id] {
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -142,6 +145,8 @@ select {
   font: inherit;
   color: inherit;
 }
+
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 
 code {
   font-family: var(--font-mono);

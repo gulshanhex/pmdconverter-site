@@ -19,6 +19,7 @@ Use the Node version in `.nvmrc` or newer supported Node. `predev` / `prebuild` 
 | Surface | Source |
 | --- | --- |
 | PDF converter | `src/features/converter/` — UI, selection, previews; engine adapters re-export the package |
+| Word converter | `src/features/word-converter/` — local DOC/DOCX to PDF, then shared PDF preview/export |
 | Image converter | `src/features/image-converter/` — UI/preview, public package API for export |
 | PMD Design Studio | `src/features/studio/` — model, editor, persistence, backup, renderer, export, catalog |
 | Template entry points | `src/components/converter/TemplateCatalog.astro`, template directory/detail routes |
@@ -31,6 +32,8 @@ Open Studio at `/pmd-design-studio/`. Tools → Studio first asks for a blank si
 
 Choose **Text** to type on the canvas. Double-click an existing text frame or select it and choose **Edit text**. Use **Ctrl/Cmd+Enter** to finish. Choose a system font or import a local TTF/OTF file to carry it with the draft and backup.
 
+Use **Custom page size** or **Page setup** for width/height in mm, inches or points, orientation and optional artwork scaling. Resize, undo and recover custom pages like other draft changes.
+
 Use **Line** for solid, dashed or dotted rules. Enable **Transparent fill** for outline-only shapes. Layer opacity runs from 0% to 100%. **Fit page** and zoom up to 500% change the view while preserving print dimensions.
 
 Ten publication categories, independently editable pages / card sides, text formatting, original imported image Blobs, shapes, dragging/resizing, numeric coordinates, alignment, layer ordering, duplicate/delete, undo/redo, guides, preview and PMD/ZIP export.
@@ -39,11 +42,13 @@ Drafts autosave into IndexedDB using versioned documents and atomic metadata/ima
 
 **Each PMD export page contains one image.** Editing elements remains possible in the Studio draft. Finished card size and selected sheet size are shown separately; a two-sided visiting card exports `front.pmd` and `back.pmd` at 85 × 55 mm.
 
-![Mobile Studio navigation](public/media/docs/mobile-navigation.png)
+![Editable starter design catalog](public/media/docs/starter-designs.png)
+
+![Studio phone canvas with compact panels](public/media/docs/studio-mobile-canvas.png)
 
 ## Hosted PWA versus installed tools
 
-The hosted PWA requires live same-origin verification immediately before PDF/image conversion and Studio export. Editing and saving stay on the device even if export cannot reach the server. The installed app bundled by the module repo runs on loopback, skips hosted verification and service workers, and works offline after installation. Studio still requires a browser for visual editing in either runtime.
+The hosted PWA requires live same-origin verification immediately before PDF/image/Word conversion and Studio export. Editing and saving stay on the device even if export cannot reach the server. The installed app bundled by the module repo runs on loopback, skips hosted verification and service workers, and works offline after installation. Studio still requires a browser for visual editing in either runtime.
 
 Drafts are scoped to the browser’s origin; changing from the temporary domain to the permanent domain does not migrate IndexedDB automatically. Download a project backup and import it on the new origin. `site.config.json` records the current temporary hosting origin; `SITE_ORIGIN` overrides it for a custom domain. This controls canonical URLs; internal tool links use route paths rather than a hard-coded workers.dev domain.
 
@@ -53,11 +58,11 @@ Drafts are scoped to the browser’s origin; changing from the temporary domain 
 - [CLI tutorial](src/content/tutorials/cli.md)
 - [Installation / offline tools](src/content/tutorials/install-self-hosted-tools.md)
 - [Studio architecture and recovery](docs/studio.md)
-- [How to add the first five designs per category](docs/design-format.md)
+- [Starter design format and catalog](docs/design-format.md)
 - [Verification and changed-file map](docs/verification.md)
 - [Screenshot provenance](docs/screenshots/README.md)
 
-The ready-made catalog is intentionally empty in production. A draft fixture exercises the versioned format; finished artwork is future work. Unpublished designs never appear in the selectable gallery.
+The catalog ships **50 original editable starter designs**, five per category. Visiting cards and brochures have independent sides. Replace sample copy before printing; device fonts can be replaced by imported fonts in a draft. These layouts are separate from the 22 blank PMD presets.
 
 ## Browser checks
 
@@ -75,6 +80,6 @@ Use `PMD_TEST_CHROMIUM=/absolute/path/to/chromium` for an existing executable an
 
 ## Deployment and local app snapshots
 
-Build with `npm run build`. Deploy `dist/` with the checked-in Wrangler configuration when ready. This change does not invoke a production deploy. To refresh the installed app, run the engine repo’s `npm run bundle:web -- ../pmdconverter-site/dist` after building the site. Preserve licenses for engine assets and supplied templates.
+Build with `npm run build`. Deploy `dist/` with the checked-in Wrangler configuration when ready. The GitHub-connected Cloudflare build publishes pushed main changes; check its deployed version before declaring a release live. To refresh the installed app, run the engine repo’s `npm run bundle:web -- ../pmdconverter-site/dist` after building the site. Preserve licenses for engine assets and supplied templates.
 
 Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The local browser frontend is shipped as static HTML, CSS and JavaScript; Node only serves those files on loopback.

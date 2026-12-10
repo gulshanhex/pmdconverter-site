@@ -1,16 +1,11 @@
 # PMD Converter branding
 
-The main mark is a clean vector version of the selected folded-paper logo: gold,
-plum and lilac papers labeled PDF, DOC and IMG around a circular arrow and PMD label. The labels are branding, not a claim that a DOC converter is live. It appears in the header and
-footer, browser favicon, phone and desktop app icons, and brand position on
-social cards. It is not the icon for an individual conversion direction.
+The favicon is a bold cream P and gold conversion arrow on a plum square, with a pale edge visible on light and dark tabs. It uses paths instead of a tiny embedded bitmap or machine fonts.
 
-- **Editable master:** `public/favicon.svg` (64 × 64 viewBox, `id="mark"`).
-- **Generated app icons:** Run `node scripts/generate-brand-icons.mjs` after
-  editing the master. Commit the generated ICO, Apple touch PNG, and app PNGs.
-  The maskable PNG keeps the artwork within the central safe area.
-- **Tool icons:** PDF → PMD uses a document; Image → PMD uses a picture.
-  Templates use a separate page-stack icon. The vectors live in
-  `public/icons/tools/` and are shared by navigation and page artwork.
-- **Social cards:** Astro builds the 1200 × 630 cards using the main mark in
-  the brand position and the appropriate tool icon where applicable.
+- Editable master: `public/favicon.svg`, 64 × 64 viewBox.
+- Run `node scripts/generate-brand-icons.mjs`. It generates 16, 32, 48, 180, 192 and 512 px PNGs, a three-size ICO, Apple touch icon and maskable icon entirely from the committed SVG.
+- Maskable artwork remains inside the central safe area.
+- Favicon and Apple links use `?v=2`; icons receive revalidation headers. The PWA cache fingerprint includes icon bytes, so an app update refreshes its cached icons.
+- Existing selected full logo artwork remains in `public/media/`. Social cards use the compact mark; individual conversion tools keep their own icons.
+
+Light mode declares `color-scheme: only light` to prevent automatic Android page darkening. The selected theme sets both page tokens and the browser toolbar `theme-color`; it takes precedence over the OS color preference. Checkbox colors and text-size adjustment are explicit to reduce platform differences. Physical display calibration can still affect perceived colors.

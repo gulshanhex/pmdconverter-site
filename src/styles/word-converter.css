@@ -1,0 +1,8 @@
+.word-notes { padding-block: 24px 40px; max-width: 850px; }
+.word-notes p { color: var(--text-secondary); line-height: 1.65; }
+.word-render-host { position: fixed; left: -20000px; top: 0; background: white; color: black; z-index: -1; pointer-events: none; }
+.word-render-host, .word-render-host * { font-family: Arial, 'Noto Sans Devanagari', sans-serif; }
+.word-render-host section.docx { margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.word-render-host .docx-wrapper { padding: 0; background: white; }
+.file-handoff-options { margin-block: 12px; padding: 12px; border: 1px solid var(--border-color, #888); border-radius: 12px; }
+.file-handoff-options a { margin: 4px; white-space: normal; }

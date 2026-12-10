@@ -122,7 +122,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'workflow',
     icon: 'aspect',
     question: 'Can I convert PNG, JPG, WebP, or SVG images directly to .pmd?',
-    leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/image-to-pmd-converter/">Image to PMD Converter</a>, or drop any image file onto the PDF converter to auto-redirect in 5 seconds with your image attached.',
+    leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/image-to-pmd-converter/">Image to PMD Converter</a>, or select an image in another converter to hand the actual file to the image tool. PDF, image and Word files can move between all three tools without selecting the file again.',
     bulletsHtml: [
       '<strong>Supported formats:</strong> Any browser-decodable image (<code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>BMP</code>, <code>SVG</code>, <code>AVIF</code>) converts locally without uploading.',
       '<strong>Paper sizing:</strong> Keep your image’s natural aspect ratio or fit it cleanly inside any of the 22 PageMaker 7 paper sizes with pink/blue margin guides.',

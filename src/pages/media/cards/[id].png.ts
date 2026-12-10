@@ -8,6 +8,7 @@ import { pageCard } from '../../../config/site';
 export async function getStaticPaths() {
   const cards = [
     ['/', 'PDF to PageMaker 7', 'CONVERTER'],
+    ['/word-to-pmd-converter/', 'Word to PageMaker 7', 'DOC / DOCX CONVERTER'],
     ['/image-to-pmd-converter/', 'Image to PageMaker 7', 'CONVERTER'],
     ['/pagemaker-7-blank-templates/', '22 PageMaker 7 Blank Templates', 'TEMPLATES'],
     ['/faq/', 'Frequently Asked Questions', 'FAQ'],

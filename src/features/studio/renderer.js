@@ -48,6 +48,7 @@ export function paintPage(ctx, doc, page, images, scale = 1) {
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, doc.item.width, doc.item.height);
   for (const layer of page.layers) {
+    if (layer.hidden) continue;
     ctx.save();
     ctx.globalAlpha = layer.opacity;
     ctx.translate(layer.x + layer.width / 2, layer.y + layer.height / 2);
@@ -135,6 +136,7 @@ export function paintPage(ctx, doc, page, images, scale = 1) {
 }
 export function hitTest(page, x, y) {
   return [...page.layers].reverse().find((l) => {
+    if (l.hidden || l.locked) return false;
     const angle = (-l.rotation * Math.PI) / 180,
       dx = x - l.x - l.width / 2,
       dy = y - l.y - l.height / 2;

@@ -28,7 +28,7 @@ export const primaryLinks = [
   { href: '/contribute/', label: 'Contribute', icon: 'doc' },
   { href: '/terms/', label: 'Terms', icon: 'doc' },
 ] as const;
-export const staticPages = ['/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/pmd-design-studio/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
+export const staticPages = ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/pmd-design-studio/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
 export type Crumb = { label: string; path: string };
 export type StructuredData = Record<string, unknown>;
 
@@ -57,6 +57,12 @@ export const discoveryHeaders: AstroIntegration = {
         '  Content-Type: text/plain; charset=utf-8',
         '/sitemap-index.xml',
         '  Content-Type: application/xml; charset=utf-8',
+        '/favicon*',
+        '  Cache-Control: public, max-age=0, must-revalidate',
+        '/icons/*',
+        '  Cache-Control: public, max-age=0, must-revalidate',
+        '/apple-touch-icon.png',
+        '  Cache-Control: public, max-age=0, must-revalidate',
         '/assets/*',
         '  Cache-Control: public, max-age=0, must-revalidate',
       ];

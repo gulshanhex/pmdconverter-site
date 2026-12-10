@@ -6,6 +6,7 @@ import { hideProgress } from './progress.js';
 import { openPdfFiles, destroyLoadedDocs } from './documents.js';
 import { closePasswordPrompt } from './password.js';
 import { cancelImageRedirect } from './image-redirect.js';
+import { consumePendingFiles } from '../site/image-handoff.js';
 
 function extractDroppedFiles(dataTransfer) {
   if (!dataTransfer) return [];
@@ -23,7 +24,17 @@ function extractDroppedFiles(dataTransfer) {
   return out;
 }
 
-export function bindFilePicker() {
+export function bindFilePicker(openFiles = openPdfFiles) {
+  const kind = document.body.dataset.converterKind || 'pdf';
+  const wordMode = kind === 'word';
+  if (wordMode) {
+    dom.pdfInput.accept = '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,image/*';
+    dom.pdfInput.setAttribute('aria-label', 'Choose Word documents');
+  }
+  consumePendingFiles(kind).then(files => {
+    if (files.length) openFiles(files);
+    else if (new URLSearchParams(location.search).has('handoff')) setStatus('The transferred files expired or browser storage is unavailable. Return to the original tool and retry the selection.', 'error');
+  });
   let pendingAppend = false;
   function triggerFilePicker(append = false) {
     if (state.isOpening || state.isConverting) return;
@@ -57,9 +68,9 @@ export function bindFilePicker() {
     document.body.classList.remove("has-loaded-pdf");
     dom.pdfInput.value = "";
     setShellOpen(dom.workbench, false);
-    dom.dropzoneTitle.textContent = "Drag & drop PDF file(s) here";
+    dom.dropzoneTitle.textContent = wordMode ? "Choose DOC or DOCX files" : "Choose PDF files";
     dom.dropzoneTitle.title = "";
-    dom.dropzoneHint.textContent = "Click or drop single & multi-page PDFs (supports password unlock & ZIP)";
+    dom.dropzoneHint.textContent = wordMode ? "Browse, drop or paste Word documents" : "Browse, drop or paste · Multi-page PDFs supported";
     setStatus("");
   });
   dom.pdfInput.addEventListener("click", ev => {
@@ -70,7 +81,7 @@ export function bindFilePicker() {
     if (dom.pdfInput.files?.length) {
       const append = pendingAppend;
       pendingAppend = false;
-      openPdfFiles(dom.pdfInput.files, { append });
+      openFiles(dom.pdfInput.files, { append });
     }
   });
 
@@ -104,7 +115,7 @@ export function bindFilePicker() {
     dropzoneDragDepth = 0;
     dom.dropzone.classList.remove("is-dragover");
     const files = extractDroppedFiles(ev.dataTransfer);
-    if (files.length) openPdfFiles(files, { append: false });
+    if (files.length) openFiles(files, { append: false });
   });
 
   window.addEventListener("dragenter", ev => ev.preventDefault());
@@ -117,10 +128,10 @@ export function bindFilePicker() {
     dropzoneDragDepth = 0;
     dom.dropzone.classList.remove("is-dragover");
     const files = extractDroppedFiles(ev.dataTransfer);
-    if (files.length) openPdfFiles(files, { append: false });
+    if (files.length) openFiles(files, { append: false });
   });
   window.addEventListener("paste", ev => {
     const files = ev.clipboardData?.files;
-    if (files?.length) openPdfFiles(files, { append: false });
+    if (files?.length) openFiles(files, { append: false });
   });
 }

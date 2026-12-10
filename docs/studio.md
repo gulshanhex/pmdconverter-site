@@ -29,3 +29,7 @@ Web Locks give one active editor per draft when available. Atomic revision compa
 Coordinates are points; the selected sheet is independent of a small finished card. The shared renderer draws the same text wrapping, fonts, crop, rotation, opacity and layer order into preview and export. Guides/selection boxes are separate DOM overlays. Export passes exact twips into the public image API using full-page placement, so print margins are not applied twice. A PMD page contains one image; it is not an editable text/frame reconstruction.
 
 The hosted runtime verifies the same-origin endpoint at export. The packaged loopback runtime has an installed marker and does not require internet. Drafts stay in IndexedDB in both cases and never enter the service-worker cache.
+
+## Custom page setup
+
+`pageSize()` converts mm/in/pt once to integer PMD twips and validates the writer's width/height bounds. Projects may use `templateId: "custom"` with validated sheet and output dimensions; existing preset/schema-1 drafts remain supported. `resizeProject()` changes every page together, keeps positions by default and optionally scales artwork. The editor records this as one undoable, autosaved revision. Backups and fresh imports preserve the custom geometry.

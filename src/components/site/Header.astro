@@ -6,6 +6,7 @@ const isActive = (href: string) => href.startsWith('/#') ? Astro.url.pathname ==
 const toolLinks = [
   { href: '/#converter-app', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
   { href: '/image-to-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert PNG, JPG, WebP, SVG & more to .pmd', icon: 'image' },
+  { href: '/word-to-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'doc' },
   { href: '/pmd-design-studio/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },
   { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'grid' },
 ] as const;

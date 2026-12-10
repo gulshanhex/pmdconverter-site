@@ -71,6 +71,8 @@
 .btn-primary,
 .btn-secondary,
 .btn-ghost {
+  -webkit-appearance: none;
+  appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

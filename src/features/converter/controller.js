@@ -10,8 +10,8 @@ import { setupAccordion } from './faq-controls.js';
 import { setupFloatingInfoPopovers } from './help-popover.js';
 import { invalidateOpen } from './documents.js';
 
-export function initConverterPage() {
-  bindFilePicker();
+export function initConverterPage(openFiles) {
+  bindFilePicker(openFiles);
   bindPassword(invalidateOpen);
   bindPageSelection();
   bindSettings();

@@ -10,3 +10,6 @@ public/media/** linguist-generated
 *.pfb linguist-vendored
 *.ttf linguist-vendored
 *.icc linguist-vendored
+
+# Preserve the original bytes used by the engine integrity manifest.
+public/assets/templates/blank-sizes.json -text

@@ -273,3 +273,20 @@
 :root[data-theme="dark"] .tpl-directory-card:hover .tpl-open-hint {
   color: var(--accent);
 }
+
+/* Keep download and design actions inside static and rebuilt cards. */
+.template-grid, .tpl-directory-grid { grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr)); }
+.template-card, .tpl-directory-card { min-width: 0; }
+.template-card-footer { flex-wrap: wrap; }
+.template-card-footer > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.template-card-footer .tpl-dl-icon-btn { margin-left: auto; }
+.template-card-title h3, .template-card-title h4, .tpl-directory-meta { overflow-wrap: anywhere; }
+.template-card-icon { flex-shrink: 0; }
+@media (max-width: 600px), (pointer: coarse) {
+  .tpl-dl-icon-btn { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .tpl-directory-top { align-items: flex-start; gap: 10px; }
+  .tpl-mini-stage { flex-shrink: 0; width: 76px; }
+  .template-card-actions { gap: 3px; }
+}

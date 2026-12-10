@@ -33,17 +33,40 @@ export const clone = (value) => structuredClone(value);
 export const uid = () => crypto.randomUUID();
 export const mm = (pt) => (pt / 72) * 25.4;
 export const pt = (mm) => (mm / 25.4) * 72;
+export function pageSize(width, height, unit = "mm") {
+  const factor = { mm: 72 / 25.4, in: 72, pt: 1 }[unit];
+  if (!factor || !Number.isFinite(width) || !Number.isFinite(height))
+    throw Error("Enter a valid width and height.");
+  const size = { width: width * factor, height: height * factor };
+  if (size.width < 1 || size.height < 1 || size.width > 32767 / 20 || size.height > 65534 / 20)
+    throw Error("Page size must be at least 1 pt, at most 577.97 mm wide and 1155.95 mm high. Swap orientation or reduce the size.");
+  // PMD geometry is stored in integer twips. Canvas, backup and export agree.
+  return { width: Math.round(size.width * 20) / 20, height: Math.round(size.height * 20) / 20 };
+}
+export function resizeProject(doc, size, presets, { scaleArtwork = false } = {}) {
+  const next = pageSize(size.width, size.height, "pt");
+  const scale = Math.min(next.width / doc.item.width, next.height / doc.item.height);
+  if (scaleArtwork) for (const page of doc.pages) for (const l of page.layers) {
+    l.x *= scale; l.y *= scale; l.width *= scale; l.height *= scale;
+    if (l.type === "text") l.fontSize = Math.max(1, Math.min(500, l.fontSize * scale));
+    if (l.type === "shape") l.strokeWidth = Math.min(30, l.strokeWidth * scale);
+  }
+  const match = presets.find(p => p.w === Math.round(next.width * 20) && p.h === Math.round(next.height * 20));
+  doc.templateId = match?.slug || "custom";
+  doc.sheet = { ...next };
+  doc.item = { ...next };
+}
 export function createProject(
   preset,
   category,
-  { doubleSided = false, title } = {},
+  { doubleSided = false, title, itemSize } = {},
 ) {
   if (!CATEGORIES.some(([id]) => id === category))
     throw Error("Choose a publication type.");
-  const item =
-    category === "visiting-card"
+  const item = itemSize ? pageSize(itemSize.width, itemSize.height, "pt") :
+    category === "visiting-card" && preset.slug !== "custom"
       ? { width: pt(85), height: pt(55) }
-      : category === "id-card"
+      : category === "id-card" && preset.slug !== "custom"
         ? { width: pt(85.6), height: pt(54) }
         : { width: preset.w / 20, height: preset.h / 20 };
   const names =
@@ -131,10 +154,10 @@ export function validateProject(doc, presets) {
     doc.pages.length > 50
   )
     fail();
-  if (!presets.some((p) => p.slug === doc.templateId)) fail();
   const preset = presets.find((p) => p.slug === doc.templateId);
-  if (doc.sheet?.width !== preset.w / 20 || doc.sheet?.height !== preset.h / 20)
-    fail();
+  if (doc.templateId === "custom") {
+    if (!finite(doc.sheet?.width, 1, 32767 / 20) || !finite(doc.sheet?.height, 1, 65534 / 20)) fail();
+  } else if (!preset || doc.sheet?.width !== preset.w / 20 || doc.sheet?.height !== preset.h / 20) fail();
   if (
     !finite(doc.item?.width, 1, 32767 / 20) ||
     !finite(doc.item?.height, 1, 65534 / 20)
@@ -192,7 +215,9 @@ export function validateProject(doc, presets) {
         !finite(l.width, 0.1, 10000) ||
         !finite(l.height, 0.1, 10000) ||
         !finite(l.rotation, -360, 360) ||
-        !finite(l.opacity, 0, 1)
+        !finite(l.opacity, 0, 1) ||
+        (l.locked !== undefined && typeof l.locked !== "boolean") ||
+        (l.hidden !== undefined && typeof l.hidden !== "boolean")
       )
         fail();
       ids.add(l.id);

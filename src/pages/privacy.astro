@@ -44,8 +44,10 @@ const structuredData: StructuredData[] = [
         <h2>What happens on the network</h2>
         <ul>
           <li><strong>Initial page visit:</strong> Loading the homepage or reading <a href="/tutorials/">tutorials</a> and <a href="/blog/">blog articles</a> downloads only static HTML, CSS, and lightweight UI scripts from this same origin. The production PWA may download fixed engine files and templates in the background for its offline shell.</li>
+          <li><strong>Word documents:</strong> DOC/DOCX conversion downloads bundled local renderer code and Devanagari fonts. Images and styles inside documents are processed locally; remote document resources are blocked.
+          </li>
           <li><strong>When you choose a PDF:</strong> The converter lazily fetches the local PDF.js engine (<code>pdf.mjs</code>, Web Worker, and any needed CMaps, standard fonts, ICC profile, or WASM image decoders) and the PageMaker 7 template binaries from this same origin.</li>
-          <li><strong>Zero file uploads:</strong> There is no conversion API or upload endpoint. PDF decoding, canvas rendering, OLE2 binary packaging, and ZIP creation all execute inside your browser tab.</li>
+          <li><strong>Zero file uploads:</strong> There is no conversion API or upload endpoint. PDF/Word decoding, canvas rendering, OLE2 binary packaging, and ZIP creation all execute inside your browser tab.</li>
         </ul>
 
         <h2>What is stored locally</h2>
@@ -53,7 +55,7 @@ const structuredData: StructuredData[] = [
           <li><strong>Theme preference:</strong> Your Light/Dark mode choice is saved locally in browser <code>localStorage</code> under the key <code>pdf-pmd-theme</code>.</li>
           <li><strong>Session data:</strong> Loaded PDFs, entered passwords for encrypted PDFs, and generated <code>.pmd</code>/<code>.zip</code> blobs remain only in memory for your active tab and are released when cleared or when you close the page.</li>
           <li><strong>Studio drafts:</strong> Projects and their original imported image Blobs are saved in IndexedDB on this browser and origin. Closing a tab does not delete a Studio draft. Delete drafts explicitly from Studio home, or clear this site’s browser storage. Download a project backup before moving domains or devices.</li>
-          <li><strong>Image handoff:</strong> Images dropped on the PDF converter may be held temporarily in IndexedDB while opening the image converter.</li>
+          <li><strong>File handoff:</strong> PDF, image and Word files selected in another converter may be held temporarily in IndexedDB on this origin for up to two minutes while opening the matching tool. Transfers are consumed when opened; mixed groups can be opened separately.</li>
           <li><strong>No third-party analytics:</strong> {brand} does not send filenames, document content, or PDF passwords to external analytics, logging services, or remote CDNs.</li>
         </ul>
 

@@ -44,7 +44,7 @@ const structuredData: StructuredData[] = [
       <header class="page-header">
         <h1>22 Adobe PageMaker 7 Blank Templates</h1>
         <p class="page-lead">
-          Every preset below is a verified 28,160-byte Adobe PageMaker 7 (<code>.pmd</code>) blank publication. Download any template directly, inspect its proportional margin preview, or open its dedicated guide page.
+          Choose a blank PageMaker 7 size. Download it, preview its margins or open it in Studio.
         </p>
       </header>
 
@@ -68,17 +68,15 @@ const structuredData: StructuredData[] = [
                       <div class="tpl-directory-top">
                       <TemplatePreviewCard template={tpl} compact={true} />
                       <div class="tpl-directory-meta">
-                        <span class="template-cat">{tpl.catLabel} &middot; {tpl.orientation}</span>
                         <h3>{tpl.name}</h3>
-                        <div class="template-dims">{tpl.mmW} &times; {tpl.mmH} mm &middot; {tpl.inW} &times; {tpl.inH} in</div>
-                        <div class="template-twips">{tpl.w}, {tpl.h} twips ({tpl.ptW} &times; {tpl.ptH} pt)</div>
+                        <div class="template-dims">{tpl.mmW} &times; {tpl.mmH} mm</div>
                       </div>
                       </div>
                       <p class="tpl-directory-desc">{tpl.summary}</p>
                       <span class="tpl-open-hint">Preview &amp; specs <span aria-hidden="true">&rarr;</span></span>
                     </a>
                     <div class="template-card-footer">
-                      <a class="chip-mini" href={`/pmd-design-studio/?template=${tpl.slug}`}>Start designing</a>
+                      <a class="template-design-btn" href={`/pmd-design-studio/?template=${tpl.slug}`} aria-label={`Start designing with ${tpl.name}`}>Design</a>
                       <a
                         class="tpl-dl-icon-btn"
                         href={tpl.downloadHref}
@@ -86,7 +84,7 @@ const structuredData: StructuredData[] = [
                         aria-label={`Download ${tpl.name} blank .pmd`}
                         title={`Download ${tpl.name} (.pmd)`}
                       >
-                        <Icon name="download" size={16} />
+                        <Icon name="download" size={16} /><span>Download</span>
                       </a>
                     </div>
                   </article>

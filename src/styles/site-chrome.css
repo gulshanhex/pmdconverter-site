@@ -568,3 +568,10 @@
   font-size: 0.875rem;
   color: var(--ink-dim);
 }
+
+/* Navigation stays usable when device text size is increased. */
+.topbar .brand { min-width: 0; flex-shrink: 1; }
+.topbar .brand img { flex-shrink: 0; }
+.topbar .brand-text { min-width: 0; }
+.topbar .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-actions { flex-shrink: 0; }

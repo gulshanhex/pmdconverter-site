@@ -35,10 +35,8 @@ export function renderTemplateGrid(container, filter = "all") {
     for (const tpl of items) {
       const card = document.createElement("article");
       card.className = "template-card";
-      const mmW = twipsToMm(tpl.w).toFixed(0);
-      const mmH = twipsToMm(tpl.h).toFixed(0);
-      const ptW = (tpl.w / 20).toFixed(0);
-      const ptH = (tpl.h / 20).toFixed(0);
+      const mmW = twipsToMm(tpl.w).toFixed(1).replace(/\.0$/, '');
+      const mmH = twipsToMm(tpl.h).toFixed(1).replace(/\.0$/, '');
       const cardIcon = tpl.file.includes("compact-disc") ? "md3-album" : catMeta.cardIcon;
       const pageUrl = `/pagemaker-7-blank-templates/${tpl.slug}/`;
       const dlUrl = `/downloads/templates/${tpl.slug}.pmd`;
@@ -50,23 +48,20 @@ export function renderTemplateGrid(container, filter = "all") {
             <h4><a class="template-card-link" href="${pageUrl}"></a></h4>
           </div>
           <div class="template-card-actions">
-            <span class="template-cat"></span>
             <button type="button" class="info-btn info-btn-sm" aria-label="Details about ${tpl.name}" aria-expanded="false">
               <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
             </button>
           </div>
         </div>
-        <div class="template-dims">${mmW} × ${mmH} mm · ${ptW} × ${ptH} pt</div>
+        <div class="template-dims">${mmW} × ${mmH} mm</div>
         <div class="template-card-footer">
-          <a class="chip-mini" href="/pmd-design-studio/?template=${tpl.slug}">Start designing</a>
-          <span class="template-twips">${tpl.w}, ${tpl.h} twips</span>
+          <a class="template-design-btn" href="/pmd-design-studio/?template=${tpl.slug}" aria-label="Start designing with ${tpl.name}">Design</a>
           <a class="tpl-dl-icon-btn" href="${dlUrl}" download="${tpl.slug}-pagemaker-7.pmd" aria-label="Download ${tpl.name} blank .pmd" title="Download ${tpl.name} (.pmd)">
-            <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-download"/></svg>
+            <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-download"/></svg><span>Download</span>
           </a>
         </div>
       `;
       card.querySelector("h4 a").textContent = tpl.name;
-      card.querySelector(".template-cat").textContent = catMeta.badge;
       card.querySelector(".info-btn").dataset.info = `tpl:${tpl.file}`;
       grid.appendChild(card);
     }

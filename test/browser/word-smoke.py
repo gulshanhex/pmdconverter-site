@@ -80,7 +80,7 @@ try:
     assert 'valid DOCX' in ready(page)
     assert page.locator('.thumb-card').count() >= 3
     page.evaluate('''() => { const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(20*1024*1024+1)],'large.docx')); const input=document.querySelector('#pdf-input');input.files=dt.files;input.dispatchEvent(new Event('change')); }''')
-    assert '20 MB' in ready(page)
+    expect(page.locator('#status-text')).to_contain_text('20 MB',timeout=120000)
     # Actual bytes survive browse/drop/paste routes in all six directions.
     paths={'pdf':'/', 'image':'/image-to-pmd-converter/', 'word':'/word-to-pmd-converter/'}
     files={'pdf':FIX/'handoff.pdf', 'image':FIX/'handoff.png', 'word':FIX/'word-acceptance.docx'}

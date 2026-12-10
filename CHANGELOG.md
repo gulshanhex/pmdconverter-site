@@ -6,7 +6,8 @@
 - Carry actual files between PDF, image and Word tools through browse/drop/paste, including mixed groups and recoverable storage failures.
 - Add custom page dimensions in mm, inches or points, orientation, page resizing with optional artwork scaling, undo and recovery.
 - Ship 50 editable starter designs across ten categories, layer lock/hide, page duplication and phone workspace panels.
-- Keep template actions inside static/dynamic cards and prioritize phone file pickers.
+- Simplify template cards to a name, one size line and equal Design/Download buttons. Keep technical measurements on detail pages and help panels; apply the same layout after filtering.
+- Prioritize phone file pickers, collapse conversion options on narrow layouts, remove empty workbench spacing and fit navigation at larger device text sizes.
 - Add a recognizable vector favicon, concise evidence-based PDF/PMD/Word/JPG/PNG titles and consistent discovery metadata, social cards and AI-readable guides.
 - Add linked Wiki guides, real cropped screenshots and build-version metadata for live verification.
 

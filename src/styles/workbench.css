@@ -4,6 +4,7 @@
 .workbench-section {
   padding: 12px 0 56px;
 }
+.workbench-section[data-open="false"] { padding-block: 0; }
 
 .workbench-grid {
   display: grid;

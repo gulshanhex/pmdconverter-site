@@ -19,10 +19,10 @@ const word = kind === 'word';
       </div>
 
       <h1>{word ? 'Word to PMD Converter' : 'PDF to PMD Converter'}</h1>
-      <p class="hero-subtitle">{word ? 'Convert DOC and DOCX to PageMaker 7. Review locally rendered pages, then download one PMD per page or a ZIP.' : 'Convert selected PDF pages to PageMaker 7. Download one PMD per page or a ZIP. Files stay on your device.'}</p>
+      <p class="hero-subtitle">{word ? 'DOC and DOCX to PageMaker. Files stay on your device.' : 'PDF pages to PageMaker. Files stay on your device.'}</p>
 
       <!-- Preset Chips with per-preset (i) explanations -->
-      <div class="preset-block">
+      <details class="preset-block" open><summary class="preset-summary">Conversion options <span aria-hidden="true">⌄</span></summary>
         <div class="preset-caption-row">
           <span class="preset-caption">
             <svg class="md3-icon" width="16" height="16"><use href="#md3-auto-fix"/></svg>
@@ -84,7 +84,7 @@ const word = kind === 'word';
             </button>
           </div>
         </div>
-      </div>
+      </details>
     </div>
 
     <!-- Upload Pill & Dropzone Card -->
@@ -106,8 +106,8 @@ const word = kind === 'word';
         </div>
         <div class="dropzone-pill">
           <span class="dropzone-pill-text">
-            <strong id="dropzone-title">{word ? 'Choose DOC or DOCX files' : 'Choose PDF files'}</strong>
-            <span id="dropzone-hint">{word ? 'Browse, drop or paste · Up to 20 MB per Word file' : 'Browse, drop or paste · Multi-page PDFs supported'}</span>
+            <strong id="dropzone-title">{word ? 'DOC / DOCX files' : 'PDF files'}</strong>
+            <span id="dropzone-hint">{word ? 'Up to 20 MB per file' : 'Browse, drop or paste'}</span>
           </span>
           <span class="pill-cta">
             <svg class="md3-icon" width="16" height="16"><use href="#md3-folder-open"/></svg>
@@ -163,3 +163,10 @@ const word = kind === 'word';
     </div>
   </div>
 </section>
+
+<script>
+  const options = document.querySelector<HTMLDetailsElement>('.preset-block');
+  const phone = window.matchMedia('(max-width: 920px)');
+  const syncOptions = () => { if (options) options.open = !phone.matches; };
+  syncOptions(); phone.addEventListener('change', syncOptions);
+</script>

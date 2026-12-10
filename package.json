@@ -51,7 +51,7 @@
     "html-to-image": "1.11.13",
     "jszip": "3.10.1",
     "pdf-lib": "1.17.1",
-    "pmd-converter": "github:gulshanhex/pmdconverter#86bb9a292b825ec12529c7f714b8b3f9823b6995",
+    "pmd-converter": "github:gulshanhex/pmdconverter#72c77f75542360db4b0b24c49bccb1ecbcf67f25",
     "sharp": "0.35.6"
   }
 }

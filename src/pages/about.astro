@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
 
 const title = `About ${brand} — How the PDF to PageMaker 7 Converter Works`;
@@ -31,10 +30,9 @@ const structuredData: StructuredData[] = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} canonicalPath="/about/" structuredData={structuredData}>
+<BaseLayout crumbs={crumbs} title={title} description={description} canonicalPath="/about/" structuredData={structuredData}>
   <section class="page-section">
     <div class="container page-narrow">
-      <Breadcrumbs items={crumbs} />
       <header class="page-header">
         <h1>About {brand}</h1>
         <p class="page-lead">{brand} converts PDF pages into Adobe PageMaker 7 (<code>.pmd</code>) publications directly in your browser using PDF.js and a local OLE2 Compound Binary writer.</p>

@@ -10,7 +10,9 @@ import '../styles/templates-catalog.css';
 import '../styles/faq.css';
 import '../styles/responsive.css';
 import '../styles/editorial.css';
-import type { StructuredData } from '../config/site';
+import type { Crumb, StructuredData } from '../config/site';
+import { canonicalPath as normalizePath } from '../seo/routes.mjs';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import SeoHead from '../components/site/SeoHead.astro';
 import IconSprite from '../components/site/IconSprite.astro';
 import Header from '../components/site/Header.astro';
@@ -30,6 +32,7 @@ interface Props {
   updated?: Date;
   structuredData?: StructuredData[];
   home?: boolean;
+  crumbs?: Crumb[];
 }
 
 const {
@@ -44,6 +47,15 @@ const {
   structuredData = [],
   home = false,
 } = Astro.props;
+const path = normalizePath(canonicalPath || Astro.url.pathname);
+const pageLabels: Record<string, string> = {
+  '/': 'Home', '/image-to-pmd-converter/': 'Image to PMD Converter',
+  '/word-to-pmd-converter/': 'Word to PMD Converter', '/pmd-design-studio/': 'Design Studio',
+};
+const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/' }] : [
+  { label: 'Home', path: '/' },
+  { label: pageLabels[path] || title.split(/ [—|] /)[0], path },
+]);
 ---
 <!doctype html>
 <html lang="en" data-theme="light">
@@ -77,6 +89,7 @@ const {
   <Header />
   {import.meta.env.PROD && <AppControls />}
   <main id="main-content">
+    <div class="container page-breadcrumbs"><Breadcrumbs items={crumbs} /></div>
     <slot />
   </main>
   <Footer />

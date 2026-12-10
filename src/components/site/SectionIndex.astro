@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
 import SectionNav from './SectionNav.astro';
 import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
 import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
@@ -40,10 +39,9 @@ const structuredData: StructuredData[] = [
   },
 ];
 ---
-<BaseLayout title={title} description={meta.description} canonicalPath={indexPath} structuredData={structuredData}>
+<BaseLayout crumbs={crumbs} title={title} description={meta.description} canonicalPath={indexPath} structuredData={structuredData}>
   <section class="page-section">
     <div class="container">
-      <Breadcrumbs items={crumbs} />
       <div class="editorial-layout editorial-index-layout">
         <SectionNav section={section} />
         <div class="editorial-main">

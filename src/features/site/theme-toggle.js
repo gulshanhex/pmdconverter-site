@@ -9,6 +9,7 @@ export function initThemeToggle() {
     const dark = root.dataset.theme === 'dark';
     button.setAttribute('aria-pressed', String(dark));
     button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    button.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0c1117' : '#ffffff');
   };
   sync();

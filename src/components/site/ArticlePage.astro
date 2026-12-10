@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
 import ArticleNav from './ArticleNav.astro';
 import { absolute, brand, pageCard, type Crumb, type StructuredData } from '../../config/site';
 import { dateLabel, pathFor, sections, type Entry } from '../../config/editorial';
@@ -73,6 +72,7 @@ if (entry.data.video?.verified) {
 }
 ---
 <BaseLayout
+  crumbs={crumbs}
   title={`${entry.data.title} — ${brand}`}
   description={entry.data.description}
   canonicalPath={path}
@@ -88,7 +88,6 @@ if (entry.data.video?.verified) {
         <ArticleNav entry={entry} placement="sidebar" />
 
         <div class="editorial-main">
-          <Breadcrumbs items={crumbs} />
           <header class="page-header">
             <h1>{entry.data.title}</h1>
             <p class="page-lead">{entry.data.description}</p>

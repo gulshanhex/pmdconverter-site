@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import Icon from '../components/site/Icon.astro';
 import { faqEntries, faqPlainText } from '../data/faq';
 import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
@@ -39,10 +38,9 @@ const structuredData: StructuredData[] = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} canonicalPath="/faq/" structuredData={structuredData}>
+<BaseLayout crumbs={crumbs} title={title} description={description} canonicalPath="/faq/" structuredData={structuredData}>
   <section class="page-section">
     <div class="container faq-container">
-      <Breadcrumbs items={crumbs} />
       <header class="page-header">
         <div class="label-with-info" style="margin-bottom:8px;">
           <Icon name="quiz" size={26} class="section-head-icon" />

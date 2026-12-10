@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
 import Icon from '../../components/site/Icon.astro';
 import TemplatePreviewCard from '../../components/templates/TemplatePreviewCard.astro';
 import { templatesList, type TemplateEntry } from '../../data/templates';
@@ -64,10 +63,9 @@ const structuredData: StructuredData[] = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} canonicalPath={template.pagePath} structuredData={structuredData}>
+<BaseLayout crumbs={crumbs} title={title} description={description} canonicalPath={template.pagePath} structuredData={structuredData}>
   <article class="page-section">
     <div class="container">
-      <Breadcrumbs items={crumbs} />
 
       <div class="tpl-detail-hero">
         <div class="tpl-detail-copy">

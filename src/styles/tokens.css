@@ -25,7 +25,7 @@
   --link: #0F6CBD;
   --border: #E5E5E5;
   --border-subtle: #EAEAE4;
-  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --topbar-bg: #ffffff;
   --danger-bg: #FDF1F0;
   --danger-ink: #8E1F1A;
   --danger-border: #F2C4C0;
@@ -69,7 +69,7 @@
   --link: #FFD21E;
   --border: #30363D;
   --border-subtle: #21262D;
-  --topbar-bg: rgba(12, 17, 23, 0.86);
+  --topbar-bg: #0c1117;
   --danger-bg: #261619;
   --danger-ink: #F79A9A;
   --danger-border: #5C2B31;

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
 
 const title = `Contribute to ${brand} — Open Source Guide`;
@@ -30,10 +29,9 @@ const structuredData: StructuredData[] = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} canonicalPath="/contribute/" structuredData={structuredData}>
+<BaseLayout crumbs={crumbs} title={title} description={description} canonicalPath="/contribute/" structuredData={structuredData}>
   <section class="page-section">
     <div class="container page-narrow">
-      <Breadcrumbs items={crumbs} />
       <header class="page-header">
         <span class="eyebrow-badge">Open source · MIT</span>
         <h1>Build the next useful PMD workflow</h1>

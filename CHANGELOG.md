@@ -8,6 +8,7 @@
 - Ship 50 editable starter designs across ten categories, layer lock/hide, page duplication and phone workspace panels.
 - Simplify template cards to a name, one size line and equal Design/Download buttons. Keep technical measurements on detail pages and help panels; apply the same layout after filtering.
 - Prioritize phone file pickers, collapse conversion options on narrow layouts, remove empty workbench spacing and fit navigation at larger device text sizes.
+- Add active navigation pills, an accessible icon-only theme button and one breadcrumb above each page. Keep the phone drawer sized to the viewport instead of the sticky header; wrap long inline code at increased text sizes.
 - Add a recognizable vector favicon, concise evidence-based PDF/PMD/Word/JPG/PNG titles and consistent discovery metadata, social cards and AI-readable guides.
 - Add linked Wiki guides, real cropped screenshots and build-version metadata for live verification.
 

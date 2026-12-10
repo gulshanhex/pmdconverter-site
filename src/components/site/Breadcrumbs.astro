@@ -6,6 +6,6 @@ const { items } = Astro.props as { items: Crumb[] };
   <ol>{items.map((item, i) => <li>{i === items.length - 1 ? <span aria-current="page">{item.label}</span> : <a href={item.path}>{item.label}</a>}</li>)}</ol>
 </nav>
 <style>
-  ol { list-style:none; display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .6rem; padding:0; margin:0 0 1.5rem; color:var(--ink-muted); font-size:.875rem; }
+  ol { list-style:none; display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .6rem; padding:0; margin:0; color:var(--ink-muted); font-size:.8125rem; line-height:1.5; overflow-wrap:anywhere; }
   li + li::before { content:'/'; margin-right:.6rem; opacity:.62; }
 </style>

@@ -2,7 +2,9 @@
 import { brand, primaryLinks } from '../../config/site';
 import ThemeToggle from './ThemeToggle.astro';
 import Icon from './Icon.astro';
-const isActive = (href: string) => href.startsWith('/#') ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
+import { canonicalPath } from '../../seo/routes.mjs';
+const path = canonicalPath(Astro.url.pathname);
+const isActive = (href: string) => href.startsWith('/#') ? path === '/' : path.startsWith(href);
 const toolLinks = [
   { href: '/#converter-app', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
   { href: '/image-to-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert PNG, JPG, WebP, SVG & more to .pmd', icon: 'image' },
@@ -10,6 +12,7 @@ const toolLinks = [
   { href: '/pmd-design-studio/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },
   { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'grid' },
 ] as const;
+const toolsActive = toolLinks.slice(0, 4).some(tool => isActive(tool.href));
 ---
 <header class="topbar">
   <div class="container topbar-inner">
@@ -21,7 +24,8 @@ const toolLinks = [
       <div class="nav-dropdown">
         <button
           id="tools-menu-btn"
-          class="nav-dropdown-trigger"
+          class="nav-dropdown-trigger nav-pill"
+          data-active={toolsActive ? 'true' : undefined}
           type="button"
           aria-expanded="false"
           aria-haspopup="menu"
@@ -32,7 +36,7 @@ const toolLinks = [
         </button>
         <div id="tools-dropdown-menu" class="nav-dropdown-menu" role="menu" data-open="false" inert>
           {toolLinks.map(tool => (
-            <a role="menuitem" class="nav-dropdown-item" href={tool.href}>
+            <a role="menuitem" class="nav-dropdown-item" href={tool.href} aria-current={isActive(tool.href) ? 'location' : undefined}>
               <Icon name={tool.icon} size={18} />
               <span>
                 <strong>{tool.label}</strong>
@@ -43,7 +47,7 @@ const toolLinks = [
         </div>
       </div>
       {primaryLinks.filter(link => link.label !== 'Converter').map(link => (
-        <a href={link.href} aria-current={isActive(link.href) ? 'location' : undefined}>
+        <a class="nav-pill" href={link.href} aria-current={isActive(link.href) ? 'location' : undefined}>
           <Icon name={link.icon} />
           {link.label}
         </a>

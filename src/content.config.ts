@@ -16,6 +16,7 @@ const schema = z.object({
   draft: z.boolean().default(false),
   published: z.coerce.date().optional(),
   updated: z.coerce.date().optional(),
+  cta: z.object({ text: shortText, label: shortText, href: z.string().regex(/^\/(?!\/)[a-zA-Z0-9_/#-]*$/) }).optional(),
   author: z.object({ name: shortText, verified: z.literal(true) }).optional(),
   image: z.object({ src: media, alt: shortText, caption: shortText }).optional(),
   video: z.object({

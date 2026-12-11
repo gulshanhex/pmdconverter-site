@@ -1,0 +1,32 @@
+---
+title: "Can You Use Adobe PageMaker Online? Desktop PageMaker vs. Design Studio"
+description: "Choose between Adobe PageMaker on the desktop and an online layout tool. Learn which can open an existing PMD, make a new design, or preserve editable work."
+slug: "adobe-pagemaker-online-vs-design-studio"
+draft: false
+published: 2026-12-11
+cta:
+  text: "Starting a new layout? Create it in your browser and keep a Studio backup for later edits."
+  label: "Open PMD Design Studio"
+  href: "/pmd-design-studio/"
+---
+
+**Short answer:** PMD Design Studio does not run Adobe PageMaker in a browser. It lets you create a new layout online and export it as a .pmd for the desktop app. If you already have a .pmd and need to open or edit it, start with desktop PageMaker instead.
+
+## Choose based on what you already have
+
+| Starting point | Use | Why |
+| --- | --- | --- |
+| A blank idea for a visiting card, flyer or brochure | [PMD Design Studio](/pmd-design-studio/) | Start with a blank sheet or a Studio starter design and arrange your own text, shapes and images. |
+| An existing PageMaker .pmd from a teacher or classmate | Desktop Adobe PageMaker | Studio does not import existing PMDs. Follow the [open and export PMD tutorial](/tutorials/open-pagemaker-pmd-and-export-pdf/) if you need a PDF copy. |
+| A finished PDF, image or Word file | The [PDF](/), [image](/image-to-pmd-converter/) or [Word](/word-to-pmd-converter/) converter | These make new image-based PMD output from your source. They do not turn the source text into editable PageMaker text. |
+| A .pmd-studio.json backup | PMD Design Studio | Restore the Studio project and make changes to its individual elements before exporting a new PMD. |
+
+## Practice a layout in the browser, not the old PageMaker menus
+
+For a design assignment, you can practice placing a heading, a photo and a text box on a blank sheet, or build a two-sided visiting card in Studio. If your practical exam asks you to use specific Adobe PageMaker menus or commands, practice on the licensed desktop app in your lab. The Studio controls are different. The [Studio walkthrough](/tutorials/design-studio/) covers starting a project, restoring a backup and exporting.
+
+## Keep two files when you submit a design
+
+Keep the .pmd for the submission and a .pmd-studio.json backup for revisions. Studio exports one flattened artwork image per page, so individual text and shapes stay editable in the Studio project, not in the exported .pmd. If your instructor needs native editable text or wants to inspect layers in PageMaker, confirm that requirement before using an image-based export.
+
+Adobe [no longer supports PageMaker](https://www.adobe.com/support/products/pagemaker.html). If your class requires the desktop app, start with your licensed lab installation or the [Windows setup guide](/tutorials/install-pagemaker-7-windows-10-11/) rather than treating a browser layout tool as a replacement.

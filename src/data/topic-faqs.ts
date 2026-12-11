@@ -7,7 +7,7 @@ export type TopicAnswer = {
 };
 
 export const studioAnswers: TopicAnswer[] = [
-  { question: 'Can I use Adobe PageMaker online?', answer: 'This site does not run Adobe PageMaker online. PMD Design Studio is a free browser-based tool for creating new PageMaker layouts and exporting them as .pmd files for the desktop app.' },
+  { question: 'Can I use Adobe PageMaker online?', answer: 'This site does not run Adobe PageMaker online. PMD Design Studio is a free browser-based tool for creating new PageMaker layouts and exporting them as .pmd files for the desktop app.', link: { href: '/blog/adobe-pagemaker-online-vs-design-studio/', label: 'Compare Desktop PageMaker and Design Studio' } },
   { question: 'How do I create a PMD file online from scratch?', answer: 'Choose a page size and a publication type, then add text, shapes or images and select Export PMD. You can also start with a Studio design, such as a visiting card, flyer or brochure.', link: { href: '/tutorials/design-studio/', label: 'Follow the Studio walkthrough' } },
   { question: 'Can I open or edit an existing PageMaker file in Studio?', answer: 'No. Studio can reopen its own saved drafts and .pmd-studio.json backups. It cannot open or edit an existing .pmd. Keep your backup to edit text and shapes later; the exported PMD contains one flattened image per page.' },
   { question: 'Can I practice PageMaker-style layouts without installing PageMaker?', answer: 'Yes. Use Studio to practice arranging text, photos and shapes on a page in your browser. It is not an emulator for the Adobe interface. To open the exported publication itself, use Adobe PageMaker.' },
@@ -33,8 +33,8 @@ export const installAnswers: TopicAnswer[] = [
 ];
 
 export const existingFileAnswers: TopicAnswer[] = [
-  { question: 'How do I open an existing Adobe PageMaker PMD file?', answer: 'In a working licensed copy of Adobe PageMaker, choose File → Open and select the .pmd publication. Keep its original fonts and linked artwork available to check the layout.' },
-  { question: 'How do I convert a PageMaker PMD file to PDF?', answer: 'Open the publication in desktop PageMaker. Check its fonts and linked graphics, then use File → Export → Adobe PDF if PDF export and Acrobat Distiller are configured. Inspect the exported PDF. If you do not have a working installation, ask the author to export it.', link: { href: 'https://www.adobe.com/fr/products/pdfs/PDFforPrint.pdf#page=33', label: 'Adobe’s guide to desktop PageMaker PDF export' } },
+  { question: 'How do I open an existing Adobe PageMaker PMD file?', answer: 'In a working licensed copy of Adobe PageMaker, choose File → Open and select the .pmd publication. Keep its original fonts and linked artwork available to check the layout.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Open and inspect a PageMaker publication' } },
+  { question: 'How do I convert a PageMaker PMD file to PDF?', answer: 'Open the publication in desktop PageMaker. Check its fonts and linked graphics, then use File → Export → Adobe PDF if PDF export and Acrobat Distiller are configured. Inspect the exported PDF. If you do not have a working installation, ask the author to export it.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Follow the desktop PMD to PDF tutorial' } },
   { question: 'Can I open a PageMaker file online or convert PMD to PDF here?', answer: 'No. PMD Converter creates new PMD files from PDF, images and supported Word files. It does not read or convert existing PMD files to PDF. Renaming a .pmd file to .pdf does not convert it.' },
 ];
 

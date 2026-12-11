@@ -1,0 +1,34 @@
+---
+title: "How to Install Fonts for Adobe PageMaker 7 on Windows"
+description: "Restore a missing font in an existing PageMaker publication on Windows 10 or 11, check Hindi or Telugu text, and verify the layout before you print or export."
+slug: "install-fonts-for-pagemaker-7"
+draft: false
+published: 2026-12-11
+cta:
+  text: "Once the publication looks right, check how to export and verify the PDF."
+  label: "Open the PMD to PDF tutorial"
+  href: "/tutorials/open-pagemaker-pmd-and-export-pdf/"
+---
+
+**Quick answer:** On Windows 10 or 11, install the exact font used by the publication from a source you trust, reopen PageMaker and compare the layout with a known-good copy. Installing a font in Windows does not guarantee that legacy PageMaker can use or print it correctly.
+
+## Find the original font first
+
+Work on a copy of the .pmd. Ask its creator for the font family, weight and version if known, plus a reference PDF. Obtain the font from its publisher or another source you are licensed to use. Picking a font because the name looks similar can change wrapping, line lengths and page breaks.
+
+## Install the font in Windows
+
+1. Close PageMaker before installing.
+2. If the font came in a ZIP, extract it. For a TrueType or OpenType font, right-click the .ttf or .otf file and choose **Install**, as described in [Microsoft’s Windows font instructions](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows#add-a-font-from-a-file).
+3. Open **Settings → Personalization → Fonts** and look for the family you installed.
+4. Reopen PageMaker, open your publication copy and inspect the affected pages. Check regular, bold and italic text separately. [Adobe’s font notes](https://helpx.adobe.com/fonts/web/using/adobe-type-resources-faq.html) document legacy PageMaker cases where weights are style-linked or fonts are substituted when printing, even if the font appears on screen.
+
+## If Hindi or Telugu text still looks wrong
+
+First check whether the original file looks right on the author’s machine. Keep a copy of the original text and identify the font the author actually used. Installing a new font does not convert the text encoding in an old publication, and [adding a keyboard layout](https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows) changes typing, not how existing text in a publication is decoded. Do not replace every font or retype the entire document before testing a short sample.
+
+If the exact font is installed but the text still differs, compare the rendered characters and line breaks in a reference PDF. If you only need to print or submit, ask the author for a correctly rendered PDF rather than guessing which replacement font to use.
+
+## Verify your output
+
+Check missing characters, line wraps, headlines, page numbers and print output, not just whether the font appears in the menu. Then [export a test PDF](/tutorials/open-pagemaker-pmd-and-export-pdf/) and review it separately. These steps are for text in an editable original publication. They cannot restore editable text in a [flattened, image-based PMD](/blog/what-you-can-change-in-an-image-based-pmd/).

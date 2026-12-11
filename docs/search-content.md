@@ -11,7 +11,13 @@ Use query wording in a title, heading, answer or internal link when it accuratel
 | Adobe PageMaker 7.0 download, install PageMaker on Windows 7, 10 or 11 | /tutorials/install-pagemaker-7-windows-10-11/ | Where to check for a lawful installer, shared licensed-media setup, plus Windows 11 troubleshooting. Keep the existing URL stable. |
 | Open a PMD, convert PMD to PDF, view PageMaker files online | /faq/#open-and-export-pmd | Explain the desktop workflow and clearly say no online reverse converter or PMD viewer is offered here. |
 
-Do not target cracks, serials, unofficial mirrors, competing products, unverified operating-system combinations, PageMaker 6.5, unsupported languages or font-install guides that do not exist. Add screenshots and clips only when you can verify and caption what they show. FAQPage entries must come from the same text as the on-page answers. Google no longer displays FAQ rich results; no special AI markup is required.
+Do not target cracks, serials, unofficial mirrors, competing products, unverified operating-system combinations, PageMaker 6.5, unsupported languages or untested font compatibility claims. Add screenshots and clips only when you can verify and caption what they show. FAQPage entries must come from the same text as the on-page answers. Google no longer displays FAQ rich results; no special AI markup is required.
+
+## When an FAQ deserves a longer article
+
+- Existing PMD to PDF: the FAQ stays short and links to /tutorials/open-pagemaker-pmd-and-export-pdf/ for the desktop steps and common failures.
+- PageMaker font installation: /tutorials/install-fonts-for-pagemaker-7/ covers Windows font setup and checking the original publication. It does not claim tested Hindi/Telugu legacy rendering.
+- PageMaker online versus desktop: /blog/adobe-pagemaker-online-vs-design-studio/ answers which workflow fits. The interactive Studio remains the primary entry point for creating a new layout.
 
 ## Optional authorized installer archive
 

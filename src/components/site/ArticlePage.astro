@@ -19,6 +19,11 @@ const path = pathFor(entry);
 const pageUrl = absolute(path);
 const published = entry.data.published!;
 const updated = entry.data.updated;
+const cta = entry.data.cta ?? {
+  text: "Convert a PDF into individual PageMaker 7 .pmd publications locally in your browser.",
+  label: "Open PDF to PMD Converter",
+  href: "/#converter-app",
+};
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
   { label: section.label, path: `/${entry.collection}/` },
@@ -139,8 +144,8 @@ if (entry.data.video?.verified) {
           <ArticleNav entry={entry} placement="bottom" />
 
           <div class="callout-cta">
-            <p>Convert a PDF into individual PageMaker 7 <code>.pmd</code> publications locally in your browser.</p>
-            <a class="btn-primary btn-compact" href="/#converter-app">Open PDF to PMD Converter</a>
+            <p>{cta.text}</p>
+            <a class="btn-primary btn-compact" href={cta.href}>{cta.label}</a>
           </div>
         </div>
       </div>

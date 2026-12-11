@@ -1,0 +1,18 @@
+# Search intent and editorial maintenance
+
+Use query wording in a title, heading, answer or internal link when it accurately describes that page. The supplied Ahrefs extracts show relative opportunities, not exact volumes or guaranteed rankings. In the India extract, PageMaker online, PageMaker download, Adobe PageMaker 7.0 download, and the Windows 10 installation query were among the variants shown above 100. Do not combine the estimates with the US rows.
+
+| Intent / examples | Canonical owner | What the answer promises |
+| --- | --- | --- |
+| PageMaker online, PageMaker online practice, create PMD online | /pmd-design-studio/ | Create new layouts, save Studio drafts and export new PMD files. Does not run Adobe PageMaker or open existing PMD files. |
+| PDF to PMD, PDF to PageMaker converter online free | / | Convert PDF pages into new image-based PMD publications. |
+| JPG to PMD, PNG to PMD, image to PageMaker | /image-to-pmd-converter/ | Convert one or more supported images, one PMD per image. |
+| Word to PageMaker online, DOC to PMD, DOCX to PMD | /word-to-pmd-converter/ | Convert supported Word files with browser-local preview and image-based output. |
+| Adobe PageMaker 7.0 download, install PageMaker on Windows 7, 10 or 11 | /tutorials/install-pagemaker-7-windows-10-11/ | Where to check for a lawful installer, shared licensed-media setup, plus Windows 11 troubleshooting. Keep the existing URL stable. |
+| Open a PMD, convert PMD to PDF, view PageMaker files online | /faq/#open-and-export-pmd | Explain the desktop workflow and clearly say no online reverse converter or PMD viewer is offered here. |
+
+Do not target cracks, serials, unofficial mirrors, competing products, unverified operating-system combinations, PageMaker 6.5, unsupported languages or font-install guides that do not exist. Add screenshots and clips only when you can verify and caption what they show. FAQPage entries must come from the same text as the on-page answers. Google no longer displays FAQ rich results; no special AI markup is required.
+
+## Optional authorized installer archive
+
+The tutorial can expose a button for public/downloads/authorized/pagemaker-7-install.zip only when a nonempty archive is present at build time. Do not put any third-party installer or license details here unless public redistribution rights are documented. Cloudflare Workers Static Assets limits each file to 25 MiB; an oversized file fails the build intentionally before deployment. For a larger installer with documented rights, link to the publisher or an authorized download instead of committing it here. With no archive, the guide links to Adobe Registered products and makes no direct-download promise.

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicAnswers from '../components/site/TopicAnswers.astro';
+import { studioAnswers, topicFaqSchema } from '../data/topic-faqs';
 import {TEMPLATE_CATALOG} from '../features/converter/template-catalog.js';
 import {CATEGORIES,FONTS} from '../features/studio/model.js';
 import '../styles/studio.css';
@@ -7,7 +9,7 @@ import PageSizeFields from '../components/studio/PageSizeFields.astro';
 const title = 'Create PageMaker Layouts Online | PMD Design Studio';
 const description = 'Design PageMaker layouts in your browser. Make visiting cards, flyers, brochures and more from scratch or a starter design, then export .pmd for PageMaker 7.';
 ---
-<BaseLayout title={title} description={description} canonicalPath="/pmd-design-studio/" image={{src:'/media/pmd-converter-og.png',alt:'PMD Converter tools for designing and exporting PageMaker layouts'}}>
+<BaseLayout title={title} description={description} canonicalPath="/pmd-design-studio/" structuredData={[topicFaqSchema("/pmd-design-studio/", studioAnswers)]} image={{src:'/media/pmd-converter-og.png',alt:'PMD Converter tools for designing and exporting PageMaker layouts'}}>
 <section class="studio container" id="studio-root">
   <header class="studio-heading"><div><span class="eyebrow-badge">CREATE • EDIT • PRINT</span><h1>Create PageMaker Layouts in Your Browser</h1><p>Use PMD Design Studio to make a visiting card, flyer, brochure or other publication. Start with a blank page or a starter design, then export a .pmd file for Adobe PageMaker 7.</p></div><a href="/tutorials/design-studio/">Studio guide ↗</a></header>
   <p id="studio-message" role="status" aria-live="polite"></p>
@@ -18,6 +20,7 @@ const description = 'Design PageMaker layouts in your browser. Make visiting car
     <form id="studio-create" class="studio-create" hidden><div><span class="studio-step">02 / CREATE FROM SCRATCH</span><h2>What are you making?</h2><p id="studio-selected-preset"></p></div><div class="studio-form-grid"><label>Publication type<select id="studio-category">{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label><label>Project title<input id="studio-new-title" maxlength="200" placeholder="My next great layout" /></label><label id="studio-sided-label"><input id="studio-double" type="checkbox" /> Double-sided visiting card (Front + Back)</label></div><fieldset class="studio-size-section"><legend>Page dimensions</legend><PageSizeFields prefix="new-size" /><p class="studio-small">This is the canvas and exported PMD size. You can change it later in Page setup.</p></fieldset><p id="studio-create-error" role="alert"></p><p id="studio-size-note"></p><div class="studio-row"><button class="btn-primary" type="submit">Create from scratch →</button><button id="studio-change-size" type="button" class="btn-secondary">Change sheet</button></div></form>
     <section class="studio-drafts"><span class="studio-step">YOUR WORKSPACE</span><h2>Continue editing</h2><p>Open a Studio draft saved on this device, or import a .pmd-studio.json project backup to continue elsewhere. Studio creates new layouts. It does not run Adobe PageMaker in the browser or open and edit existing .pmd files.</p><div id="studio-drafts"></div></section>
     <section id="studio-designs" class="studio-designs" hidden><div class="studio-design-heading"><div><h2>50 editable starter designs</h2><p>Choose a layout, then make it your own. Every design opens as a separate draft.</p></div><label>Show designs<select id="studio-design-category"><option value="all">All publication types</option>{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label></div><div id="studio-design-list" class="studio-design-list"></div></section>
+    <TopicAnswers id="studio-questions" title="PageMaker Online: Design Studio Questions" entries={studioAnswers} />
   </div>
   <div id="studio-editor" hidden>
     <div class="studio-projectbar"><label class="studio-title-label">Project title<input id="studio-title" maxlength="200" /></label><span id="studio-save-state" class="studio-save-state" role="status" aria-live="polite">Saving…</span><button id="studio-backup" type="button" class="btn-secondary">↓ Project backup</button><button id="studio-home-btn" type="button" class="btn-secondary">All drafts</button></div>

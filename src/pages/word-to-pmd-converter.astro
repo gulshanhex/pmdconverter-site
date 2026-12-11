@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicAnswers from '../components/site/TopicAnswers.astro';
+import { wordAnswers, topicFaqSchema } from '../data/topic-faqs';
 import FilePicker from '../components/converter/FilePicker.astro';
 import PageSelection from '../components/converter/PageSelection.astro';
 import Settings from '../components/converter/Settings.astro';
@@ -11,7 +13,7 @@ import '@fontsource/noto-sans-devanagari/700.css';
 import '../styles/word-converter.css';
 const title = 'Word to PMD Converter — DOC/DOCX to PageMaker | PMD Converter';
 const description = 'Convert DOC to PMD or DOCX to PMD for Adobe PageMaker 7. Preview your Word pages, then download individual PMD files or a ZIP. No document uploads.';
-const structuredData: StructuredData[] = [{
+const structuredData: StructuredData[] = [topicFaqSchema("/word-to-pmd-converter/", wordAnswers), {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Word to PMD Converter',
   url: absolute('/word-to-pmd-converter/'), description, applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any modern web browser', featureList: ['Local DOC and DOCX to PDF rendering', 'Page preview and selection', 'PageMaker 7 PMD and ZIP downloads', 'Bundled Hindi font'],
@@ -31,6 +33,7 @@ const structuredData: StructuredData[] = [{
     <p>DOC means Word 97–2003; encrypted DOC, Word 6/95 and macros are unsupported. Limits: 20 MB per document, 80 MB per batch and 100 rendered pages. Split larger documents or save them as PDF in Word.</p>
     <a href="/tutorials/word-to-pmd-converter/">Word to PMD tutorial →</a>
   </section>
+  <div class="container"><TopicAnswers id="word-questions" title="Word to PageMaker Questions" entries={wordAnswers} /></div>
   <script>
     import { initConverterPage } from '../features/converter/controller.js';
     import { openWordFiles } from '../features/word-converter/controller.js';

@@ -1,4 +1,5 @@
 import { detailedGuide } from './ai-guide.mjs';
+import { studioAnswers, imageAnswers, wordAnswers, installAnswers, existingFileAnswers } from '../data/topic-faqs';
 import {faqEntries,faqPlainText}from'../data/faq';
 import {absolute,brand,staticPages}from'../config/site';
 import {templatesList}from'../data/templates';
@@ -6,7 +7,7 @@ import {publishedEntries,pathFor}from'../config/editorial';
 export async function siteGuide(full=false){
  const [tutorials,blog]=await Promise.all([publishedEntries('tutorials'),publishedEntries('blog')]);
  const lines=[`# ${brand}`,'','> Browser-local PDF, Word DOC/DOCX and image to Adobe PageMaker 7 PMD conversion, blank page templates, and an editable PMD Design Studio. Open-source MIT tools.','',
- 'The hosted web application processes documents in the browser. Each exported PMD page contains one image; PDF text is not reconstructed as editable PageMaker text. Studio drafts retain editable text, shapes, image crops, pages and sides.','',
+ 'The hosted web application processes documents in the browser. Each exported PMD page contains one image; PDF text is not reconstructed as editable PageMaker text. Studio drafts retain editable text, shapes, image crops, pages and sides. Studio does not open existing PMD publications. The site does not convert PMD to PDF or run the Adobe desktop app in a browser.','',
  '## Tools',`- [PDF to PMD converter](${absolute('/')}): Select PDF pages, preview, export individual PMDs or a ZIP.`,
  `- [Word to PMD converter](${absolute('/word-to-pmd-converter/')}): Convert DOC and DOCX locally to PDF preview, select pages and export PMDs or ZIP.`,
  `- [Image to PMD converter](${absolute('/image-to-pmd-converter/')}): Convert images into PageMaker publications.`,
@@ -23,6 +24,7 @@ export async function siteGuide(full=false){
  `- [Full Markdown guide](${absolute('/llms.md')})`];
  if(full)lines.push(detailedGuide,'','## Website FAQ reference',
  ...faqEntries.flatMap(item=>[`### ${item.question}`,faqPlainText(item),'']),
+ ...[...studioAnswers,...imageAnswers,...wordAnswers,...installAnswers,...existingFileAnswers].flatMap(item=>['### '+item.question,item.answer,'']),
  '## Template reference',...templatesList.map(t=>`- [${t.name}](${absolute(t.pagePath)}): ${t.mmW} × ${t.mmH} mm; ${t.w} × ${t.h} twips.`),
  '','## Public page index',...staticPages.map(path=>`- ${absolute(path)}`));
  return lines.join('\n')+'\n';

@@ -1,27 +1,29 @@
 ---
-title: "How to Install Adobe PageMaker 7.0 on Windows 10 and 11"
-description: "Check legitimate Adobe PageMaker 7.0 download options, install from licensed Windows media, and troubleshoot PageMaker startup on Windows 11."
+title: "How to Install Adobe PageMaker 7.0 on Windows 7, 10 and 11"
+description: "Check legitimate Adobe PageMaker 7.0 download options, install from licensed media on Windows 7, 10 or 11, and troubleshoot PageMaker startup on Windows 11."
 slug: "install-pagemaker-7-windows-10-11"
 draft: false
 published: 2026-12-11
 ---
 
-**Quick answer:** Start with your own licensed Adobe PageMaker 7.0 installer. The basic setup steps are the same on Windows 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
+**Quick answer:** Start with your own licensed Adobe PageMaker 7.0 installer. The basic setup steps are the same on Windows 7, 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
 
 ## Adobe PageMaker 7.0 download: where to check
 
 If you registered PageMaker with Adobe, check **Registered products** under your Adobe account. [Adobe's download instructions](https://helpx.adobe.com/in/download-install/apps/download-install-apps/creative-cloud-apps/download-previous-versions-non-subscription-apps.html) explain where older product downloads appear when available. We have not verified that Adobe offers a PageMaker 7.0 installer there. If no download is listed, use your original licensed Windows media or ask your college lab whether it has a licensed installation.
 
-<a class="btn-primary" href="https://account.adobe.com/products">Check Adobe account for installer</a>
+[See the current installer download options](#installer-download). Never share a serial number. See [Adobe's PageMaker support notice](https://www.adobe.com/support/products/pagemaker.html).
 
-PMD Converter does not host the Adobe installer or a serial number. See [Adobe's PageMaker support notice](https://www.adobe.com/support/products/pagemaker.html).
-
-## Install PageMaker 7.0 on Windows 10 or 11
+## Install PageMaker 7.0 on Windows 7, 10 or 11
 
 1. Back up existing .pmd publications and any linked images. Have your original licensed setup files and your own license details ready.
 2. If your licensed setup came in an archive, extract all files to a local folder before opening the installer. If you have a disc, open its setup program in File Explorer.
 3. Follow the setup wizard. Enter your own serial only if prompted, and restart if setup asks you to.
 4. Open PageMaker from Start. Create a blank publication, save it in a folder you can write to, then close and reopen it. That checks more than just whether the app window appears.
+
+## Windows 7: Use an existing legacy setup
+
+The same licensed-media steps apply if setup runs on your Windows 7 machine. We have not verified a fresh Windows 7 installation. [Microsoft ended Windows 7 support](https://support.microsoft.com/en-gb/windows/deployment/updates-lifecycle/what-does-it-mean-if-windows-isn-t-supported), so do not install Windows 7 just to run PageMaker. If your assignment requires it, a licensed college lab machine is a better starting point.
 
 ## Windows 11: PageMaker installs but will not open
 
@@ -30,7 +32,7 @@ PMD Converter does not host the Adobe installer or a serial number. See [Adobe's
 3. If you need to review app-specific settings, right-click the installed PageMaker executable, usually pm70.exe, then choose **Properties → Compatibility**. Apply and test one change at a time. Undo changes that do not help; do not disable Windows security features to make the app launch.
 4. Repeat the blank-publication save and reopen test. If PageMaker still will not open, note **Settings → System → About → System type** and the error before asking your lab or IT desk for help.
 
-We have seen PageMaker launch on an already-configured Windows 11 machine. We have not verified a clean installation on both Windows versions, or which compatibility setting is required on a different machine.
+We have seen PageMaker launch on an already-configured Windows 11 machine. We have not verified a clean installation on all three Windows versions, or which compatibility setting is required on a different machine.
 
 ## Do you need to install PageMaker to make a new layout?
 

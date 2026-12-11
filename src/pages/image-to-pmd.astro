@@ -1,14 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicAnswers from '../components/site/TopicAnswers.astro';
+import { imageAnswers, topicFaqSchema } from '../data/topic-faqs';
 import ImageFilePicker from '../components/image-converter/ImageFilePicker.astro';
 import ImageWorkbench from '../components/image-converter/ImageWorkbench.astro';
-import FaqSection from '../components/converter/FaqSection.astro';
 import { absolute, brand, type StructuredData } from '../config/site';
 
 const title = `JPG & PNG to PMD Converter Online Free | ${brand}`;
 const description = 'Convert JPG and PNG to PMD online free. Preview images and download Adobe PageMaker 7 publications or a ZIP locally in your browser. No file uploads.';
 
 const structuredData: StructuredData[] = [
+  topicFaqSchema("/image-to-pmd-converter/", imageAnswers),
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -38,7 +40,7 @@ const structuredData: StructuredData[] = [
 <BaseLayout title={title} description={description} canonicalPath="/image-to-pmd-converter/" structuredData={structuredData} home={true}>
   <ImageFilePicker />
   <ImageWorkbench />
-  <FaqSection />
+  <div class="container"><TopicAnswers id="image-questions" title="JPG and PNG to PMD Questions" entries={imageAnswers} /></div>
 
   <script>
     import { initImageConverterPage } from '../features/image-converter/controller.js';

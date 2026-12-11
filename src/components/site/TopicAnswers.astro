@@ -1,0 +1,21 @@
+---
+import type { TopicAnswer } from '../../data/topic-faqs';
+interface Props { title: string; id: string; entries: TopicAnswer[]; }
+const { title, id, entries } = Astro.props;
+---
+<section class="topic-answers" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  {entries.map(({ question, answer, link }) => (
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+      {link && <p><a href={link.href}>{link.label}</a></p>}
+    </details>
+  ))}
+</section>
+<style>
+  .topic-answers { margin-block: 2rem; }
+  .topic-answers details { border-block-end: 1px solid var(--outline-variant, #8885); padding: .8rem 0; }
+  .topic-answers summary { cursor: pointer; font-weight: 650; }
+  .topic-answers p { margin: .65rem 0 0; }
+</style>

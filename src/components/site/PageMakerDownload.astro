@@ -1,0 +1,17 @@
+---
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
+const downloadUrl = '/downloads/authorized/pagemaker-7-install.zip';
+const archive = statSync(resolve('public', '.' + downloadUrl), { throwIfNoEntry: false });
+const available = archive?.isFile() && archive.size > 0 && archive.size <= 25 * 1024 * 1024;
+if (archive && !available) throw new Error('PageMaker installer archive must be a nonempty file of at most 25 MiB. Do not commit third-party software without redistribution rights.');
+---
+<div class="callout-cta" id="installer-download">
+  <h2>PageMaker 7.0 installer download</h2>
+  {available ? (
+    <a class="btn-primary btn-compact" href={downloadUrl} download>Download PageMaker installer ZIP</a>
+  ) : (
+    <p>Direct installer download is not available here. Check your Adobe account or use your original licensed installation media.</p>
+  )}
+  <a class:list={['btn-compact', available ? 'btn-secondary' : 'btn-primary']} href="https://account.adobe.com/products">Check Adobe account for installer</a>
+</div>

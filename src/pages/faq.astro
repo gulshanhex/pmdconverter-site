@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/site/Icon.astro';
+import TopicAnswers from '../components/site/TopicAnswers.astro';
+import { existingFileAnswers, faqQuestion } from '../data/topic-faqs';
 import { faqEntries, faqPlainText } from '../data/faq';
-import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+import { absolute, type Crumb, type StructuredData } from '../config/site';
 
-const title = `Frequently Asked Questions (FAQ) — ${brand}`;
-const description = 'Answers about converting PDF and image files to Adobe PageMaker 7 (.pmd), 22 blank templates, twips limits, adaptive DPI, privacy, and MIT ES module usage.';
+const title = 'PageMaker PMD FAQ: How to Open or Export Files | PMD Converter';
+const description = 'How to open a PageMaker PMD, export an existing PMD to PDF in desktop PageMaker, or create a new PMD from a PDF or image in your browser.';
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
   { label: 'FAQ', path: '/faq/' },
@@ -17,14 +19,14 @@ const structuredData: StructuredData[] = [
     '@type': 'FAQPage',
     name: title,
     url: absolute('/faq/'),
-    mainEntity: faqEntries.map(item => ({
+    mainEntity: [...existingFileAnswers.map(faqQuestion), ...faqEntries.map(item => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
         '@type': 'Answer',
         text: faqPlainText(item),
       },
-    })),
+    }))],
   },
   {
     '@context': 'https://schema.org',
@@ -47,9 +49,11 @@ const structuredData: StructuredData[] = [
           <h1 style="margin:0;">Frequently Asked Questions</h1>
         </div>
         <p class="page-lead">
-          Everything about converting PDFs and images to PageMaker 7 (<code>.pmd</code>), using the 22 blank templates, twips bounds, MIT module integration, and browser-local privacy.
+          Find out how to open a PageMaker publication, export it to PDF in desktop PageMaker, or create a new <code>.pmd</code> from a PDF or image.
         </p>
       </header>
+
+      <TopicAnswers id="open-and-export-pmd" title="Open an Existing PMD or Export It to PDF" entries={existingFileAnswers} />
 
       <div class="section-head faq-head" style="margin-bottom:18px;">
         <div class="faq-filters" role="group" aria-label="Filter FAQ topics">

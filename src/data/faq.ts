@@ -9,6 +9,17 @@ export interface FaqEntry {
 
 export const faqEntries: FaqEntry[] = [
   {
+    id: 'convert-pdf-to-pmd-online',
+    cat: 'workflow',
+    icon: 'pdf',
+    question: 'How do I convert a PDF to PMD online?',
+    leadHtml: 'Add your PDF, select the pages you want and choose <strong>Convert to PMD</strong>. Download the individual PageMaker files, or the ZIP for multiple pages.',
+    bulletsHtml: [
+      'Each selected PDF page becomes a separate PMD file. Text on nonblank pages is part of the page image, not editable PageMaker text.',
+      'See the <a href="/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/">PDF to PMD walkthrough</a> for choosing margins and checking your export.',
+    ],
+  },
+  {
     id: 'what-is-pmd',
     cat: 'terms',
     icon: 'pdf',

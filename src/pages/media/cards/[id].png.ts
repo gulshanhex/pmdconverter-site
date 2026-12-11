@@ -11,6 +11,8 @@ export async function getStaticPaths() {
     ['/word-to-pmd-converter/', 'Word to PageMaker 7', 'DOC / DOCX CONVERTER'],
     ['/image-to-pmd-converter/', 'Image to PageMaker 7', 'CONVERTER'],
     ['/pagemaker-7-blank-templates/', '22 PageMaker 7 Blank Templates', 'TEMPLATES'],
+    ['/hi/', 'PageMaker Hindi Guides', 'HINDI'],
+    ['/hinglish/', 'PageMaker Hinglish Guides', 'HINGLISH'],
     ['/faq/', 'Frequently Asked Questions', 'FAQ'],
     ['/about/', 'How PMD Converter works', 'ABOUT'],
     ['/privacy/', 'Where your PDF goes', 'PRIVACY'],

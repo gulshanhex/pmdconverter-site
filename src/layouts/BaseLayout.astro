@@ -93,7 +93,7 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
 <body>
   <a class="skip-link" href={home ? '#converter-app' : '#main-content'}>{home ? 'Skip to converter' : 'Skip to content'}</a>
   <IconSprite home={home} />
-  <Header />
+  <Header language={language} pagePath={path} />
   {import.meta.env.PROD && <AppControls />}
   <main id="main-content">
     <div class="container page-breadcrumbs"><Breadcrumbs items={crumbs} /></div>

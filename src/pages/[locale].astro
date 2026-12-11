@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { languageLabel, localeHubs } from '../config/article-languages';
+import { pathFor, publishedEntries } from '../config/editorial';
+import '@fontsource/noto-sans-devanagari/400.css';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'hi' }, props: { language: 'hi' as const } },
+    { params: { locale: 'hinglish' }, props: { language: 'hi-Latn' as const } },
+  ];
+}
+
+const { language } = Astro.props;
+const { title, description, note } = language === 'hi' ? {
+  title: 'PageMaker की हिन्दी गाइड',
+  description: 'Adobe PageMaker 7.0 के लिए हिन्दी में गाइड और ट्यूटोरियल।',
+  note: 'नीचे उपलब्ध हिन्दी गाइड हैं। कन्वर्टर के बटन और बाकी गाइड अभी अंग्रेज़ी में हो सकते हैं।',
+} : {
+  title: 'PageMaker Guides in Hinglish',
+  description: 'Phone aur Windows par PMD files ke liye Roman Hindi mein guides aur tutorials.',
+  note: 'Neeche available Hinglish guides hain. Converter ke buttons aur baaki guides abhi English mein ho sakte hain.',
+};
+const [tutorials, blog] = await Promise.all([publishedEntries('tutorials'), publishedEntries('blog')]);
+const guides = [...tutorials, ...blog].filter(entry => entry.data.language === language);
+---
+<BaseLayout title={title + ' | PMD Converter'} description={description} canonicalPath={localeHubs[language]} language={language}>
+  <section class="container page-section language-hub">
+    <header class="page-header">
+      <h1>{title}</h1>
+      <p class="page-lead">{description}</p>
+      <p>{note}</p>
+    </header>
+    <div class="editorial-grid">
+      {guides.map(entry => (
+        <article class="editorial-card">
+          <h2><a href={pathFor(entry)}>{entry.data.title}</a></h2>
+          <p>{entry.data.description}</p>
+        </article>
+      ))}
+    </div>
+    <p><a href="/tutorials/" lang="en" hreflang="en">{languageLabel.en} tutorials</a></p>
+  </section>
+</BaseLayout>
+<style>
+  :global(html[lang="hi"]) .language-hub { font-family: "Noto Sans Devanagari", system-ui, sans-serif; }
+</style>

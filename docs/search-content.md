@@ -32,3 +32,7 @@ Reviewed 64 supplied Google suggestion rows (44 unique phrases). These are relat
 - Roman Hindi instructions for a phone-based college assignment belong in the mobile PDF to PMD tutorial. Both phone pages use hi-Latn document language. They are independent articles, not alternate versions of the desktop/English guides.
 - Word-to-PDF only earns a contextual step when PMD is the final goal. Generic merge, text-to-PDF and two-up PDF queries are outside the shipped toolset. Do not create pages implying those tools exist.
 - Unofficial mirrors, free-full-version claims and unverified architecture downloads do not get promotional pages. Search aliases are for this site's search, not search-engine meta keywords.
+
+## Sitewide language switcher
+
+The header uses Astro locale URL helpers, a native HTML disclosure and collection-backed static guide indexes at /hi/ and /hinglish/. Manual i18n routing preserves the established URLs for all articles and tools. Default English uses /tutorials/ as its guide index. The three installation articles are equivalent translations and point to each other with reciprocal hreflang. Other pages link to a labelled guide index when no equivalent translation is available. They do not imply translated conversion tools or auto-redirect the reader.

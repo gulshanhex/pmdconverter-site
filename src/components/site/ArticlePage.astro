@@ -22,7 +22,6 @@ const path = pathFor(entry);
 const pageUrl = absolute(path);
 const language = entry.data.language;
 const alternates = articleAlternates(path);
-const otherVersions = alternates.filter(item => item.path !== path);
 const published = entry.data.published!;
 const updated = entry.data.updated;
 const cta = entry.data.cta ?? {
@@ -113,7 +112,6 @@ if (entry.data.video?.verified) {
             <p class="page-lead">{entry.data.description}</p>
             <div class="article-meta">
               {language !== "en" && <span>{languageLabel[language]}</span>}
-              {otherVersions.map(item => <a href={item.path} hreflang={item.language} lang={item.language}>{item.label}</a>)}
               <span>Published <time datetime={published.toISOString()}>{dateLabel(published)}</time></span>
               {updated && <span>Updated <time datetime={updated.toISOString()}>{dateLabel(updated)}</time></span>}
               {entry.data.author && <span>By {entry.data.author.name}</span>}

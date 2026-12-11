@@ -1,9 +1,13 @@
 ---
 import { brand, primaryLinks } from '../../config/site';
 import ThemeToggle from './ThemeToggle.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { PageLanguage } from '../../config/article-languages';
 import Icon from './Icon.astro';
 import { canonicalPath } from '../../seo/routes.mjs';
-const path = canonicalPath(Astro.url.pathname);
+interface Props { language?: PageLanguage; pagePath?: string; }
+const { language = "en", pagePath } = Astro.props;
+const path = pagePath || canonicalPath(Astro.url.pathname);
 const isActive = (href: string) => href.startsWith('/#') ? path === '/' : path.startsWith(href);
 const toolLinks = [
   { href: '/#converter-app', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
@@ -54,6 +58,7 @@ const toolsActive = toolLinks.slice(0, 4).some(tool => isActive(tool.href));
       ))}
     </nav>
     <div class="topbar-actions">
+      <LanguageSwitcher language={language} path={path} />
       <button type="button" id="search-open-btn" class="search-trigger-btn" data-open-search aria-label="Search site" aria-haspopup="dialog" aria-controls="site-search-dialog">
         <Icon name="search" size={17} />
         <span class="search-trigger-label">Search</span>

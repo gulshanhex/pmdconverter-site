@@ -28,7 +28,7 @@ export const primaryLinks = [
   { href: '/contribute/', label: 'Contribute', icon: 'doc' },
   { href: '/terms/', label: 'Terms', icon: 'doc' },
 ] as const;
-export const staticPages = ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/pmd-design-studio/', '/blog/', '/tutorials/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
+export const staticPages = ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/pmd-design-studio/', '/blog/', '/tutorials/', '/hi/', '/hinglish/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
 export type Crumb = { label: string; path: string };
 export type StructuredData = Record<string, unknown>;
 

@@ -54,7 +54,7 @@ const {
   home = false,
 } = Astro.props;
 const path = normalizePath(canonicalPath || Astro.url.pathname);
-const showToolSwitcher = ['/', '/image-to-pmd-converter/', '/word-to-pmd-converter/', '/pmd-design-studio/', '/pagemaker-7-blank-templates/'].includes(path);
+const showToolSwitcher = ['/', '/image-to-pmd-converter/', '/word-to-pmd-converter/', '/pmd-design-studio/'].includes(path);
 const pageLabels: Record<string, string> = {
   '/': 'Home', '/image-to-pmd-converter/': 'Image to PMD Converter',
   '/word-to-pmd-converter/': 'Word to PMD Converter', '/pmd-design-studio/': 'Design Studio',

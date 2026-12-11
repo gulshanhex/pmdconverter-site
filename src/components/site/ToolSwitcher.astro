@@ -7,14 +7,13 @@ const tools = [
   { href: '/image-to-pmd-converter/', label: 'Image to PMD', icon: 'image' },
   { href: '/word-to-pmd-converter/', label: 'Word to PMD', icon: 'doc' },
   { href: '/pmd-design-studio/', label: 'Design Studio', icon: 'edit-note' },
-  { href: '/pagemaker-7-blank-templates/', label: 'Blank templates', icon: 'grid' },
 ] as const;
 ---
-<nav class="container tool-switcher" aria-label="PageMaker tools">
+<nav class="container tool-switcher" aria-label="Other PageMaker tools">
   <ul>
-    {tools.map(tool => (
+    {tools.filter(tool => tool.href !== path).map(tool => (
       <li>
-        <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>
+        <a href={tool.href}>
           <Icon name={tool.icon} size={16} />
           <span>{tool.label}</span>
         </a>
@@ -28,7 +27,6 @@ const tools = [
   li { min-width: 0; }
   a { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; gap: .38rem; padding: .35rem .65rem; border: 1px solid transparent; border-radius: .65rem; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.2; text-decoration: none; }
   a:hover { background: var(--surface-hover); text-decoration: none; }
-  a[aria-current] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
   @media (max-width: 540px) {
     ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; }
     a { min-height: 2.75rem; padding-inline: .25rem; text-align: center; }

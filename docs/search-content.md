@@ -22,3 +22,13 @@ Do not target cracks, serials, unofficial mirrors, competing products, unverifie
 ## Optional authorized installer archive
 
 The tutorial can expose a button for public/downloads/authorized/pagemaker-7-install.zip only when a nonempty archive is present at build time. Do not put any third-party installer or license details here unless public redistribution rights are documented. Cloudflare Workers Static Assets limits each file to 25 MiB; an oversized file fails the build intentionally before deployment. For a larger installer with documented rights, link to the publisher or an authorized download instead of committing it here. With no archive, the guide links to Adobe Registered products and makes no direct-download promise.
+
+## Google related searches: India
+
+Reviewed 64 supplied Google suggestion rows (44 unique phrases). These are related searches, not monthly volume figures.
+
+- Official website and Windows setup/download queries lead to the install guide in English and Devanagari Hindi. These are true counterparts and cross-link with reciprocal en/hi hreflang. Both retain their own canonical URLs.
+- Android APK questions belong in the phone explainer. It provides a clear no-official-APK-verification answer and points to real web workflows rather than labeling the PWA as PageMaker.
+- Roman Hindi instructions for a phone-based college assignment belong in the mobile PDF to PMD tutorial. Both phone pages use hi-Latn document language. They are independent articles, not alternate versions of the desktop/English guides.
+- Word-to-PDF only earns a contextual step when PMD is the final goal. Generic merge, text-to-PDF and two-up PDF queries are outside the shipped toolset. Do not create pages implying those tools exist.
+- Unofficial mirrors, free-full-version claims and unverified architecture downloads do not get promotional pages. Search aliases are for this site's search, not search-engine meta keywords.

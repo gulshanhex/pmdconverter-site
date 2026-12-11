@@ -78,12 +78,14 @@ export const GET: APIRoute = async () => {
       title: entry.data.title,
       description: entry.data.description,
       url: pathFor(entry),
+      keywords: [entry.data.searchAliases, ...entry.data.faq?.map(it => it.question) ?? []].filter(Boolean).join(" "),
       kind: 'Tutorial' as const,
     })),
     ...blog.map(entry => ({
       title: entry.data.title,
       description: entry.data.description,
       url: pathFor(entry),
+      keywords: [entry.data.searchAliases, ...entry.data.faq?.map(it => it.question) ?? []].filter(Boolean).join(" "),
       kind: 'Blog' as const,
     })),
     ...faqEntries.map(entry => ({

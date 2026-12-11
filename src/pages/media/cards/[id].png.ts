@@ -25,7 +25,7 @@ export async function getStaticPaths() {
   for (const section of ['blog', 'tutorials'] as const) {
     cards.push([`/${section}/`, sections[section].title, sections[section].label.toUpperCase()]);
     for (const entry of await publishedEntries(section)) {
-      cards.push([pathFor(entry), entry.data.title, section === 'blog' ? 'FIELD NOTES' : 'TUTORIAL']);
+      cards.push([pathFor(entry), entry.data.cardTitle ?? entry.data.title, section === 'blog' ? 'FIELD NOTES' : 'TUTORIAL']);
     }
   }
   return cards.map(([path, title, label]) => ({

@@ -17,6 +17,10 @@ const schema = z.object({
   published: z.coerce.date().optional(),
   updated: z.coerce.date().optional(),
   cta: z.object({ text: shortText, label: shortText, href: z.string().regex(/^\/(?!\/)[a-zA-Z0-9_/#-]*$/) }).optional(),
+  language: z.enum(["en", "hi", "hi-Latn"]).default("en"),
+  cardTitle: shortText.optional(),
+  searchAliases: shortText.optional(),
+  faq: z.array(z.object({ question: shortText, answer: shortText })).min(1).optional(),
   author: z.object({ name: shortText, verified: z.literal(true) }).optional(),
   image: z.object({ src: media, alt: shortText, caption: shortText }).optional(),
   video: z.object({

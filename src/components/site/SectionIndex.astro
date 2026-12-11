@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionNav from './SectionNav.astro';
+import { languageLabel } from '../../config/article-languages';
 import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
 import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
 
@@ -62,11 +63,12 @@ const structuredData: StructuredData[] = [
             <div class="editorial-grid">
               {entries.map(entry => (
                 <article class="editorial-card">
-                  <div>
+                  <div lang={entry.data.language}>
                     <h2><a href={pathFor(entry)}>{entry.data.title}</a></h2>
                     <p>{entry.data.description}</p>
                   </div>
                   <div class="article-meta">
+                    {entry.data.language !== "en" && <span lang={entry.data.language}>{languageLabel[entry.data.language]}</span>}
                     <span><time datetime={entry.data.published!.toISOString()}>{dateLabel(entry.data.published!)}</time></span>
                     <a href={pathFor(entry)}>Read more &rarr;</a>
                   </div>

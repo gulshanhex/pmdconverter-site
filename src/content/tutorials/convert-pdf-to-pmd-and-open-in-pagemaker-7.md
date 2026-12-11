@@ -36,3 +36,5 @@ Need the desktop app to open your export? See [how to install Adobe PageMaker 7.
 4. Press `Ctrl+;` (**View → Show Guides**) and `Ctrl+0` (**Fit in Window**) to see the pink/blue margin guides framing the embedded graphic box.
 
 Because both the JPEG stream and RGB TIFF preview are embedded inside the `.pmd` container with no external link path, the artwork continues to display after moving the `.pmd` file or opening it without the original PDF present. Read [what you can change in an image-based PMD](/blog/what-you-can-change-in-an-image-based-pmd/) for practical editing tips inside PageMaker 7.
+
+Converting from Android? Follow the [phone-first PDF to PMD tutorial (Hinglish)](/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/).

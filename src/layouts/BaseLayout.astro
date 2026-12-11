@@ -11,6 +11,7 @@ import '../styles/faq.css';
 import '../styles/responsive.css';
 import '../styles/editorial.css';
 import type { Crumb, StructuredData } from '../config/site';
+import type { LanguageAlternate, PageLanguage } from '../config/article-languages';
 import { canonicalPath as normalizePath } from '../seo/routes.mjs';
 import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import SeoHead from '../components/site/SeoHead.astro';
@@ -31,6 +32,8 @@ interface Props {
   published?: Date;
   updated?: Date;
   structuredData?: StructuredData[];
+  language?: PageLanguage;
+  alternates?: LanguageAlternate[];
   home?: boolean;
   crumbs?: Crumb[];
 }
@@ -45,6 +48,8 @@ const {
   published,
   updated,
   structuredData = [],
+  language = "en",
+  alternates = [],
   home = false,
 } = Astro.props;
 const path = normalizePath(canonicalPath || Astro.url.pathname);
@@ -58,10 +63,12 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
 ]);
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang={language} data-theme="light">
 <head>
   <SeoHead
     title={title}
+    language={language}
+    alternates={alternates}
     description={description}
     canonicalPath={canonicalPath}
     noindex={noindex}

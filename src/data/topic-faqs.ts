@@ -44,9 +44,10 @@ export const faqQuestion = ({ question, answer }: TopicAnswer) => ({
   acceptedAnswer: { '@type': 'Answer', text: answer },
 });
 
-export const topicFaqSchema = (path: string, entries: TopicAnswer[]): StructuredData => ({
+export const topicFaqSchema = (path: string, entries: TopicAnswer[], language = "en"): StructuredData => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  inLanguage: language,
   '@id': absolute(path) + '#webpage',
   mainEntity: entries.map(faqQuestion),
 });

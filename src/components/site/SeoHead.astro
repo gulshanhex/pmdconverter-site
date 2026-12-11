@@ -1,8 +1,12 @@
 ---
 import { absolute, brand, preview, pageCard, type StructuredData } from '../../config/site';
 
+import type { LanguageAlternate, PageLanguage } from "../../config/article-languages";
+
 interface Props {
   title: string;
+  language?: PageLanguage;
+  alternates?: LanguageAlternate[];
   description: string;
   canonicalPath?: string;
   noindex?: boolean;
@@ -18,6 +22,8 @@ const {
   description,
   canonicalPath,
   noindex = false,
+  language = "en",
+  alternates = [],
   ogType = 'website',
   image = canonicalPath === '/' ? { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, image and design tools' } : pageCard(canonicalPath || '/404', title),
   published,
@@ -30,7 +36,7 @@ const ogImageUrl = absolute(image.src);
 const hideFromSearch = noindex || preview;
 const baseData: StructuredData[] = canonicalUrl ? [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), name: brand, url: absolute('/'), inLanguage: 'en' },
-  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: title, description, inLanguage: 'en', isAccessibleForFree: true, isPartOf: { '@id': absolute('/#website') } },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: title, description, inLanguage: language, isAccessibleForFree: true, isPartOf: { '@id': absolute('/#website') } },
 ] : [];
 if (canonicalPath && ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pmd-design-studio/'].includes(canonicalPath)) baseData.push({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title.split('—')[0].trim(), url: canonicalUrl,
@@ -60,6 +66,7 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 <link rel="help" type="text/plain" title="PMD Converter AI-readable guide" href="/llms.txt" />
 <link rel="help" type="text/markdown" title="PMD Converter detailed Markdown guide" href="/llms.md" />
 {!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{!hideFromSearch && canonicalUrl && alternates.map(item => <link rel="alternate" hreflang={item.language} href={absolute(item.path)} />)}
 <meta property="og:site_name" content={brand} />
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={title} />

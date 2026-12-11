@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+interface Props { path: string }
+const { path } = Astro.props;
+const tools = [
+  { href: '/', label: 'PDF to PMD', icon: 'swap' },
+  { href: '/image-to-pmd-converter/', label: 'Image to PMD', icon: 'image' },
+  { href: '/word-to-pmd-converter/', label: 'Word to PMD', icon: 'doc' },
+  { href: '/pmd-design-studio/', label: 'Design Studio', icon: 'edit-note' },
+  { href: '/pagemaker-7-blank-templates/', label: 'Blank templates', icon: 'grid' },
+] as const;
+---
+<nav class="container tool-switcher" aria-label="PageMaker tools">
+  <ul>
+    {tools.map(tool => (
+      <li>
+        <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>
+          <Icon name={tool.icon} size={16} />
+          <span>{tool.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .tool-switcher { padding-block: .35rem .75rem; }
+  ul { display: flex; flex-wrap: wrap; gap: .38rem; width: fit-content; max-width: 100%; margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--border); border-radius: .95rem; background: var(--surface); }
+  li { min-width: 0; }
+  a { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; gap: .38rem; padding: .35rem .65rem; border: 1px solid transparent; border-radius: .65rem; color: var(--ink); font-size: .83rem; font-weight: 650; line-height: 1.2; text-decoration: none; }
+  a:hover { background: var(--surface-hover); text-decoration: none; }
+  a[aria-current] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  @media (max-width: 540px) {
+    ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; }
+    a { min-height: 2.75rem; padding-inline: .25rem; text-align: center; }
+  }
+  @media (max-width: 360px) {
+    a { gap: .22rem; font-size: .74rem; }
+    a :global(svg) { width: 14px; height: 14px; flex-shrink: 0; }
+  }
+</style>

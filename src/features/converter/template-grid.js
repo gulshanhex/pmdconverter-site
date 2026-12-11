@@ -55,7 +55,7 @@ export function renderTemplateGrid(container, filter = "all") {
         </div>
         <div class="template-dims">${mmW} × ${mmH} mm</div>
         <div class="template-card-footer">
-          <a class="template-design-btn" href="/pmd-design-studio/?template=${tpl.slug}" aria-label="Start designing with ${tpl.name}">Design</a>
+          <a class="template-design-btn" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}" aria-label="Start designing with ${tpl.name}">Design</a>
           <a class="tpl-dl-icon-btn" href="${dlUrl}" download="${tpl.slug}-pagemaker-7.pmd" aria-label="Download ${tpl.name} blank .pmd" title="Download ${tpl.name} (.pmd)">
             <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-download"/></svg><span>Download</span>
           </a>

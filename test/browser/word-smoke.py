@@ -39,7 +39,10 @@ def choose(page, path, kind='pdf', method='browse'):
 results = {}
 try:
  with sync_playwright() as p:
-    browser = p.chromium.launch()
+    options = {'args': ['--no-sandbox']}
+    if binary := os.environ.get('PMD_TEST_CHROMIUM'):
+        options['executable_path'] = binary
+    browser = p.chromium.launch(**options)
     context = browser.new_context(viewport={'width':1280,'height':960})
     if os.environ.get('PMD_TEST_OFFLINE') == '1':
         context.add_init_script("Object.defineProperty(navigator,'onLine',{get:()=>false})")
@@ -48,7 +51,7 @@ try:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: external.append(request.url) if not request.url.startswith(base) and not request.url.startswith(('data:', 'blob:')) else None)
     for name, minimum in [('word-acceptance.docx',2), ('word-native.doc',1), ('word-overflow.docx',3)]:
-        page.goto(base + '/word-to-pmd-converter/')
+        page.goto(base + '/word-doc-and-docx-to-pagemaker-7-pmd-converter/')
         choose(page, FIX / name)
         status = ready(page)
         assert status.startswith('Ready:'), status
@@ -82,7 +85,7 @@ try:
     page.evaluate('''() => { const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(20*1024*1024+1)],'large.docx')); const input=document.querySelector('#pdf-input');input.files=dt.files;input.dispatchEvent(new Event('change')); }''')
     expect(page.locator('#status-text')).to_contain_text('20 MB',timeout=120000)
     # Actual bytes survive browse/drop/paste routes in all six directions.
-    paths={'pdf':'/', 'image':'/image-to-pmd-converter/', 'word':'/word-to-pmd-converter/'}
+    paths={'pdf':'/pdf-to-pagemaker-7-converter/', 'image':'/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', 'word':'/word-doc-and-docx-to-pagemaker-7-pmd-converter/'}
     files={'pdf':FIX/'handoff.pdf', 'image':FIX/'handoff.png', 'word':FIX/'word-acceptance.docx'}
     for index,(source,target) in enumerate([('pdf','image'),('pdf','word'),('image','pdf'),('image','word'),('word','pdf'),('word','image')]):
         page.goto(base+paths[source]);choose(page,files[target],source,['browse','drop','paste'][index%3])
@@ -93,17 +96,17 @@ try:
         results[source+'→'+target]=status
         print(source+'→'+target, 'passed', flush=True)
     # Mixed inputs retain every group as an explicit destination link.
-    page.goto(base+'/');page.locator('#pdf-input').set_input_files([files['pdf'],files['image'],files['word']])
+    page.goto(base+'/pdf-to-pagemaker-7-converter/');page.locator('#pdf-input').set_input_files([files['pdf'],files['image'],files['word']])
     assert ready(page).startswith('Ready:')
     expect(page.locator('#file-handoff-options a')).to_have_count(2)
     # Storage denied: do not navigate or pretend that the transfer succeeded.
     blocked=context.new_page();blocked.add_init_script("Object.defineProperty(window,'indexedDB',{value:undefined})")
-    blocked.goto(base+'/');choose(blocked,files['word']);expect(blocked.locator('#status-text')).to_contain_text('storage is unavailable',timeout=10000)
-    assert blocked.url == base+'/'
+    blocked.goto(base+'/pdf-to-pagemaker-7-converter/');choose(blocked,files['word']);expect(blocked.locator('#status-text')).to_contain_text('storage is unavailable',timeout=10000)
+    assert blocked.url == base+'/pdf-to-pagemaker-7-converter/'
     # Expired cross-tool queues show a recovery message.
-    stale=context.new_page();stale.goto(base+'/')
+    stale=context.new_page();stale.goto(base+'/pdf-to-pagemaker-7-converter/')
     stale.evaluate('''() => new Promise((resolve,reject)=>{ const req=indexedDB.open('pmd-converter-handoff',1); req.onsuccess=()=>{ const db=req.result;const tx=db.transaction('pending-images','readwrite');tx.objectStore('pending-images').put({createdAt:Date.now()-121000,entries:[new File(['expired'],'old.docx')]},'word');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error); };req.onerror=()=>reject(req.error); })''')
-    stale.goto(base+'/word-to-pmd-converter/?handoff=1')
+    stale.goto(base+'/word-doc-and-docx-to-pagemaker-7-pmd-converter/?handoff=1')
     expect(stale.locator('#status-text')).to_contain_text('expired',timeout=10000)
     assert not errors, errors
     assert not external, external

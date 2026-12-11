@@ -133,7 +133,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'workflow',
     icon: 'aspect',
     question: 'Can I convert PNG, JPG, WebP, or SVG images directly to .pmd?',
-    leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/image-to-pmd-converter/">Image to PMD Converter</a>, or select an image in another converter to hand the actual file to the image tool. PDF, image and Word files can move between all three tools without selecting the file again.',
+    leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD Converter</a>, or select an image in another converter to hand the actual file to the image tool. PDF, image and Word files can move between all three tools without selecting the file again.',
     bulletsHtml: [
       '<strong>Supported formats:</strong> Any browser-decodable image (<code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>BMP</code>, <code>SVG</code>, <code>AVIF</code>) converts locally without uploading.',
       '<strong>Paper sizing:</strong> Keep your image’s natural aspect ratio or fit it cleanly inside any of the 22 PageMaker 7 paper sizes with pink/blue margin guides.',
@@ -208,7 +208,7 @@ export const faqEntries: FaqEntry[] = [
     leadHtml: 'Download one of the <strong>22 blank PageMaker 7 templates</strong> when starting a fresh layout from scratch, and use the converters when bringing existing PDFs or images into PageMaker.',
     bulletsHtml: [
       '<strong>Starting from scratch:</strong> Visit <a href="/pagemaker-7-blank-templates/">Blank Templates</a> or click the download icon on any card to grab a verified 28 KB <code>.pmd</code> starter sheet with proper bounds and margins.',
-      '<strong>Converting artwork or scans:</strong> Use <a href="/#converter-app">PDF to PMD</a> for multi-page documents or <a href="/image-to-pmd-converter/">Image to PMD</a> for standalone PNG, JPG, WebP, or SVG artwork.',
+      '<strong>Converting artwork or scans:</strong> Use <a href="/pdf-to-pagemaker-7-converter/">PDF to PMD</a> for multi-page documents or <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for standalone PNG, JPG, WebP, or SVG artwork.',
       '<strong>Automatic matching:</strong> Empty white pages inside PDFs also reuse the matching 28 KB blank template automatically.'
     ]
   },

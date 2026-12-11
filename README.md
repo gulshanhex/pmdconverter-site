@@ -26,7 +26,7 @@ Use the Node version in `.nvmrc` or newer supported Node. `predev` / `prebuild` 
 | Navigation / responsive behavior | `src/components/site/Header.astro`, `src/styles/responsive.css` |
 | PWA / runtime policy | `src/features/site/pwa.js`, `src/pwa/` |
 
-Open Studio at `/pmd-design-studio/`. Tools → Studio first asks for a blank size; “Start designing” on a template carries that size directly into a separate new project. Existing draft links resume by stable ID.
+Open Studio at `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/`. Tools → Studio first asks for a blank size; “Start designing” on a template carries that size directly into a separate new project. Existing draft links resume by stable ID.
 
 ## Design Studio
 

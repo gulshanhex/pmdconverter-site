@@ -16,7 +16,7 @@ try:
    options={'headless':True}
    if engine=='chromium' and (binary:=os.environ.get('PMD_TEST_CHROMIUM')):options['executable_path']=binary
    browser=getattr(p,engine).launch(**options);settings=dict(p.devices[device]);settings['color_scheme']='dark';context=browser.new_context(**settings);q=context.new_page();errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
-   for route in ['/','/image-to-pmd-converter/','/word-to-pmd-converter/','/pagemaker-7-blank-templates/','/pmd-design-studio/']:
+   for route in ['/','/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/','/word-doc-and-docx-to-pagemaker-7-pmd-converter/','/pagemaker-7-blank-templates/','/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/']:
     q.goto(base+route);q.evaluate('document.fonts.ready');expect(q.locator('html')).to_have_attribute('data-theme','light');assert q.evaluate('getComputedStyle(document.body).backgroundColor')=='rgb(255, 255, 255)'
     q.locator('#theme-toggle').tap();expect(q.locator('html')).to_have_attribute('data-theme','dark');q.reload();expect(q.locator('html')).to_have_attribute('data-theme','dark');assert q.locator('meta[name="theme-color"]').get_attribute('content')=='#0c1117'
     q.locator('#theme-toggle').tap();q.reload();expect(q.locator('html')).to_have_attribute('data-theme','light');assert q.locator('meta[name="theme-color"]').get_attribute('content')=='#ffffff';assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')

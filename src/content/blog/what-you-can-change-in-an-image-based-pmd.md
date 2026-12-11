@@ -6,7 +6,7 @@ draft: false
 published: 2026-12-07
 ---
 
-**Quick answer:** When the [PDF to PMD Converter](/#converter-app) converts a nonblank PDF page, all original text, fonts, tables, and vector drawings are flattened into one embedded raster artwork frame inside the `.pmd` publication. In Adobe PageMaker 7, you can freely manipulate that artwork as a graphic frame and add new PageMaker elements on top, while individual PDF paragraphs remain flattened pixels.
+**Quick answer:** When the [PDF to PMD Converter](/pdf-to-pagemaker-7-converter/) converts a nonblank PDF page, all original text, fonts, tables, and vector drawings are flattened into one embedded raster artwork frame inside the `.pmd` publication. In Adobe PageMaker 7, you can freely manipulate that artwork as a graphic frame and add new PageMaker elements on top, while individual PDF paragraphs remain flattened pixels.
 
 ## What you CAN change in PageMaker 7
 
@@ -22,6 +22,6 @@ published: 2026-12-07
 
 ## When to use blank templates vs. source edits
 
-- If you need to rewrite body paragraphs or change table values, edit the original document and re-export the PDF before running the [PDF to PMD Converter](/#converter-app).
+- If you need to rewrite body paragraphs or change table values, edit the original document and re-export the PDF before running the [PDF to PMD Converter](/pdf-to-pagemaker-7-converter/).
 - If a PDF page is completely empty white, leave **Smart blank-page detection** enabled so pages matching any of the 22 PageMaker presets export as native 28,160-byte blank `.pmd` layouts with zero raster artwork.
 - Follow the [PDF to PageMaker 7 conversion tutorial](/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/) to walk through a full conversion and guide check.

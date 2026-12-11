@@ -449,7 +449,7 @@ export async function initStudio() {
     window.history.replaceState(
       {},
       "",
-      `/pmd-design-studio/?project=${encodeURIComponent(doc.id)}`,
+      `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?project=${encodeURIComponent(doc.id)}`,
     );
     zoom = Math.min(
       1,
@@ -504,7 +504,7 @@ export async function initStudio() {
     $("home").hidden = false;
     $("create").hidden = true;
     $("presets").hidden = false;
-    window.history.replaceState({}, "", "/pmd-design-studio/");
+    window.history.replaceState({}, "", "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/");
     await renderDrafts();
   }
   async function renderDrafts() {
@@ -524,7 +524,7 @@ export async function initStudio() {
         const content = document.createElement("div"),
           a = document.createElement("a"),
           p = document.createElement("p");
-        a.href = `/pmd-design-studio/?project=${encodeURIComponent(draft.id)}`;
+        a.href = `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?project=${encodeURIComponent(draft.id)}`;
         a.textContent = draft.title;
         p.textContent = `${new Date(draft.lastSaved).toLocaleString()} · ${draft.pages.length} page${draft.pages.length > 1 ? "s" : ""}`;
         a.onclick = async (e) => {

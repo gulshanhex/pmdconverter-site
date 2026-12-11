@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[2]/'dist'
 robots=(root/'robots.txt').read_text();policy=RobotFileParser();policy.parse(robots.splitlines())
 agents=['Googlebot','Googlebot-Image','Googlebot-News','Google-Extended','bingbot','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','MistralAI-User','MistralAI-Index','MistralAI-Training','meta-externalagent','meta-externalfetcher','meta-webindexer','facebookexternalhit','Twitterbot','Manus','Grok','DeepSeekBot','UnlistedFutureCrawler']
 for agent in agents:
- for route in ['/','/word-to-pmd-converter/','/llms.txt','/llms.md','/llms-full.txt','/pmd-design-studio/']:
+ for route in ['/','/word-doc-and-docx-to-pagemaker-7-pmd-converter/','/llms.txt','/llms.md','/llms-full.txt','/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/']:
   assert policy.can_fetch(agent,'https://example.test'+route),(agent,route)
 assert 'Disallow: /*?*project=' in robots and 'Disallow: /*?*verify=' in robots
 guide=(root/'llms.md').read_text();assert guide==(root/'llms-full.txt').read_text()

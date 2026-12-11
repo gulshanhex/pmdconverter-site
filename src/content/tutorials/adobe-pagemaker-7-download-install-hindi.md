@@ -10,7 +10,7 @@ published: 2026-12-11
 cta:
   text: "सिर्फ नया लेआउट बनाना है? उसके लिए Adobe PageMaker इंस्टॉल करना ज़रूरी नहीं है।"
   label: "ब्राउज़र में Design Studio खोलें"
-  href: "/pmd-design-studio/"
+  href: "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/"
 faq:
   - question: "क्या PageMaker 7.0 मुफ़्त में डाउनलोड कर सकते हैं?"
     answer: "हमने कोई सार्वजनिक, मुफ़्त आधिकारिक इंस्टॉलर सत्यापित नहीं किया है। Adobe खाते में अपनी रजिस्टर की हुई कॉपी देखें। अगर वहाँ डाउनलोड नहीं मिलता तो लाइसेंस वाला मीडिया या कॉलेज की DTP लैब इस्तेमाल करें।"

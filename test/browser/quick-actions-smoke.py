@@ -30,7 +30,7 @@ try:
    if engine=='chromium' and (binary:=os.environ.get('PMD_TEST_CHROMIUM')):args['executable_path']=binary
    b=getattr(p,engine).launch(**args);c=b.new_context(accept_downloads=True,viewport={'width':1440,'height':1000});q=c.new_page();q.set_default_timeout(15000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
    if os.environ.get('PMD_TEST_OFFLINE')=='1':c.add_init_script('Object.defineProperty(navigator,"onLine",{get:()=>false})')
-   q.goto(base+'/pmd-design-studio/?template=a4-portrait');q.locator('#studio-create button[type=submit]').click();saved(q);q.locator('#studio-add-rect').click();saved(q)
+   q.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait');q.locator('#studio-create button[type=submit]').click();saved(q);q.locator('#studio-add-rect').click();saved(q)
    before=stored(q);l=layers(before)[0];q.locator('#studio-canvas').scroll_into_view_if_needed();box=q.locator('#studio-canvas').bounding_box();point={'x':box['width']*(l['x']+l['width']/2)/before['item']['width'],'y':box['height']*(l['y']+l['height']/2)/before['item']['height']}
    q.locator('#studio-canvas').click(button='right',position=point);expect(q.locator('#studio-quick-menu')).to_be_visible();assert len(q.locator('#studio-quick-menu button').all())>=24;assert layers(stored(q))==layers(before)
    q.screenshot(path=str(OUT/f'{engine}-desktop-menu.png'));action(q,'copy-layer');more(q);action(q,'paste-layer');saved(q);assert len(layers(stored(q)))==2

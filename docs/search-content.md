@@ -4,10 +4,10 @@ Use query wording in a title, heading, answer or internal link when it accuratel
 
 | Intent / examples | Canonical owner | What the answer promises |
 | --- | --- | --- |
-| PageMaker online, PageMaker online practice, create PMD online | /pmd-design-studio/ | Create new layouts, save Studio drafts and export new PMD files. Does not run Adobe PageMaker or open existing PMD files. |
+| PageMaker online, PageMaker online practice, create PMD online | /adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/ | Create new layouts, save Studio drafts and export new PMD files. Does not run Adobe PageMaker or open existing PMD files. |
 | PDF to PMD, PDF to PageMaker converter online free | / | Convert PDF pages into new image-based PMD publications. |
-| JPG to PMD, PNG to PMD, image to PageMaker | /image-to-pmd-converter/ | Convert one or more supported images, one PMD per image. |
-| Word to PageMaker online, DOC to PMD, DOCX to PMD | /word-to-pmd-converter/ | Convert supported Word files with browser-local preview and image-based output. |
+| JPG to PMD, PNG to PMD, image to PageMaker | /jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/ | Convert one or more supported images, one PMD per image. |
+| Word to PageMaker online, DOC to PMD, DOCX to PMD | /word-doc-and-docx-to-pagemaker-7-pmd-converter/ | Convert supported Word files with browser-local preview and image-based output. |
 | Adobe PageMaker 7.0 download, install PageMaker on Windows 7, 10 or 11 | /tutorials/install-pagemaker-7-windows-10-11/ | Where to check for a lawful installer, shared licensed-media setup, plus Windows 11 troubleshooting. Keep the existing URL stable. |
 | Open a PMD, convert PMD to PDF, view PageMaker files online | /faq/#open-and-export-pmd | Explain the desktop workflow and clearly say no online reverse converter or PMD viewer is offered here. |
 
@@ -36,3 +36,7 @@ Reviewed 64 supplied Google suggestion rows (44 unique phrases). These are relat
 ## Sitewide language switcher
 
 The header uses Astro locale URL helpers, a native HTML disclosure and collection-backed static guide indexes at /hi/ and /hinglish/. Manual i18n routing preserves the established URLs for all articles and tools. Default English uses /tutorials/ as its guide index. The three installation articles are equivalent translations and point to each other with reciprocal hreflang. Other pages link to a labelled guide index when no equivalent translation is available. They do not imply translated conversion tools or auto-redirect the reader.
+
+## Toolkit and dedicated converter URLs
+
+The homepage describes the entire toolkit. The PDF workflow has its own canonical page. Word and image addresses name the formats they accept; the Studio address refers to creating and editing a layout, not editing an existing PMD. The older public tool URLs remain permanent redirects. Existing blog, tutorial, template, and language URLs remain unchanged. Old homepage links ending in #converter-app land on the PDF tool card.

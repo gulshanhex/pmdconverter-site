@@ -10,10 +10,10 @@ const { language = "en", pagePath } = Astro.props;
 const path = pagePath || canonicalPath(Astro.url.pathname);
 const isActive = (href: string) => href.startsWith('/#') ? path === '/' : path.startsWith(href);
 const toolLinks = [
-  { href: '/#converter-app', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
-  { href: '/image-to-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert PNG, JPG, WebP, SVG & more to .pmd', icon: 'image' },
-  { href: '/word-to-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'doc' },
-  { href: '/pmd-design-studio/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },
+  { href: '/pdf-to-pagemaker-7-converter/', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
+  { href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert PNG, JPG, WebP, SVG & more to .pmd', icon: 'image' },
+  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'doc' },
+  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },
   { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'grid' },
 ] as const;
 const toolsActive = toolLinks.slice(0, 4).some(tool => isActive(tool.href));

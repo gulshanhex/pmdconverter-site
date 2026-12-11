@@ -20,7 +20,7 @@ def editing_checks(page):
     def control(name):
         return page.locator('#studio-' + name)
 
-    page.goto(base + '/pmd-design-studio/?template=a4-portrait')
+    page.goto(base + '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait')
     page.get_by_role('button', name='Create from scratch').click()
     saved(page)
     control('zoom').select_option('1')
@@ -84,7 +84,7 @@ def editing_checks(page):
         control('backup').click()
     backup = OUT/'editing-backup.json'
     download.value.save_as(backup)
-    page.goto(base + '/pmd-design-studio/')
+    page.goto(base + '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/')
     control('import').set_input_files(backup)
     saved(page)
     layers = stored(page)['pages'][0]['layers']
@@ -108,7 +108,7 @@ def editing_checks(page):
             tx.onabort = () => reject(tx.error)
         }
     })''', legacy)
-    page.goto(base + '/pmd-design-studio/?project=' + legacy['id'])
+    page.goto(base + '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?project=' + legacy['id'])
     saved(page)
     migrated = stored(page)
     assert migrated['schemaVersion'] == 2 and migrated['pages'] == legacy['pages']
@@ -119,7 +119,7 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(headless=True,**({'executable_path':os.environ['PMD_TEST_CHROMIUM']} if os.environ.get('PMD_TEST_CHROMIUM') else {}))
   context=browser.new_context(accept_downloads=True,viewport={'width':1440,'height':1050});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(base+'/studio/?template=a4-portrait')
+  page.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait')
   expect(page.locator('#studio-selected-preset')).to_contain_text('A4 Portrait');expect(page.locator('#studio-presets')).to_be_hidden()
   page.locator('#studio-category').select_option('visiting-card');page.locator('#studio-double').check();page.locator('#studio-new-title').fill('North Studio · visiting card');page.get_by_role('button',name='Create from scratch').click();saved(page)
   project_url=page.url
@@ -153,7 +153,7 @@ try:
   page.set_viewport_size({'width':390,'height':844});page.locator('#menu-toggle').click();expect(page.locator('#menu-toggle')).to_have_attribute('aria-expanded','true')
   page.screenshot(path=OUT/'mobile-navigation.png',full_page=True)
   report['page_errors']=errors;assert not errors,errors
-  fresh_server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT/'dist'));Thread(target=fresh_server.serve_forever,daemon=True).start();fresh=browser.new_context(accept_downloads=True);q=fresh.new_page();q.goto(f'http://127.0.0.1:{fresh_server.server_port}/studio/');q.locator('#studio-import').set_input_files(backup);saved(q);imported=stored(q);assert imported['id']!=before['id'] and len(imported['assets'])==2;report['backup_import_fresh_origin']=True;fresh_server.shutdown();fresh_server.server_close()
+  fresh_server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT/'dist'));Thread(target=fresh_server.serve_forever,daemon=True).start();fresh=browser.new_context(accept_downloads=True);q=fresh.new_page();q.goto(f'http://127.0.0.1:{fresh_server.server_port}/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/');q.locator('#studio-import').set_input_files(backup);saved(q);imported=stored(q);assert imported['id']!=before['id'] and len(imported['assets'])==2;report['backup_import_fresh_origin']=True;fresh_server.shutdown();fresh_server.server_close()
   editing_checks(page)
   assert not errors, errors
   browser.close()

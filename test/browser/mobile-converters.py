@@ -15,7 +15,7 @@ def geometry(page):return page.evaluate('''() => ({viewport:innerWidth,width:doc
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch();page=browser.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  for kind,route,file,input_id,status,preview in [('pdf','/','handoff.pdf','#pdf-input','#status-text','.workbench-preview'),('image','/image-to-pmd-converter/','handoff.png','#img-input','#img-status-text','.workbench-preview'),('word','/word-to-pmd-converter/','word-acceptance.docx','#pdf-input','#status-text','.workbench-preview')]:
+  for kind,route,file,input_id,status,preview in [('pdf','/pdf-to-pagemaker-7-converter/','handoff.pdf','#pdf-input','#status-text','.workbench-preview'),('image','/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/','handoff.png','#img-input','#img-status-text','.workbench-preview'),('word','/word-doc-and-docx-to-pagemaker-7-pmd-converter/','word-acceptance.docx','#pdf-input','#status-text','.workbench-preview')]:
    for theme in ['light','dark']:
     page.goto(base+route)
     for width in widths:

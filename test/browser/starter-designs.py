@@ -20,7 +20,7 @@ try:
   browser=p.chromium.launch(headless=True);context=browser.new_context(accept_downloads=True,viewport={'width':1440,'height':1000});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   designs=json.loads((ROOT/'public/assets/designs/catalog.json').read_text())['designs']
   for i,design in enumerate([] if os.environ.get('PMD_SKIP_CATALOG_IMPORTS') else designs):
-   page.goto(base+'/pmd-design-studio/');expect(page.locator('.studio-design-card')).to_have_count(50)
+   page.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/');expect(page.locator('.studio-design-card')).to_have_count(50)
    page.get_by_role('button',name=f"Use {design['document']['title']} design",exact=True).click();saved(page)
    d=stored(page);assert d['id']!=design['document']['id'];assert d['item']==design['document']['item'];assert d['pages']==design['document']['pages']
    if i%5==0:
@@ -30,7 +30,7 @@ try:
     pages=[file.read_bytes()] if design['sideCount']==1 else [zipfile.ZipFile(file).read(n) for n in zipfile.ZipFile(file).namelist()]
     assert len(pages)==design['sideCount'] and all(p.startswith(bytes.fromhex('d0cf11e0a1b11ae1'))for p in pages)
   if not os.environ.get('PMD_SKIP_CATALOG_IMPORTS'):report['catalog_imports']=50;report['category_exports']=10
-  page.goto(base+'/pmd-design-studio/');page.locator('#studio-design-category').select_option('visiting-card');expect(page.locator('.studio-design-card')).to_have_count(5);page.get_by_role('button',name='Use North Design Studio design',exact=True).click();saved(page)
+  page.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/');page.locator('#studio-design-category').select_option('visiting-card');expect(page.locator('.studio-design-card')).to_have_count(5);page.get_by_role('button',name='Use North Design Studio design',exact=True).click();saved(page)
   page.set_viewport_size({'width':390,'height':844});page.locator('[data-studio-panel="layers"]').click();page.locator('.studio-layer-button').first.click();page.locator('[data-studio-panel="properties"]').click();page.locator('#studio-lock').click();saved(page);expect(page.locator('#studio-prop-x')).to_be_disabled();page.locator('#studio-hide').click();saved(page)
   d=stored(page);assert d['pages'][0]['layers'][-1]['locked'] and d['pages'][0]['layers'][-1]['hidden'];page.reload();saved(page);page.locator('[data-studio-panel="layers"]').click();page.locator('.studio-layer-button').first.click();page.locator('[data-studio-panel="properties"]').click();expect(page.locator('#studio-lock')).to_have_text('Unlock layer');expect(page.locator('#studio-hide')).to_have_text('Show layer');page.locator('#studio-lock').click();page.locator('#studio-hide').click();saved(page)
   page.locator('[data-studio-panel="layers"]').click();page.locator('#studio-duplicate-page').click();saved(page);d=stored(page);assert len(d['pages'])==3;assert len({l['id'] for pg in d['pages'] for l in pg['layers']})==sum(len(pg['layers'])for pg in d['pages']);assert d['pages'][0]['layers'][0]['id']!=d['pages'][1]['layers'][0]['id'];page.locator('#studio-undo').click();saved(page);assert len(stored(page)['pages'])==2

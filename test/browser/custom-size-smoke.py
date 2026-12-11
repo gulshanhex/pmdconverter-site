@@ -23,7 +23,7 @@ try:
   engine=os.environ.get('PMD_TEST_ENGINE','chromium')
   if engine=='chromium' and (binary:=os.environ.get('PMD_TEST_CHROMIUM')):opts['executable_path']=binary
   b=getattr(p,engine).launch(**opts);c=b.new_context(accept_downloads=True,viewport={'width':1280,'height':900});q=c.new_page();q.set_default_timeout(12000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
-  q.goto(base+'/pmd-design-studio/');q.locator('#studio-custom-size').click();q.locator('#studio-new-size-width').fill('210');q.locator('#studio-new-size-height').fill('150');q.locator('#studio-category').select_option('invitation');assert q.locator('#studio-new-size-width').input_value()=='210'
+  q.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/');q.locator('#studio-custom-size').click();q.locator('#studio-new-size-width').fill('210');q.locator('#studio-new-size-height').fill('150');q.locator('#studio-category').select_option('invitation');assert q.locator('#studio-new-size-width').input_value()=='210'
   q.locator('#studio-new-size-unit').select_option('in');assert abs(float(q.locator('#studio-new-size-width').input_value())-210/25.4)<0.0001
   q.locator('#studio-new-size-orientation').select_option('portrait');q.locator('#studio-new-size-unit').select_option('mm');assert abs(float(q.locator('#studio-new-size-width').input_value())-150)<0.001
   q.locator('#studio-new-title').fill('Custom page acceptance')

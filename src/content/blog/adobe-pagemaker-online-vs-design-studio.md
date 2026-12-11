@@ -7,7 +7,7 @@ published: 2026-12-11
 cta:
   text: "Starting a new layout? Create it in your browser and keep a Studio backup for later edits."
   label: "Open PMD Design Studio"
-  href: "/pmd-design-studio/"
+  href: "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/"
 ---
 
 **Short answer:** PMD Design Studio does not run Adobe PageMaker in a browser. It lets you create a new layout online and export it as a .pmd for the desktop app. If you already have a .pmd and need to open or edit it, start with desktop PageMaker instead.
@@ -16,9 +16,9 @@ cta:
 
 | Starting point | Use | Why |
 | --- | --- | --- |
-| A blank idea for a visiting card, flyer or brochure | [PMD Design Studio](/pmd-design-studio/) | Start with a blank sheet or a Studio starter design and arrange your own text, shapes and images. |
+| A blank idea for a visiting card, flyer or brochure | [PMD Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) | Start with a blank sheet or a Studio starter design and arrange your own text, shapes and images. |
 | An existing PageMaker .pmd from a teacher or classmate | Desktop Adobe PageMaker | Studio does not import existing PMDs. Follow the [open and export PMD tutorial](/tutorials/open-pagemaker-pmd-and-export-pdf/) if you need a PDF copy. |
-| A finished PDF, image or Word file | The [PDF](/), [image](/image-to-pmd-converter/) or [Word](/word-to-pmd-converter/) converter | These make new image-based PMD output from your source. They do not turn the source text into editable PageMaker text. |
+| A finished PDF, image or Word file | The [PDF](/pdf-to-pagemaker-7-converter/), [image](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) or [Word](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) converter | These make new image-based PMD output from your source. They do not turn the source text into editable PageMaker text. |
 | A .pmd-studio.json backup | PMD Design Studio | Restore the Studio project and make changes to its individual elements before exporting a new PMD. |
 
 ## Practice a layout in the browser, not the old PageMaker menus

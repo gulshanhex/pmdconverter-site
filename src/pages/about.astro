@@ -50,7 +50,7 @@ const structuredData: StructuredData[] = [
         <ul>
           <li><strong>Coordinate limit:</strong> Adobe PageMaker 7 stores page geometry as signed 16-bit twips (<code>20 twips = 1 pt</code>, <code>1,440 twips = 1 in</code>), capping dimensions at <code>32,767 × 65,534 twips</code> (<code>22.75 × 45.51 in</code>). Enabling <em>Auto-fit oversized pages</em> scales larger sheets proportionally inside those bounds.</li>
           <li><strong>Stream capacity:</strong> This implementation enforces <code>fatCount ≤ 109</code> FAT sectors (~6.75 MB payload). The adaptive DPI solver automatically adjusts resolution or JPEG quality across passes when a dense page approaches that limit.</li>
-          <li><strong>Scope &amp; companions:</strong> Use <a href="/">PDF to PMD</a> for documents, <a href="/image-to-pmd-converter/">Image to PMD</a> for PNG/JPG/WebP/SVG artwork, and <a href="/pagemaker-7-blank-templates/">Blank Templates</a> for 22 empty starter files. Use <a href="/word-to-pmd-converter/">Word to PMD</a> for DOC/DOCX rendered locally through PDF preview. Editable text reconstruction and reverse PMD-to-PDF conversion are outside the supported scope. Review our <a href="/terms/">Terms &amp; Conditions</a> and <a href="/faq/">FAQ</a> for details.</li>
+          <li><strong>Scope &amp; companions:</strong> Use <a href="/">PDF to PMD</a> for documents, <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for PNG/JPG/WebP/SVG artwork, and <a href="/pagemaker-7-blank-templates/">Blank Templates</a> for 22 empty starter files. Use <a href="/word-doc-and-docx-to-pagemaker-7-pmd-converter/">Word to PMD</a> for DOC/DOCX rendered locally through PDF preview. Editable text reconstruction and reverse PMD-to-PDF conversion are outside the supported scope. Review our <a href="/terms/">Terms &amp; Conditions</a> and <a href="/faq/">FAQ</a> for details.</li>
         </ul>
 
         <h2 id="open-source-modes">Three open-source ways to use PMD Converter</h2>
@@ -65,7 +65,7 @@ const structuredData: StructuredData[] = [
           <article class="mode-card">
             <span class="eyebrow-badge">02 · Web</span>
             <h3>Use the simple browser UI</h3>
-            <p>Convert PDF pages and images locally with no upload. Open the <a href="/#converter-app">web converter</a> or deploy this static Astro site to your own domain.</p>
+            <p>Convert PDF pages and images locally with no upload. Open the <a href="/pdf-to-pagemaker-7-converter/">web converter</a> or deploy this static Astro site to your own domain.</p>
             <a href="https://github.com/gulshanhex/pmdconverter-site">View site source &rarr;</a>
           </article>
           <article class="mode-card">
@@ -81,7 +81,7 @@ const structuredData: StructuredData[] = [
 
         <div class="callout-cta">
           <p>Ready to convert a PDF or inspect the 22 supported PageMaker 7 presets?</p>
-          <a class="btn-primary btn-compact" href="/#converter-app">Open PDF to PMD Converter</a>
+          <a class="btn-primary btn-compact" href="/pdf-to-pagemaker-7-converter/">Open PDF to PMD Converter</a>
         </div>
       </div>
     </div>

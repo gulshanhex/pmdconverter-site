@@ -7,9 +7,10 @@ import { pageCard } from '../../../config/site';
 
 export async function getStaticPaths() {
   const cards = [
-    ['/', 'PDF to PageMaker 7', 'CONVERTER'],
-    ['/word-to-pmd-converter/', 'Word to PageMaker 7', 'DOC / DOCX CONVERTER'],
-    ['/image-to-pmd-converter/', 'Image to PageMaker 7', 'CONVERTER'],
+    ['/', 'PMD Converter: PageMaker Tools', 'TOOLKIT'],
+    ['/pdf-to-pagemaker-7-converter/', 'PDF to PageMaker 7', 'PDF CONVERTER'],
+    ['/word-doc-and-docx-to-pagemaker-7-pmd-converter/', 'Word to PageMaker 7', 'DOC / DOCX CONVERTER'],
+    ['/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', 'Image to PageMaker 7', 'CONVERTER'],
     ['/pagemaker-7-blank-templates/', '22 PageMaker 7 Blank Templates', 'TEMPLATES'],
     ['/hi/', 'PageMaker Hindi Guides', 'HINDI'],
     ['/hinglish/', 'PageMaker Hinglish Guides', 'HINGLISH'],
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
     ['/privacy/', 'Where your PDF goes', 'PRIVACY'],
     ['/terms/', 'Terms & Conditions', 'TERMS'],
     ['/contribute/', 'Contribute to PMD Converter', 'OPEN SOURCE'],
-    ['/pmd-design-studio/', 'Create a PageMaker Layout', 'DESIGN STUDIO'],
+    ['/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', 'Create a PageMaker Layout', 'DESIGN STUDIO'],
     ['/404', 'Page not found', '404'],
   ];
   for (const tpl of templatesList) {

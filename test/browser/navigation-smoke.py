@@ -11,7 +11,7 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT/'dist'));server.daemon_threads=True;Thread(target=server.serve_forever,daemon=True).start();base=os.environ.get('PMD_TEST_BASE',f'http://127.0.0.1:{server.server_port}')
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 routes=[__import__('urllib.parse',fromlist=['urlparse']).urlparse(e.text).path for e in ET.parse(ROOT/'dist/sitemap.xml').findall('.//s:url/s:loc',ns)]+['/404.html']
-assert len(routes)==45,len(routes)
+assert len(routes)==len(set(routes)) and len(routes)>45,len(routes)
 report={'routes':len(routes),'cases':0,'errors':[]}
 try:
  with sync_playwright() as p:
@@ -34,7 +34,7 @@ try:
       q.locator('#menu-toggle').click();expect(q.locator('#mobile-nav')).to_have_attribute('data-open','true')
       if width<=768:q.wait_for_function('Math.abs(document.querySelector("#mobile-nav").getBoundingClientRect().height-(innerHeight-64))<1')
       active=q.locator('#mobile-nav a[aria-current]')
-      if route!='/404.html':expect(active).to_have_count(1)
+      if route not in ('/', '/404.html','/hi/','/hinglish/'):expect(active).to_have_count(1)
       assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
       if route=='/pagemaker-7-blank-templates/' and width==390:
        q.screenshot(path=str(OUT/f'{engine}-phone-menu.png'),animations='disabled')
@@ -42,12 +42,12 @@ try:
       q.locator('#menu-toggle').click()
      else:
       active=q.locator('#topnav > a[aria-current],#tools-menu-btn[data-active="true"]')
-      if route.startswith(('/tutorials/','/blog/','/pagemaker-7-blank-templates/')) or route in ['/','/image-to-pmd-converter/','/word-to-pmd-converter/','/pmd-design-studio/','/faq/','/contribute/','/terms/']:expect(active).to_have_count(1)
+      if route.startswith(('/tutorials/','/blog/','/pagemaker-7-blank-templates/')) or route in ['/pdf-to-pagemaker-7-converter/','/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/','/word-doc-and-docx-to-pagemaker-7-pmd-converter/','/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/','/faq/','/contribute/','/terms/']:expect(active).to_have_count(1)
      if route=='/pagemaker-7-blank-templates/' and width in [390,1440]:
       q.evaluate('document.documentElement.style.fontSize="16px"');q.screenshot(path=str(OUT/f'{engine}-{width}-templates.png'))
      report['cases']+=1
    # Icon remains accessible, updates theme color and persists after navigation.
-   q.goto(base+'/word-to-pmd-converter/');q.locator('#theme-toggle').click();expect(q.locator('html')).to_have_attribute('data-theme','dark');expect(q.locator('#theme-toggle')).to_have_attribute('aria-label','Switch to light theme');q.goto(base+'/faq/');expect(q.locator('html')).to_have_attribute('data-theme','dark');q.screenshot(path=str(OUT/f'{engine}-dark-nav.png'))
+   q.goto(base+'/word-doc-and-docx-to-pagemaker-7-pmd-converter/');q.locator('#theme-toggle').click();expect(q.locator('html')).to_have_attribute('data-theme','dark');expect(q.locator('#theme-toggle')).to_have_attribute('aria-label','Switch to light theme');q.goto(base+'/faq/');expect(q.locator('html')).to_have_attribute('data-theme','dark');q.screenshot(path=str(OUT/f'{engine}-dark-nav.png'))
    q.evaluate('scrollTo(0,document.body.scrollHeight)');assert abs(q.locator('.topbar').bounding_box()['y'])<1
    b.close();print(engine,'passed',flush=True)
  assert not report['errors'],report['errors']

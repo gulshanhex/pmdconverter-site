@@ -9,7 +9,7 @@ published: 2026-12-11
 cta:
   text: "PDF ready hai? Browser se pehla page convert karke test karo."
   label: "PDF to PMD Converter kholo"
-  href: "/#converter-app"
+  href: "/pdf-to-pagemaker-7-converter/"
 faq:
   - question: "Kya phone se PMD banane ke liye APK install karna zaroori hai?"
     answer: "Nahi. Converter browser mein khulta hai. Hosted tool mein conversion shuru karne ke liye internet chahiye; PDF conversion ke liye server par upload nahi hoti."
@@ -19,7 +19,7 @@ faq:
     answer: "Nonblank page ka text image ka hissa ban jaata hai. Agar teacher ko individual text edit karna hai, toh image-based export se pehle requirements check karo."
 ---
 
-**Seedha jawab:** Phone ke browser mein [PDF to PMD Converter](/#converter-app) kholo, PDF select karo aur **Convert to PMD** dabao. Har selected page alag .pmd file banta hai. Ek page ka sample college ke PageMaker 7 setup par pehle check kara lo.
+**Seedha jawab:** Phone ke browser mein [PDF to PMD Converter](/pdf-to-pagemaker-7-converter/) kholo, PDF select karo aur **Convert to PMD** dabao. Har selected page alag .pmd file banta hai. Ek page ka sample college ke PageMaker 7 setup par pehle check kara lo.
 
 ## Android phone par PDF se PMD banane ke steps
 
@@ -31,6 +31,6 @@ faq:
 
 ## PDF abhi Word mein hai, ya sirf phone photo hai?
 
-Agar DOC ya DOCX ready hai toh [Word to PMD](/word-to-pmd-converter/) mein Word file ka preview dekhkar PMD export kar sakte ho. Agar pehle Word file ko PDF banana hi hai, toh apne Word app ka PDF export use karo, phir PDF ko yahan convert karo. Sirf photo hai toh PDF banane ka extra step zaroori nahi: [Image to PMD](/image-to-pmd-converter/) use karo.
+Agar DOC ya DOCX ready hai toh [Word to PMD](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein Word file ka preview dekhkar PMD export kar sakte ho. Agar pehle Word file ko PDF banana hi hai, toh apne Word app ka PDF export use karo, phir PDF ko yahan convert karo. Sirf photo hai toh PDF banane ka extra step zaroori nahi: [Image to PMD](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) use karo.
 
 Ye tool PDF merge nahi karta aur do PDF pages ko ek page par fit nahi karta. Agar teacher ne aisa layout manga hai, toh final PDF apne source app mein pehle banao aur phir convert karo.

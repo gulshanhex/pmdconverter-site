@@ -36,7 +36,7 @@ We have seen PageMaker launch on an already-configured Windows 11 machine. We ha
 
 ## Do you need to install PageMaker to make a new layout?
 
-You can [create a PageMaker layout in your browser](/pmd-design-studio/) and export a new .pmd without installing Adobe PageMaker on that device. Studio does not run Adobe PageMaker or open an existing .pmd for editing. To check a downloaded .pmd, use a working licensed copy of PageMaker 7. Try a [blank A4 PageMaker template](/pagemaker-7-blank-templates/a4-portrait/) first, then [convert a PDF and check the export](/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/).
+You can [create a PageMaker layout in your browser](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) and export a new .pmd without installing Adobe PageMaker on that device. Studio does not run Adobe PageMaker or open an existing .pmd for editing. To check a downloaded .pmd, use a working licensed copy of PageMaker 7. Try a [blank A4 PageMaker template](/pagemaker-7-blank-templates/a4-portrait/) first, then [convert a PDF and check the export](/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/).
 
 Already have a publication? Read [how to open a PMD and export it to PDF](/tutorials/open-pagemaker-pmd-and-export-pdf/). If its text looks different on the new machine, start with the [PageMaker font installation guide](/tutorials/install-fonts-for-pagemaker-7/).
 

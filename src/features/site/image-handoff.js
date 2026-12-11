@@ -4,7 +4,7 @@ const STORE_NAME = 'pending-images';
 const LEGACY_KEY = 'latest';
 const MAX_AGE = 120_000;
 const MAX_BYTES = 80 * 1024 * 1024;
-export const TOOL_ROUTES = { pdf: '/', image: '/image-to-pmd-converter/', word: '/word-to-pmd-converter/' };
+export const TOOL_ROUTES = { pdf: '/pdf-to-pagemaker-7-converter/', image: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', word: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/' };
 export const TOOL_LABELS = { pdf: 'PDF to PMD', image: 'Image to PMD', word: 'Word to PMD' };
 
 export function fileKind(file) {

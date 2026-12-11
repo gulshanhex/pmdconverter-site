@@ -1,86 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FilePicker from '../components/converter/FilePicker.astro';
-import PageSelection from '../components/converter/PageSelection.astro';
-import Settings from '../components/converter/Settings.astro';
-import Results from '../components/converter/Results.astro';
-import Preview from '../components/converter/Preview.astro';
-import TemplateCatalog from '../components/converter/TemplateCatalog.astro';
-import FaqSection from '../components/converter/FaqSection.astro';
-import { absolute, brand, socialCard, type StructuredData } from '../config/site';
-import { faqEntries, faqPlainText } from '../data/faq';
+import Icon from '../components/site/Icon.astro';
+import { absolute, brand, type StructuredData } from '../config/site';
 
-const title = 'PDF to PMD Converter Online Free | PDF to PageMaker 7';
-const description = 'Free PDF to PageMaker converter: preview PDF pages, choose pages and download PMD files or a ZIP. Browser-local processing; each page exports as an image.';
-
+const title = 'PMD Converter | PageMaker 7 Tools, Design Studio & Templates';
+const description = 'Create Adobe PageMaker 7 PMD files from PDF, JPG, PNG or Word. Design new layouts in your browser or download 22 blank PMD templates.';
+const tools = [
+  { path: '/pdf-to-pagemaker-7-converter/', label: 'PDF to PMD', description: 'Preview a PDF, select pages and export one PageMaker file per page.', icon: 'swap' },
+  { path: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD', description: 'Turn a JPG, JPEG or PNG into a PageMaker 7 publication.', icon: 'image' },
+  { path: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD', description: 'Preview Word DOC or DOCX pages and export your selection as PMD.', icon: 'doc' },
+  { path: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'Design Studio', description: 'Create a new layout, save an editable draft and export to PMD.', icon: 'edit-note' },
+  { path: '/pagemaker-7-blank-templates/', label: 'Blank PMD templates', description: 'Download 22 blank PageMaker pages, including A4, A3 and Letter.', icon: 'grid' },
+];
 const structuredData: StructuredData[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': absolute('/#website'),
-    name: brand,
-    url: absolute('/'),
-    description,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: brand,
-    url: absolute('/'),
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    browserRequirements: 'Modern web browser with JavaScript, HTML5 Canvas, and WebAssembly',
-    description,
-    image: absolute(socialCard.src),
-    featureList: [
-      'Convert single or multi-page PDFs into one native .pmd publication per selected page',
-      'Browser-local processing using PDF.js 6.5.438 and a pure JavaScript OLE2/CFB writer',
-      '22 verified Adobe PageMaker 7 blank templates plus custom-size fallback',
-      'Embeds DPI-tagged JFIF JPEG and uncompressed RGB TIFF preview frames for nonblank pages',
-      'Client-side batch ZIP download for multi-page exports',
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqEntries.map(item => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faqPlainText(item),
-      },
-    })),
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': absolute('/#webpage'), name: title, description, url: absolute('/') },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: brand + ' tools',
+    itemListElement: tools.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, name: tool.label, url: absolute(tool.path) })),
   },
 ];
 ---
-<BaseLayout
-  title={title}
-  description={description}
-  canonicalPath="/"
-  structuredData={structuredData}
-  home={true}
->
-  <FilePicker />
-
-  <section class="workbench-section collapse-shell" id="workbench" data-open="false" aria-hidden="true" inert>
-    <div class="collapse-inner">
-      <div class="container workbench-grid">
-        <div class="workbench-controls">
-          <PageSelection />
-          <Settings />
-          <Results />
-        </div>
-        <Preview />
-      </div>
+<BaseLayout title={title} description={description} canonicalPath="/" structuredData={structuredData}>
+  <section class="container page-section toolkit">
+    <header class="page-header">
+      <span class="eyebrow-badge">ADOBE PAGEMAKER 7 FILES</span>
+      <h1>PMD Converter: PageMaker 7 Toolkit</h1>
+      <p class="page-lead">Convert a PDF, image or Word document to PMD, start a new design, or download a blank template. Your documents are processed on your device.</p>
+    </header>
+    <h2 id="choose-tool">Choose a tool</h2>
+    <div class="toolkit-grid" aria-labelledby="choose-tool">
+      {tools.map((tool, i) => (
+        <a class="toolkit-card" id={i === 0 ? 'converter-app' : undefined} href={tool.path}>
+          <Icon name={tool.icon} size={24} />
+          <span><strong>{tool.label}</strong><small>{tool.description}</small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
     </div>
+    <p class="toolkit-help">New to PageMaker? <a href="/tutorials/">Read the tutorials</a> or <a href="/faq/">browse the FAQs</a>.</p>
   </section>
-
-  <TemplateCatalog />
-  <FaqSection />
-
-  <script>
-    import { initConverterPage } from '../features/converter/controller.js';
-    initConverterPage();
-  </script>
 </BaseLayout>
+<style>
+  .toolkit { max-width: 1080px; }
+  .toolkit h1 { margin-block: .55rem; }
+  .toolkit h2 { font-size: 1.25rem; margin-block: 1.25rem .5rem; }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; }
+  .toolkit-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .85rem 1rem; color: var(--ink); background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 1rem; text-decoration: none; scroll-margin-top: 5rem; }
+  .toolkit-card:hover { background: var(--surface-hover); text-decoration: none; }
+  .toolkit-card strong, .toolkit-card small { display: block; }
+  .toolkit-card small { color: var(--ink-muted); margin-top: .2rem; font-size: .83rem; line-height: 1.4; }
+  .toolkit-help { margin-top: 1rem; }
+  @media (max-width: 660px) { .toolkit-grid { grid-template-columns: 1fr; } }
+</style>

@@ -20,7 +20,7 @@ export function pageCard(path: string, title: string) {
 }
 export const socialCard = { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, image and design tools' };
 export const primaryLinks = [
-  { href: '/#converter-app', label: 'Converter', icon: 'swap' },
+  { href: '/pdf-to-pagemaker-7-converter/', label: 'Converter', icon: 'swap' },
   { href: '/pagemaker-7-blank-templates/', label: 'Templates', icon: 'grid' },
   { href: '/tutorials/', label: 'Tutorials', icon: 'doc' },
   { href: '/blog/', label: 'Blog', icon: 'edit-note' },
@@ -28,7 +28,7 @@ export const primaryLinks = [
   { href: '/contribute/', label: 'Contribute', icon: 'doc' },
   { href: '/terms/', label: 'Terms', icon: 'doc' },
 ] as const;
-export const staticPages = ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/pmd-design-studio/', '/blog/', '/tutorials/', '/hi/', '/hinglish/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
+export const staticPages = ['/', '/pdf-to-pagemaker-7-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/pagemaker-7-blank-templates/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', '/blog/', '/tutorials/', '/hi/', '/hinglish/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/'];
 export type Crumb = { label: string; path: string };
 export type StructuredData = Record<string, unknown>;
 

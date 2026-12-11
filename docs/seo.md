@@ -13,8 +13,8 @@ Every indexable page has a title, description, canonical, social preview, robots
 
 | Old route | Canonical route |
 | --- | --- |
-| `/studio/` | `/pmd-design-studio/` |
-| `/image-to-pmd/` | `/image-to-pmd-converter/` |
+| `/studio/` | `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/` |
+| `/image-to-pmd/` | `/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/` |
 | `/templates/` and its detail pages | `/pagemaker-7-blank-templates/` and the matching detail slug |
 | `/tutorials/cli/` | `/tutorials/pmd-converter-terminal-cli/` |
 | `/tutorials/browser-module/` | `/tutorials/javascript-pmd-converter-module/` |

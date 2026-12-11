@@ -38,7 +38,7 @@ const baseData: StructuredData[] = canonicalUrl ? [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), name: brand, url: absolute('/'), inLanguage: 'en' },
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: title, description, inLanguage: language, isAccessibleForFree: true, isPartOf: { '@id': absolute('/#website') } },
 ] : [];
-if (canonicalPath && ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pmd-design-studio/'].includes(canonicalPath)) baseData.push({
+if (canonicalPath && ['/pdf-to-pagemaker-7-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'].includes(canonicalPath)) baseData.push({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title.split('—')[0].trim(), url: canonicalUrl,
   applicationCategory: canonicalPath.includes('studio') ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: 'Any modern web browser',
   description, isAccessibleForFree: true, softwareHelp: absolute('/tutorials/'), license: 'https://opensource.org/license/mit',

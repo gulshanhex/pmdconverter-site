@@ -1,7 +1,12 @@
 export const routeAliases = [
-  ['/studio/', '/pmd-design-studio/'],
+  ['/studio/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'],
+  ['/pmd-design-studio/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'],
+  ['/image-to-pmd/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/'],
+  ['/image-to-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/'],
+  ['/word-to-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/'],
+  ['/pdf-to-pmd/', '/pdf-to-pagemaker-7-converter/'],
+  ['/pdf-to-pmd-converter/', '/pdf-to-pagemaker-7-converter/'],
   ['/templates/', '/pagemaker-7-blank-templates/'],
-  ['/image-to-pmd/', '/image-to-pmd-converter/'],
   ['/tutorials/cli/', '/tutorials/pmd-converter-terminal-cli/'],
   ['/tutorials/browser-module/', '/tutorials/javascript-pmd-converter-module/'],
 ];

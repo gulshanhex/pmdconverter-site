@@ -18,19 +18,20 @@ export const GET: APIRoute = async () => {
   ]);
 
   const items: SearchItem[] = [
-    { title: 'Word to PMD Converter', description: 'Convert DOC and DOCX to PageMaker locally through PDF preview, then download PMDs or ZIP.', url: '/word-to-pmd-converter/', kind: 'Tool', keywords: 'word to pagemaker converter online free doc to pmd docx to pmd microsoft word' },
-    { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/pmd-design-studio/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },
+    { title: 'PMD Converter: PageMaker 7 Toolkit', description: 'Find the browser converters, Design Studio and blank PMD templates.', url: '/', kind: 'Page' },
+    { title: 'Word to PMD Converter', description: 'Convert DOC and DOCX to PageMaker locally through PDF preview, then download PMDs or ZIP.', url: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', kind: 'Tool', keywords: 'word to pagemaker converter online free doc to pmd docx to pmd microsoft word' },
+    { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },
     {
       title: 'PDF to PMD Converter',
       description: 'Convert single or multi-page PDFs into native Adobe PageMaker 7 (.pmd) files locally in your browser.',
-      url: '/#converter-app',
+      url: '/pdf-to-pagemaker-7-converter/',
       kind: 'Tool',
       keywords: 'pdf to pmd converter online free pdf to pagemaker converter pdf to pagemaker 7.0 batch zip multipage password',
     },
     {
       title: 'Image to PMD Converter',
       description: 'Convert PNG, JPG, WebP, GIF, BMP, or SVG images into native Adobe PageMaker 7 (.pmd) publications locally.',
-      url: '/image-to-pmd-converter/',
+      url: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/',
       kind: 'Tool',
       keywords: 'jpg to pmd converter png to pmd jpg to pagemaker converter image jpeg webp svg gif bmp avif photo picture',
     },

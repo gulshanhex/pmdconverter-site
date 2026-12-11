@@ -6,7 +6,7 @@ draft: false
 published: 2026-12-09
 ---
 
-Open the [Word to PMD Converter](/word-to-pmd-converter/) and browse, drop or paste an unlocked **DOC** or **DOCX** file. Everything runs on your device. The hosted app verifies connectivity before conversion; the installed `pmdconverter web` app works offline.
+Open the [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) and browse, drop or paste an unlocked **DOC** or **DOCX** file. Everything runs on your device. The hosted app verifies connectivity before conversion; the installed `pmdconverter web` app works offline.
 
 1. Wait while the browser renders the document to a local PDF. Legacy Word 97–2003 DOC files are first converted to DOCX locally.
 2. Inspect every page, including Hindi text, table boundaries and pictures. Select pages or enter a range. Use **Add Word files** for another document.

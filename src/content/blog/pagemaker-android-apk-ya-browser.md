@@ -9,7 +9,7 @@ published: 2026-12-11
 cta:
   text: "Phone par naya layout shuru karna hai? Browser se Design Studio try karo."
   label: "Design Studio kholo"
-  href: "/pmd-design-studio/"
+  href: "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/"
 faq:
   - question: "Kya Adobe PageMaker 7.0 ka Android APK hai?"
     answer: "Is guide mein Adobe PageMaker 7.0 Windows ka desktop program hai. Hum kisi official Android APK ko verify nahi kar paaye. Windows setup ko APK naam dene se woh Android app nahi ban jaata."
@@ -24,8 +24,8 @@ faq:
 ## Phone par apne kaam ke hisaab se option chuno
 
 - **Assignment PDF ready hai:** [Phone se PDF ko PMD banane ke steps](/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/) follow karo. PDF ke selected pages alag PMD files bante hain.
-- **Sirf photo ya scan hai:** [Image to PMD](/image-to-pmd-converter/) mein JPG ya PNG add karo. Ek image se ek PMD banti hai.
-- **Blank page se layout banana hai:** [Design Studio](/pmd-design-studio/) mein page size choose karo. Text, photo ya shape lagao. Baad mein edit karna ho toh .pmd-studio.json backup bhi rakho.
+- **Sirf photo ya scan hai:** [Image to PMD](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) mein JPG ya PNG add karo. Ek image se ek PMD banti hai.
+- **Blank page se layout banana hai:** [Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) mein page size choose karo. Text, photo ya shape lagao. Baad mein edit karna ho toh .pmd-studio.json backup bhi rakho.
 - **Teacher ne existing PMD edit karne ko di hai:** Desktop PageMaker ya college lab use karo. [Existing PMD kholne ki guide](/tutorials/open-pagemaker-pmd-and-export-pdf/) dekh lo. Browser Studio purani PMD ko import nahi karta.
 
 ## College mein submit karne se pehle

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilePicker from '../components/converter/FilePicker.astro';
+import PageSelection from '../components/converter/PageSelection.astro';
+import Settings from '../components/converter/Settings.astro';
+import Results from '../components/converter/Results.astro';
+import Preview from '../components/converter/Preview.astro';
+import TemplateCatalog from '../components/converter/TemplateCatalog.astro';
+import FaqSection from '../components/converter/FaqSection.astro';
+import { absolute, pageCard, type StructuredData } from '../config/site';
+import { faqEntries, faqPlainText } from '../data/faq';
+
+const title = 'PDF to PMD Converter Online Free | PDF to PageMaker 7';
+const description = 'Convert PDF to Adobe PageMaker 7 (.pmd) online. Preview and select pages, set margins, then download one PMD per page or a ZIP. Your PDF stays on your device.';
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PDF to PageMaker 7 PMD Converter',
+    url: absolute('/pdf-to-pagemaker-7-converter/'),
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    browserRequirements: 'Modern web browser with JavaScript, HTML5 Canvas, and WebAssembly',
+    description,
+    image: absolute(pageCard('/pdf-to-pagemaker-7-converter/', title).src),
+    featureList: [
+      'Convert single or multi-page PDFs into one native .pmd publication per selected page',
+      'Browser-local processing using PDF.js 6.5.438 and a pure JavaScript OLE2/CFB writer',
+      '22 verified Adobe PageMaker 7 blank templates plus custom-size fallback',
+      'Embeds DPI-tagged JFIF JPEG and uncompressed RGB TIFF preview frames for nonblank pages',
+      'Client-side batch ZIP download for multi-page exports',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faqPlainText(item),
+      },
+    })),
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/pdf-to-pagemaker-7-converter/"
+  structuredData={structuredData}
+  home={true}
+>
+  <FilePicker />
+
+  <section class="workbench-section collapse-shell" id="workbench" data-open="false" aria-hidden="true" inert>
+    <div class="collapse-inner">
+      <div class="container workbench-grid">
+        <div class="workbench-controls">
+          <PageSelection />
+          <Settings />
+          <Results />
+        </div>
+        <Preview />
+      </div>
+    </div>
+  </section>
+
+  <TemplateCatalog />
+  <FaqSection />
+
+  <script>
+    import { initConverterPage } from '../features/converter/controller.js';
+    initConverterPage();
+  </script>
+</BaseLayout>

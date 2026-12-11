@@ -1,6 +1,6 @@
 # Local Word to PMD conversion
 
-The [Word tool](https://pmdconverter-site.joanyadams3.workers.dev/word-to-pmd-converter/) accepts unlocked DOCX and Word 97–2003 DOC files. The installed `pmdconverter web` app includes the same renderer, fonts and worker assets and bypasses the hosted connectivity check. Documents are never uploaded.
+The [Word tool](https://pmdconverter-site.joanyadams3.workers.dev/word-doc-and-docx-to-pagemaker-7-pmd-converter/) accepts unlocked DOCX and Word 97–2003 DOC files. The installed `pmdconverter web` app includes the same renderer, fonts and worker assets and bypasses the hosted connectivity check. Documents are never uploaded.
 
 ## Pipeline and compatibility
 

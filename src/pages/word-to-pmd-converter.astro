@@ -11,15 +11,15 @@ import { absolute, type StructuredData } from '../config/site';
 import '@fontsource/noto-sans-devanagari/400.css';
 import '@fontsource/noto-sans-devanagari/700.css';
 import '../styles/word-converter.css';
-const title = 'Word to PMD Converter — DOC/DOCX to PageMaker | PMD Converter';
-const description = 'Convert DOC to PMD or DOCX to PMD for Adobe PageMaker 7. Preview your Word pages, then download individual PMD files or a ZIP. No document uploads.';
-const structuredData: StructuredData[] = [topicFaqSchema("/word-to-pmd-converter/", wordAnswers), {
+const title = 'Word to PageMaker 7 PMD Converter | DOC and DOCX';
+const description = 'Convert Word DOC and DOCX to Adobe PageMaker 7 PMD online. Preview supported documents, select pages and download image-based PMDs or a ZIP. No uploads.';
+const structuredData: StructuredData[] = [topicFaqSchema("/word-doc-and-docx-to-pagemaker-7-pmd-converter/", wordAnswers), {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Word to PMD Converter',
-  url: absolute('/word-to-pmd-converter/'), description, applicationCategory: 'UtilitiesApplication',
+  url: absolute('/word-doc-and-docx-to-pagemaker-7-pmd-converter/'), description, applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any modern web browser', featureList: ['Local DOC and DOCX to PDF rendering', 'Page preview and selection', 'PageMaker 7 PMD and ZIP downloads', 'Bundled Hindi font'],
 }];
 ---
-<BaseLayout title={title} description={description} canonicalPath="/word-to-pmd-converter/" structuredData={structuredData} home={true}>
+<BaseLayout title={title} description={description} canonicalPath="/word-doc-and-docx-to-pagemaker-7-pmd-converter/" structuredData={structuredData} home={true}>
   <FilePicker kind="word" />
   <section class="workbench-section collapse-shell" id="workbench" data-open="false" aria-hidden="true" inert>
     <div class="collapse-inner"><div class="container workbench-grid">

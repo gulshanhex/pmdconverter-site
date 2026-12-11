@@ -9,7 +9,7 @@ published: 2026-12-11
 cta:
   text: "Agar sirf naya layout banana hai, toh Adobe PageMaker install karna zaroori nahi."
   label: "Design Studio kholo"
-  href: "/pmd-design-studio/"
+  href: "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/"
 faq:
   - question: "Kya Adobe PageMaker 7.0 ka free official download milta hai?"
     answer: "Humne koi public free official installer verify nahi kiya. Adobe account mein Registered products check karo, ya apna licensed installation media use karo."

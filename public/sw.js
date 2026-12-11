@@ -1,5 +1,5 @@
 const CACHE = 'pmd-converter-shell-v1';
-const SHELL = ['/', '/image-to-pmd-converter/', '/manifest.webmanifest', '/favicon.svg'];
+const SHELL = ['/', '/pdf-to-pagemaker-7-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));

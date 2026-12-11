@@ -6,7 +6,7 @@ draft: false
 published: 2026-12-09
 ---
 
-[Open PMD Design Studio](/pmd-design-studio/) from Tools to create a new design, or choose **Start designing** on a [blank template](/pagemaker-7-blank-templates/) to carry that exact sheet preset into a separate project. Previous drafts are preserved.
+[Open PMD Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) from Tools to create a new design, or choose **Start designing** on a [blank template](/pagemaker-7-blank-templates/) to carry that exact sheet preset into a separate project. Previous drafts are preserved.
 
 ![A real two-sided visiting card project in Studio](/media/docs/studio-desktop.png)
 

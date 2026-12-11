@@ -127,14 +127,14 @@ def main():
         assert not result.get("installabilityErrors"), result
         phone = browser.new_context(accept_downloads=True, **p.devices["Pixel 7"])
         phone_page = phone.new_page()
-        phone_page.goto(base + "/image-to-pmd/")
+        phone_page.goto(base + "/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/")
         expect(phone_page.locator("[data-app-status]")).to_have_text("Ready offline", timeout=60000)
         if server:
             server.shutdown()
             server.server_close()
         desktop.set_offline(True)
         phone.set_offline(True)
-        page.reload()
+        page.goto(base + "/pdf-to-pagemaker-7-converter/")
         page.locator("#pdf-input").set_input_files({"name":"offline.pdf","mimeType":"application/pdf","buffer":test_pdf(False)})
         expect(page.locator("#status-text")).to_contain_text("Internet verification is required")
         expect(page.locator("#convert-btn")).to_be_disabled()
@@ -149,7 +149,7 @@ def main():
         page.locator("#img-input").set_input_files({"name":"offline.png","mimeType":"image/png","buffer":test_image()})
         expect(page.locator("#img-status-text")).to_contain_text("Internet verification is required")
         expect(page.locator("#img-convert-btn")).to_be_disabled()
-        page.goto(base + "/templates/")
+        page.goto(base + "/pagemaker-7-blank-templates/")
         assert page.locator("h1").is_visible()
         with page.expect_download() as saved:
             page.locator('a[href="/downloads/templates/a4-portrait.pmd"][download]').first.click()

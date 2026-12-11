@@ -22,7 +22,7 @@ PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool 
 
 ## Word DOC/DOCX to PMD: complete workflow
 
-1. Open /word-to-pmd-converter/ and browse/drop/paste DOC or DOCX files. Files are rendered on the device into PDF pages; no upload conversion service is used.
+1. Open /word-doc-and-docx-to-pagemaker-7-pmd-converter/ and browse/drop/paste DOC or DOCX files. Files are rendered on the device into PDF pages; no upload conversion service is used.
 2. Review every rendered page, especially Hindi text, fonts, tables, pictures, page breaks and multi-column layouts. Noto Sans Devanagari fallback is bundled; exact typography still depends on source fonts and supported browser layout features.
 3. Use the shared PDF thumbnails, page selection, placement and export controls. Download individual PMDs or a ZIP.
 4. Some legacy DOC variants expose only plain-text recovery. Those are rejected to avoid silently losing tables/images. Save such a file as DOCX or PDF in Word/LibreOffice and retry. Supported legacy DOC rendering can still show an approximation warning.
@@ -30,7 +30,7 @@ PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool 
 
 ## Image to PMD: complete workflow
 
-1. Open /image-to-pmd-converter/, then browse, drop or paste supported image files. Use the formats advertised by the current picker; a document routed here by mistake is handed to its proper converter.
+1. Open /jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/, then browse, drop or paste supported image files. Use the formats advertised by the current picker; a document routed here by mistake is handed to its proper converter.
 2. Choose page dimensions/preset and placement. Check orientation, aspect ratio, margins, crop and white background behind transparency in preview. Image detail is limited by the original resolution; increasing output DPI cannot recover missing pixels.
 3. Convert and download each PMD or ZIP. Keep the original image for edits. EXIF orientation is applied locally.
 
@@ -40,7 +40,7 @@ PDF, image and Word tools transfer the actual selected files in all six directio
 
 ## Design Studio: build an editable layout
 
-1. Open /pmd-design-studio/. Choose one of 22 blank presets, Custom page size, or a starter design. The gallery contains 50 editable designs, five per category: newspaper, visiting card, ID card, brochure, flyer, poster, certificate, invitation, letterhead and newsletter. Replace all sample names/contact details before printing.
+1. Open /adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/. Choose one of 22 blank presets, Custom page size, or a starter design. The gallery contains 50 editable designs, five per category: newspaper, visiting card, ID card, brochure, flyer, poster, certificate, invitation, letterhead and newsletter. Replace all sample names/contact details before printing.
 2. Set publication type/title, width/height in mm, inches or points, and orientation. A preset or custom sheet determines actual output dimensions. For a visiting card or ID, check the finished item size separately from the reference sheet. Two-sided cards/brochures retain independent sides.
 3. Add Text, Photo, Rectangle, Ellipse or Line. Double-click a text frame or choose Edit text. Ctrl/Cmd+Enter finishes editing. Properties control position, size, rotation, opacity, fills, borders, dashed/dotted lines, crop, font, line spacing and alignment.
 4. Import a local TTF/OTF font when an exact font is required. The draft and backup carry font files and original photos. A substitute system font may alter wrapping.

@@ -41,5 +41,5 @@ for url in urls:
 index=ET.parse(DIST/'sitemap-index.xml');assert index.findall('.//{*}loc')[0].text.endswith('/sitemap.xml')
 robots=(DIST/'robots.txt').read_text();assert 'Allow: /'in robots and'Sitemap:'in robots and'Manus:'not in robots and'LLM:'not in robots
 for name in ['llms.txt','llms.md','llms-full.txt']:assert (DIST/name).read_text().startswith('# PMD Converter')
-assert '/pmd-design-studio/'in(DIST/'llms.txt').read_text();assert (DIST/'_redirects').read_text().count('301')>=15
+assert '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'in(DIST/'llms.txt').read_text();assert (DIST/'_redirects').read_text().count('301')>=15
 print(json.dumps({'canonical_pages_audited':len(urls),'metadata_schema_social_images_links':True,'sitemap_index_robots_llms':True,'descriptive_routes_and_legacy_redirects':True,'origin':origin}))

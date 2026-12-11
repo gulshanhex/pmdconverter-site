@@ -15,7 +15,7 @@ async function* tree(root, relative = '') {
 
 function shouldStore(path) {
   return /^(?:_astro\/|assets\/(?:pdfjs|templates)\/|media\/designs\/|assets\/word\/|icons\/|templates\/|pagemaker-7-blank-templates\/|downloads\/templates\/)/.test(path) ||
-    ['index.html', 'word-to-pmd-converter/index.html', 'image-to-pmd/index.html', 'studio/index.html', 'pmd-design-studio/index.html', 'image-to-pmd-converter/index.html', 'pagemaker-7-blank-templates/index.html', 'assets/designs/catalog.json', 'offline.html', 'manifest.webmanifest',
+    ['index.html', 'pdf-to-pagemaker-7-converter/index.html', 'word-doc-and-docx-to-pagemaker-7-pmd-converter/index.html', 'jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/index.html', 'adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/index.html', 'pagemaker-7-blank-templates/index.html', 'assets/designs/catalog.json', 'offline.html', 'manifest.webmanifest',
      'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'search-index.json'].includes(path);
 }
 
@@ -30,7 +30,7 @@ export async function buildServiceWorker(dir) {
   for await (const path of tree(root)) if (shouldStore(path)) allFiles.push(path);
   allFiles.sort();
   const offlineUrls = allFiles.map(toUrl);
-  for (const path of ['/', '/word-to-pmd-converter/', '/image-to-pmd-converter/', '/pagemaker-7-blank-templates/', '/offline.html', '/manifest.webmanifest',
+  for (const path of ['/', '/pdf-to-pagemaker-7-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', '/pagemaker-7-blank-templates/', '/offline.html', '/manifest.webmanifest',
     '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png',
     '/assets/pdfjs/pdf.mjs', '/assets/pdfjs/pdf.worker.mjs', '/assets/templates/image-layout.bin']) {
     if (!offlineUrls.includes(path)) throw new Error('Missing offline app asset: ' + path);

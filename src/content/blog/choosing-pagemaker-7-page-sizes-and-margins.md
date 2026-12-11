@@ -29,4 +29,4 @@ Need a clean starting publication in PageMaker 7 without converting a PDF first?
 - **Magazine & Disc (5):** Magazine Standard, Narrow, Wide, Broad, and square [Compact Disc Insert](/pagemaker-7-blank-templates/compact-disc-insert/).
 - **Screen & Video (7):** Browser Small/Large, VGA, SVGA, XGA, plus static broadcast title-card canvases [NTSC Video 648 × 486](/pagemaker-7-blank-templates/ntsc-video-648x486/) and [PAL Video 768 × 576](/pagemaker-7-blank-templates/pal-video-768x576/) (PageMaker builds static page layouts, not moving video).
 
-Ready to convert a multi-page document? Try the [PDF to PMD Converter](/#converter-app) or read the [batch page-range export guide](/tutorials/export-selected-pages/).
+Ready to convert a multi-page document? Try the [PDF to PMD Converter](/pdf-to-pagemaker-7-converter/) or read the [batch page-range export guide](/tutorials/export-selected-pages/).

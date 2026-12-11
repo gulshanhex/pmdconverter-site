@@ -33,7 +33,7 @@ try:
     q.set_viewport_size({'width':width,'height':844})
     for theme in ['light','dark']:
      for scale in [1,1.2]:
-      q.goto(base+'/');q.evaluate('([t,s])=>{document.documentElement.dataset.theme=t;document.documentElement.style.fontSize=(16*s)+"px"}',[theme,scale]);q.evaluate('document.fonts.ready')
+      q.goto(base+'/pdf-to-pagemaker-7-converter/');q.evaluate('([t,s])=>{document.documentElement.dataset.theme=t;document.documentElement.style.fontSize=(16*s)+"px"}',[theme,scale]);q.evaluate('document.fonts.ready')
       if width<=920:
        assert q.locator('.preset-block').get_attribute('open') is None
        assert not q.locator('.preset-group').is_visible()
@@ -44,14 +44,14 @@ try:
       for key in ['print','magazine','screen','all']:
        q.locator(f'[data-tpl-filter="{key}"]').click();issue=q.evaluate(checks);assert not issue,(engine,width,theme,scale,key,issue)
       if scale==1:
-       q.goto(base+'/');q.evaluate('(t)=>document.documentElement.dataset.theme=t',theme)
+       q.goto(base+'/pdf-to-pagemaker-7-converter/');q.evaluate('(t)=>document.documentElement.dataset.theme=t',theme)
        q.screenshot(path=str(OUT/f'{engine}-{width}-{theme}-home.png'))
        q.add_style_tag(content='.topbar{visibility:hidden!important}')
        q.locator('.template-group').first.screenshot(path=str(OUT/f'{engine}-{width}-{theme}-cards.png'))
       report['cases']+=1
    # The stretched title link must not steal the Design action's click.
-   q.goto(base+'/');q.locator('.template-design-btn').first.click();q.wait_for_url('**/pmd-design-studio/?template=a4-portrait');expect(q.locator('#studio-create')).to_be_visible()
-   for route in ['/','/pagemaker-7-blank-templates/']:
+   q.goto(base+'/pdf-to-pagemaker-7-converter/');q.locator('.template-design-btn').first.click();q.wait_for_url('**/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait');expect(q.locator('#studio-create')).to_be_visible()
+   for route in ['/pdf-to-pagemaker-7-converter/','/pagemaker-7-blank-templates/']:
     q.goto(base+route);q.locator('.tpl-dl-icon-btn').first.scroll_into_view_if_needed()
     with q.expect_download() as dl:q.locator('.tpl-dl-icon-btn').first.click()
     assert Path(dl.value.path()).read_bytes()[:8]==bytes.fromhex('d0cf11e0a1b11ae1')

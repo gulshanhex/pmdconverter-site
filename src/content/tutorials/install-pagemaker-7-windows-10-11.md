@@ -1,6 +1,6 @@
 ---
 title: "How to Install Adobe PageMaker 7.0 on Windows 7, 10 and 11"
-description: "Check legitimate Adobe PageMaker 7.0 download options, install from licensed media on Windows 7, 10 or 11, and troubleshoot PageMaker startup on Windows 11."
+description: "Learn how to install Adobe PageMaker 7.0 on Windows 7, 10 or 11, check official download availability and troubleshoot PageMaker not opening on Windows 11."
 slug: "install-pagemaker-7-windows-10-11"
 draft: false
 published: 2026-12-11
@@ -14,14 +14,18 @@ If you registered PageMaker with Adobe, check **Registered products** under your
 
 [See the current installer download options](#installer-download). Never share a serial number. See [Adobe's PageMaker support notice](https://www.adobe.com/support/products/pagemaker.html).
 
-## Install PageMaker 7.0 on Windows 7, 10 or 11
+## How to install Adobe PageMaker 7.0 on a Windows PC or laptop
 
 1. Back up existing .pmd publications and any linked images. Have your original licensed setup files and your own license details ready.
 2. If your licensed setup came in an archive, extract all files to a local folder before opening the installer. If you have a disc, open its setup program in File Explorer.
 3. Follow the setup wizard. Enter your own serial only if prompted, and restart if setup asks you to.
 4. Open PageMaker from Start. Create a blank publication, save it in a folder you can write to, then close and reopen it. That checks more than just whether the app window appears.
 
-## Windows 7: Use an existing legacy setup
+## Adobe PageMaker 7.0 on Windows 10: 32-bit and 64-bit
+
+Before installing on Windows 10, check **Settings → System → About → System type**. Windows being 64-bit does not establish that you need a separate 64-bit PageMaker 7.0 download. We have not verified a separate installer or compatibility with every Windows build. If your setup runs, follow the steps above and confirm you can save and reopen a test publication.
+
+## Install PageMaker 7 on Windows 7: Use an existing legacy setup
 
 The same licensed-media steps apply if setup runs on your Windows 7 machine. We have not verified a fresh Windows 7 installation. [Microsoft ended Windows 7 support](https://support.microsoft.com/en-gb/windows/deployment/updates-lifecycle/what-does-it-mean-if-windows-isn-t-supported), so do not install Windows 7 just to run PageMaker. If your assignment requires it, a licensed college lab machine is a better starting point.
 

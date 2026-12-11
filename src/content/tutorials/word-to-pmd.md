@@ -12,7 +12,7 @@ Open the [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter
 2. Inspect every page, including Hindi text, table boundaries and pictures. Select pages or enter a range. Use **Add Word files** for another document.
 3. Choose a page placement and quality preset, then convert. Download an individual PMD or the combined ZIP.
 
-Each PMD page contains one rendered image; source text and table cells are not separately editable in PageMaker. The browser uses embedded fonts where supported and includes Noto Sans Devanagari for Hindi fallback. Missing original fonts, floating objects, advanced fields and browser pagination can change the layout. For exact Word pagination, export a PDF in Word and use the [PDF to PMD Converter](/).
+Each PMD page contains one rendered image; source text and table cells are not separately editable in PageMaker. The browser uses embedded fonts where supported and includes Noto Sans Devanagari for Hindi fallback. Missing original fonts, floating objects, advanced fields and browser pagination can change the layout. For exact Word pagination, export a PDF in Word and use the [PDF to PMD Converter](/pdf-to-pagemaker-7-converter/). If you need to convert a Word file to PDF first, choose **File → Save As** in Word and select PDF, then review that PDF before converting it to PMD.
 
 The renderer honors explicit and saved page breaks and splits overflowing content into additional pages. Long table rows or paragraphs that are taller than one page may cross page boundaries. Review them before export. DOC conversion approximates some legacy features. Files requiring text-only recovery are rejected because that would discard formatting, tables and images; encrypted DOC, Word 6/95 and macros are unsupported.
 

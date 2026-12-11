@@ -19,7 +19,7 @@ faq:
     answer: "PMD Design Studio existing .pmd nahi kholta. Ye naye layouts banata hai aur apna editable project backup restore karta hai. Purani PMD ke liye desktop PageMaker chahiye."
 ---
 
-**Seedha jawab:** Adobe PageMaker 7.0 ka Windows setup Android phone par nahi chalta. Agar college assignment ke liye nayi .pmd file chahiye, toh browser se file bana sakte ho. Lekin purani PMD kholna aur desktop PageMaker ke menus use karna alag kaam hai.
+**Seedha jawab:** Agar tum Adobe PageMaker 7.0 APK for Android dhoondh rahe ho, toh Windows setup phone par nahi chalta aur humne koi official Android APK verify nahi kiya. Agar college assignment ke liye nayi .pmd file chahiye, toh browser se file bana sakte ho. Lekin purani PMD kholna aur desktop PageMaker ke menus use karna alag kaam hai.
 
 ## Phone par apne kaam ke hisaab se option chuno
 

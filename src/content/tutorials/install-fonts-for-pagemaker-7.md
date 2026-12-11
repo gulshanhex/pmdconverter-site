@@ -12,11 +12,11 @@ cta:
 
 **Quick answer:** On Windows 10 or 11, install the exact font used by the publication from a source you trust, reopen PageMaker and compare the layout with a known-good copy. Installing a font in Windows does not guarantee that legacy PageMaker can use or print it correctly.
 
-## Find the original font first
+## Find the original font first, including for Hindi or Telugu text
 
 Work on a copy of the .pmd. Ask its creator for the font family, weight and version if known, plus a reference PDF. Obtain the font from its publisher or another source you are licensed to use. Picking a font because the name looks similar can change wrapping, line lengths and page breaks.
 
-## Install the font in Windows
+## How to install new fonts for PageMaker 7.0 in Windows
 
 1. Close PageMaker before installing.
 2. If the font came in a ZIP, extract it. For a TrueType or OpenType font, right-click the .ttf or .otf file and choose **Install**, as described in [Microsoft’s Windows font instructions](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows#add-a-font-from-a-file).

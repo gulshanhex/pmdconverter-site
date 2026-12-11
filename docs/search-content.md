@@ -5,7 +5,7 @@ Use query wording in a title, heading, answer or internal link when it accuratel
 | Intent / examples | Canonical owner | What the answer promises |
 | --- | --- | --- |
 | PageMaker online, PageMaker online practice, create PMD online | /adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/ | Create new layouts, save Studio drafts and export new PMD files. Does not run Adobe PageMaker or open existing PMD files. |
-| PDF to PMD, PDF to PageMaker converter online free | / | Convert PDF pages into new image-based PMD publications. |
+| PDF to PMD, PDF to PageMaker converter online free | /pdf-to-pagemaker-7-converter/ | Convert PDF pages into new image-based PMD publications. |
 | JPG to PMD, PNG to PMD, image to PageMaker | /jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/ | Convert one or more supported images, one PMD per image. |
 | Word to PageMaker online, DOC to PMD, DOCX to PMD | /word-doc-and-docx-to-pagemaker-7-pmd-converter/ | Convert supported Word files with browser-local preview and image-based output. |
 | Adobe PageMaker 7.0 download, install PageMaker on Windows 7, 10 or 11 | /tutorials/install-pagemaker-7-windows-10-11/ | Where to check for a lawful installer, shared licensed-media setup, plus Windows 11 troubleshooting. Keep the existing URL stable. |
@@ -32,6 +32,14 @@ Reviewed 64 supplied Google suggestion rows (44 unique phrases). These are relat
 - Roman Hindi instructions for a phone-based college assignment belong in the mobile PDF to PMD tutorial. Both phone pages use hi-Latn document language. They are independent articles, not alternate versions of the desktop/English guides.
 - Word-to-PDF only earns a contextual step when PMD is the final goal. Generic merge, text-to-PDF and two-up PDF queries are outside the shipped toolset. Do not create pages implying those tools exist.
 - Unofficial mirrors, free-full-version claims and unverified architecture downloads do not get promotional pages. Search aliases are for this site's search, not search-engine meta keywords.
+
+## Visible keyword placement
+
+- The Studio title and FAQ use PageMaker online practice. Copy distinguishes in-browser layout creation from a desktop PageMaker editor, and gives concrete starter-design examples.
+- The PDF hero and short workflow answer PDF to PageMaker online free and phone conversion. Word and image tool copy name supported inputs instead of targeting generic PDF tools.
+- English, Hindi and Hinglish install guides cover PC/laptop setup, Windows versions and 32-bit vs. 64-bit questions without promising a separate installer or untested compatibility. The Android article answers APK intent without advertising an APK.
+- The existing-file tutorial covers opening, viewing and converting PMD to PDF while directing readers to the desktop workflow. The font tutorial covers finding the original font, including for Hindi and Telugu.
+- These are visible changes, not meta-keyword tags. Verify the deployed title, heading and content before calling a search intent covered; use Search Console for impressions and clicks over time.
 
 ## Sitewide language switcher
 

@@ -1,5 +1,5 @@
 ---
-title: "How to Open a PageMaker PMD File and Export It to PDF"
+title: "How to Open a PMD File and Convert It to PDF in PageMaker"
 description: "Open an existing Adobe PageMaker .pmd publication, check linked images and fonts, and use desktop PageMaker’s PDF export when Acrobat Distiller is configured."
 slug: "open-pagemaker-pmd-and-export-pdf"
 draft: false
@@ -12,13 +12,15 @@ cta:
 
 **Quick answer:** A PageMaker .pmd file is a publication, not a PDF. Open it in a working copy of Adobe PageMaker and use **File → Export → Adobe PDF** if the PDF export and Acrobat Distiller are configured. PMD Converter does not open existing PMDs or convert them to PDF in the browser.
 
-## 1. Open a copy of the original PMD
+## 1. How to open a PageMaker PMD file
 
 1. Make a copy of the publication. If the author supplied a folder of graphics, keep that folder with the copy. Ask for a reference printout or PDF if one is available.
 2. In desktop Adobe PageMaker, choose **File → Open** and select the .pmd file. A PDF reader will not open it as a PDF, and changing the file extension will not convert it.
 3. Review the pages before exporting. Look for missing images, substituted fonts and shifted text. If a layout uses a font you do not have, [install the original font if licensed and available](/tutorials/install-fonts-for-pagemaker-7/). Do not save over the original while troubleshooting.
 
-## 2. Export to Adobe PDF
+## 2. How to convert a PMD file to PDF in desktop PageMaker
+
+If you only need to view the PageMaker file online, ask the sender to save the PMD as a PDF first. Open that exported PDF in your browser. This site is not a PMD viewer or an online PMD-to-PDF converter.
 
 1. Choose **File → Export → Adobe PDF**. Adobe’s [legacy PageMaker PDF guide](https://www.adobe.com/fr/products/pdfs/PDFforPrint.pdf#page=33) describes this workflow with Acrobat Distiller. The option depends on the desktop setup; installing a PDF reader alone does not configure it.
 2. Select the pages and output settings available on that machine. Save the PDF under a new name.

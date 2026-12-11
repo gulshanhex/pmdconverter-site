@@ -12,6 +12,10 @@ cta:
 
 **Short answer:** PMD Design Studio does not run Adobe PageMaker in a browser. It lets you create a new layout online and export it as a .pmd for the desktop app. If you already have a .pmd and need to open or edit it, start with desktop PageMaker instead.
 
+## PageMaker online editor or desktop software: which do you need?
+
+Use the free Studio when you want to practice page layout in a browser and create a new PMD. For the original Adobe menus or to open an existing PageMaker publication, use desktop PageMaker instead.
+
 ## Choose based on what you already have
 
 | Starting point | Use | Why |

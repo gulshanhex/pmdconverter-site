@@ -25,12 +25,14 @@ faq:
 
 Adobe ka [PageMaker Support Center](https://www.adobe.com/support/products/pagemaker.html) official product page hai, direct installer link nahi. Adobe ab PageMaker ko support nahi karta. Registered copies ke options check karne ke liye [Adobe ki download guide](https://helpx.adobe.com/in/download-install/apps/download-install-apps/creative-cloud-apps/download-previous-versions-non-subscription-apps.html) dekho.
 
-## Licensed copy se Windows 7, 10 aur 11 par install karo
+## PC ya laptop mein PageMaker 7 install kaise kare?
 
 1. Apni existing .pmd files aur linked images ka backup rakho.
 2. Licensed setup ZIP mein hai toh sab files ek local folder mein extract karo. Disc hai toh File Explorer se setup kholo.
 3. Wizard follow karo. Serial maange toh apna licensed serial dalo. Setup kahe toh restart karo.
 4. Start menu se PageMaker kholo. Ek blank publication banao, naye naam se save karo aur dobara open karo.
+
+Windows 10 par 32-bit ya 64-bit check karne ke liye **Settings → System → About → System type** kholo. System type note karo; sirf 64-bit Windows hone ka matlab ye nahi ki alag PageMaker installer chahiye.
 
 [Windows 7 ka Microsoft support khatam ho chuka hai](https://learn.microsoft.com/en-us/lifecycle/products/windows-7). Sirf PageMaker ke liye Windows 7 install mat karo. In steps ko har Windows build, 32-bit, 64-bit ya ARM setup par test nahi kiya gaya hai.
 

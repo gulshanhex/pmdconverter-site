@@ -26,11 +26,13 @@ faq:
 
 Adobe का [PageMaker Support Center](https://www.adobe.com/support/products/pagemaker.html) इस प्रोडक्ट का आधिकारिक पेज है। Adobe ने PageMaker का समर्थन बंद कर दिया है। पुराने प्रोडक्ट का डाउनलोड उपलब्ध हो तो वह कहाँ दिखेगा, इसके लिए [Adobe की डाउनलोड गाइड](https://helpx.adobe.com/in/download-install/apps/download-install-apps/creative-cloud-apps/download-previous-versions-non-subscription-apps.html) देखें। Support Center का लिंक होना इस बात का प्रमाण नहीं है कि सार्वजनिक इंस्टॉलर उपलब्ध है।
 
-## Windows 7, 10 या 11 पर PageMaker कैसे इंस्टॉल करें?
+## Windows 7, 10 या 11 में पेजमेकर 7.0 कैसे इंस्टॉल करें?
 
 1. अपनी .pmd फ़ाइलों और उनसे जुड़ी तस्वीरों का बैकअप रखें। लाइसेंस वाला इंस्टॉलर ZIP में है तो सभी फ़ाइलें एक फ़ोल्डर में निकालें। डिस्क है तो File Explorer से सेटअप खोलें।
 2. सेटअप के निर्देश पढ़ें। सीरियल नंबर माँगा जाए तो अपना लाइसेंस वाला नंबर ही डालें। सेटअप कहे तो कंप्यूटर रीस्टार्ट करें।
 3. Start मेनू से PageMaker खोलें। एक खाली पेज बनाएँ, नए नाम से सेव करें, फिर बंद करके दोबारा खोलें। इससे पता चलेगा कि सिर्फ ऐप नहीं, सेव और ओपन भी काम कर रहे हैं।
+
+Windows 10 के PC या लैपटॉप पर **Settings → System → About → System type** में 32-bit या 64-bit देखें। यह जानकारी संगतता जाँचने के लिए है; इसके आधार पर अलग PageMaker इंस्टॉलर उपलब्ध होने का दावा नहीं किया जा सकता।
 
 Microsoft ने [Windows 7 का समर्थन बंद कर दिया है](https://learn.microsoft.com/en-us/lifecycle/products/windows-7)। सिर्फ PageMaker के लिए Windows 7 इंस्टॉल न करें। हमने तीनों Windows संस्करणों पर नया इंस्टॉलेशन जाँचकर सत्यापित नहीं किया है।
 

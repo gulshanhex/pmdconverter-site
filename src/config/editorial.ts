@@ -7,7 +7,7 @@ export const sections = {
   blog: {
     title: 'PageMaker notes',
     label: 'Blog',
-    description: 'Read about working with an image-based PMD, from selecting a graphic frame to making corrections in the source document.',
+    description: 'Explore PageMaker online practice, PMD tools for Android, blank page sizes and margins, and what you can edit in an image-based PageMaker file.',
   },
   tutorials: {
     title: 'PageMaker tutorials',

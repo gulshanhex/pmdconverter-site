@@ -12,7 +12,7 @@ export const sections = {
   tutorials: {
     title: 'PageMaker tutorials',
     label: 'Tutorials',
-    description: 'Follow a PDF page from the browser preview to its own PageMaker publication, then check the artwork and page size in PageMaker 7.',
+    description: 'Learn how to install Adobe PageMaker 7 on Windows, convert files to PMD and create new PageMaker layouts in your browser.',
   },
 } as const;
 export const pathFor = (entry: Entry) => canonicalPath(`/${entry.collection}/${entry.data.slug}/`);

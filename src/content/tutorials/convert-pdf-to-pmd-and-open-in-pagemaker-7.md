@@ -8,6 +8,8 @@ published: 2026-12-07
 
 **Quick answer:** Open the [PDF to PMD Converter](/#converter-app), drop your PDF, pick the pages you want, and click **Convert**. Each selected PDF page exports as one separate `.pmd` publication — for example, selecting `1-3, 5` produces four `.pmd` files (skipping page 4) plus a single ZIP archive — ready to open directly in Adobe PageMaker 7.
 
+Need the desktop app to open your export? See [how to install Adobe PageMaker 7.0 on Windows 10 and 11](/tutorials/install-pagemaker-7-windows-10-11/).
+
 ## Before you start: what each `.pmd` contains
 
 - **One `.pmd` file per selected page:** Multi-page selections create one independent one-page PageMaker publication per page so large books never exceed the converter's 109 FAT sector (~6.75 MB) stream budget.

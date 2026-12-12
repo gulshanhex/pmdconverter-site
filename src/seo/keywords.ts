@@ -1,0 +1,71 @@
+const pdf = '/pdf-to-pagemaker-7-pmd-converter/';
+const word = '/word-doc-and-docx-to-pagemaker-7-pmd-converter/';
+const image = '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/';
+const studio = '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/';
+const templates = '/pagemaker-7-blank-templates/';
+const install = '/tutorials/install-pagemaker-7-windows-10-11/';
+
+const groups: Record<string, string> = {
+  [pdf]: 'PDF to PMD|PDF to PMD converter|PDF to PMD converter online|PDF to PMD converter online free|PDF to PageMaker|PDF to PageMaker converter|PDF to PageMaker online|PDF to PageMaker online converter|convert PDF to PageMaker online free|PDF to PageMaker 7|PDF to PageMaker 7.0|PDF to PageMaker 7 PMD converter|convert PDF to PMD file|PDF to PMD on Android|PDF pages to PMD ZIP|PDF to PageMaker no upload|scanned PDF to PMD|PDF to PMD converter free|convert PDF to PMD online free|convert PDF to PMD|PDF to PMD online|convert PDF to PMD online|PDF to PMD file converter online|PDF to PMD online converter|PDF to PMD file converter|online convert PDF to PMD|PDF to PMD free|PDF to PageMaker converter online free|PDF to PageMaker converter online|free online PDF to PageMaker converter|PDF to PageMaker converter free|online PDF to PageMaker converter|PDF to PageMaker 7.0 converter|PDF to PageMaker 7.0 converter online free|PDF to PageMaker 7.0 converter online',
+  [word]: 'Word to PMD|Word to PMD converter|Word to PageMaker|Word to PageMaker converter|Word to PageMaker online|Word to PageMaker converter online free|convert Word to PageMaker online|convert Word file to PageMaker online|Word DOC and DOCX to PageMaker 7 PMD converter|DOC to PMD|DOCX to PMD|convert DOC to PMD|convert DOCX to PMD|Microsoft Word to PageMaker 7|Hindi Word document to PMD|DOC to PMD converter online|Word to PageMaker converter online|convert Word to PageMaker file|MS Word to PageMaker converter online|Word to PageMaker 7.0 converter online|convert Word to PageMaker|Word to PMD converter online free|Word to PMD converter online|convert Word to PMD file|MS Word to PMD converter online|convert Word to PMD online',
+  [image]: 'Image to PMD|Image to PMD converter|image to PageMaker 7|JPG to PMD|JPG to PMD converter|JPEG to PMD|PNG to PMD|convert PNG to PMD|JPG to PageMaker|JPG to PageMaker online|JPG PNG JPEG image to PageMaker 7 PMD converter|photo to PMD|WebP to PMD|batch image to PMD|JPG to PageMaker converter|JPG to PageMaker converter online|how to convert JPG to PageMaker',
+  [studio]: 'PageMaker online|PageMaker in browser|Adobe PageMaker in browser alternative|Adobe PageMaker online alternative|PageMaker online practice|Adobe PageMaker online practice alternative|PageMaker layout editor online|PageMaker 7 layout maker|create PMD online|make PageMaker layouts online free|browser-based PageMaker layout editor|PageMaker DTP practice|online visiting card design for PageMaker|PageMaker wedding invitation layout|PageMaker newspaper layout|PageMaker brochure maker|PMD Design Studio',
+  [templates]: 'PageMaker 7 blank templates|free PMD templates|Adobe PageMaker templates download|blank PageMaker file download|PageMaker 7 page size|PageMaker standard paper sizes|PageMaker A4 template|A3 PageMaker template|A5 PageMaker template|Letter PageMaker template|PMD template download',
+  [install]: 'Adobe PageMaker 7.0 download|PageMaker 7.0 download|PageMaker download for PC|Adobe PageMaker 7.0 official website|PageMaker 7.0 download and install|how to download Adobe PageMaker 7.0|Adobe PageMaker for Windows 10|PageMaker 7.0 for Windows 11|PageMaker 7 download for Windows 7|how to install Adobe PageMaker 7.0|Adobe PageMaker 7.0 install for Windows 10|how to install Adobe PageMaker 7.0 in Windows 10|how to install Adobe PageMaker 7.0 in Windows 11|how to install Adobe PageMaker 7.0 in Windows 7|how to install PageMaker in laptop|PageMaker 7.0 download 32 bit or 64 bit|PageMaker not opening on Windows 11',
+  '/blog/': 'PageMaker blog|Adobe PageMaker tips|PageMaker online vs desktop|PageMaker Android alternative|PageMaker page sizes and margins|image-based PMD editing',
+  '/tutorials/': 'PageMaker online tutorial|Adobe PageMaker 7 tutorials|PageMaker 7 installation guide|PDF to PMD tutorial|Word to PMD tutorial|PageMaker layout design tutorial|how to open a PMD file|how to convert a PMD file to PDF',
+  '/hi/': 'पेजमेकर हिन्दी गाइड|Adobe PageMaker 7.0 हिन्दी ट्यूटोरियल|पेजमेकर डाउनलोड कैसे करें|पेजमेकर इंस्टॉल कैसे करें|Windows पर पेजमेकर सेटअप',
+  '/hinglish/': 'PageMaker guides in Hinglish|PageMaker download kaise kare|pagemaker download kaise karen for Windows 10|pagemaker download kaise karen for Windows 7|phone se PDF ko PMD kaise banaye|Android par PageMaker kaise use kare',
+  '/faq/': 'PageMaker PMD FAQ|how to open PMD file|how to view PageMaker files online|how to open PageMaker file online|how to convert PMD to PDF|how to convert .pmd file to PDF|how to save PMD file to PDF|is there an online PMD to PDF converter|how to convert PDF to PMD files|is PMD editable',
+  '/about/': 'about PMD Converter|open-source PMD Converter|browser-local PageMaker conversion|native PageMaker 7 PMD format|who makes PMD Converter',
+  '/contribute/': 'contribute to PMD Converter|PMD Converter GitHub|open-source PageMaker converter|PMD Converter source code|PageMaker PMD fixtures',
+  '/privacy/': 'PMD Converter privacy policy|PDF to PMD no uploads|browser-local PMD conversion|PMD Converter local document processing|PMD Converter browser storage',
+  '/terms/': 'PMD Converter terms and conditions|PMD Converter MIT license|PageMaker trademark|PMD Converter no warranty|PMD Converter file ownership',
+  '/tutorials/adobe-pagemaker-7-download-install-hindi/': 'Adobe PageMaker 7.0 डाउनलोड|पेजमेकर 7.0 डाउनलोड कैसे करें|पेजमेकर इंस्टॉल कैसे करें|Windows 10 में पेजमेकर कैसे इंस्टॉल करें|Windows 11 में पेजमेकर नहीं खुल रहा|पेजमेकर 32 बिट 64 बिट|how to download Adobe PageMaker 7.0 in Hindi',
+  '/tutorials/pagemaker-download-install-kaise-kare/': 'PageMaker download kaise kare|PageMaker 7.0 download aur install kaise kare|PageMaker download kaise karen free|PageMaker download kaise karen for Windows 7|PageMaker download kaise karen for Windows 10|laptop mein PageMaker 7 install kaise kare|Windows 11 mein PageMaker nahi khul raha',
+  '/tutorials/open-pagemaker-pmd-and-export-pdf/': 'how to open a PMD file|how to open PMD file in PDF|how to convert PMD to PDF|how to convert PMD file to PDF|how to change PMD file to PDF file|how to save PMD to PDF|how to convert .pmd to PDF|export PageMaker file to PDF|PageMaker Acrobat Distiller PDF export|view an exported PageMaker PDF in a browser',
+  '/tutorials/install-fonts-for-pagemaker-7/': 'how to install fonts in PageMaker 7.0|how to install new fonts in Adobe PageMaker 7.0|how to install Hindi fonts in Adobe PageMaker|how to install Telugu fonts in PageMaker 7.0|PageMaker missing fonts|PageMaker font substitution|install PageMaker fonts on Windows',
+  '/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/': 'phone se PDF ko PMD kaise banaye|PDF ko PageMaker me convert kaise kare|Android PDF to PMD|college DTP assignment PMD|mobile PDF to PageMaker 7|पीडीएफ से पीएमडी कैसे बनाएं',
+  '/tutorials/design-studio/': 'PageMaker layout tutorial|PMD Design Studio tutorial|create a PageMaker layout from scratch|restore a Studio draft|PageMaker visiting card front and back|PMD Studio project backup',
+  '/tutorials/install-self-hosted-tools/': 'install PMD Converter|PMD Converter offline download|self-hosted PMD tools|offline PDF to PMD converter|offline Design Studio|install PMD Converter Python',
+  '/tutorials/word-to-pmd-converter/': 'how to convert Word to PMD|how to convert DOCX to PageMaker|how to convert a Word file to PageMaker online|convert DOC to PMD tutorial|Word to PDF to PMD|Word file ko PDF me convert kaise kare for PMD|check Hindi text in Word to PMD',
+  '/tutorials/pmd-converter-terminal-cli/': 'PMD Converter CLI|PDF to PMD command line|PageMaker converter terminal|pmdconverter command|offline PDF to PMD CLI|PageMaker toolbox',
+  '/tutorials/javascript-pmd-converter-module/': 'JavaScript PMD converter|pmd-converter npm module|convert PDF to PMD in JavaScript|browser PMD writer|PageMaker OLE2 CFB writer|batch PMD ZIP module',
+  '/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/': 'how to convert PDF to PMD|how to convert PDF to PMD files|how to open a converted PMD in PageMaker 7|PageMaker DTP assignment PDF to PMD|PDF to PageMaker step by step',
+  '/tutorials/export-selected-pages/': 'PDF page range to PMD|convert selected PDF pages to PMD|batch PDF to PageMaker ZIP|multiple PDFs to PMD files|export specific PDF pages to PageMaker',
+  '/blog/adobe-pagemaker-online-vs-design-studio/': 'Adobe PageMaker online|Adobe PageMaker 7.0 online|Adobe PageMaker online editor|Adobe PageMaker online free|PageMaker online editor free|PageMaker online practice vs desktop|PageMaker software or browser editor',
+  '/blog/pagemaker-android-apk-ya-browser/': 'Adobe PageMaker 7.0 APK|PageMaker download APK for Android|PageMaker 7.0 download APK|PageMaker 7 Android alternative|PageMaker for Android phone|PMD Converter mobile web app|PageMaker APK ya browser',
+  '/blog/choosing-pagemaker-7-page-sizes-and-margins/': 'PageMaker 7 page sizes and margins|PageMaker portrait and landscape|PageMaker margin box|PageMaker full-page placement|choose a PageMaker template',
+  '/blog/how-browser-local-pdf-to-pmd-works/': 'how PDF to PMD works|browser-local PDF to PMD|PageMaker 7 binary format|PageMaker twips|OLE2 CFB PMD file|TIFF JPEG in PMD',
+  '/blog/what-you-can-change-in-an-image-based-pmd/': 'what can you edit in an image-based PMD|PageMaker resize placed image|can you edit PDF text in PageMaker|flattened PageMaker PMD|PageMaker graphic frame|add layers over a placed graphic',
+};
+
+const split = (terms: string) => terms.split('|').map(term => term.trim()).filter(Boolean);
+function unique(terms: string[]): string[] {
+  const seen = new Set<string>();
+  return terms.filter(term => {
+    const key = term.normalize('NFKC').toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export function keywordsFor(path: string, title = ''): string[] {
+  if (path === '/') return unique([
+    'PMD Converter', 'PMDConverter', 'PMD Converter online', 'Adobe PageMaker 7 toolkit',
+    'create a PMD file', 'free PageMaker 7 tools', 'browser-local PMD conversion', 'PageMaker DTP tools',
+    ...[pdf, word, image, studio, templates, install, '/tutorials/', '/hi/', '/hinglish/', '/faq/',
+      '/blog/pagemaker-android-apk-ya-browser/', '/blog/adobe-pagemaker-online-vs-design-studio/',
+      '/tutorials/install-fonts-for-pagemaker-7/', '/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/'].flatMap(key => split(groups[key])),
+  ]);
+  if (path.startsWith(templates) && path !== templates) {
+    const name = title.split(' PageMaker 7 Template')[0].trim();
+    return unique([
+      name + ' PageMaker 7 blank template', name + ' PMD template', name + ' PageMaker template download',
+      'Adobe PageMaker 7 ' + name + ' page size', name + ' blank PMD download', name + ' PageMaker margins',
+    ]);
+  }
+  return unique(split(groups[path] ?? ''));
+}
+

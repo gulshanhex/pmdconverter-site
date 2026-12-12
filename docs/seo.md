@@ -2,7 +2,7 @@
 
 The current deployment origin is centralized in `site.config.json`. Override it with `SITE_ORIGIN` when moving to a custom domain; canonical URLs, social URLs, sitemap and AI-readable guides all use the same configuration. Drafts remain browser-origin scoped and should be transferred with a project backup.
 
-Every indexable page has a title, description, canonical, social preview, robots directives, WebPage/WebSite structured data, and its appropriate existing article/FAQ/breadcrumb metadata. Tool pages add factual SoftwareApplication data. There are no invented ratings or ranking claims.
+Every indexable page has a title, description, page-specific meta keywords, canonical, social preview, robots directives, WebPage/WebSite structured data, and appropriate article/FAQ/breadcrumb metadata. The homepage also covers relevant phrases across the tools and learning guides. Tool pages each have one WebApplication node with factual capabilities and a free offer. The keyword map is maintained in src/seo/keywords.ts. No third-party analytics or advertising IDs are copied into the site. There are no invented ratings or ranking claims.
 
 - `/sitemap-index.xml` references `/sitemap.xml`, which lists canonical pages, 22 template detail pages and published guides/tutorials.
 - `/robots.txt` uses standard allow/disallow and Sitemap directives. Normal production pages and assets are crawlable; project/verification query URLs are excluded. Preview builds keep their noindex policy.
@@ -19,7 +19,7 @@ Every indexable page has a title, description, canonical, social preview, robots
 | `/tutorials/cli/` | `/tutorials/pmd-converter-terminal-cli/` |
 | `/tutorials/browser-module/` | `/tutorials/javascript-pmd-converter-module/` |
 
-`src/seo/build.mjs` generates canonical static copies and Cloudflare 301 rules. Old files remain in the installed bundle for backward compatibility. Navigation, cards, search, canonical links and sitemaps point to descriptive routes. The homepage remains the primary PDF converter and uses a specific PDF-to-PageMaker title and description.
+`src/seo/build.mjs` generates canonical static copies and Cloudflare 301 rules. Old files remain in the installed bundle for backward compatibility. Navigation, cards, search, canonical links and sitemaps point to descriptive routes. The homepage covers the PMD toolkit and brand. PDF conversion has its own dedicated canonical URL: /pdf-to-pagemaker-7-pmd-converter/.
 
 Crawler files and structured data improve discovery and clarity. They do not guarantee search positions or inclusion in AI answers. Validate published responses and submit the sitemap index in the relevant webmaster tools after deployment.
 

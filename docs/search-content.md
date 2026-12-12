@@ -31,7 +31,7 @@ Reviewed 64 supplied Google suggestion rows (44 unique phrases). These are relat
 - Android APK questions belong in the phone explainer. It provides a clear no-official-APK-verification answer and points to real web workflows rather than labeling the PWA as PageMaker.
 - Roman Hindi instructions for a phone-based college assignment belong in the mobile PDF to PMD tutorial. Both phone pages use hi-Latn document language. They are independent articles, not alternate versions of the desktop/English guides.
 - Word-to-PDF only earns a contextual step when PMD is the final goal. Generic merge, text-to-PDF and two-up PDF queries are outside the shipped toolset. Do not create pages implying those tools exist.
-- Unofficial mirrors, free-full-version claims and unverified architecture downloads do not get promotional pages. Search aliases are for this site's search, not search-engine meta keywords.
+- Unofficial mirrors, free-full-version claims and unverified architecture downloads do not get promotional pages. Search aliases power the internal site search. Per-page keyword metadata uses src/seo/keywords.ts; the homepage aggregates relevant toolkit and guide terms.
 
 ## Visible keyword placement
 

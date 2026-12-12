@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicAnswers from '../components/site/TopicAnswers.astro';
+import { homeAnswers, topicFaqSchema } from '../data/topic-faqs';
 import Icon from '../components/site/Icon.astro';
 import { absolute, brand, type StructuredData } from '../config/site';
 
-const title = 'PMD Converter | PageMaker 7 Tools, Design Studio & Templates';
-const description = 'Create Adobe PageMaker 7 PMD files from PDF, JPG, PNG or Word. Design new layouts in your browser or download 22 blank PMD templates.';
+const title = 'PMD Converter | Free Adobe PageMaker 7 Tools & Templates';
+const description = 'Free PageMaker 7 toolkit: convert PDF, Word DOC/DOCX, JPG, JPEG or PNG to PMD, practice page layouts online, and download 22 blank PageMaker templates.';
 const tools = [
   { path: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD', description: 'Preview a PDF, select pages and export one PageMaker file per page.', icon: 'swap' },
   { path: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'JPG, JPEG and PNG to PMD', description: 'Turn a JPG, JPEG or PNG into a PageMaker 7 publication.', icon: 'image' },
@@ -13,6 +15,7 @@ const tools = [
   { path: '/pagemaker-7-blank-templates/', label: 'Blank PMD templates', description: 'Download 22 blank PageMaker pages, including A4, A3 and Letter.', icon: 'grid' },
 ];
 const structuredData: StructuredData[] = [
+  topicFaqSchema('/', homeAnswers),
   { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': absolute('/#webpage'), name: title, description, url: absolute('/') },
   { '@context': 'https://schema.org', '@type': 'ItemList', name: brand + ' tools',
     itemListElement: tools.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, name: tool.label, url: absolute(tool.path) })),
@@ -36,7 +39,8 @@ const structuredData: StructuredData[] = [
         </a>
       ))}
     </div>
-    <p class="toolkit-help">New to PageMaker? <a href="/tutorials/">Read the tutorials</a> or <a href="/faq/">browse the FAQs</a>.</p>
+    <p class="toolkit-help">New to PageMaker? Start with the <a href="/tutorials/install-pagemaker-7-windows-10-11/">PageMaker 7 installation guide</a>, <a href="/tutorials/">browse tutorials</a>, or <a href="/faq/">read the FAQs</a>.</p>
+    <TopicAnswers id="toolkit-questions" title="PMD Converter and PageMaker 7 questions" entries={homeAnswers} />
   </section>
 </BaseLayout>
 <style>

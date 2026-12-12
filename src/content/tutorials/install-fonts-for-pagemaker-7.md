@@ -4,10 +4,16 @@ description: "Restore a missing font in an existing PageMaker publication on Win
 slug: "install-fonts-for-pagemaker-7"
 draft: false
 published: 2026-12-11
+updated: 2026-12-12
 cta:
   text: "Once the publication looks right, check how to export and verify the PDF."
   label: "Open the PMD to PDF tutorial"
   href: "/tutorials/open-pagemaker-pmd-and-export-pdf/"
+faq:
+  - question: "How do I install Hindi or Telugu fonts for Adobe PageMaker 7.0?"
+    answer: "Find the exact original font used by the publication, install it in Windows and reopen PageMaker. Compare the script and line breaks with a reference PDF. Installing a new Unicode font does not guarantee that legacy PageMaker displays all characters correctly."
+  - question: "Does installing a font fix all missing or garbled text in an old PMD?"
+    answer: "Not necessarily. You may also need the original font version or legacy input encoding. Check a copy of the publication and compare it with the author’s reference before saving or printing."
 ---
 
 **Quick answer:** On Windows 10 or 11, install the exact font used by the publication from a source you trust, reopen PageMaker and compare the layout with a known-good copy. Installing a font in Windows does not guarantee that legacy PageMaker can use or print it correctly.

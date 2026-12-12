@@ -1,6 +1,8 @@
 ---
 import { absolute, brand, preview, pageCard, type StructuredData } from '../../config/site';
 
+import { keywordsFor } from '../../seo/keywords';
+
 import type { LanguageAlternate, PageLanguage } from "../../config/article-languages";
 
 interface Props {
@@ -34,14 +36,41 @@ const {
 const canonicalUrl = canonicalPath ? absolute(canonicalPath) : undefined;
 const ogImageUrl = absolute(image.src);
 const hideFromSearch = noindex || preview;
+const keywords = canonicalPath && !noindex ? keywordsFor(canonicalPath, title) : [];
+const supportedLocales: Record<PageLanguage, string> = { en: 'en_IN', hi: 'hi_IN', 'hi-Latn': 'hi_IN' };
+const ogLocale = supportedLocales[language];
+const localeAlternates = [...new Set(alternates.map(item => item.language === 'x-default' ? undefined : supportedLocales[item.language]))]
+  .filter(locale => locale && locale !== ogLocale);
+const toolPaths = new Set([
+  '/pdf-to-pagemaker-7-pmd-converter/',
+  '/word-doc-and-docx-to-pagemaker-7-pmd-converter/',
+  '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/',
+  '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/',
+]);
+const isTool = Boolean(canonicalPath && toolPaths.has(canonicalPath));
+const suppliedApp = structuredData.find(item => item['@type'] === 'WebApplication' || item['@type'] === 'SoftwareApplication');
+const pageData = structuredData
+  .filter(item => item !== suppliedApp && item['@type'] !== 'WebPage')
+  .map(item => (['BlogPosting', 'TechArticle'].includes(String(item['@type'])) && keywords.length ? { ...item, keywords } : item));
 const baseData: StructuredData[] = canonicalUrl ? [
-  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), name: brand, url: absolute('/'), inLanguage: 'en' },
-  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: title, description, inLanguage: language, isAccessibleForFree: true, isPartOf: { '@id': absolute('/#website') } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), name: brand, url: absolute('/'), inLanguage: ['en', 'hi', 'hi-Latn'] },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: title, description, inLanguage: language, isAccessibleForFree: true, isPartOf: { '@id': absolute('/#website') },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, caption: image.alt },
+    ...(keywords.length ? { keywords } : {}),
+    ...(isTool ? { mainEntity: { '@id': canonicalUrl + '#app' } } : {}),
+  },
 ] : [];
-if (canonicalPath && ['/pdf-to-pagemaker-7-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'].includes(canonicalPath)) baseData.push({
-  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title.split('—')[0].trim(), url: canonicalUrl,
-  applicationCategory: canonicalPath.includes('studio') ? 'DesignApplication' : 'UtilitiesApplication', operatingSystem: 'Any modern web browser',
-  description, isAccessibleForFree: true, softwareHelp: absolute('/tutorials/'), license: 'https://opensource.org/license/mit',
+if (isTool && canonicalUrl) baseData.push({
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: title.split('|')[0].trim(),
+  applicationCategory: canonicalPath?.includes('design-studio') || canonicalPath?.includes('layout-maker') ? 'DesignApplication' : 'UtilitiesApplication',
+  operatingSystem: 'Any modern web browser', browserRequirements: 'Modern browser with JavaScript',
+  ...(suppliedApp ?? {}),
+  '@id': canonicalUrl + '#app', url: canonicalUrl, description,
+  image: ogImageUrl, inLanguage: language,
+  isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  softwareHelp: absolute('/tutorials/'), license: 'https://opensource.org/license/mit',
+  mainEntityOfPage: { '@id': canonicalUrl + '#webpage' },
 });
 const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u003c');
 ---
@@ -61,6 +90,7 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 <meta name="robots" content={hideFromSearch ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 <link rel="help" type="text/plain" title="PMD Converter AI-readable guide" href="/llms.txt" />
@@ -68,6 +98,8 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 {!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 {!hideFromSearch && canonicalUrl && alternates.map(item => <link rel="alternate" hreflang={item.language} href={absolute(item.path)} />)}
 <meta property="og:site_name" content={brand} />
+<meta property="og:locale" content={ogLocale} />
+{localeAlternates.map(locale => <meta property="og:locale:alternate" content={locale} />)}
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -87,6 +119,6 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
 <meta name="twitter:image:alt" content={image.alt} />
-{[...baseData, ...structuredData].map(item => (
+{[...baseData, ...pageData].map(item => (
   <script type="application/ld+json" set:html={safeJson(item)} />
 ))}

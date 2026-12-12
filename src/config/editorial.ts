@@ -5,12 +5,12 @@ export type Section = 'blog' | 'tutorials';
 export type Entry = CollectionEntry<Section>;
 export const sections = {
   blog: {
-    title: 'PageMaker notes',
+    title: 'Adobe PageMaker 7 & PMD Blog',
     label: 'Blog',
     description: 'Explore PageMaker online practice, PMD tools for Android, blank page sizes and margins, and what you can edit in an image-based PageMaker file.',
   },
   tutorials: {
-    title: 'PageMaker tutorials',
+    title: 'Adobe PageMaker 7 & PMD Tutorials',
     label: 'Tutorials',
     description: 'Learn how to install Adobe PageMaker 7 on Windows 7, 10 and 11, convert files to PMD and create new PageMaker layouts in your browser.',
   },

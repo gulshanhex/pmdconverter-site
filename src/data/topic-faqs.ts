@@ -6,6 +6,12 @@ export type TopicAnswer = {
   link?: { href: string; label: string };
 };
 
+export const homeAnswers: TopicAnswer[] = [
+  { question: 'What is PMD Converter?', answer: 'PMD Converter is a free toolkit for creating Adobe PageMaker 7 PMD files. Use the PDF, Word DOC and DOCX, or JPG, JPEG and PNG converters; design a new layout in Studio; or download a blank PageMaker template.' },
+  { question: 'Can I make a PageMaker 7 PMD online without installing Adobe PageMaker?', answer: 'Yes. Use a converter for a finished PDF, Word file or image, or start a new layout in Design Studio. The hosted tool needs internet to verify an export, but your files are processed on your device. To open the resulting .pmd as a publication, use desktop PageMaker.', link: { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'Practice PageMaker layouts online' } },
+  { question: 'Will a new PMD be editable or open in a browser?', answer: 'Converter and Studio exports are image-based, so individual text and shapes are not editable in the exported file. Studio can reopen its own editable project backup, not an existing .pmd. To view an existing publication as a PDF, export it from desktop PageMaker.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Open a PMD file and export it to PDF' } },
+];
+
 export const studioAnswers: TopicAnswer[] = [
   { question: 'Can I use Adobe PageMaker online?', answer: 'This site does not run Adobe PageMaker online. PMD Design Studio is a free browser-based tool for creating new PageMaker layouts and exporting them as .pmd files for the desktop app.', link: { href: '/blog/adobe-pagemaker-online-vs-design-studio/', label: 'Compare Desktop PageMaker and Design Studio' } },
   { question: 'How do I create a PMD file online from scratch?', answer: 'Choose a page size and a publication type, then add text, shapes or images and select Export PMD. You can also start with a Studio design, such as a visiting card, flyer or brochure.', link: { href: '/tutorials/design-studio/', label: 'Follow the Studio walkthrough' } },
@@ -26,6 +32,8 @@ export const wordAnswers: TopicAnswer[] = [
 ];
 
 export const installAnswers: TopicAnswer[] = [
+  { question: 'Does PageMaker 7.0 have separate 32-bit and 64-bit Windows downloads?', answer: 'We have not verified separate installers for these Windows architectures. Check Settings → System → About → System type, then check your existing installation media before running setup. A successful Windows 11 launch on one machine does not establish compatibility with every build.' },
+  { question: 'What is the Adobe PageMaker 7.0 official website?', answer: 'Adobe’s PageMaker Support Center is the official product reference. It is not a public installer download page.', link: { href: 'https://www.adobe.com/support/products/pagemaker.html', label: 'Adobe PageMaker Support Center' } },
   { question: 'Where can I download Adobe PageMaker 7.0 for Windows?', answer: 'Check Registered products in your Adobe account. Adobe does not provide a download for every older product, and we have not verified a public PageMaker 7.0 installer. If it is not listed, use your own licensed installation media or ask your college lab.', link: { href: 'https://account.adobe.com/products', label: 'Open Adobe Registered products' } },
   { question: 'Can I follow the same setup steps on Windows 7, 10 and 11?', answer: 'The basic steps are the same if your licensed installer runs: open setup, follow the wizard and test reopening a saved publication. Compatibility varies by Windows build and system type. Microsoft no longer supports Windows 7.' },
   { question: 'Why does PageMaker not open after a Windows 11 install?', answer: 'A successful install does not prove the app launches on your Windows build. Try starting it normally, note the error, then use Microsoft’s Program Compatibility troubleshooter for the installed app. Retest by creating, saving and reopening a blank publication.' },

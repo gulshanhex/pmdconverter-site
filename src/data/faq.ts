@@ -208,7 +208,7 @@ export const faqEntries: FaqEntry[] = [
     leadHtml: 'Download one of the <strong>22 blank PageMaker 7 templates</strong> when starting a fresh layout from scratch, and use the converters when bringing existing PDFs or images into PageMaker.',
     bulletsHtml: [
       '<strong>Starting from scratch:</strong> Visit <a href="/pagemaker-7-blank-templates/">Blank Templates</a> or click the download icon on any card to grab a verified 28 KB <code>.pmd</code> starter sheet with proper bounds and margins.',
-      '<strong>Converting artwork or scans:</strong> Use <a href="/pdf-to-pagemaker-7-converter/">PDF to PMD</a> for multi-page documents or <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for standalone JPG, JPEG, PNG or SVG artwork.',
+      '<strong>Converting artwork or scans:</strong> Use <a href="/pdf-to-pagemaker-7-pmd-converter/">PDF to PMD</a> for multi-page documents or <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for standalone JPG, JPEG, PNG or SVG artwork.',
       '<strong>Automatic matching:</strong> Empty white pages inside PDFs also reuse the matching 28 KB blank template automatically.'
     ]
   },

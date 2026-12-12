@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
     {
       title: 'PDF to PMD Converter',
       description: 'Convert single or multi-page PDFs into native Adobe PageMaker 7 (.pmd) files locally in your browser.',
-      url: '/pdf-to-pagemaker-7-converter/',
+      url: '/pdf-to-pagemaker-7-pmd-converter/',
       kind: 'Tool',
       keywords: 'pdf to pmd converter online free pdf to pagemaker converter pdf to pagemaker 7.0 batch zip multipage password',
     },

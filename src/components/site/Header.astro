@@ -10,7 +10,7 @@ const { language = "en", pagePath } = Astro.props;
 const path = pagePath || canonicalPath(Astro.url.pathname);
 const isActive = (href: string) => href.startsWith('/#') ? path === '/' : path.startsWith(href);
 const toolLinks = [
-  { href: '/pdf-to-pagemaker-7-converter/', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
+  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
   { href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert JPG, JPEG, PNG or SVG to .pmd', icon: 'image' },
   { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'doc' },
   { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },

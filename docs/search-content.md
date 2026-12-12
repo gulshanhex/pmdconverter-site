@@ -5,7 +5,7 @@ Use query wording in a title, heading, answer or internal link when it accuratel
 | Intent / examples | Canonical owner | What the answer promises |
 | --- | --- | --- |
 | PageMaker online, PageMaker online practice, create PMD online | /adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/ | Create new layouts, save Studio drafts and export new PMD files. Does not run Adobe PageMaker or open existing PMD files. |
-| PDF to PMD, PDF to PageMaker converter online free | /pdf-to-pagemaker-7-converter/ | Convert PDF pages into new image-based PMD publications. |
+| PDF to PMD, PDF to PageMaker converter online free | /pdf-to-pagemaker-7-pmd-converter/ | Convert PDF pages into new image-based PMD publications. |
 | JPG to PMD, PNG to PMD, image to PageMaker | /jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/ | Convert one or more supported images, one PMD per image. |
 | Word to PageMaker online, DOC to PMD, DOCX to PMD | /word-doc-and-docx-to-pagemaker-7-pmd-converter/ | Convert supported Word files with browser-local preview and image-based output. |
 | Adobe PageMaker 7.0 download, install PageMaker on Windows 7, 10 or 11 | /tutorials/install-pagemaker-7-windows-10-11/ | Where to check for a lawful installer, shared licensed-media setup, plus Windows 11 troubleshooting. Keep the existing URL stable. |

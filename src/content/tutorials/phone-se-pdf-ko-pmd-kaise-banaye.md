@@ -9,7 +9,7 @@ published: 2026-12-11
 cta:
   text: "PDF ready hai? Browser se pehla page convert karke test karo."
   label: "PDF to PMD Converter kholo"
-  href: "/pdf-to-pagemaker-7-converter/"
+  href: "/pdf-to-pagemaker-7-pmd-converter/"
 faq:
   - question: "Kya phone se PMD banane ke liye APK install karna zaroori hai?"
     answer: "Nahi. Converter browser mein khulta hai. Hosted tool mein conversion shuru karne ke liye internet chahiye; PDF conversion ke liye server par upload nahi hoti."

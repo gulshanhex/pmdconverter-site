@@ -42,7 +42,7 @@ try:
       q.locator('#menu-toggle').click()
      else:
       active=q.locator('#topnav > a[aria-current],#tools-menu-btn[data-active="true"]')
-      if route.startswith(('/tutorials/','/blog/','/pagemaker-7-blank-templates/')) or route in ['/pdf-to-pagemaker-7-converter/','/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/','/word-doc-and-docx-to-pagemaker-7-pmd-converter/','/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/','/faq/','/contribute/','/terms/']:expect(active).to_have_count(1)
+      if route.startswith(('/tutorials/','/blog/','/pagemaker-7-blank-templates/')) or route in ['/pdf-to-pagemaker-7-pmd-converter/','/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/','/word-doc-and-docx-to-pagemaker-7-pmd-converter/','/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/','/faq/','/contribute/','/terms/']:expect(active).to_have_count(1)
      if route=='/pagemaker-7-blank-templates/' and width in [390,1440]:
       q.evaluate('document.documentElement.style.fontSize="16px"');q.screenshot(path=str(OUT/f'{engine}-{width}-templates.png'))
      report['cases']+=1

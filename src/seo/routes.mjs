@@ -4,6 +4,7 @@ export const routeAliases = [
   ['/image-to-pmd/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/'],
   ['/image-to-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/'],
   ['/word-to-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/'],
+  ['/pdf-to-pagemaker-7-converter/', '/pdf-to-pagemaker-7-pmd-converter/'],
   ['/pdf-to-pmd/', '/pdf-to-pagemaker-7-pmd-converter/'],
   ['/pdf-to-pmd-converter/', '/pdf-to-pagemaker-7-pmd-converter/'],
   ['/templates/', '/pagemaker-7-blank-templates/'],

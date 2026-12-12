@@ -134,7 +134,7 @@ def main():
             server.server_close()
         desktop.set_offline(True)
         phone.set_offline(True)
-        page.goto(base + "/pdf-to-pagemaker-7-converter/")
+        page.goto(base + "/pdf-to-pagemaker-7-pmd-converter/")
         page.locator("#pdf-input").set_input_files({"name":"offline.pdf","mimeType":"application/pdf","buffer":test_pdf(False)})
         expect(page.locator("#status-text")).to_contain_text("Internet verification is required")
         expect(page.locator("#convert-btn")).to_be_disabled()

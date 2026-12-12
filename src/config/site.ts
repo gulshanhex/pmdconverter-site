@@ -20,7 +20,7 @@ export function pageCard(path: string, title: string) {
 }
 export const socialCard = { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, image and design tools' };
 export const primaryLinks = [
-  { href: '/pdf-to-pagemaker-7-converter/', label: 'Converter', icon: 'swap' },
+  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'Converter', icon: 'swap' },
   { href: '/pagemaker-7-blank-templates/', label: 'Templates', icon: 'grid' },
   { href: '/tutorials/', label: 'Tutorials', icon: 'doc' },
   { href: '/blog/', label: 'Blog', icon: 'edit-note' },

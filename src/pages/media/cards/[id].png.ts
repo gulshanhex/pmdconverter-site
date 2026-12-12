@@ -8,7 +8,7 @@ import { pageCard } from '../../../config/site';
 export async function getStaticPaths() {
   const cards = [
     ['/', 'PMD Converter: PageMaker Tools', 'TOOLKIT'],
-    ['/pdf-to-pagemaker-7-converter/', 'PDF to PageMaker 7', 'PDF CONVERTER'],
+    ['/pdf-to-pagemaker-7-pmd-converter/', 'PDF to PageMaker 7', 'PDF CONVERTER'],
     ['/word-doc-and-docx-to-pagemaker-7-pmd-converter/', 'Word to PageMaker 7', 'DOC / DOCX CONVERTER'],
     ['/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', 'Image to PageMaker 7', 'CONVERTER'],
     ['/pagemaker-7-blank-templates/', '22 PageMaker 7 Blank Templates', 'TEMPLATES'],

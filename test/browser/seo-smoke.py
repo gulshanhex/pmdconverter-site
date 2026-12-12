@@ -27,6 +27,10 @@ def local(path):
  return file/'index.html'if path.endswith('/')else file
 urls=[e.text for e in ET.parse(DIST/'sitemap.xml').findall('.//{*}loc')]
 assert urls and len(urls)==len(set(urls));origin=urlparse(urls[0]).netloc
+old_pdf='/pdf-to-pagemaker-7-converter/'
+new_pdf='/pdf-to-pagemaker-7-pmd-converter/'
+paths={urlparse(url).path for url in urls}
+assert new_pdf in paths and old_pdf not in paths
 for url in urls:
  path=urlparse(url).path;page=Page(local(path).read_text());assert page.canonical==url,(path,page.canonical,url)
  assert page.title and page.meta.get('description')and'noindex'not in page.meta.get('robots',''),path
@@ -36,10 +40,17 @@ for url in urls:
  for href in page.links:
   u=urlparse(href)
   if u.scheme and u.netloc!=origin:continue
+  assert not u.path.startswith(old_pdf) and u.path!=old_pdf.rstrip('/'),(path,href)
   if u.path.startswith('/'):assert local(u.path).is_file(),(path,href)
  assert not path.startswith(('/templates/','/studio/','/image-to-pmd/')),path
 index=ET.parse(DIST/'sitemap-index.xml');assert index.findall('.//{*}loc')[0].text.endswith('/sitemap.xml')
 robots=(DIST/'robots.txt').read_text();assert 'Allow: /'in robots and'Sitemap:'in robots and'Manus:'not in robots and'LLM:'not in robots
 for name in ['llms.txt','llms.md','llms-full.txt']:assert (DIST/name).read_text().startswith('# PMD Converter')
 assert '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'in(DIST/'llms.txt').read_text();assert (DIST/'_redirects').read_text().count('301')>=15
+redirects=(DIST/'_redirects').read_text().splitlines()
+for alias in [old_pdf,'/pdf-to-pmd/','/pdf-to-pmd-converter/']:
+ for source in [alias,alias.rstrip('/'),alias+'index.html']:
+  assert f'{source} {new_pdf} 301' in redirects,source
+assert new_pdf in {shortcut['url'] for shortcut in json.loads((DIST/'manifest.webmanifest').read_text())['shortcuts']}
+assert f'"{new_pdf}"' in (DIST/'sw.js').read_text().splitlines()[2]
 print(json.dumps({'canonical_pages_audited':len(urls),'metadata_schema_social_images_links':True,'sitemap_index_robots_llms':True,'descriptive_routes_and_legacy_redirects':True,'origin':origin}))

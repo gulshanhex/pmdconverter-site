@@ -19,7 +19,7 @@ faq:
     answer: "Nonblank page ka text image ka hissa ban jaata hai. Agar teacher ko individual text edit karna hai, toh image-based export se pehle requirements check karo."
 ---
 
-**Seedha jawab:** Phone ke browser mein [PDF to PMD Converter](/pdf-to-pagemaker-7-converter/) kholo, PDF select karo aur **Convert to PMD** dabao. Har selected page alag .pmd file banta hai. Ek page ka sample college ke PageMaker 7 setup par pehle check kara lo. Agar teacher ne “PageMaker file” maangi hai, sirf PDF ka naam badal kar .pmd mat karo: asli conversion ke baad jo .pmd download hota hai, wahi check karvao.
+**Seedha jawab:** Phone ke browser mein [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/) kholo, PDF select karo aur **Convert to PMD** dabao. Har selected page alag .pmd file banta hai. Ek page ka sample college ke PageMaker 7 setup par pehle check kara lo. Agar teacher ne “PageMaker file” maangi hai, sirf PDF ka naam badal kar .pmd mat karo: asli conversion ke baad jo .pmd download hota hai, wahi check karvao.
 
 ## Android phone par PDF se PMD banane ke steps
 

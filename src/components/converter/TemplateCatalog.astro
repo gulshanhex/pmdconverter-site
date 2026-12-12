@@ -3,6 +3,7 @@ import { TEMPLATE_CATALOG, TEMPLATE_CATEGORIES } from '../../features/converter/
 
 const twipsToMm = (twips: number) => (twips / 1440) * 25.4;
 const categories = ['print', 'magazine', 'screen'] as const;
+const initialTemplates = TEMPLATE_CATALOG.slice(0, 3);
 ---
 <section class="warm-section" id="templates-section">
   <div class="container">
@@ -15,7 +16,7 @@ const categories = ['print', 'magazine', 'screen'] as const;
             <svg class="md3-icon" width="15" height="15" aria-hidden="true"><use href="#md3-info"/></svg>
           </button>
         </div>
-        <p class="section-desc">Download a blank PMD or choose a size to start designing. <a class="inline-more-link" href="/pagemaker-7-blank-templates/">See all sizes &rarr;</a></p>
+        <p class="section-desc">Download a blank PMD or choose a size to start designing. <a class="inline-more-link" href="/pagemaker-7-blank-templates/">See all 22 templates &rarr;</a></p>
       </div>
 
       <div class="template-filters" role="group" aria-label="Filter template sizes">
@@ -59,7 +60,8 @@ const categories = ['print', 'magazine', 'screen'] as const;
     <div id="template-grid" class="template-catalog">
       {categories.map(catKey => {
         const catMeta = TEMPLATE_CATEGORIES[catKey];
-        const items = TEMPLATE_CATALOG.filter(t => t.cat === catKey);
+        const items = initialTemplates.filter(t => t.cat === catKey);
+        if (!items.length) return null;
         return (
           <section class="template-group" aria-label={catMeta.title}>
             <div class="template-group-head">
@@ -95,7 +97,7 @@ const categories = ['print', 'magazine', 'screen'] as const;
                     </div>
                     <div class="template-dims">{mmW} &times; {mmH} mm</div>
                     <div class="template-card-footer">
-                      <a class="template-design-btn" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}`} aria-label={`Start designing with ${tpl.name}`}>Design</a>
+                      <a class="template-design-btn" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}`} aria-label={`Design with ${tpl.name}`}>Design with {tpl.name}</a>
                       <a
                         class="tpl-dl-icon-btn"
                         href={dlUrl}
@@ -113,6 +115,9 @@ const categories = ['print', 'magazine', 'screen'] as const;
           </section>
         );
       })}
+    </div>
+    <div class="template-catalog-actions">
+      <button type="button" class="btn-secondary" data-template-expand aria-expanded="false">Explore more templates</button>
     </div>
   </div>
 </section>

@@ -127,7 +127,7 @@ export async function initImageConverterPage() {
     document.body.classList.remove('has-loaded-pdf');
     setShellOpen(imgDom.workbench, false);
     imgDom.dropzoneTitle.textContent = 'Drag & drop image file(s) here';
-    imgDom.dropzoneHint.textContent = 'PNG, JPG, WebP, GIF, BMP, SVG, AVIF — batch ZIP supported';
+    imgDom.dropzoneHint.textContent = 'JPG, JPEG, PNG, SVG — batch ZIP supported';
     setImageStatus('');
   });
 

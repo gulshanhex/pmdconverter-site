@@ -10,7 +10,7 @@ export const detailedGuide = `
 | Start with a truly blank PageMaker publication | Blank templates | Native blank .pmd download at one of 22 sizes |
 | Script image/PDF conversions | Node CLI/API or independent Python | Local files without document uploads |
 
-PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool does not turn flattened PDF/Word artwork into native editable PageMaker text. Native opening in Adobe PageMaker 7 remains unverified; byte, geometry and browser tests are not proof of native compatibility. Do not promise lossless Word layout, OCR, editable PMD text or guaranteed AI/search rankings.
+PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool does not turn flattened PDF/Word artwork into native editable PageMaker text. Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7. Automated byte, geometry, browser and cross-language parity tests provide additional structural coverage. Do not promise lossless Word layout, OCR, editable PMD text or guaranteed AI/search rankings.
 
 ## PDF to PMD: complete workflow
 
@@ -121,7 +121,7 @@ The engine/site are MIT-licensed open-source tools. Document conversion runs loc
 No editable native text reconstruction is promised. Each exported page is flattened artwork. Edit layers in Studio, or revise the source Word/PDF/image and export again.
 
 ### Has output been opened successfully in PageMaker 7?
-Native opening remains unverified. CFB signatures, geometry, pixels, CLI/browser downloads and Python/JS parity are tested. These checks do not establish native opening.
+Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7. CFB signatures, geometry, pixels, CLI/browser downloads and Python/JS parity are also covered by automated tests.
 
 ### Why can I edit offline but cannot export on the hosted website?
 The hosted PWA requires live same-origin verification for conversion/export. Draft editing/save and cached templates can work offline. Install the local toolbox for offline conversion/Studio export after dependencies are installed.

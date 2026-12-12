@@ -2,14 +2,17 @@ import { TEMPLATE_CATALOG, TEMPLATE_CATEGORIES } from './template-catalog.js';
 import { twipsToMm } from './session.js';
 import { syncInfoButtonAttrs } from './help-popover.js';
 
-export function renderTemplateGrid(container, filter = "all") {
+export function renderTemplateGrid(container, filter = "all", showAll = container?.dataset.expanded === "true") {
   if (!container) return;
   container.innerHTML = "";
   const catsToShow = filter === "all" ? ["print", "magazine", "screen"] : [filter];
 
+  let remaining = showAll ? Number.POSITIVE_INFINITY : 3;
   for (const catKey of catsToShow) {
     const catMeta = TEMPLATE_CATEGORIES[catKey];
-    const items = TEMPLATE_CATALOG.filter(t => t.cat === catKey);
+    const allItems = TEMPLATE_CATALOG.filter(t => t.cat === catKey);
+    const items = showAll ? allItems : allItems.slice(0, remaining);
+    remaining -= items.length;
     if (!catMeta || !items.length) continue;
 
     const group = document.createElement("section");
@@ -55,7 +58,7 @@ export function renderTemplateGrid(container, filter = "all") {
         </div>
         <div class="template-dims">${mmW} × ${mmH} mm</div>
         <div class="template-card-footer">
-          <a class="template-design-btn" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}" aria-label="Start designing with ${tpl.name}">Design</a>
+          <a class="template-design-btn" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}" aria-label="Design with ${tpl.name}">Design with ${tpl.name}</a>
           <a class="tpl-dl-icon-btn" href="${dlUrl}" download="${tpl.slug}-pagemaker-7.pmd" aria-label="Download ${tpl.name} blank .pmd" title="Download ${tpl.name} (.pmd)">
             <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-download"/></svg><span>Download</span>
           </a>
@@ -74,14 +77,31 @@ export function renderTemplateGrid(container, filter = "all") {
 export function bindTemplateFilters() {
   const templateGrid = document.getElementById("template-grid");
   const templateFilters = Array.from(document.querySelectorAll("[data-tpl-filter]"));
+  const expandButton = document.querySelector("[data-template-expand]");
+  if (!templateGrid) return;
+
+  function renderCurrent(filter = "all") {
+    renderTemplateGrid(templateGrid, filter, templateGrid.dataset.expanded === "true");
+    syncInfoButtonAttrs(templateGrid);
+    if (expandButton) {
+      const expanded = templateGrid.dataset.expanded === "true";
+      expandButton.setAttribute("aria-expanded", String(expanded));
+      expandButton.textContent = expanded ? "Show fewer templates" : "Explore more templates";
+      expandButton.hidden = expanded && filter !== "all";
+    }
+  }
+
+  expandButton?.addEventListener("click", () => {
+    templateGrid.dataset.expanded = "true";
+    renderCurrent(templateFilters.find(b => b.classList.contains("is-active"))?.dataset.tplFilter || "all");
+  });
 
   templateFilters.forEach(btn => {
     btn.addEventListener("click", () => {
       templateFilters.forEach(b => b.classList.toggle("is-active", b === btn));
-      renderTemplateGrid(templateGrid, btn.dataset.tplFilter);
-      syncInfoButtonAttrs(templateGrid);
+      renderCurrent(btn.dataset.tplFilter);
     });
   });
 
-  syncInfoButtonAttrs(document);
+  renderCurrent("all");
 }

@@ -28,7 +28,7 @@ export const faqEntries: FaqEntry[] = [
     bulletsHtml: [
       '<strong>Local PDF engine:</strong> When you choose a PDF, bundled PDF.js modules, WASM decoders, standard fonts, CMap tables, and ICC profiles load from the same origin to open your PDF without any server upload.',
       '<strong>Pure browser writer:</strong> Selected pages render to HTML canvas and assemble into a Microsoft OLE2/CFB <code>.pmd</code> container in browser memory.',
-      '<strong>Generated structure (native opening unverified):</strong> Exported publications include valid setup geometry, pink/blue guides, DPI-tagged JPEG data, and RGB TIFF previews.'
+      '<strong>Generated structure (native opening confirmed by PageMaker 7 testing):</strong> Exported publications include valid setup geometry, pink/blue guides, DPI-tagged JPEG data, and RGB TIFF previews.'
     ]
   },
   {
@@ -50,8 +50,8 @@ export const faqEntries: FaqEntry[] = [
     question: 'Can I edit PDF text inside PageMaker 7 after converting to .pmd?',
     leadHtml: 'Nonblank converted PDF pages are placed inside PageMaker 7 as an embedded raster graphic frame, not editable native PageMaker text blocks.',
     bulletsHtml: [
-      '<strong>Individual PDF text &amp; vectors are flattened:</strong> Fonts, tables, math, and regional/CJK scripts are rendered to pixels rather than reconstructed as editable text. Review the rendered pages; native PageMaker opening and font prompts remain unverified.',
-      '<strong>Expected image-frame workflow (native opening unverified):</strong> Select, move, resize, crop, stack, or layer the placed frame, adjust guides, or draw new PageMaker text boxes on top.',
+      '<strong>Individual PDF text &amp; vectors are flattened:</strong> Fonts, tables, math, and regional/CJK scripts are rendered to pixels rather than reconstructed as editable text. Review the rendered pages; generated PMD files open natively in Adobe PageMaker 7, while font substitution still depends on the source document.',
+      '<strong>Expected image-frame workflow (native opening confirmed by PageMaker 7 testing):</strong> Select, move, resize, crop, stack, or layer the placed frame, adjust guides, or draw new PageMaker text boxes on top.',
       '<strong>Learn more:</strong> Read <a href="/blog/what-you-can-change-in-an-image-based-pmd/">what you can change in an image-based PMD</a>.'
     ]
   },
@@ -72,7 +72,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'terms',
     icon: 'schema',
     question: 'What are OLE2 / CFB Binary Stream and Uncompressed RGB TIFF + JFIF?',
-    leadHtml: 'These are the internal storage layers written by the converter to represent a PageMaker publication. Native opening in Adobe PageMaker 7 remains unverified.',
+    leadHtml: 'These are the internal storage layers written by the converter to represent a PageMaker publication. Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7.',
     bulletsHtml: [
       '<strong>OLE2 / CFB container:</strong> PageMaker 7 files use Microsoft’s Compound File Binary structure organized into 512-byte sectors (this writer enforces up to 109 FAT sectors, ~6.75 MB capacity).',
       '<strong>JFIF JPEG image stream:</strong> Stores the compressed page artwork along with physical DPI tags in its APP0 header.',
@@ -132,10 +132,10 @@ export const faqEntries: FaqEntry[] = [
     id: 'image-to-pmd',
     cat: 'workflow',
     icon: 'aspect',
-    question: 'Can I convert PNG, JPG, WebP, or SVG images directly to .pmd?',
+    question: 'Can I convert JPG, JPEG, PNG or SVG images directly to .pmd?',
     leadHtml: '<strong>Yes</strong> — use the dedicated <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD Converter</a>, or select an image in another converter to hand the actual file to the image tool. PDF, image and Word files can move between all three tools without selecting the file again.',
     bulletsHtml: [
-      '<strong>Supported formats:</strong> Any browser-decodable image (<code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>BMP</code>, <code>SVG</code>, <code>AVIF</code>) converts locally without uploading.',
+      '<strong>Supported formats:</strong> Supported image formats are <code>JPG</code>, <code>JPEG</code>, <code>PNG</code> and <code>SVG</code>; these convert locally without uploading.',
       '<strong>Paper sizing:</strong> Keep your image’s natural aspect ratio or fit it cleanly inside any of the 22 PageMaker 7 paper sizes with pink/blue margin guides.',
       '<strong>Batch ZIP export:</strong> Drop multiple images at once to download individual <code>.pmd</code> publications or a single ZIP archive.'
     ]
@@ -208,7 +208,7 @@ export const faqEntries: FaqEntry[] = [
     leadHtml: 'Download one of the <strong>22 blank PageMaker 7 templates</strong> when starting a fresh layout from scratch, and use the converters when bringing existing PDFs or images into PageMaker.',
     bulletsHtml: [
       '<strong>Starting from scratch:</strong> Visit <a href="/pagemaker-7-blank-templates/">Blank Templates</a> or click the download icon on any card to grab a verified 28 KB <code>.pmd</code> starter sheet with proper bounds and margins.',
-      '<strong>Converting artwork or scans:</strong> Use <a href="/pdf-to-pagemaker-7-converter/">PDF to PMD</a> for multi-page documents or <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for standalone PNG, JPG, WebP, or SVG artwork.',
+      '<strong>Converting artwork or scans:</strong> Use <a href="/pdf-to-pagemaker-7-converter/">PDF to PMD</a> for multi-page documents or <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for standalone JPG, JPEG, PNG or SVG artwork.',
       '<strong>Automatic matching:</strong> Empty white pages inside PDFs also reuse the matching 28 KB blank template automatically.'
     ]
   },

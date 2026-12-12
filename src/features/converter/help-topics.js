@@ -81,14 +81,14 @@ export const INFO_TOPICS = {
     title: "Step 1: Adding Your PDF",
     qa: [
       ["How do I load PDFs?", "Drag &amp; drop one or more <code>.pdf</code> files onto the dashed box, or click anywhere inside to browse."],
-      ["What if I drop an image file here?", "Any dropped or selected image (<code>PNG</code>, <code>JPG</code>, <code>WebP</code>, <code>SVG</code>, etc.) redirects automatically to the dedicated <strong>Image to PMD Converter</strong> in 5 seconds with your image attached."],
+      ["What if I drop an image file here?", "A supported image (<code>JPG</code>, <code>JPEG</code>, <code>PNG</code> or <code>SVG</code>) redirects automatically to the dedicated <strong>Image to PMD Converter</strong> in 5 seconds with your image attached."],
       ["Can I load multiple or locked PDFs?", "Yes—drop several PDFs at once, or click Add PDF(s) to append more without losing your selection. Password-protected files open a local unlock prompt."]
     ]
   },
   "img-upload": {
     title: "Adding Images to Convert",
     qa: [
-      ["Which image formats work?", "Any image your browser can decode: <code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>BMP</code>, <code>SVG</code>, and <code>AVIF</code>."],
+      ["Which image formats work?", "Supported image formats: <code>JPG</code>, <code>JPEG</code>, <code>PNG</code> and <code>SVG</code>."],
       ["Do images stay private?", "Yes—images are drawn onto a local browser canvas and packaged into <code>.pmd</code> files with zero server uploads."]
     ]
   },

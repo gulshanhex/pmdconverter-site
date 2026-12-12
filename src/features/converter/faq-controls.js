@@ -29,6 +29,8 @@ export function setupAccordion() {
       const expanded = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!expanded));
       panel.classList.toggle("is-open", !expanded);
+      panel.hidden = expanded;
+      panel.inert = expanded;
       panel.setAttribute("aria-hidden", String(expanded));
       syncExpandLabel();
     });
@@ -54,6 +56,8 @@ export function setupAccordion() {
         if (!btn || !panel) return;
         btn.setAttribute("aria-expanded", String(allOpen));
         panel.classList.toggle("is-open", allOpen);
+        panel.hidden = !allOpen;
+        panel.inert = !allOpen;
         panel.setAttribute("aria-hidden", String(!allOpen));
       });
       if (toggleAllFaqLabel) {

@@ -1,6 +1,6 @@
 # PMD Converter Site
 
-The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdconverter-site.joanyadams3.workers.dev/). The shared engine, color terminal dashboard, Node API, installers and packaged offline app live in [pmdconverter](https://github.com/gulshanhex/pmdconverter).
+The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdconverter.app/). The shared engine, color terminal dashboard, Node API, installers and packaged offline app live in [pmdconverter](https://github.com/gulshanhex/pmdconverter).
 
 ![PMD Design Studio with an editable two-sided card](public/media/docs/studio-desktop.png)
 
@@ -52,7 +52,7 @@ Drafts autosave into IndexedDB using versioned documents and atomic metadata/ima
 
 The hosted PWA requires live same-origin verification immediately before PDF/image/Word conversion and Studio export. Editing and saving stay on the device even if export cannot reach the server. The installed app bundled by the module repo runs on loopback, skips hosted verification and service workers, and works offline after installation. Studio still requires a browser for visual editing in either runtime.
 
-Drafts are scoped to the browser’s origin; changing from the temporary domain to the permanent domain does not migrate IndexedDB automatically. Download a project backup and import it on the new origin. `site.config.json` records the current temporary hosting origin; `SITE_ORIGIN` overrides it for a custom domain. This controls canonical URLs; internal tool links use route paths rather than a hard-coded workers.dev domain.
+Drafts are scoped to the browser’s origin; changing from the temporary domain to the permanent domain does not migrate IndexedDB automatically. Download a project backup and import it on the new origin. `site.config.json` records the production hosting origin; `SITE_ORIGIN` overrides it for a custom domain. This controls canonical URLs; internal tool links use route paths rather than a hard-coded hosting domain.
 
 ## Docs, screenshots and designs
 

@@ -68,10 +68,18 @@ const structuredData: StructuredData[] = [
     </div>
   </section>
 
-  <section class="container page-section">
-    <h2>How to convert PDF to PMD on a phone or computer</h2>
+  <section class="container page-section" aria-labelledby="pdf-workflow-heading">
+    <h2 id="pdf-workflow-heading">How to convert PDF to PMD on a phone or computer</h2>
     <p>Choose your PDF and review its preview. Select a single page or a range, then click <strong>Convert to PMD</strong>. The converter makes one PageMaker 7 file per selected page; download the ZIP if you want all the files together. A nonblank page is exported as an image, not editable text.</p>
-    <p>Using Android for a DTP assignment? Follow <a href="/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/">Phone se PDF ko PMD kaise banaye?</a> and test one exported page in your college lab before submitting.</p>
+    <p>Using Android for a DTP assignment? Follow <a href="/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/">the phone PDF-to-PMD walkthrough</a> and test one exported page in your college lab before submitting.</p>
+  </section>
+  <section class="container page-section quick-answers" aria-labelledby="quick-answers-heading">
+    <h2 id="quick-answers-heading">Quick answers</h2>
+    <div class="quick-answers-grid">
+      <p><strong>What does it create?</strong> Each selected PDF page becomes a PageMaker 7 <code>.pmd</code> file. Nonblank pages are placed as image frames, not reconstructed as editable PageMaker text.</p>
+      <p><strong>Will it open in PageMaker?</strong> Generated PMD files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7.</p>
+      <p><strong>Is my PDF uploaded?</strong> No. PDF rendering, PMD writing and ZIP packaging run locally in your browser.</p>
+    </div>
   </section>
   <TemplateCatalog />
   <FaqSection />

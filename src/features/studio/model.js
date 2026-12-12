@@ -186,9 +186,7 @@ export function validateProject(doc, presets) {
       ![
         "image/png",
         "image/jpeg",
-        "image/webp",
-        "image/gif",
-        "image/avif",
+        "image/svg+xml",
       ].includes(a.type)
     )
       fail();

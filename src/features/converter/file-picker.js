@@ -27,10 +27,17 @@ function extractDroppedFiles(dataTransfer) {
 export function bindFilePicker(openFiles = openPdfFiles) {
   const kind = document.body.dataset.converterKind || 'pdf';
   const wordMode = kind === 'word';
+  function syncDropzoneLabel() {
+    const title = dom.dropzoneTitle?.textContent?.trim() || '';
+    const hint = dom.dropzoneHint?.textContent?.trim() || '';
+    const action = dom.dropzone?.querySelector('.pill-cta')?.textContent?.trim() || '';
+    dom.dropzone?.setAttribute('aria-label', [title, hint, action].filter(Boolean).join(' '));
+  }
   if (wordMode) {
     dom.pdfInput.accept = '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,image/*';
     dom.pdfInput.setAttribute('aria-label', 'Choose Word documents');
   }
+  syncDropzoneLabel();
   consumePendingFiles(kind).then(files => {
     if (files.length) openFiles(files);
     else if (new URLSearchParams(location.search).has('handoff')) setStatus('The transferred files expired or browser storage is unavailable. Return to the original tool and retry the selection.', 'error');
@@ -71,6 +78,7 @@ export function bindFilePicker(openFiles = openPdfFiles) {
     dom.dropzoneTitle.textContent = wordMode ? "Choose DOC or DOCX files" : "Choose PDF files";
     dom.dropzoneTitle.title = "";
     dom.dropzoneHint.textContent = wordMode ? "Browse, drop or paste Word documents" : "Browse, drop or paste · Multi-page PDFs supported";
+    syncDropzoneLabel();
     setStatus("");
   });
   dom.pdfInput.addEventListener("click", ev => {

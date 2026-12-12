@@ -765,13 +765,11 @@ export async function initStudio() {
         ![
           "image/png",
           "image/jpeg",
-          "image/webp",
-          "image/gif",
-          "image/avif",
+          "image/svg+xml",
         ].includes(file.type) ||
         file.size > 25 * 1024 * 1024
       )
-        throw Error("Choose a PNG, JPEG, WebP, GIF or AVIF image under 25 MB.");
+        throw Error("Choose a JPG, JPEG, PNG or SVG image under 25 MB.");
       const bitmap = await createImageBitmap(file);
       if (bitmap.width * bitmap.height > 40_000_000) {
         bitmap.close();

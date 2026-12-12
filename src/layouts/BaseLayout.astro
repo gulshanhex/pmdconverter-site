@@ -19,6 +19,7 @@ import IconSprite from '../components/site/IconSprite.astro';
 import Header from '../components/site/Header.astro';
 import ToolSwitcher from '../components/site/ToolSwitcher.astro';
 import AppControls from '../components/site/AppControls.astro';
+import AppInstallDialog from '../components/site/AppInstallDialog.astro';
 import Footer from '../components/site/Footer.astro';
 import SearchModal from '../components/site/SearchModal.astro';
 import InfoPopover from '../components/converter/InfoPopover.astro';
@@ -102,6 +103,7 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
     {showToolSwitcher && <ToolSwitcher path={path} />}
     <slot />
   </main>
+  <AppInstallDialog />
   <Footer />
   <SearchModal />
   <InfoPopover />

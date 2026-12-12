@@ -51,7 +51,7 @@ import { faqEntries } from '../../data/faq';
               <svg class="md3-icon accordion-chevron" width="20" height="20" aria-hidden="true"><use href="#md3-expand-more"/></svg>
             </button>
           </h3>
-          <div class="accordion-panel" id={`faq-panel-${item.id}`} aria-hidden="true">
+          <div class="accordion-panel" id={`faq-panel-${item.id}`} aria-hidden="true" hidden inert>
             <div class="accordion-panel-inner">
               <p class="faq-lead" set:html={item.leadHtml} />
               <ul class="faq-bullets">

@@ -14,6 +14,6 @@ for section in ['Choose the correct tool','PDF to PMD: complete workflow','Word 
  assert '## '+section in guide,section
 assert guide.count('### ')>=25
 assert guide.count('twips.')>=22
-assert 'Native opening in Adobe PageMaker 7 remains unverified' in guide
+assert 'Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7.' in guide
 assert 'Detailed' in (root/'llms.txt').read_text() or 'Full Markdown guide' in (root/'llms.txt').read_text()
 print(json.dumps({'bot_names_checked':len(agents),'public_routes_per_agent':6,'guide_bytes':len(guide.encode()),'faq_answers':guide.count('### '),'templates':22}))

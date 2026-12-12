@@ -95,7 +95,7 @@ const structuredData: StructuredData[] = [
                   <Icon name="expand-more" size={20} class="accordion-chevron" />
                 </button>
               </h2>
-              <div class={`accordion-panel${isOpen ? ' is-open' : ''}`} id={`faq-panel-${item.id}`} aria-hidden={isOpen ? 'false' : 'true'}>
+              <div class={`accordion-panel${isOpen ? ' is-open' : ''}`} id={`faq-panel-${item.id}`} aria-hidden={isOpen ? 'false' : 'true'} hidden={!isOpen} inert={!isOpen}>
                 <div class="accordion-panel-inner">
                   <p class="faq-lead" set:html={item.leadHtml} />
                   <ul class="faq-bullets">

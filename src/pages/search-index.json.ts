@@ -30,10 +30,10 @@ export const GET: APIRoute = async () => {
     },
     {
       title: 'Image to PMD Converter',
-      description: 'Convert PNG, JPG, WebP, GIF, BMP, or SVG images into native Adobe PageMaker 7 (.pmd) publications locally.',
+      description: 'Convert JPG, JPEG, PNG and SVG images into Adobe PageMaker 7 (.pmd) publications locally.',
       url: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/',
       kind: 'Tool',
-      keywords: 'jpg to pmd converter png to pmd jpg to pagemaker converter image jpeg webp svg gif bmp avif photo picture',
+      keywords: 'jpg to pmd converter jpeg to pmd png to pmd svg to pmd jpg to pagemaker converter image photo picture',
     },
     {
       title: '22 Blank PageMaker 7 Templates',

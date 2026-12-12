@@ -7,19 +7,6 @@
     <button type="button" class="app-controls__button" data-app-install>Install app</button>
     <button type="button" class="app-controls__button" data-app-update hidden>Restart to update</button>
   </div>
-  <dialog class="app-install-dialog" data-app-dialog aria-labelledby="app-install-title">
-    <form method="dialog">
-      <button class="app-install-dialog__close" aria-label="Close installation instructions">×</button>
-    </form>
-    <h2 id="app-install-title">Install PMD Converter</h2>
-    <p>Open the converter in its own window or launch it from your Home Screen.</p>
-    <ol>
-      <li><strong>Android:</strong> Chrome menu → Add to Home screen → Install, if offered.</li>
-      <li><strong>iPhone or iPad:</strong> in Safari use Share → Add to Home Screen. Enable <em>Open as Web App</em> if shown.</li>
-      <li><strong>Desktop:</strong> look for the install icon in Chrome or Edge. In Safari on supported Macs, use File → Add to Dock.</li>
-    </ol>
-    <p>Stay online until you see “Ready offline.” Only app files are stored for offline use, not your documents.</p>
-  </dialog>
 </div>
 
 <script>
@@ -45,21 +32,6 @@
   .app-controls__button:hover { background: #657cb121; }
   .app-controls__button:focus-visible, .app-install-dialog__close:focus-visible {
     outline: 2px solid #5984e8; outline-offset: 3px;
-  }
-  .app-install-dialog {
-    box-sizing: border-box; position: fixed; inset: 0; margin: auto; border: 1px solid #60729b;
-    border-radius: 1rem; padding: 1.5rem; width: min(30rem, calc(100% - 2rem));
-    max-height: calc(100% - 2rem); color: #17223d; background: #f8faff; line-height: 1.55;
-  }
-  :global(html[data-theme="dark"]) .app-install-dialog { color: #f2f6ff; background: #192542; }
-  .app-install-dialog::backdrop { background: #0b142eb0; }
-  .app-install-dialog h2 { margin: 0; padding-inline-end: 2rem; }
-  .app-install-dialog ol { padding-inline-start: 1.45rem; }
-  .app-install-dialog li + li { margin-block-start: .5rem; }
-  .app-install-dialog__close {
-    position: absolute; right: .65rem; top: .5rem;
-    width: 44px; height: 44px; border: 0; border-radius: .5rem; background: none;
-    color: inherit; font-size: 1.6rem; cursor: pointer;
   }
   @media (max-width: 640px) { .app-controls__label { display: none; } }
   @media (display-mode: standalone) {

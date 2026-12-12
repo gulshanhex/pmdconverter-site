@@ -99,8 +99,8 @@ const word = kind === 'word';
         </button>
       </div>
 
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label={word ? "Select or drop Word files to convert" : "Select or drop PDF files to convert"}>
-        <input id="pdf-input" aria-label={word ? "Choose Word documents" : "Choose PDFs"} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" multiple hidden>
+      <div id="dropzone" class="dropzone" tabindex="0" role="group" aria-label={word ? "DOC / DOCX files Up to 20 MB per file Browse Word" : "PDF files Browse, drop or paste Browse PDF"}>
+        <input id="pdf-input" aria-label={word ? "Choose Word documents" : "Choose PDFs"} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/svg+xml" multiple hidden>
         <div class="dropzone-hero-icon" aria-hidden="true">
           <svg class="md3-icon" width="32" height="32"><use href="#md3-upload"/></svg>
         </div>
@@ -109,7 +109,7 @@ const word = kind === 'word';
             <strong id="dropzone-title">{word ? 'DOC / DOCX files' : 'PDF files'}</strong>
             <span id="dropzone-hint">{word ? 'Up to 20 MB per file' : 'Browse, drop or paste'}</span>
           </span>
-          <span class="pill-cta">
+          <span id="dropzone-action" class="pill-cta">
             <svg class="md3-icon" width="16" height="16"><use href="#md3-folder-open"/></svg>
             <span>{word ? 'Browse Word' : 'Browse PDF'}</span>
           </span>

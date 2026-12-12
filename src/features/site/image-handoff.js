@@ -10,7 +10,7 @@ export const TOOL_LABELS = { pdf: 'PDF to PMD', image: 'Image to PMD', word: 'Wo
 export function fileKind(file) {
   if (/\.pdf$/i.test(file?.name || '') || file?.type === 'application/pdf') return 'pdf';
   if (/\.docx?$/i.test(file?.name || '') || /application\/(?:msword|vnd.openxmlformats-officedocument.wordprocessingml.document)$/.test(file?.type || '')) return 'word';
-  if (/\.(?:png|jpe?g|webp|gif|bmp|svg|avif|ico|tiff?|heic|heif|jfif|apng)$/i.test(file?.name || '') || file?.type?.startsWith('image/')) return 'image';
+  if (/\.(?:png|jpe?g|svg)$/i.test(file?.name || '') || file?.type?.startsWith('image/')) return 'image';
   return null;
 }
 

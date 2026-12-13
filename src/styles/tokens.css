@@ -1,7 +1,7 @@
 /* ==========================================================================
    PDF to PageMaker (.pmd) — Dual Theme Stylesheet
-   Light Mode: DESIGN.md (Soft editorial surfaces, warm off-white, amber & lavender)
-   Dark Mode:  DESIGN (1).md (Deep navy canvas, flat surface layers, sole yellow accent)
+   Light Mode: warm editorial surfaces
+   Dark Mode:  neutral Vercel-style charcoal surfaces with a restrained gold accent
    ========================================================================== */
 
 :root,
@@ -52,31 +52,31 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0C1117;
-  --surface: #151B22;
-  --surface-elevated: #1C2128;
-  --surface-hover: #242A33;
-  --surface-tint: #151B22;
-  --preview-frame: #151B22;
-  --preview-stage: #0C1117;
-  --ink: #FFFFFF;
-  --ink-muted: #8B949E;
-  --ink-dim: #919BA6;
-  --accent: #FFD21E;
-  --accent-hover: #FFE55C;
-  --accent-ink: #0C1117;
-  --accent-soft: rgba(255, 210, 30, 0.14);
-  --link: #FFD21E;
-  --border: #30363D;
-  --border-subtle: #21262D;
-  --topbar-bg: #0c1117;
-  --danger-bg: #261619;
+  --canvas: #17191B;
+  --surface: #1C1D18;
+  --surface-elevated: #202119;
+  --surface-hover: #292A20;
+  --surface-tint: #1B1C18;
+  --preview-frame: #1C1D18;
+  --preview-stage: #17191B;
+  --ink: #F4F4F1;
+  --ink-muted: #C0C1B9;
+  --ink-dim: #92938B;
+  --accent: #C7A600;
+  --accent-hover: #DDBB16;
+  --accent-ink: #17191B;
+  --accent-soft: rgba(199, 166, 0, 0.14);
+  --link: #D2B21A;
+  --border: #3A3B34;
+  --border-subtle: #292A25;
+  --topbar-bg: #17191B;
+  --danger-bg: #2A1B1C;
   --danger-ink: #F79A9A;
-  --danger-border: #5C2B31;
-  --success-bg: #13221B;
+  --danger-border: #633033;
+  --success-bg: #18241D;
   --success-ink: #8EE2AF;
-  --success-border: #254D38;
-  --guide-color: #FFD21E;
+  --success-border: #2E513D;
+  --guide-color: #D2B21A;
 
   --radius-card: 12px;
   --radius-panel: 12px;
@@ -218,4 +218,3 @@ a:hover {
   margin-inline: auto;
   padding-inline: 20px;
 }
-

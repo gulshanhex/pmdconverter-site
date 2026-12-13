@@ -81,7 +81,7 @@ export const INFO_TOPICS = {
     title: "Step 1: Adding Your PDF",
     qa: [
       ["How do I load PDFs?", "Drag &amp; drop one or more <code>.pdf</code> files onto the dashed box, or click anywhere inside to browse."],
-      ["What if I drop an image file here?", "A supported image (<code>JPG</code>, <code>JPEG</code>, <code>PNG</code> or <code>SVG</code>) redirects automatically to the dedicated <strong>Image to PMD Converter</strong> in 5 seconds with your image attached."],
+      ["What if I drop an image file here?", "A supported image (<code>JPG</code>, <code>JPEG</code>, <code>PNG</code> or <code>SVG</code>) automatically opens the dedicated <strong>Image to PMD Converter</strong> and loads your image there."],
       ["Can I load multiple or locked PDFs?", "Yes—drop several PDFs at once, or click Add PDF(s) to append more without losing your selection. Password-protected files open a local unlock prompt."]
     ]
   },

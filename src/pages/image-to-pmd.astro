@@ -4,6 +4,7 @@ import TopicAnswers from '../components/site/TopicAnswers.astro';
 import { imageAnswers, topicFaqSchema } from '../data/topic-faqs';
 import ImageFilePicker from '../components/image-converter/ImageFilePicker.astro';
 import ImageWorkbench from '../components/image-converter/ImageWorkbench.astro';
+import HowItWorks from '../components/converter/HowItWorks.astro';
 import { absolute, brand, type StructuredData } from '../config/site';
 
 const title = 'JPG, JPEG & PNG to PMD Converter | Adobe PageMaker 7';
@@ -40,6 +41,18 @@ const structuredData: StructuredData[] = [
 <BaseLayout title={title} description={description} canonicalPath="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/" structuredData={structuredData} home={true}>
   <ImageFilePicker />
   <ImageWorkbench />
+  <HowItWorks
+    title="How Image to PMD works"
+    intro="Place one or more images on a PageMaker sheet, check the result, and export a PMD for each selected image."
+    supported="JPG, JPEG, PNG and SVG files."
+    routing="If you choose a PDF or a DOC/DOCX file here, PMD Converter automatically opens the matching tool and loads your file there."
+    steps={[
+      { number: '01', title: 'Upload an image', icon: 'upload', text: 'Choose a JPG, JPEG, PNG or SVG file, or drag and drop images into the converter. Batch selection is supported.' },
+      { number: '02', title: 'Choose page size', icon: 'ruler', text: 'Select a blank PageMaker size or match the page to your image. Choose portrait or landscape and set the placement.' },
+      { number: '03', title: 'Preview placement', icon: 'image', text: 'Check the image scale, aspect ratio, margins, crop and background in the local preview before exporting.' },
+      { number: '04', title: 'Export and download', icon: 'download', text: 'Convert each selected image into a PageMaker 7 PMD file, then download individual files or a batch ZIP.' },
+    ]}
+  />
   <div class="container"><TopicAnswers id="image-questions" title="JPG and PNG to PMD Questions" entries={imageAnswers} /></div>
 
   <script>

@@ -7,6 +7,7 @@ import Results from '../components/converter/Results.astro';
 import Preview from '../components/converter/Preview.astro';
 import TemplateCatalog from '../components/converter/TemplateCatalog.astro';
 import FaqSection from '../components/converter/FaqSection.astro';
+import HowItWorks from '../components/converter/HowItWorks.astro';
 import { absolute, pageCard, type StructuredData } from '../config/site';
 import { faqEntries, faqPlainText } from '../data/faq';
 
@@ -73,6 +74,18 @@ const structuredData: StructuredData[] = [
     <p>Choose your PDF and review its preview. Select a single page or a range, then click <strong>Convert to PMD</strong>. The converter makes one PageMaker 7 file per selected page; download the ZIP if you want all the files together. A nonblank page is exported as an image, not editable text.</p>
     <p>Using Android for a DTP assignment? Follow <a href="/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/">the phone PDF-to-PMD walkthrough</a> and test one exported page in your college lab before submitting.</p>
   </section>
+  <HowItWorks
+    title="How PDF to PMD works"
+    intro="The converter keeps the workflow simple: choose your pages, check the PageMaker layout, and download the PMD files you need."
+    supported="PDF files."
+    routing="If you choose a DOC/DOCX file or a JPG, JPEG, PNG or SVG image here, PMD Converter automatically opens the matching tool and loads your file there."
+    steps={[
+      { number: '01', title: 'Upload or paste PDF', icon: 'upload', text: 'Choose a PDF, drag and drop it, or paste it from your device. Your file stays in the browser while the local PDF engine reads it.' },
+      { number: '02', title: 'Select pages and layout', icon: 'tune', text: 'Choose one page or a range, then select PageMaker margins, a blank template, orientation and placement for the exported publication.' },
+      { number: '03', title: 'Preview and convert', icon: 'task-alt', text: 'Review thumbnails and page placement before converting. Each selected PDF page becomes one PageMaker 7 PMD publication.' },
+      { number: '04', title: 'Download PMD or ZIP', icon: 'download', text: 'Download individual PMD files or all selected pages together as a ZIP, then open the output in Adobe PageMaker 7.' },
+    ]}
+  />
   <section class="container page-section quick-answers" aria-labelledby="quick-answers-heading">
     <h2 id="quick-answers-heading">Quick answers</h2>
     <div class="quick-answers-grid">

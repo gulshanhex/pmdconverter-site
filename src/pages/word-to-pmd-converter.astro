@@ -7,6 +7,7 @@ import PageSelection from '../components/converter/PageSelection.astro';
 import Settings from '../components/converter/Settings.astro';
 import Results from '../components/converter/Results.astro';
 import Preview from '../components/converter/Preview.astro';
+import HowItWorks from '../components/converter/HowItWorks.astro';
 import { absolute, type StructuredData } from '../config/site';
 import '@fontsource/noto-sans-devanagari/400.css';
 import '@fontsource/noto-sans-devanagari/700.css';
@@ -27,6 +28,18 @@ const structuredData: StructuredData[] = [topicFaqSchema("/word-doc-and-docx-to-
       <Preview />
     </div></div>
   </section>
+  <HowItWorks
+    title="How Word to PMD works"
+    intro="Review the locally rendered Word pages before exporting them as PageMaker 7 publications."
+    supported="DOC and DOCX files."
+    routing="If you choose a PDF or a JPG, JPEG, PNG or SVG image here, PMD Converter automatically opens the matching tool and loads your file there."
+    steps={[
+      { number: '01', title: 'Upload DOC or DOCX', icon: 'upload', text: 'Choose a DOC or DOCX file, drag it into the converter, or paste it from your device. The document is processed locally.' },
+      { number: '02', title: 'Review Word preview', icon: 'doc', text: 'Inspect the rendered pages, including Hindi text, fonts, tables, images, page breaks and complex layouts before exporting.' },
+      { number: '03', title: 'Select pages and convert', icon: 'task-alt', text: 'Choose the pages you need, set the PageMaker size and placement options, then export the selected pages as PMD files.' },
+      { number: '04', title: 'Download PMD or ZIP', icon: 'download', text: 'Download individual files or all selected pages in a ZIP, then open the generated publications in Adobe PageMaker 7.' },
+    ]}
+  />
   <section class="container word-notes">
     <h2>Word to PageMaker: review before exporting</h2>
     <p>Use the same tool to convert DOC to PMD or DOCX to PMD. Word pages are rendered in your browser through a local PDF, then exported as an image per PMD page. Original text is not separately editable in PageMaker. Fonts and page breaks can differ from Word; inspect the preview, especially complex tables and layouts.</p>

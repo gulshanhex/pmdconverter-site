@@ -753,3 +753,9 @@
 .studio-create .studio-row .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 #studio-page-setup-error, #studio-create-error { color: var(--danger, #c43b44); overflow-wrap: anywhere; }
 @media (max-width: 360px) { .studio-size-fields { gap: 9px; } .studio-size-section { padding: 10px; } }
+
+.studio-catalog-filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; }
+.studio-catalog-filters label { flex:1 1 160px; min-width:0; }
+.studio-catalog-filters label:first-child { flex:2 1 240px; }
+.studio-catalog-filters input,.studio-catalog-filters select { width:100%; }
+.studio-catalog-count { margin:12px 0; font-size:.85rem; color:var(--ink-muted); }

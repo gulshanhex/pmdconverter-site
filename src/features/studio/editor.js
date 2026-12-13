@@ -29,7 +29,7 @@ import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
 import { exportProject } from "./export.js";
-import { loadCatalog, loadEdition } from "./catalog.js";
+import { loadCatalog, loadEdition, searchWords, publicationMatches } from "./catalog.js";
 import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
 
 export async function initStudio() {
@@ -1299,13 +1299,16 @@ export async function initStudio() {
       for (const purpose of [...purposes].sort()) purposeFilter.add(new Option(purpose, purpose));
       function showDesigns() {
         const category = $("design-category").value;
+        const words = searchWords($("design-search").value);
+        let matches = 0;
         const list = $("design-list");
         list.replaceChildren();
         for (const design of designs) {
           if (category !== "all" && design.category !== category) continue;
           const editions = [design, design.alternate].filter(e => e &&
-            (purposeFilter.value === "all" || e.purpose === purposeFilter.value));
+            (purposeFilter.value === "all" || e.purpose === purposeFilter.value) && publicationMatches(e, design, words));
           if (!editions.length) continue;
+          matches += editions.length;
           const card = document.createElement("article"),
             image = document.createElement("img"),
             title = document.createElement("h3"),
@@ -1353,8 +1356,15 @@ export async function initStudio() {
           card.append(image, title, detail, edition, use, pdf);
           list.append(card);
         }
-        if (!list.childElementCount) list.textContent = "No editions match these filters.";
+        $("design-count").textContent = matches ? matches + (matches === 1 ? " edition" : " editions") + " in " + list.childElementCount + (list.childElementCount === 1 ? " publication" : " publications") : "No matching editions. Try another search or clear the filters.";
       }
+      $("design-search").oninput = showDesigns;
+      $("design-reset").onclick = () => {
+        $("design-search").value = "";
+        $("design-category").value = purposeFilter.value = "all";
+        showDesigns();
+        $("design-search").focus();
+      };
       purposeFilter.onchange = $("design-category").onchange = showDesigns;
       showDesigns();
     })

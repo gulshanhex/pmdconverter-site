@@ -54,3 +54,15 @@ export async function loadEdition(primary, id, presets) {
     throw Error('Invalid publication edition.');
   return edition;
 }
+
+export function searchWords(value) {
+  return value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+export function publicationMatches(edition, family, words) {
+  if (!words.length) return true;
+  const category = CATEGORIES.find(([id]) => id === family.category)?.[1] || "";
+  const haystack = searchWords([family.document.title, family.category, category,
+    edition.label, edition.purpose, edition.keywords].join(" ")).join(" ");
+  return words.every(word => haystack.includes(word));
+}

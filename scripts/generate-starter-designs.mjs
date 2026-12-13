@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { CATEGORIES, pageSize } from '../src/features/studio/model.js';
-import { validateDesign } from '../src/features/studio/catalog.js';
+import { validateDesign, searchWords } from '../src/features/studio/catalog.js';
 import { identities, periodicals, cards, badges, brochures, events, awards, invites, letters } from './publications/content.mjs';
 import { sheet } from './publications/sheet.mjs';
 import * as layout from './publications/layouts.mjs';
@@ -44,10 +44,12 @@ for(const [category] of CATEGORIES){
      compose(sheet(doc,palette),palette,row,alternate,n,category);
      doc.activePageId=doc.pages[0].id;
      const design={format:'pmd-studio-design',version:1,id:key,category,compatibleTemplates:[preset.slug],compatibleItemSizes:[item],sideCount:doc.pages.length,thumbnail:'/media/designs/'+key+'.png',status:'published',document:doc,assets:{},label,purpose};
+     const copy = doc.pages.flatMap(page => page.layers.filter(layer => layer.type === "text").map(layer => layer.text)).join(" ");
+     design.keywords = [...new Set(searchWords(copy))].join(" ");
      validateDesign(design,[preset]);pair.push(design);
    }
    const [primary,alternate]=pair;
-   primary.alternate={id:alternate.id,label:alternate.label,purpose:alternate.purpose,thumbnail:alternate.thumbnail};
+   primary.alternate={id:alternate.id,label:alternate.label,purpose:alternate.purpose,thumbnail:alternate.thumbnail,keywords:alternate.keywords};
    designs.push(primary);
    await writeFile(new URL('editions/'+alternate.id+'.json',output),JSON.stringify(alternate)+'\n');
  }

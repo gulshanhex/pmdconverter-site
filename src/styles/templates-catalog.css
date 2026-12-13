@@ -99,7 +99,7 @@
 
 .template-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr));
   gap: 14px;
 }
 
@@ -316,3 +316,5 @@
   #templates-section .template-filters .chip-btn { min-height: 40px; font-size: .8125rem; padding-inline: 11px; }
   .tpl-directory-desc { display: none; }
 }
+
+[data-template-expand] { margin-top: 1rem; }

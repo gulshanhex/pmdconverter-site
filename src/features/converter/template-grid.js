@@ -25,7 +25,7 @@ export function renderTemplateGrid(container, filter = "all", showAll = containe
       <div class="template-group-title">
         <svg class="md3-icon section-head-icon" width="20" height="20"><use href="#${catMeta.headerIcon}"/></svg>
         <h3>${catMeta.title}</h3>
-        <span class="template-group-count">${items.length} presets</span>
+        <span class="template-group-count">${items.length === allItems.length ? items.length : items.length + " of " + allItems.length} presets</span>
         <button type="button" class="info-btn info-btn-sm" data-info="${catMeta.infoKey}" aria-label="Info about ${catMeta.title} templates" aria-expanded="false">
           <svg class="md3-icon" width="14" height="14"><use href="#md3-info"/></svg>
         </button>
@@ -58,7 +58,7 @@ export function renderTemplateGrid(container, filter = "all", showAll = containe
         </div>
         <div class="template-dims">${mmW} × ${mmH} mm</div>
         <div class="template-card-footer">
-          <a class="template-design-btn" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}" aria-label="Design with ${tpl.name}">Design with ${tpl.name}</a>
+          <a class="template-design-btn" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${tpl.slug}" aria-label="Design with ${tpl.name}">Design</a>
           <a class="tpl-dl-icon-btn" href="${dlUrl}" download="${tpl.slug}-pagemaker-7.pmd" aria-label="Download ${tpl.name} blank .pmd" title="Download ${tpl.name} (.pmd)">
             <svg class="md3-icon" width="16" height="16" aria-hidden="true"><use href="#md3-download"/></svg><span>Download</span>
           </a>
@@ -86,19 +86,23 @@ export function bindTemplateFilters() {
     if (expandButton) {
       const expanded = templateGrid.dataset.expanded === "true";
       expandButton.setAttribute("aria-expanded", String(expanded));
-      expandButton.textContent = expanded ? "Show fewer templates" : "Explore more templates";
-      expandButton.hidden = expanded && filter !== "all";
+      expandButton.textContent = expanded ? "Show fewer templates" : "Show all " + TEMPLATE_CATALOG.length + " templates";
+      expandButton.hidden = filter !== "all";
     }
   }
 
   expandButton?.addEventListener("click", () => {
-    templateGrid.dataset.expanded = "true";
+    templateGrid.dataset.expanded = String(templateGrid.dataset.expanded !== "true");
     renderCurrent(templateFilters.find(b => b.classList.contains("is-active"))?.dataset.tplFilter || "all");
   });
 
   templateFilters.forEach(btn => {
     btn.addEventListener("click", () => {
-      templateFilters.forEach(b => b.classList.toggle("is-active", b === btn));
+      templateFilters.forEach(b => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      templateGrid.dataset.expanded = "true";
       renderCurrent(btn.dataset.tplFilter);
     });
   });

@@ -42,3 +42,15 @@ export function draftFromDesign(design, presets) {
   validateDesign(design, presets);
   return forkProject(design.document);
 }
+
+export async function loadEdition(primary, id, presets) {
+  if (id === primary.id) return primary;
+  if (id !== primary.alternate?.id || !/^[a-z0-9-]+$/.test(id))
+    throw Error('Unknown publication edition.');
+  const response = await fetch('/assets/designs/editions/'+id+'.json');
+  if (!response.ok) throw Error('This edition could not be loaded. Please try again.');
+  const edition = validateDesign(await response.json(), presets);
+  if (edition.id !== id || edition.category !== primary.category || edition.status !== 'published')
+    throw Error('Invalid publication edition.');
+  return edition;
+}

@@ -29,7 +29,7 @@ import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
 import { exportProject } from "./export.js";
-import { loadCatalog } from "./catalog.js";
+import { loadCatalog, loadEdition } from "./catalog.js";
 import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
 
 export async function initStudio() {
@@ -1294,41 +1294,62 @@ export async function initStudio() {
     .then((designs) => {
       if (!designs.length) return;
       $("designs").hidden = false;
+      const purposeFilter = $("design-purpose");
+      const purposes = new Set(designs.flatMap(d => [d.purpose, d.alternate?.purpose]).filter(Boolean));
+      for (const purpose of [...purposes].sort()) purposeFilter.add(new Option(purpose, purpose));
       function showDesigns() {
         const category = $("design-category").value;
-        $("design-list").replaceChildren();
-        for (const design of designs.filter((d) => category === "all" || d.category === category)) {
+        const list = $("design-list");
+        list.replaceChildren();
+        for (const design of designs) {
+          if (category !== "all" && design.category !== category) continue;
+          const editions = [design, design.alternate].filter(e => e &&
+            (purposeFilter.value === "all" || e.purpose === purposeFilter.value));
+          if (!editions.length) continue;
           const card = document.createElement("article"),
             image = document.createElement("img"),
             title = document.createElement("h3"),
             detail = document.createElement("p"),
-            button = document.createElement("button");
+            edition = document.createElement("select"),
+            use = document.createElement("button");
+          const name = design.document.title;
           card.className = "studio-design-card";
-          image.src = design.thumbnail;
-          image.alt = `${design.document.title} editable layout preview`;
           image.loading = "lazy";
           image.width = 400;
           image.height = 320;
-          title.textContent = design.document.title;
-          detail.textContent = `${CATEGORIES.find(([id]) => id === design.category)[1]} · ${design.sideCount} ${design.sideCount === 1 ? "page" : "sides"}`;
-          button.textContent = "Use this design";
-          button.setAttribute("aria-label", `Use ${design.document.title} design`);
-          button.onclick = async () => {
-            button.disabled = true;
+          title.textContent = name;
+          edition.setAttribute("aria-label", name + " edition");
+          for (const e of editions) edition.add(new Option(e.label || "Original", e.id));
+          const update = () => {
+            const choice = editions[edition.selectedIndex];
+            image.src = choice.thumbnail;
+            image.alt = name + " — " + choice.label + " preview";
+            const categoryName = CATEGORIES.find(([id]) => id === design.category)[1];
+            detail.textContent = [categoryName, choice.purpose, design.sideCount === 2 ? "2 sides" : "1 page"].filter(Boolean).join(" · ");
+          };
+          edition.onchange = update;
+          update();
+          use.type = "button";
+          use.textContent = "Use this design";
+          use.setAttribute("aria-label", "Use " + name + " design");
+          use.onclick = async () => {
+            use.disabled = edition.disabled = true;
             try {
-              const data = await importBackup(
-                  new File([JSON.stringify({ format: "pmd-studio-backup", version: 1, document: design.document, assets: design.assets || {} })], "design.json"), presets);
-              data.doc.title = design.document.title;
+              const selected = await loadEdition(design, edition.value, presets);
+              const file = new File([JSON.stringify({ format: "pmd-studio-backup", version: 1, document: selected.document, assets: selected.assets || {} })], "design.json");
+              const data = await importBackup(file, presets);
+              data.doc.title = selected.document.title;
               await openProject(data.doc, data.assets);
               $("editor").scrollIntoView({ block: "start" });
             } catch (error) { message(error.message); }
-            finally { button.disabled = false; }
+            finally { use.disabled = edition.disabled = false; }
           };
-          card.append(image, title, detail, button);
-          $("design-list").append(card);
+          card.append(image, title, detail, edition, use);
+          list.append(card);
         }
+        if (!list.childElementCount) list.textContent = "No editions match these filters.";
       }
-      $("design-category").onchange = showDesigns;
+      purposeFilter.onchange = $("design-category").onchange = showDesigns;
       showDesigns();
     })
     .catch(() => {});

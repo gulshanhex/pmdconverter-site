@@ -112,6 +112,16 @@ test("published catalog has five nonempty editable layouts in each category", as
       const image = await readFile(new URL(`../public${design.thumbnail}`, import.meta.url));
       assert.ok(image.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
       if (category === "visiting-card" || category === "brochure") assert.equal(design.sideCount, 2);
+      const alternate = JSON.parse(await readFile(new URL(
+        `../public/assets/designs/editions/${design.alternate.id}.json`, import.meta.url)));
+      validateDesign(alternate, [preset]);
+      assert.equal(alternate.category, category);
+      assert.equal(alternate.sideCount, design.sideCount);
+      assert.equal(alternate.label, design.alternate.label);
+      assert.equal(alternate.purpose, design.alternate.purpose);
+      assert.notDeepEqual(alternate.document.pages, design.document.pages);
+      assert.ok(!ids.has(alternate.id)); ids.add(alternate.id);
+      assert.ok((await readFile(new URL(`../public${alternate.thumbnail}`, import.meta.url))).length > 8);
     }
   }
 });

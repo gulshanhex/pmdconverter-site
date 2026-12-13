@@ -115,6 +115,10 @@ test("published catalog has five nonempty editable layouts in each category", as
       const alternate = JSON.parse(await readFile(new URL(
         `../public/assets/designs/editions/${design.alternate.id}.json`, import.meta.url)));
       validateDesign(alternate, [preset]);
+      for (const entry of [design, alternate]) {
+        const pdf = await readFile(new URL(`../public/downloads/publications/${entry.id}.pdf`, import.meta.url));
+        assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+      }
       assert.equal(alternate.category, category);
       assert.equal(alternate.sideCount, design.sideCount);
       assert.equal(alternate.label, design.alternate.label);

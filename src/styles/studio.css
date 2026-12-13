@@ -714,6 +714,7 @@
 .studio-design-card img { display: block; width: 100%; height: 210px; object-fit: contain; background: var(--preview-frame); border-radius: 7px; }
 .studio-design-card h3 { font-size: 15px; margin: 15px 0 4px; }
 .studio-design-card p { font-size: 11px; margin: 0 0 14px; }
+.studio-edition-pdf { align-self: center; padding: 10px 12px; font-size: .8rem; text-underline-offset: .2em; }
 .studio-design-card button { margin-top: 0; padding: 11px; min-height: 44px; border: 1px solid var(--border); border-radius: 7px; background: var(--accent-soft); color: var(--ink); font: inherit; font-size: 12px; }
 .studio-layer-state { grid-column: 1 / -1; }
 @media (max-width: 600px) {

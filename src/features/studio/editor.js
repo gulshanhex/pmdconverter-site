@@ -1311,6 +1311,7 @@ export async function initStudio() {
             title = document.createElement("h3"),
             detail = document.createElement("p"),
             edition = document.createElement("select"),
+            pdf = document.createElement("a"),
             use = document.createElement("button");
           const name = design.document.title;
           card.className = "studio-design-card";
@@ -1320,8 +1321,13 @@ export async function initStudio() {
           title.textContent = name;
           edition.setAttribute("aria-label", name + " edition");
           for (const e of editions) edition.add(new Option(e.label || "Original", e.id));
+          pdf.textContent = "Print PDF";
+          pdf.className = "studio-edition-pdf";
           const update = () => {
             const choice = editions[edition.selectedIndex];
+            pdf.href = "/downloads/publications/" + encodeURIComponent(choice.id) + ".pdf";
+            pdf.download = choice.id + ".pdf";
+            pdf.setAttribute("aria-label", "Download " + name + " — " + choice.label + " print PDF");
             image.src = choice.thumbnail;
             image.alt = name + " — " + choice.label + " preview";
             const categoryName = CATEGORIES.find(([id]) => id === design.category)[1];
@@ -1344,7 +1350,7 @@ export async function initStudio() {
             } catch (error) { message(error.message); }
             finally { use.disabled = edition.disabled = false; }
           };
-          card.append(image, title, detail, edition, use);
+          card.append(image, title, detail, edition, use, pdf);
           list.append(card);
         }
         if (!list.childElementCount) list.textContent = "No editions match these filters.";

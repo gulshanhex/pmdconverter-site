@@ -22,6 +22,8 @@
   --accent-hover: #E7BC3A;
   --accent-ink: #5C1A1A;
   --accent-soft: rgba(242, 201, 76, 0.22);
+  --selection-bg: #F2C94C;
+  --selection-ink: #3A1717;
   --link: #0F6CBD;
   --border: #E5E5E5;
   --border-subtle: #EAEAE4;
@@ -66,6 +68,8 @@
   --accent-hover: #DDBB16;
   --accent-ink: #17191B;
   --accent-soft: rgba(199, 166, 0, 0.14);
+  --selection-bg: #B89600;
+  --selection-ink: #17191B;
   --link: #D2B21A;
   --border: #3A3B34;
   --border-subtle: #292A25;
@@ -123,6 +127,18 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  color: var(--selection-ink);
+  background: var(--selection-bg);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  color: var(--selection-ink);
+  background: var(--selection-bg);
+  text-shadow: none;
 }
 
 img,

@@ -5,23 +5,23 @@ import Icon from './Icon.astro';
 type FooterLink = { label: string; href: string; info?: string; infoLabel?: string };
 const groups: { label: string; links: FooterLink[] }[] = [
   {
-    label: 'Convert',
+    label: 'Tools',
     links: [
       { label: 'PDF to PMD', href: '/pdf-to-pagemaker-7-pmd-converter/', info: 'single-multi-pdf', infoLabel: 'Info about single and multi-page PDFs' },
       { label: 'Image to PMD', href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', info: 'img-upload', infoLabel: 'Info about Image to PMD converter' },
       { label: 'Word to PMD', href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/' },
       { label: 'Design Studio', href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/' },
       { label: 'Blank page sizes', href: '/pagemaker-7-blank-templates/', info: 'templates', infoLabel: 'Info about 22 blank PageMaker presets' },
-      { label: 'FAQ & Help', href: '/faq/' },
     ],
   },
   {
     label: 'Learn',
     links: [
       { label: 'Tutorials', href: '/tutorials/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'FAQ & Help', href: '/faq/' },
       { label: 'Batch export', href: '/tutorials/export-selected-pages/' },
       { label: 'Browser module', href: '/tutorials/javascript-pmd-converter-module/' },
-      { label: 'Blog', href: '/blog/' },
     ],
   },
   {
@@ -31,6 +31,11 @@ const groups: { label: string; links: FooterLink[] }[] = [
       { label: 'Contribute', href: '/contribute/' },
       { label: 'Site source (Astro/PWA)', href: 'https://github.com/gulshanhex/pmdconverter-site' },
       { label: 'Engine + CLI source', href: 'https://github.com/gulshanhex/pmdconverter' },
+    ],
+  },
+  {
+    label: 'Legal',
+    links: [
       { label: 'Privacy Policy', href: '/privacy/' },
       { label: 'Terms & Conditions', href: '/terms/' },
     ],

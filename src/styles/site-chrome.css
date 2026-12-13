@@ -240,7 +240,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4-Column Footer
+   Site footer
    -------------------------------------------------------------------------- */
 .site-footer {
   padding: 56px 0 32px;
@@ -250,7 +250,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
   gap: 28px;
   margin-bottom: 36px;
 }

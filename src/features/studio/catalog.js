@@ -66,3 +66,15 @@ export function publicationMatches(edition, family, words) {
     edition.label, edition.purpose, edition.keywords].join(" ")).join(" ");
   return words.every(word => haystack.includes(word));
 }
+
+
+export async function publicationArtwork(document, base = "/media/publications/") {
+  const files = await Promise.all(Object.keys(document.assets).map(async key => {
+    if (!/^[a-z0-9-]+$/.test(key) || document.assets[key].type !== "image/jpeg")
+      throw Error("Invalid publication image.");
+    const response = await fetch(base + key + ".jpg");
+    if (!response.ok) throw Error("The publication artwork could not be loaded. Please try again.");
+    return [key, new Blob([await response.arrayBuffer()], { type: "image/jpeg" })];
+  }));
+  return new Map(files);
+}

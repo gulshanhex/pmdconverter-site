@@ -16,11 +16,13 @@ try:
   page=browser.new_page()
   page.goto(f'http://127.0.0.1:{server.server_port}')
   page.evaluate('''async () => {
-   const {paintPage,wrapText} = await import('/src/features/studio/renderer.js');
-   window.renderDesign = d => {
+   const {publicationArtwork} = await import('/src/features/studio/catalog.js');
+   const {paintPage,wrapText,loadImages,releaseImages} = await import('/src/features/studio/renderer.js');
+   window.renderDesign = async d => {
     const doc=d.document, canvas=document.createElement('canvas'), scale=600/Math.max(doc.item.width,doc.item.height);
     canvas.width=Math.round(doc.item.width*scale); canvas.height=Math.round(doc.item.height*scale);
-    const context=canvas.getContext('2d'); paintPage(context,doc,doc.pages[0],new Map(),scale);
+    const context=canvas.getContext('2d'); const images=await loadImages(await publicationArtwork(doc, '/public/media/publications/'));
+    paintPage(context,doc,doc.pages[0],images,scale); releaseImages();
     const clipped=[];
     for(const page of doc.pages)for(const l of page.layers)if(l.type==='text'){
      context.font=`${l.italic?'italic ':''}${l.bold?'bold ':''}${l.fontSize}px "${l.fontFamily}"`;

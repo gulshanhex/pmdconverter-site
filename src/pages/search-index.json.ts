@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import publications from '../../public/assets/designs/catalog.json';
 import { pathFor, publishedEntries } from '../config/editorial';
 import { templatesList } from '../data/templates';
 import { faqEntries, stripHtml } from '../data/faq';
@@ -7,7 +8,7 @@ export type SearchItem = {
   title: string;
   description: string;
   url: string;
-  kind: 'Tool' | 'Template' | 'Tutorial' | 'Blog' | 'FAQ' | 'Page';
+  kind: 'Tool' | 'Template' | 'Tutorial' | 'Blog' | 'FAQ' | 'Page' | 'Publication';
   keywords?: string;
 };
 
@@ -68,6 +69,13 @@ export const GET: APIRoute = async () => {
       kind: 'Page',
       keywords: 'terms conditions legal mit license warranty disclaimer',
     },
+    ...publications.designs.flatMap(family => [family, family.alternate].map(edition => ({
+      title: family.document.title + ' — ' + edition.label,
+      description: family.category + ' · ' + edition.purpose,
+      url: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?edition=' + edition.id + '#studio-designs',
+      kind: 'Publication' as const,
+      keywords: edition.keywords,
+    }))),
     ...templatesList.map(tpl => ({
       title: `${tpl.name} (${tpl.mmW} × ${tpl.mmH} mm)`,
       description: tpl.summary,

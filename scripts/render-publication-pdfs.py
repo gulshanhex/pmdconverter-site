@@ -18,6 +18,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (
     NameObject,
@@ -37,7 +38,7 @@ families = json.loads((root / "public/assets/designs/catalog.json").read_text())
     "designs"
 ]
 fontdir = Path(os.environ.get("PRINT_FONT_DIR", "/System/Library/Fonts/Supplemental"))
-for family in ["Arial", "Times New Roman", "Courier New"]:
+for family in ["Arial", "Times New Roman", "Courier New", "Georgia", "Trebuchet MS"]:
     for suffix in ["", " Bold", " Italic", " Bold Italic"]:
         pdfmetrics.registerFont(
             TTFont(family + suffix, str(fontdir / (family + suffix + ".ttf")))
@@ -78,6 +79,38 @@ class Quiet(SimpleHTTPRequestHandler):
 
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root))
 Thread(target=server.serve_forever, daemon=True).start()
+
+
+@functools.lru_cache(maxsize=32)
+def print_photo(key):
+    with Image.open(root / "public/media/publications" / (key + ".jpg")) as im:
+        converted = ImageCms.applyTransform(im.convert("RGB"), transform)
+        result = io.BytesIO()
+        converted.save(result, "JPEG", quality=94, subsampling=0)
+        return result.getvalue(), im.size
+
+
+def draw_photo(c, layer, W, H, bleed):
+    x, y, w, h = (layer[k] for k in ("x", "y", "width", "height"))
+    data, (iw, ih) = print_photo(layer["assetId"])
+    # The canvas uses a centred cover crop. Extend the photograph at trim edges
+    # by reserving the same bleed in its source frame on the press master.
+    left = bleed if abs(x) < .02 else 0
+    right = bleed if abs(x+w-W) < .02 else 0
+    top = bleed if abs(y) < .02 else 0
+    bottom = bleed if abs(y+h-H) < .02 else 0
+    x -= left; y -= top; w += left+right; h += top+bottom
+    crop = layer["crop"]
+    scale = max(w / (iw*crop["width"]), h / (ih*crop["height"]))
+    dw, dh = iw*scale, ih*scale
+    centre_x = crop["x"] + crop["width"]/2
+    centre_y = crop["y"] + crop["height"]/2
+    c.saveState()
+    path = c.beginPath(); path.rect(x, H-y-h, w, h)
+    c.clipPath(path, stroke=0)
+    c.drawImage(ImageReader(io.BytesIO(data)), x+w/2-dw*centre_x,
+                H-y-h/2-dh*(1-centre_y), dw, dh)
+    c.restoreState()
 
 
 def make_pdf(d, lines, output):
@@ -124,6 +157,8 @@ def make_pdf(d, lines, output):
                         obj.setHorizScale(100 * line["w"] / advance)
                     obj.textOut(t)
                     c.drawText(obj)
+            elif l["type"] == "image":
+                draw_photo(c, l, W, H, B)
             else:
                 a = l["rotation"]
                 t = l["strokeWidth"]

@@ -29,7 +29,7 @@ import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
 import { exportProject } from "./export.js";
-import { loadCatalog, loadEdition, searchWords, publicationMatches } from "./catalog.js";
+import { loadCatalog, loadEdition, searchWords, publicationMatches, publicationArtwork } from "./catalog.js";
 import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
 
 export async function initStudio() {
@@ -1324,6 +1324,7 @@ export async function initStudio() {
           title.textContent = name;
           edition.setAttribute("aria-label", name + " edition");
           for (const e of editions) edition.add(new Option(e.label || "Original", e.id));
+          if (editions.some(e => e.id === query.get("edition"))) edition.value = query.get("edition");
           pdf.textContent = "Print PDF";
           pdf.className = "studio-edition-pdf";
           const update = () => {
@@ -1345,7 +1346,9 @@ export async function initStudio() {
             use.disabled = edition.disabled = true;
             try {
               const selected = await loadEdition(design, edition.value, presets);
-              const file = new File([JSON.stringify({ format: "pmd-studio-backup", version: 1, document: selected.document, assets: selected.assets || {} })], "design.json");
+              const file = Object.keys(selected.assets || {}).length
+                ? new Blob([JSON.stringify({ format: "pmd-studio-backup", version: 1, document: selected.document, assets: selected.assets })])
+                : await backupBlob(selected.document, await publicationArtwork(selected.document));
               const data = await importBackup(file, presets);
               data.doc.title = selected.document.title;
               await openProject(data.doc, data.assets);
@@ -1358,6 +1361,8 @@ export async function initStudio() {
         }
         $("design-count").textContent = matches ? matches + (matches === 1 ? " edition" : " editions") + " in " + list.childElementCount + (list.childElementCount === 1 ? " publication" : " publications") : "No matching editions. Try another search or clear the filters.";
       }
+      const selectedFamily = designs.find(d => d.id === query.get("edition") || d.alternate?.id === query.get("edition"));
+      if (selectedFamily) $("design-search").value = selectedFamily.document.title;
       $("design-search").oninput = showDesigns;
       $("design-reset").onclick = () => {
         $("design-search").value = "";

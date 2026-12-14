@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 — 2026-12-14
+
+- Publish 50 design families and 100 editions across ten publication types, with professional, advertising, cultural and occasion purposes.
+- Add original photographs, portrait tiles, cotton paper textures, floral backgrounds, editable certificate watermarks and varied typography.
+- Search edition content in the gallery and site search, combine publication and purpose filters, and download matching CMYK print PDFs.
+- Correct template action overflow, filter counts, expansion controls and spacing.
+- Organise the footer into Tools, Learn, Project and Legal.
+
+
+
+
 ## 1.2.1 — 2026-12-10
 
 - Document and capture the new terminal Word/DOC/DOCX browser launcher.

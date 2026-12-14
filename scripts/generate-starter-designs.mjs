@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { CATEGORIES, pageSize } from '../src/features/studio/model.js';
 import { validateDesign, searchWords } from '../src/features/studio/catalog.js';
 import { identities, periodicals, cards, badges, brochures, events, awards, invites, letters } from './publications/content.mjs';
+import { materials } from './publications/materials.mjs';
 import { sheet } from './publications/sheet.mjs';
 import * as layout from './publications/layouts.mjs';
 const output=new URL('../public/assets/designs/',import.meta.url);
@@ -41,7 +42,7 @@ for(const [category] of CATEGORIES){
      const item=pageSize(...size);
      const doc={format:'pmd-studio-project',schemaVersion:2,id:'design-'+key,revision:0,lastSaved:null,title:row[0]+(alternate?' — '+label:''),templateId:preset.slug,sheet:{width:preset.w/20,height:preset.h/20},item,category,pages:[],activePageId:'',assets:{}};
      const palette=identities[row[1]];
-     compose(sheet(doc,palette),palette,row,alternate,n,category);
+     compose(sheet(doc,palette,materials(category,n,alternate)),palette,row,alternate,n,category);
      doc.activePageId=doc.pages[0].id;
      const design={format:'pmd-studio-design',version:1,id:key,category,compatibleTemplates:[preset.slug],compatibleItemSizes:[item],sideCount:doc.pages.length,thumbnail:'/media/designs/'+key+'.png',status:'published',document:doc,assets:{},label,purpose};
      const copy = doc.pages.flatMap(page => page.layers.filter(layer => layer.type === "text").map(layer => layer.text)).join(" ");

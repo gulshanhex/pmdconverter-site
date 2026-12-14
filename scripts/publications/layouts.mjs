@@ -5,7 +5,7 @@ const neat={single:true};
 const stamps={bridge:'River crossing',plant:'Botanical study',flower:'Garden specimen',books:'Bound volumes',bread:'Scored sourdough',house:'Courtyard elevation',chip:'Integrated circuit',track:'Running lanes',film:'Cinema projector',record:'Turntable study',loom:'Warp and weft',sun:'Solar study',north:'Compass rose',print:'Studio press'};
 function tools(s,p){
  const [ink,accent,paper,gold]=p;
- const art=(x,y,w,h,dark=false)=>illustration(s,s.space(x,y,w,h),p,dark);
+ const art=(x,y,w,h,dark=false)=>s.materials.photograph ? s.image(s.materials.photograph,x,y,w,h) : illustration(s,s.space(x,y,w,h),p,dark);
  const label=(v,x,y,w,h=3,size=1.65,o={})=>s.text(v.toUpperCase(),x,y,w,h,size,{...mono,...neat,...o});
  const head=(v,x,y,w,h,size,o={})=>s.text(v,x,y,w,h,size,{...serif,leading:1.01,...o});
  const body=(v,x,y,w,h,size,o={})=>s.text(v,x,y,w,h,size,{leading:1.32,...o});
@@ -93,7 +93,11 @@ export function badge(s,p,d,alt){
  if(!alt){
    s.box(0,0,100,22,ink);label(org,5.5,6.5,89,11,3.1,{color:'#ffffff'});
    // A lettered identity tile also works for members who have no portrait.
-   s.box(5.5,30,28,44,accent,'Initials tile');head(initials,7,38,25,29,10.8,{color:'#ffffff',align:'center',...neat});
+   if(title==='Campus Student ID' || title==='Creative Team ID') {
+     s.image(title==='Campus Student ID'?'student':'staff',5.5,29,28,47);
+   }else{
+     s.box(5.5,30,28,44,accent,'Initials tile');head(initials,7,38,25,29,10.8,{color:'#ffffff',align:'center',...neat});
+   }
    label(kind,38,30,57,9,3.1);head(person,38,42,57,17,6.8,neat);body(role,38,62,57,12,3.3);
    s.rule(5.5,80,89,ink,.7);label(id,5.5,85,33,9,2.9);label(valid,39,85,55.5,9,2.85,{align:'right'});
  }else{
@@ -168,7 +172,16 @@ export function event(s,p,d,alt,n,category){
 export function certificate(s,p,d,alt,n){
  const [title,,org,person,first,,reasonA,second,,reasonB,signer,role]=d,{ink,accent,paper,gold,art,label,head,body}=tools(s,p);
  const recipient=alt?'Leela Mehta':person,reason=alt?reasonB:reasonA;
- s.page('Award');s.box(0,0,100,100,'#fffaf0','Certificate stock');
+ s.page('Award');
+ if(!alt) s.image('paper',0,0,100,100);
+ else s.box(0,0,100,100,'#fffaf0','Certificate stock');
+ // A pale engraved rosette sits behind the citation; each line stays editable.
+ const mark=s.space(alt?57:50,53,0,0), radius=s.space(11,0,0,0)[0];
+ for(let k=0;k<36;k++){
+   const a=k*Math.PI/18,b=a+Math.PI*0.78;
+   s.segment(mark[0]+Math.cos(a)*radius,mark[1]+Math.sin(a)*radius,
+     mark[0]+Math.cos(b)*radius,mark[1]+Math.sin(b)*radius,'#e2daca',0.55,'Watermark / engraved rosette');
+ }
  if(!alt){
    s.frame(2.5,3.4,95,93.2,ink,1);s.frame(3.1,4.3,93.8,91.4,accent,.48);
    label(org,10,10,80,5,1.75,{align:'center'});head(title,7,23,86,15,6.4,{align:'center',...neat});
@@ -188,11 +201,17 @@ export function certificate(s,p,d,alt,n){
 export function invitation(s,p,d,alt){
  const [title,,first,second]=d,[edition,,headline,deck,date,time,venue,rsvp,site]=alt?second:first;
  const {ink,accent,paper,gold,art,label,head,body}=tools(s,p);
- s.page('Invitation');s.box(0,0,100,100,alt?ink:'#fffbf3','Invitation stock');
+ s.page('Invitation');
+ const floral=title==='Garden Wedding'&&!alt;
+ if(floral) s.image('wedding',0,0,100,100);
+ else s.box(0,0,100,100,alt?ink:'#fffbf3','Invitation stock');
  const fg=alt?'#ffffff':ink,center={color:fg,align:'center'};
  if(!alt){
    s.frame(3.5,2.5,93,95,accent,.77);label(edition,8,7,84,4,2.5,center);
-   art(24,14,52,23);head(headline,8,41,84,12,8.7,{...center,...neat,italic:true});
+   if(floral){
+     head('A  &  K',20,21,60,12,6.8,{...center,italic:true});s.rule(43,35,14,accent,.7);
+   }else art(24,14,52,23);
+   head(headline,8,41,84,12,8.7,{...center,...neat,italic:true});
    body(deck,13,56,74,10,3.2,{...serif,...center});
  }else{
    art(0,0,100,27,true);s.rule(8,29,84,gold,.8);label(edition,8,33,84,4,2.55,{color:gold,align:'center'});

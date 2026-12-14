@@ -1375,6 +1375,8 @@ export async function initStudio() {
       };
       purposeFilter.onchange = $("design-category").onchange = showDesigns;
       showDesigns();
+      if (location.hash === "#studio-designs")
+        requestAnimationFrame(() => $("designs").scrollIntoView({ block: "start" }));
     })
     .catch(() => {});
 }

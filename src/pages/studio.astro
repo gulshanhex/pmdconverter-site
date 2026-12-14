@@ -15,8 +15,27 @@ const description = 'Practice PageMaker-style layouts online for free. Create vi
   <p id="studio-message" role="status" aria-live="polite"></p>
   <div id="studio-home">
     <section class="studio-welcome"><div><span class="studio-step">01 / A CLEAN START</span><h2>First, choose your blank sheet.</h2><p>22 blank sizes or your own dimensions. <a href="#studio-designs">Browse 50 editable designs ↓</a>.</p></div><label class="studio-import btn-secondary">Import project backup<input id="studio-import" type="file" accept=".json,application/json" /></label></section>
-    <button id="studio-custom-size" type="button" class="btn-primary studio-custom-start">＋ Custom page size</button>
-    <div id="studio-presets" class="studio-presets">{TEMPLATE_CATALOG.map(t=><button type="button" data-studio-preset={t.slug} class="studio-preset"><span class="studio-paper-icon" style={`aspect-ratio:${t.w}/${t.h}`}></span><strong>{t.name}</strong><small>{(t.w/1440*25.4).toFixed(1)} × {(t.h/1440*25.4).toFixed(1)} mm</small></button>)}</div>
+    <div id="studio-presets">
+      <div class="studio-sheet-actions">
+        <details id="studio-sheet-picker" class="studio-sheet-picker">
+          <summary class="btn-secondary">Blank templates <span aria-hidden="true">⌄</span></summary>
+          <div class="studio-sheet-dropdown">
+            <div class="studio-sheet-options" aria-label="Blank sheet sizes">
+              {TEMPLATE_CATALOG.map(t => <button type="button" data-studio-preset={t.slug} data-sheet-preview={t.slug}>{t.name}<small>{(t.w/1440*25.4).toFixed(1)} × {(t.h/1440*25.4).toFixed(1)} mm</small></button>)}
+            </div>
+            <div class="studio-sheet-preview" id="studio-sheet-preview">
+              <div class="studio-sheet-stage"><div id="studio-sheet-paper"><span></span></div></div>
+              <strong id="studio-sheet-preview-name"></strong>
+              <p id="studio-sheet-preview-size"></p>
+              <p id="studio-sheet-preview-use"></p>
+            </div>
+          </div>
+        </details>
+        <button id="studio-see-sheets" type="button" class="btn-secondary" aria-controls="studio-sheet-grid" aria-expanded="false">See all</button>
+        <button id="studio-custom-size" type="button" class="btn-primary">＋ Custom page size</button>
+      </div>
+      <div id="studio-sheet-grid" class="studio-presets" hidden>{TEMPLATE_CATALOG.map(t=><button type="button" data-studio-preset={t.slug} class="studio-preset"><span class="studio-paper-icon" style={`aspect-ratio:${t.w}/${t.h}`}></span><strong>{t.name}</strong><small>{(t.w/1440*25.4).toFixed(1)} × {(t.h/1440*25.4).toFixed(1)} mm</small></button>)}</div>
+    </div>
     <form id="studio-create" class="studio-create" hidden><div><span class="studio-step">02 / CREATE FROM SCRATCH</span><h2>What are you making?</h2><p id="studio-selected-preset"></p></div><div class="studio-form-grid"><label>Publication type<select id="studio-category">{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label><label>Project title<input id="studio-new-title" maxlength="200" placeholder="My next great layout" /></label><label id="studio-sided-label"><input id="studio-double" type="checkbox" /> Double-sided visiting card (Front + Back)</label></div><fieldset class="studio-size-section"><legend>Page dimensions</legend><PageSizeFields prefix="new-size" /><p class="studio-small">This is the canvas and exported PMD size. You can change it later in Page setup.</p></fieldset><p id="studio-create-error" role="alert"></p><p id="studio-size-note"></p><div class="studio-row"><button class="btn-primary" type="submit">Create from scratch →</button><button id="studio-change-size" type="button" class="btn-secondary">Change sheet</button></div></form>
     <section class="studio-drafts"><span class="studio-step">YOUR WORKSPACE</span><h2>Continue editing</h2><p>Open a Studio draft saved on this device, or import a .pmd-studio.json project backup to continue elsewhere. Studio creates new layouts. It does not run Adobe PageMaker in the browser or open and edit existing .pmd files.</p><div id="studio-drafts"></div></section>
     <section id="studio-designs" class="studio-designs" hidden><div class="studio-design-heading"><div><h2>50 editable publications</h2><p>Choose from 100 editions for business, campaigns, cultural programmes and celebrations. Each edition opens as its own editable draft.</p></div></div><div class="studio-catalog-filters"><label>Search publications<input id="studio-design-search" type="search" placeholder="Try Diwali, bakery or wedding" /></label><label>Publication type<select id="studio-design-category"><option value="all">All publication types</option>{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label><label>Purpose<select id="studio-design-purpose"><option value="all">All purposes</option></select></label><button class="studio-text-button" id="studio-design-reset" type="button">Clear filters</button></div><p id="studio-design-count" role="status" class="studio-catalog-count"></p><div id="studio-design-list" class="studio-design-list"></div></section>

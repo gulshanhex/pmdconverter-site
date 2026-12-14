@@ -30,6 +30,7 @@ import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
 import { exportProject } from "./export.js";
 import { loadCatalog, loadEdition, searchWords, publicationMatches, publicationArtwork } from "./catalog.js";
+import { initSheetPicker } from "./sheet-picker.js";
 import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
 
 export async function initStudio() {
@@ -472,6 +473,7 @@ export async function initStudio() {
   function selectPreset(slug) {
     chosen = slug === "custom" ? customPreset({ width: pt(210), height: pt(297) }) : presets.find((p) => p.slug === slug);
     if (!chosen) throw Error("Unknown blank sheet preset.");
+    $("sheet-picker").open = false;
     $("presets").hidden = true;
     $("create").hidden = false;
     newSize.set({ width: chosen.w / 20, height: chosen.h / 20 });
@@ -559,6 +561,7 @@ export async function initStudio() {
       );
     }
   }
+  initSheetPicker();
   document
     .querySelectorAll("[data-studio-preset]")
     .forEach((b) => (b.onclick = () => selectPreset(b.dataset.studioPreset)));

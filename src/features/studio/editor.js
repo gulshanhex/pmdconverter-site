@@ -35,6 +35,7 @@ import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
 
 export async function initStudio() {
   const $ = (key) => document.getElementById(`studio-${key}`);
+  const studioPath = "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/";
   let doc,
     assets = new Map(),
     images = new Map(),
@@ -414,7 +415,7 @@ export async function initStudio() {
     updateDisabled();
     draw();
   }
-  async function openProject(project, projectAssets, existing = false) {
+  async function openProject(project, projectAssets, existing = false, navigate = true) {
     inlineEditor.finish();
     const storedRevision = project.revision,
       migrated = project.schemaVersion !== SCHEMA;
@@ -422,6 +423,7 @@ export async function initStudio() {
     if (existing && migrated) project.revision++;
     if (saver) {
       await saver.flush();
+      if (dirty()) throw Error("Save this draft or download a backup before opening another project.");
       saver.dispose();
     }
     lock?.release();
@@ -447,11 +449,10 @@ export async function initStudio() {
     if (blocked) showError(new ConflictError());
     else if (existing && !migrated) saveState("Saved on this device");
     else saver.schedule();
-    window.history.replaceState(
-      {},
-      "",
-      `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?project=${encodeURIComponent(doc.id)}`,
-    );
+    const projectUrl = studioPath + "?project=" + encodeURIComponent(doc.id);
+    if (navigate) {
+      window.history.pushState({ studioProject: true }, "", projectUrl);
+    }
     zoom = Math.min(
       1,
       Math.max(
@@ -483,14 +484,15 @@ export async function initStudio() {
     $("category").dispatchEvent(new Event("change"));
     $("create").scrollIntoView({ block: "nearest" });
   }
-  async function home() {
+  async function home(navigate = true) {
+    inlineEditor.finish();
     if (dirty()) {
       await saver.flush();
       if (dirty()) {
         message(
           "Save failed. Retry or download a project backup before leaving this draft.",
         );
-        return;
+        return false;
       }
     }
     saver?.dispose();
@@ -506,7 +508,7 @@ export async function initStudio() {
     $("home").hidden = false;
     $("create").hidden = true;
     $("presets").hidden = false;
-    window.history.replaceState({}, "", "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/");
+    if (navigate) window.history.replaceState({}, "", studioPath);
     await renderDrafts();
   }
   async function renderDrafts() {
@@ -1280,11 +1282,40 @@ export async function initStudio() {
       if (button.dataset.studioPanel === "canvas") $("fit").click();
     };
   });
+  let navigation = Promise.resolve();
+  window.addEventListener("popstate", () => {
+    const target = new URL(location.href);
+    navigation = navigation.then(async () => {
+      const projectId = target.searchParams.get("project");
+      if (projectId && projectId === doc?.id) return;
+      if (projectId) {
+        const data = await loadDraft(projectId);
+        await openProject(data.doc, data.assets, true, false);
+      } else {
+        if (await home(false) === false) {
+          window.history.pushState({ studioProject: true }, "", studioPath + "?project=" + encodeURIComponent(doc.id));
+          return;
+        }
+        if (target.hash === "#studio-designs")
+          requestAnimationFrame(() => $("designs").scrollIntoView({ block: "start" }));
+      }
+    }).catch(error => {
+      message(error.message);
+      if (doc) window.history.replaceState({ studioProject: true }, "", studioPath + "?project=" + encodeURIComponent(doc.id));
+    });
+  });
   const query = new URLSearchParams(location.search);
   try {
     if (query.has("project")) {
       const data = await loadDraft(query.get("project"));
-      await openProject(data.doc, data.assets, true);
+      await openProject(data.doc, data.assets, true, false);
+      if (!window.history.state?.studioProject) {
+        // Direct project links get a gallery entry, preserved across reloads.
+        window.history.replaceState({}, "", studioPath + "#studio-designs");
+        window.history.pushState(
+          { studioProject: true }, "", studioPath + "?project=" + encodeURIComponent(doc.id),
+        );
+      }
     } else {
       await renderDrafts();
       if (query.has("template")) selectPreset(query.get("template"));
@@ -1354,6 +1385,7 @@ export async function initStudio() {
                 : await backupBlob(selected.document, await publicationArtwork(selected.document));
               const data = await importBackup(file, presets);
               data.doc.title = selected.document.title;
+              window.history.replaceState({}, "", studioPath + "#studio-designs");
               await openProject(data.doc, data.assets);
               $("editor").scrollIntoView({ block: "start" });
             } catch (error) { message(error.message); }

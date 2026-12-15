@@ -47,7 +47,7 @@
     "@quirekit/lit-doc": "0.3.2",
     "astro": "7.4.14",
     "docx-preview": "0.4.1",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "html-to-image": "1.11.13",
     "jszip": "3.10.1",
     "pdf-lib": "1.17.1",

@@ -1,0 +1,28 @@
+---
+import { pathFor, publishedEntries, sections, type Entry } from '../../config/editorial';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const entries = await publishedEntries(entry.collection);
+const currentIndex = entries.findIndex(item => item.data.slug === entry.data.slug);
+const prevEntry = entries.length > 1 ? entries[(currentIndex - 1 + entries.length) % entries.length] : null;
+const nextEntry = entries.length > 1 ? entries[(currentIndex + 1) % entries.length] : null;
+const sectionMeta = sections[entry.collection];
+const itemLabel = entry.collection === 'tutorials' ? 'tutorial' : 'article';
+---
+
+{prevEntry && nextEntry && (
+  <nav class="article-pager" aria-label={`Previous and next ${sectionMeta.label.toLowerCase()}`}>
+    <a class="pager-card" href={pathFor(prevEntry)}>
+      <span class="pager-label">&larr; Previous {itemLabel}</span>
+      <strong>{prevEntry.data.title}</strong>
+    </a>
+    <a class="pager-card pager-card-next" href={pathFor(nextEntry)}>
+      <span class="pager-label">Next {itemLabel} &rarr;</span>
+      <strong>{nextEntry.data.title}</strong>
+    </a>
+  </nav>
+)}

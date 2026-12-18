@@ -6,6 +6,7 @@ import { buildRouteAliases } from '../seo/build.mjs';
 import { buildServiceWorker } from '../pwa/build.mjs';
 
 export const brand = 'PMD Converter';
+export const githubUrl = 'https://github.com/gulshanhex/pmdconverter';
 const configured = new URL(process.env.SITE_ORIGIN || deployment.origin);
 if (configured.protocol !== 'https:' || configured.pathname !== '/' || configured.search || configured.hash || configured.username || configured.password) {
   throw new Error('SITE_ORIGIN must be an HTTPS origin without a path, credentials, query or fragment.');

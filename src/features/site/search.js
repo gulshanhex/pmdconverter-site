@@ -149,8 +149,26 @@ export function initSiteSearch() {
     const list = container.querySelector('[data-inline-search-results]');
     if (!input || !list || input.dataset.bound === 'true') return;
     input.dataset.bound = 'true';
+
+    const syncInline = () => {
+      if (!input.value.trim()) {
+        list.hidden = true;
+        list.innerHTML = '';
+        return;
+      }
+      list.hidden = false;
+      runQuery(input, list);
+    };
+
     input.addEventListener('focus', () => loadSearchIndex().catch(() => {}), { once: true });
-    input.addEventListener('input', () => runQuery(input, list));
-    runQuery(input, list);
+    input.addEventListener('input', syncInline);
+    container.querySelectorAll('[data-search-suggest]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        input.value = btn.getAttribute('data-search-suggest') || '';
+        input.focus();
+        syncInline();
+      });
+    });
+    syncInline();
   });
 }

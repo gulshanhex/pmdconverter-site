@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionNav from './SectionNav.astro';
+import ArticleLibrary from './ArticleLibrary.astro';
 import { languageLabel } from '../../config/article-languages';
 import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
 import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
@@ -44,7 +44,6 @@ const structuredData: StructuredData[] = [
   <section class="page-section">
     <div class="container">
       <div class="editorial-layout editorial-index-layout">
-        <SectionNav section={section} />
         <div class="editorial-main">
           <header class="page-header">
             <h1>{meta.title}</h1>
@@ -77,6 +76,7 @@ const structuredData: StructuredData[] = [
             </div>
           )}
         </div>
+        <ArticleLibrary currentSection={section} />
       </div>
     </div>
   </section>

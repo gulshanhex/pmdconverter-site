@@ -145,11 +145,12 @@ export const faqEntries: FaqEntry[] = [
     cat: 'workflow',
     icon: 'tune',
     question: 'Can developers install and reuse PMD Converter as a JavaScript module or library?',
-    leadHtml: '<strong>Yes</strong> — the converter is open source under the MIT License and exports a standalone browser ES module (<code>pmd-converter</code>) plus low-level binary writers.',
+    leadHtml: '<strong>Yes</strong> — the project is open source under the MIT License and ships three entry points: a CLI, a simple local web UI, and a reusable browser/Node module plus low-level binary writers.',
     bulletsHtml: [
-      '<strong>Browser ES module:</strong> Import <code>openPdf</code> and <code>buildZip</code> with custom <code>pdfjsPath</code> and <code>templatesPath</code> options, TypeScript declarations, and <code>File | Blob | ArrayBuffer | Uint8Array</code> inputs.',
-      '<strong>Low-level writers:</strong> Use subpath imports like <code>pmd-converter/writer</code>, <code>pmd-converter/image-writer</code>, and <code>pmd-converter/geometry</code> independently of the Astro UI.',
-      '<strong>Developer guide:</strong> Follow the step-by-step <a href="/tutorials/javascript-pmd-converter-module/">JavaScript module integration tutorial</a> for installation and batch examples.'
+      '<strong>CLI:</strong> Run <code>pmd-converter</code> for the interactive dashboard or <code>pmd-converter convert input.pdf -o output.pmd</code> for batch automation, blank templates and inspection.',
+      '<strong>Simple web UI:</strong> Run <code>pmd-converter web</code> for a lightweight local browser workspace that links to <code>pmdconverter.app</code> and the GitHub repository. The hosted Astro/PWA site lives in the companion site repository.',
+      '<strong>Browser + Node module:</strong> Import <code>openPdf</code>, <code>convertImageToPmd</code>, and <code>buildZip</code> from <code>pmd-converter</code>, or <code>openPdfNode</code>, <code>convertImageNode</code>, and <code>inspectPmd</code> from <code>pmd-converter/node</code>. Subpaths such as <code>pmd-converter/writer</code> and <code>pmd-converter/geometry</code> expose low-level helpers.',
+      '<strong>Developer guide:</strong> Follow the step-by-step <a href="/tutorials/javascript-pmd-converter-module/">JavaScript module integration tutorial</a> for installation and batch examples, or see <a href="/about/#open-source-modes">the three open-source modes</a>.'
     ]
   },
   {

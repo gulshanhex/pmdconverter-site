@@ -1,12 +1,13 @@
 ---
 title: "Use PMD Converter as a JavaScript Module in Your Own App"
-description: "Install and integrate pmd-converter as an open-source MIT-licensed ES module or low-level OLE2/CFB writer in any browser application with custom asset paths and ZIP batching."
+description: "Install and integrate pmd-converter as an open-source MIT-licensed ES module in browser or Node.js applications, or use low-level OLE2/CFB writers with custom asset paths and ZIP batching."
 slug: "browser-module"
 draft: false
 published: 2026-12-07
+updated: 2026-12-18
 ---
 
-The same browser-local JavaScript engine that powers the [PMD Converter web tool](/) is packaged as a standalone, MIT-licensed ES module (`pmd-converter`) with TypeScript definitions (`src/converter.d.ts`) and zero dependency on the Astro UI shell.
+The same browser-local JavaScript engine that powers the [PMD Converter web tool](/) is packaged as a standalone, MIT-licensed ES module (`pmd-converter`) with TypeScript definitions (`src/converter.d.ts`) and zero dependency on the Astro UI shell. Install it locally to embed conversion in a browser app, or use `pmd-converter/node` for headless Node.js scripts.
 
 ## 1. Install and host the static engine assets
 
@@ -22,10 +23,10 @@ npm run check
 To consume the module from another JavaScript application, install the public GitHub package:
 
 ```sh
-npm install github:gulshanhex/pmdconverter#v1.3.0
+npm install github:gulshanhex/pmdconverter#v1.4.0
 ```
 
-Alternatively, download the release tarball and run `npm install /path/to/pmd-converter-1.3.0.tgz` in your application folder. Use a local installation for module imports; the global installation provides CLI commands.
+Alternatively, download the release tarball and run `npm install /path/to/pmd-converter-1.4.0.tgz` in your application folder. Use a local installation for module imports; the global installation provides CLI commands.
 
 Copy these two static directories from `node_modules/pmd-converter/public/` so your web server serves them from the **same origin** over HTTPS or `localhost`:
 
@@ -130,7 +131,29 @@ const { bytes } = await convertImageToPmd(imageFile, {
 
 `convertPage()` resolves to `{ bytes, width, height, dpi, pixelsWide, pixelsHigh, blank, scaled, modeLabel }`, where `width` and `height` are in PageMaker twips (`1 pt = 20 twips`).
 
-## 6. Low-level subpath exports
+## 6. Node.js API (`pmd-converter/node`)
+
+When there is no browser or server page, import the Node entry point. It uses PDF.js’s legacy build with the canvas and image dependencies installed by the package, and applies EXIF orientation to image inputs:
+
+```js
+import { openPdfNode, convertImageNode, inspectPmd } from 'pmd-converter/node';
+import { writeFile } from 'node:fs/promises';
+
+const image = await convertImageNode('photo.jpg', { dpiPreset: 150 });
+await writeFile('photo.pmd', image.bytes);
+
+const pdf = await openPdfNode('book.pdf');
+try {
+  const page = await pdf.convertPage(1);
+  await writeFile('page-1.pmd', page.bytes);
+} finally {
+  await pdf.close();
+}
+
+console.log(await inspectPmd('photo.pmd'));
+```
+
+## 7. Low-level subpath exports
 
 If you only need binary `.pmd` assembly, twips geometry, or encoding helpers without mounting PDF.js (including in Node.js scripts or custom pipelines), import the dedicated subpaths directly:
 

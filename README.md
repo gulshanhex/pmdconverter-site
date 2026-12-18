@@ -4,6 +4,16 @@ The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdc
 
 ![PMD Design Studio with an editable two-sided card](public/media/docs/studio-desktop.png)
 
+## Three ways to use PMD Converter
+
+The engine, CLI, standalone web fallback and reusable module live in the [pmdconverter repository](https://github.com/gulshanhex/pmdconverter). This repository owns the full Astro/PWA website on top of that engine.
+
+1. **CLI** — `pmd-converter` opens the arrow-key terminal dashboard. `pmd-converter convert input.pdf -o output.pmd` converts for automation; batch files, `--pages`, `templates`, `inspect`, `word`, `studio` and `doctor` are documented in the engine README. From a checkout, `npm run cli -- convert ...` runs the same entry point.
+2. **Simple web UI** — `pmd-converter web` (or `npm start`, or `./start-web.sh 4177`) serves a lightweight local browser UI bundled with the engine. Before a full site build is bundled, the standalone `public/tool/` page includes PDF/image/template conversion plus links to the hosted site and GitHub repository. Releases serve the full Astro site snapshot from `public/app/`; both run on loopback, work offline for conversion, and never upload documents.
+3. **Reusable module** — install `pmd-converter` locally and import `openPdf`, `convertImageToPmd` and `buildZip` in browser apps, or `openPdfNode`, `convertImageNode` and `inspectPmd` from `pmd-converter/node` in Node.js. Low-level writer/geometry subpaths and the native Python package in `python/` are also available. Read the [browser module tutorial](src/content/tutorials/browser-module.md) and [About → open-source modes](src/pages/about.astro).
+
+The hosted site at [pmdconverter.app](https://pmdconverter.app/) adds Design Studio, 22 blank templates, guides, a dedicated FAQ (`/faq/`), Terms & Conditions (`/terms/`) and the custom 404 page (`src/pages/404.astro`).
+
 ## Run and verify
 
 ```sh
@@ -58,6 +68,7 @@ Drafts are scoped to the browser’s origin; changing from the temporary domain 
 
 - [Studio tutorial](src/content/tutorials/design-studio.md)
 - [CLI tutorial](src/content/tutorials/cli.md)
+- [Browser & Node module tutorial](src/content/tutorials/browser-module.md)
 - [Installation / offline tools](src/content/tutorials/install-self-hosted-tools.md)
 - [Studio architecture and recovery](docs/studio.md)
 - [Starter design format and catalog](docs/design-format.md)

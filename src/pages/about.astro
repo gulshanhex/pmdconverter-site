@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { absolute, brand, type Crumb, type StructuredData } from '../config/site';
+import { absolute, brand, githubUrl, type Crumb, type StructuredData } from '../config/site';
 
 const title = `About ${brand} — How the PDF to PageMaker 7 Converter Works`;
 const description = 'Learn how PMD Converter builds native PageMaker 7 (.pmd) publications inside your browser, including image-based output, twips limits, and 22 blank presets.';
@@ -58,20 +58,20 @@ const structuredData: StructuredData[] = [
         <div class="mode-grid">
           <article class="mode-card">
             <span class="eyebrow-badge">01 · CLI</span>
-            <h3>Convert images from a terminal</h3>
-            <p>Install dependencies, then run <code>npm run cli -- input.png --output output.pmd</code>. The CLI uses the same PMD writer and adaptive size safeguards as the web app.</p>
-            <a href="https://github.com/gulshanhex/pmdconverter/tree/main/cli">View CLI source &rarr;</a>
+            <h3>Run it from a terminal</h3>
+            <p>Install the engine repo, then run <code>pmd-converter</code> for the arrow-key dashboard or <code>pmd-converter convert input.pdf -o output.pmd</code> for automation. Batch ZIP export, blank templates, inspection and a setup doctor are included.</p>
+            <a href="/tutorials/pmd-converter-terminal-cli/">Read CLI guide &rarr;</a>
           </article>
           <article class="mode-card">
-            <span class="eyebrow-badge">02 · Web</span>
-            <h3>Use the simple browser UI</h3>
-            <p>Convert PDF pages and images locally with no upload. Open the <a href="/pdf-to-pagemaker-7-pmd-converter/">web converter</a> or deploy this static Astro site to your own domain.</p>
-            <a href="https://github.com/gulshanhex/pmdconverter-site">View site source &rarr;</a>
+            <span class="eyebrow-badge">02 · Web UI</span>
+            <h3>Use a simple local web UI</h3>
+            <p>Run <code>pmd-converter web</code> to open the lightweight browser UI bundled with the engine. It converts PDFs and images locally and links back to <a href="/">pmdconverter.app</a> and the <a href={githubUrl}>GitHub repository</a>. Use this hosted Astro/PWA site for Studio, templates and guides.</p>
+            <a href="/tutorials/install-self-hosted-tools/">Self-host the tools &rarr;</a>
           </article>
           <article class="mode-card">
             <span class="eyebrow-badge">03 · Module</span>
-            <h3>Embed it in your codebase</h3>
-            <p>Import <code>openPdf</code>, <code>convertImageToPmd</code>, or <code>buildZip</code> in a browser application. See the complete <a href="/tutorials/javascript-pmd-converter-module/">module guide</a>.</p>
+            <h3>Embed the engine in your codebase</h3>
+            <p>Import <code>openPdf</code>, <code>convertImageToPmd</code> and <code>buildZip</code> from <code>pmd-converter</code> in the browser, or <code>openPdfNode</code> and <code>convertImageNode</code> from <code>pmd-converter/node</code> in Node.js. See the complete <a href="/tutorials/javascript-pmd-converter-module/">module guide</a>.</p>
             <a href="/tutorials/javascript-pmd-converter-module/">Read module docs &rarr;</a>
           </article>
         </div>

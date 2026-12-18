@@ -4,7 +4,8 @@ import { articleAlternates, languageLabel } from '../../config/article-languages
 import '@fontsource/noto-sans-devanagari/400.css';
 import '@fontsource/noto-sans-devanagari/700.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleNav from './ArticleNav.astro';
+import ArticleLibrary from './ArticleLibrary.astro';
+import ArticlePager from './ArticlePager.astro';
 import TopicAnswers from './TopicAnswers.astro';
 import PageMakerDownload from './PageMakerDownload.astro';
 import { installAnswers, topicFaqSchema } from '../../data/topic-faqs';
@@ -104,8 +105,6 @@ if (entry.data.video?.verified) {
   <article class="page-section">
     <div class="container">
       <div class="editorial-layout">
-        <ArticleNav entry={entry} placement="sidebar" />
-
         <div class="editorial-main">
           <header class="page-header">
             <h1>{entry.data.title}</h1>
@@ -117,8 +116,6 @@ if (entry.data.video?.verified) {
               {entry.data.author && <span>By {entry.data.author.name}</span>}
             </div>
           </header>
-
-          <ArticleNav entry={entry} placement="mobile" />
 
           {entry.data.image && (
             <figure class="media-figure">
@@ -152,13 +149,17 @@ if (entry.data.video?.verified) {
             {isPageMakerInstall && <TopicAnswers id="install-questions" title="PageMaker Download and Installation Questions" entries={installAnswers} />}
           </div>
 
-          <ArticleNav entry={entry} placement="bottom" />
+          <div class="article-nav-stack">
+            <ArticlePager entry={entry} />
+          </div>
 
           <div class="callout-cta">
             <p>{cta.text}</p>
             <a class="btn-primary btn-compact" href={cta.href}>{cta.label}</a>
           </div>
         </div>
+
+        <ArticleLibrary currentSection={entry.collection} currentSlug={entry.data.slug} />
       </div>
     </div>
   </article>

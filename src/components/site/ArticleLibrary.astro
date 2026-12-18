@@ -1,0 +1,126 @@
+---
+import Icon from './Icon.astro';
+import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
+
+interface Props {
+  currentSection: Section;
+  currentSlug?: string;
+}
+
+const { currentSection, currentSlug } = Astro.props;
+const panelId = 'editorial-library-panel';
+const groups = [
+  { section: 'tutorials' as const, meta: sections.tutorials, entries: await publishedEntries('tutorials'), icon: 'doc' as const },
+  { section: 'blog' as const, meta: sections.blog, entries: await publishedEntries('blog'), icon: 'edit-note' as const },
+];
+---
+
+<button
+  type="button"
+  class="library-toggle"
+  data-library-toggle
+  aria-expanded="false"
+  aria-controls={panelId}
+  aria-label="Open tutorial and blog page list"
+>
+  <Icon name="doc" size={17} />
+  <span>Pages</span>
+</button>
+
+<div class="library-scrim" data-library-scrim hidden></div>
+
+<aside class="library-rail" id={panelId} data-library-panel aria-label="Tutorials and blog pages">
+  <div class="library-rail-head">
+    <div>
+      <span class="library-eyebrow">Page library</span>
+      <p class="library-rail-sub">Switch between tutorials and blog notes without leaving the article.</p>
+    </div>
+    <button type="button" class="library-close" data-library-close aria-label="Close page list">
+      <Icon name="close" size={19} />
+    </button>
+  </div>
+
+  {groups.map(group => (
+    <section class="library-group" aria-labelledby={`library-heading-${group.section}`}>
+      <div class="library-group-head">
+        <span class="library-group-title" id={`library-heading-${group.section}`}>
+          <Icon name={group.icon} size={16} />
+          {group.meta.label}
+          <em>{group.entries.length}</em>
+        </span>
+        <a class="library-all-link" href={`/${group.section}/`} aria-current={!currentSlug && currentSection === group.section ? 'page' : undefined}>
+          All
+        </a>
+      </div>
+      <ul class="library-list">
+        {group.entries.map((item, index) => {
+          const isCurrent = currentSlug === item.data.slug;
+          return (
+            <li>
+              <a
+                class={`library-link${isCurrent ? ' is-current' : ''}`}
+                href={pathFor(item)}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                <span class="library-link-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="library-link-body">
+                  <span class="library-link-title">{item.data.title}</span>
+                  <small>{isCurrent ? 'Reading now' : dateLabel(item.data.published!)}</small>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <div class="library-quick">
+    <span class="library-eyebrow">Quick tools</span>
+    <div class="library-quick-links">
+      <a href="/pdf-to-pagemaker-7-pmd-converter/">PDF to PMD</a>
+      <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a>
+      <a href="/pagemaker-7-blank-templates/">22 Templates</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-library-toggle]');
+  const rail = document.querySelector<HTMLElement>('[data-library-panel]');
+  const scrim = document.querySelector<HTMLElement>('[data-library-scrim]');
+
+  if (toggle && rail && scrim && toggle.dataset.bound !== 'true') {
+    toggle.dataset.bound = 'true';
+    const closeButton = rail.querySelector<HTMLButtonElement>('[data-library-close]');
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      rail.dataset.open = String(open);
+      scrim.hidden = !open;
+      toggle.hidden = open;
+      document.documentElement.classList.toggle('library-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(true));
+    closeButton?.addEventListener('click', () => {
+      setOpen(false);
+      toggle.focus();
+    });
+    scrim.addEventListener('click', () => {
+      setOpen(false);
+      toggle.focus();
+    });
+    rail.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && rail.dataset.open === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    matchMedia('(min-width: 960px)').addEventListener('change', event => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

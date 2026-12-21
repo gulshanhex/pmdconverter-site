@@ -64,16 +64,24 @@ self.addEventListener('fetch', (event) => {
   if (!path && !navigation) return;
   event.respondWith((async () => {
     const cache = await caches.open(activeCache);
+    // Refresh HTML on every online navigation so production metadata changes
+    // (including canonical URLs) do not remain stuck in an old app cache.
+    if (navigation) {
+      try {
+        return await fetch(request);
+      } catch {
+        if (path) {
+          const cached = await cache.match(path);
+          if (cached) return navigationResponse(cached);
+        }
+        return navigationResponse(await cache.match('/offline.html')) ||
+          new Response('Offline. Reconnect to load this page.', { status: 503 });
+      }
+    }
     if (path) {
       const cached = await cache.match(path);
-      if (cached) return navigation ? navigationResponse(cached) : cached;
+      if (cached) return cached;
     }
-    try {
-      return await fetch(request);
-    } catch (error) {
-      if (!navigation) throw error;
-      return navigationResponse(await cache.match('/offline.html')) ||
-        new Response('Offline. Reconnect to load this page.', { status: 503 });
-    }
+    return fetch(request);
   })());
 });

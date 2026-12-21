@@ -9,7 +9,7 @@ const base = 'https://converter.example';
 const precache = ['/', '/image-to-pmd/', '/assets/pdfjs/pdf.worker.mjs', '/offline.html'];
 const cacheName = 'pmd-converter-offline-unit';
 
-function simulate({ failInstall = false } = {}) {
+function simulate({ failInstall = false, online = false } = {}) {
   const listeners = {};
   const cached = new Map();
   const removed = [];
@@ -35,7 +35,7 @@ function simulate({ failInstall = false } = {}) {
       async keys() { return [cacheName, 'pmd-converter-offline-old', 'another-app']; },
       async delete(name) { removed.push(name); },
     },
-    async fetch() { throw new Error('offline'); },
+    async fetch(request) { if (online) return new Response('Live: ' + request.url); throw new Error('offline'); },
   });
   return {
     dispatch(type, data = {}) {
@@ -80,6 +80,17 @@ test('offline worker handles converter routes but does not cache user traffic', 
   assert.equal(app.hasReloadApproval(), true);
   await app.dispatch('activate');
   assert.deepEqual(app.removed, ['pmd-converter-offline-old']);
+});
+
+test('online navigation fetches current HTML instead of an outdated cached canonical', async () => {
+  const app = simulate({ online: true });
+  await app.dispatch('install');
+  const page = await app.dispatch('fetch', { request: request('/') });
+  assert.equal(await page.text(), 'Live: ' + base + '/');
+  const offlineApp = simulate();
+  await offlineApp.dispatch('install');
+  const fallback = await offlineApp.dispatch('fetch', { request: request('/') });
+  assert.equal(await fallback.text(), base + '/');
 });
 
 test('partial cache is deleted when first install fails', async () => {

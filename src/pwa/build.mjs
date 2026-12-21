@@ -14,7 +14,7 @@ async function* tree(root, relative = '') {
 }
 
 function shouldStore(path) {
-  return /^(?:_astro\/|assets\/(?:pdfjs|templates|designs)\/|media\/(?:designs|publications)\/|assets\/word\/|icons\/|templates\/|pagemaker-7-blank-templates\/|downloads\/templates\/)/.test(path) ||
+  return /^(?:_astro\/|assets\/(?:pdfjs|templates|designs)\/|media\/(?:designs|publications|tool-cards)\/|assets\/word\/|icons\/|templates\/|pagemaker-7-blank-templates\/|downloads\/templates\/)/.test(path) ||
     ['index.html', 'pdf-to-pagemaker-7-pmd-converter/index.html', 'word-doc-and-docx-to-pagemaker-7-pmd-converter/index.html', 'jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/index.html', 'adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/index.html', 'pagemaker-7-blank-templates/index.html', 'assets/designs/catalog.json', 'offline.html', 'manifest.webmanifest',
      'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'search-index.json'].includes(path);
 }

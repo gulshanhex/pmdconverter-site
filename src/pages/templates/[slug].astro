@@ -25,6 +25,14 @@ interface Props {
 }
 
 const { template, prevTemplate, nextTemplate, sameCategory } = Astro.props;
+const featuredUses: Record<string, { use: string; margins: string }> = {
+  'a4-portrait': { use: 'Assignments, letters, handouts and one-page flyers.', margins: '15–20 mm on all sides for text-heavy pages.' },
+  'a3-portrait': { use: 'Posters, charts, folded A4 pamphlets and large flyers.', margins: '15–20 mm safe area; ask your printer about bleed.' },
+  'us-letter-portrait': { use: 'US letters, reports, forms and class handouts.', margins: '0.5–0.75 in on all sides for readable text.' },
+  'us-legal-portrait': { use: 'Long forms, contracts and extended handouts.', margins: '0.5–0.75 in on all sides for text and binding.' },
+  'magazine-standard': { use: 'Magazine pages, catalogs and editorial layouts.', margins: '0.5 in outer edges and 0.75 in on the binding side; confirm trim and bleed with your printer.' },
+};
+const featured = featuredUses[template.slug];
 const title = `${template.name} PageMaker 7 Template (.pmd) — Download & Guide | ${brand}`;
 const description = `Download the verified 28 KB ${template.name} (${template.mmW} × ${template.mmH} mm / ${template.w} × ${template.h} twips) Adobe PageMaker 7 blank .pmd template with margin preview and usage guide.`;
 const crumbs: Crumb[] = [
@@ -79,12 +87,30 @@ const structuredData: StructuredData[] = [
             <p class="page-lead">{template.summary}</p>
           </header>
 
+          {featured && (
+            <ul class="tpl-featured-facts">
+              <li>Physical size: {(template.w * 25.4 / 1440).toFixed(3)} × {(template.h * 25.4 / 1440).toFixed(3)} mm ({(template.w / 1440).toFixed(4)} × {(template.h / 1440).toFixed(4)} in).</li>
+              <li>At 300 DPI: {Math.round(template.w / 1440 * 300)} × {Math.round(template.h / 1440 * 300)} px for raster artwork; the blank PMD itself has no fixed pixel resolution.</li>
+              <li>Best for: {featured.use}</li>
+              <li>Suggested safe margins: {featured.margins}</li>
+            </ul>
+          )}
+
           <div class="toolbar-buttons">
-            <a class="btn-primary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${template.slug}`}>Start designing on {template.name}</a>
-            <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
-              <Icon name="download" size={18} />
-              <span class="sr-only">Download {template.name} (.pmd)</span>
-            </a>
+            {featured ? (
+              <>
+                <a class="btn-primary" href={template.downloadHref} download={template.downloadFilename}>Download Blank .pmd</a>
+                <a class="btn-secondary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${template.slug}`}>Edit in Design Studio</a>
+              </>
+            ) : (
+              <>
+                <a class="btn-primary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${template.slug}`}>Start designing on {template.name}</a>
+                <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
+                  <Icon name="download" size={18} />
+                  <span class="sr-only">Download {template.name} (.pmd)</span>
+                </a>
+              </>
+            )}
             <a class="btn-secondary" href="/pdf-to-pagemaker-7-pmd-converter/">
               Convert a PDF to {template.name}
             </a>
@@ -175,3 +201,7 @@ const structuredData: StructuredData[] = [
     </div>
   </article>
 </BaseLayout>
+<style>
+  .tpl-featured-facts { margin: 0 0 16px; padding-left: 1.25rem; line-height: 1.55; }
+  .tpl-featured-facts li + li { margin-top: .3rem; }
+</style>

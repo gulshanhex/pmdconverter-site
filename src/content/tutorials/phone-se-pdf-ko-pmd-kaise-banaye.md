@@ -31,6 +31,10 @@ faq:
 
 ## PDF abhi Word mein hai, ya sirf phone photo hai?
 
-Agar DOC ya DOCX ready hai toh [Word to PMD](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein Word file ka preview dekhkar PMD export kar sakte ho. Agar pehle Word file ko PDF banana hi hai, toh apne Word app ka PDF export use karo, phir PDF ko yahan convert karo. Sirf photo hai toh PDF banane ka extra step zaroori nahi: [Image to PMD](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) use karo.
+> **Sirf photo hai?** [Image to PMD tool kholo](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) aur image ko seedha convert karo.
+
+Agar DOC ya DOCX ready hai toh [Word to PMD](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein Word file ka preview dekhkar PMD export kar sakte ho. Agar pehle Word file ko PDF banana hi hai, toh apne Word app ka PDF export use karo, phir PDF ko yahan convert karo. Sirf photo hai toh PDF banane ka extra step zaroori nahi.
 
 Ye tool PDF merge nahi karta aur do PDF pages ko ek page par fit nahi karta. Agar teacher ne aisa layout manga hai, toh final PDF apne source app mein pehle banao aur phir convert karo.
+
+> **PDF ready hai?** [PDF to PMD Converter kholo](/pdf-to-pagemaker-7-pmd-converter/).

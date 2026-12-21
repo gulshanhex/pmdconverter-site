@@ -24,6 +24,8 @@ Need the desktop app to open your export? See [how to install Adobe PageMaker 7.
 
 ## Step 2: Check layout placement and resolution
 
+> **Convert now:** [Open the PDF to PMD tool](/pdf-to-pagemaker-7-pmd-converter/) to preview your selected pages and margins.
+
 - **PageMaker Margins (default):** Scales the rendered page proportionally inside PageMaker's pink/blue margin guide rectangle.
 - **Uniform 0.5 in Margins / Full Page:** Use **Uniform 0.5 in** for symmetric outer borders, or **Full Page (No Margins)** for borderless slides and pre-margined artwork.
 - **Target resolution & JPEG quality:** Keep **Auto Best Fit (up to 300 DPI)** and **92%** quality unless you specifically want smaller **Compact File** outputs (96 DPI / 82%).
@@ -38,3 +40,5 @@ Need the desktop app to open your export? See [how to install Adobe PageMaker 7.
 Because both the JPEG stream and RGB TIFF preview are embedded inside the `.pmd` container with no external link path, the artwork continues to display after moving the `.pmd` file or opening it without the original PDF present. Read [what you can change in an image-based PMD](/blog/what-you-can-change-in-an-image-based-pmd/) for practical editing tips inside PageMaker 7.
 
 Converting from Android? Follow the [phone-first PDF to PMD tutorial (Hinglish)](/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/).
+
+> **Ready to export?** [Go to the PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/).

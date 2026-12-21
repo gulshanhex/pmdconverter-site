@@ -54,6 +54,8 @@ Deleting a draft requires confirmation. Exporting PMDs or creating a second proj
 
 ## Preview and export
 
+> **Design along:** [Open Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) to preview your draft on the page.
+
 Preview uses the same renderer, wrapping, fonts, crops and layer order as export. Confirm the physical dimensions in the export dialog. A single page creates one PMD. A two-sided visiting card creates a ZIP containing **front.pmd** and **back.pmd**; other multi-page projects use ordered filenames.
 
 **You can edit each element in your Studio draft. Each exported PMD page contains one image.** Return to the draft to change individual elements and export again.
@@ -86,3 +88,5 @@ Right-click a canvas element, a layer in the list or a page tab. The menu select
 Use **Quick actions** in the toolbar on a phone. The same menu inserts text, photos, rectangles, ellipses and lines, opens page setup, adds/duplicates pages, fits the view, undoes/redoes edits and opens preview/export or an editable backup. The menu stays inside the screen and scrolls on small devices; its Close button stays visible. Shift+F10 opens it from the canvas; use arrow keys and Escape. Text fields retain the browser's regular text-editing menu.
 
 ![Current Studio right-click quick actions](/media/docs/studio-quick-actions.png)
+
+> **Start a layout:** [Open Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/).

@@ -90,6 +90,7 @@ export function keywordsFor(path: string, title = ''): string[] {
     'PMD Converter', 'PMDConverter', 'PMD Converter online', 'PageMaker converter', 'PageMaker converter online',
     'free PageMaker converter', 'Adobe PageMaker converter online', 'PageMaker 7 converter', 'Adobe PageMaker 7 toolkit',
     'create a PMD file', 'free PageMaker 7 tools', 'browser-local PMD conversion', 'PageMaker DTP tools',
+    'PageMaker editorial templates', 'editable newspaper templates', 'PageMaker newsletter layouts', 'editorial publication design gallery',
     ...[pdf, word, image, studio, templates, install, '/tutorials/', '/hi/', '/hinglish/', '/faq/',
       '/blog/pagemaker-android-apk-ya-browser/', '/blog/adobe-pagemaker-online-vs-design-studio/',
       '/tutorials/install-fonts-for-pagemaker-7/', '/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/'].flatMap(key => split(groups[key])),

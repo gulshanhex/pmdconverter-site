@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 — 2026-12-22
+
+- Add a dedicated Editorial Templates homepage card and direct filtered gallery entry, with light and dark artwork and matching icon.
+- Upgrade Studio editing: photo crop transactions and ratio presets, color/HEX, background, multi-select alignment/distribution, direct lock/visibility, rotation, Hindi font, precise dimensions, backup restoration, page-range and filename export.
+- Improve phone/desktop layouts and accessibility, converter sample flows, exact PDF target size, image quick presets, template download labels, results actions, PWA visibility and language filters.
+- Add numbered, annotated real screenshots and device-specific instructions for Studio tools, contextual menus and workflows; update image and Hindi font guides and repository documentation.
+- Add validated FAQ content, RSS and Tue/Fri scheduled publishing; queue 25 future posts without exposing them on production until their dates.
+
 ## 1.3.0 — 2026-12-14
 
 - Publish 50 design families and 100 editions across ten publication types, with professional, advertising, cultural and occasion purposes.

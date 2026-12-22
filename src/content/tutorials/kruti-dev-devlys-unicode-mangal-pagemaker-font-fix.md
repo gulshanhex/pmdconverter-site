@@ -50,7 +50,7 @@ When editable PageMaker text is not required, make a correct PDF from the origin
 
 For a new text layout on phone or desktop, open Design Studio, create a blank page, add a Text layer, and choose **Noto Sans Devanagari** in Properties. Type Unicode Hindi using your device's input method. Studio keeps this text editable in its draft and backup; exported PMD flattens the page.
 
-<figure class="media-figure"><a href="/media/docs/studio-guide-hindi-font.webp" target="_blank" rel="noopener"><img src="/media/docs/studio-guide-hindi-font.webp" width="1280" height="900" alt="Real PMD Design Studio showing a Hindi text layer and selected Noto Sans Devanagari font" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Browser Studio Unicode text example. This is not the native PageMaker 7 font dialog.</figcaption></figure>
+<figure class="media-figure"><a href="/media/docs/studio-guide-hindi-font.webp" target="_blank" rel="noopener"><img src="/media/docs/studio-guide-hindi-font.webp" width="1280" height="900" alt="Real PMD Design Studio showing a Hindi text layer and selected Noto Sans Devanagari font" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Browser Studio Unicode example: arrow 1 points to the selected font dropdown. This is not the native PageMaker 7 font dialog.</figcaption></figure>
 
 ## Troubleshooting and next steps
 

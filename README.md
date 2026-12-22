@@ -2,7 +2,7 @@
 
 The Astro/PWA website and **PMD Design Studio** for [PMD Converter](https://pmdconverter.app/). The shared engine, color terminal dashboard, Node API, installers and packaged offline app live in [pmdconverter](https://github.com/gulshanhex/pmdconverter).
 
-![PMD Design Studio with an editable two-sided card](public/media/docs/studio-desktop.png)
+[![Current Design Studio desktop controls with an editable sample layout](public/media/docs/studio-guide-desktop-editor.webp)](https://pmdconverter.app/tutorials/design-studio-desktop/)
 
 ## Three ways to use PMD Converter
 
@@ -12,7 +12,20 @@ The engine, CLI, standalone web fallback and reusable module live in the [pmdcon
 2. **Simple web UI** — `pmd-converter web` (or `npm start`, or `./start-web.sh 4177`) serves a lightweight local browser UI bundled with the engine. Before a full site build is bundled, the standalone `public/tool/` page includes PDF/image/template conversion plus links to the hosted site and GitHub repository. Releases serve the full Astro site snapshot from `public/app/`; both run on loopback, work offline for conversion, and never upload documents.
 3. **Reusable module** — install `pmd-converter` locally and import `openPdf`, `convertImageToPmd` and `buildZip` in browser apps, or `openPdfNode`, `convertImageNode` and `inspectPmd` from `pmd-converter/node` in Node.js. Low-level writer/geometry subpaths and the native Python package in `python/` are also available. Read the [browser module tutorial](src/content/tutorials/browser-module.md) and [About → open-source modes](src/pages/about.astro).
 
-The hosted site at [pmdconverter.app](https://pmdconverter.app/) adds Design Studio, 22 blank templates, guides, a dedicated FAQ (`/faq/`), Terms & Conditions (`/terms/`) and the custom 404 page (`src/pages/404.astro`).
+## Use the live website
+
+| Tool | Open online | What it does |
+| --- | --- | --- |
+| PDF → PMD | [PDF converter](https://pmdconverter.app/pdf-to-pagemaker-7-pmd-converter/) | Select pages, keep the original sheet or choose an exact standard target, fit proportions and export individual PMDs or ZIP |
+| Word → PMD | [Word converter](https://pmdconverter.app/word-doc-and-docx-to-pagemaker-7-pmd-converter/) | Render supported DOC/DOCX, review Hindi/text/tables and export selected pages |
+| Image → PMD | [Image converter](https://pmdconverter.app/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) | Convert JPG, JPEG, PNG or SVG with real placement and quality presets |
+| Design Studio | [Design Studio](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) | Create a new editable browser layout; retain a Studio backup |
+| Blank PMD Templates | [22 blank templates](https://pmdconverter.app/pagemaker-7-blank-templates/) | Download native blank publications or start a new draft at that size |
+| Editorial Templates | [Editorial gallery](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs) | Open the filtered Editorial-purpose editions in the same Studio gallery; choose an editable design or its sample print PDF |
+
+All three converters provide a **Try sample** action, preview, native-format PMD downloads, a ZIP for multiple outputs and a clear Convert another action. User document processing takes place locally; the hosted export requires an online same-origin verification. The packaged loopback app supports offline export once installed.
+
+> Studio creates **new layouts**, not an Adobe PageMaker emulator or an existing PMD editor. Each nonblank export contains one flattened page image. Individual text, photos and shapes remain editable in an on-device Studio draft or its .pmd-studio.json backup, not as native objects in the finished PMD. Blank templates are native empty publications.
 
 ## Run and verify
 
@@ -36,7 +49,7 @@ Use the Node version in `.nvmrc` or newer supported Node. `predev` / `prebuild` 
 | Navigation / responsive behavior | `src/components/site/Header.astro`, `src/styles/responsive.css` |
 | PWA / runtime policy | `src/features/site/pwa.js`, `src/pwa/` |
 
-Open Studio at `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/`. Tools → Studio first asks for a blank size; “Start designing” on a template carries that size directly into a separate new project. Existing draft links resume by stable ID.
+Open [Studio](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) and choose a blank size, custom dimensions or an editable publication. The home Editorial card applies the Editorial purpose filter and scrolls to the gallery. Design on a blank template carries its size into a separate new project. Existing draft links resume by stable local ID.
 
 ## Design Studio
 
@@ -44,7 +57,11 @@ Choose **Text** to type on the canvas. Double-click an existing text frame or se
 
 Use **Custom page size** or **Page setup** for width/height in mm, inches or points, orientation and optional artwork scaling. Resize, undo and recover custom pages like other draft changes.
 
-Right-click the canvas, a layer or a page for **Quick actions**, or use the visible button on a phone. Copy/cut/paste layers between pages of the same draft, duplicate, lock/hide, reorder, insert elements, adjust pages, undo, preview/export or save a backup. Shift+F10 opens the canvas menu; arrows navigate and Escape closes it. Text fields keep their normal browser editing menu.
+Right-click the canvas, a layer or a page for contextual **Quick actions**, or use the visible Quick actions button on a phone after selecting an object or page. Copy/cut/paste layers between pages of the same draft, duplicate, lock/hide, reorder, insert elements, adjust pages, undo, preview/export or save a backup. Shift+F10 opens the canvas menu; arrows navigate and Escape closes it. Text fields keep their normal browser editing menu.
+
+On desktop, Shift/Ctrl/Cmd-click selects more than one layer. On phones, use **Pages & layers → Select multiple** and **Done selecting**. Three or more unlocked visible layers can be equally spaced when room permits; use alignment and arrange actions in Properties. Each layer has a direct lock and eye icon, and a selected object has a rotation handle. Photos have an undoable Crop photo dialog with ratio presets and Apply/Cancel; original images stay intact. Color controls include a visual picker and HEX input. Noto Sans Devanagari is bundled for Unicode Hindi text in Studio. Page backgrounds, advanced position/size and exact typography options are contextual.
+
+In **Export PMD**, check page dimensions and artwork, open Export options for a page range and download name, then download PMD or ZIP. Resolution adapts within the format budget. Save an editable backup alongside the result; use Restore backup to import it as a new draft.
 
 Use **Line** for solid, dashed or dotted rules. Enable **Transparent fill** for outline-only shapes. Layer opacity runs from 0% to 100%. **Fit page** and zoom up to 500% change the view while preserving print dimensions.
 
@@ -54,9 +71,9 @@ Drafts autosave into IndexedDB using versioned documents and atomic metadata/ima
 
 **Each PMD export page contains one image.** Editing elements remains possible in the Studio draft. Finished card size and selected sheet size are shown separately; a two-sided visiting card exports `front.pmd` and `back.pmd` at 85 × 55 mm.
 
-![Editable starter design catalog](public/media/docs/starter-designs.png)
+[![Editable Editorial publication catalog](public/media/docs/studio-guide-editorial.webp)](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs)
 
-![Studio phone canvas with compact panels](public/media/docs/studio-mobile-canvas.png)
+[![Studio phone canvas with compact panels](public/media/docs/studio-guide-phone-canvas.webp)](https://pmdconverter.app/tutorials/design-studio-phone/)
 
 ## Hosted PWA versus installed tools
 
@@ -66,27 +83,36 @@ Drafts are scoped to the browser’s origin; changing from the temporary domain 
 
 ## Docs, screenshots and designs
 
-- [Studio tutorial](src/content/tutorials/design-studio.md)
-- [CLI tutorial](src/content/tutorials/cli.md)
-- [Browser & Node module tutorial](src/content/tutorials/browser-module.md)
-- [Installation / offline tools](src/content/tutorials/install-self-hosted-tools.md)
+- [All illustrated Studio guides](https://pmdconverter.app/tutorials/design-studio/) • [Phone](https://pmdconverter.app/tutorials/design-studio-phone/) • [Desktop](https://pmdconverter.app/tutorials/design-studio-desktop/)
+- [Edit, align and arrange objects](https://pmdconverter.app/tutorials/design-studio-edit-and-arrange/) • [Crop photos](https://pmdconverter.app/tutorials/design-studio-photo-crop/) • [Back up and export](https://pmdconverter.app/tutorials/design-studio-save-and-export/)
+- [Image converter](https://pmdconverter.app/tutorials/image-to-pagemaker-7-pmd/) • [Word converter](https://pmdconverter.app/tutorials/word-to-pmd-converter/) • [Hindi font troubleshooting](https://pmdconverter.app/tutorials/kruti-dev-devlys-unicode-mangal-pagemaker-font-fix/)
+- [Terminal CLI tutorial](https://pmdconverter.app/tutorials/pmd-converter-terminal-cli/) • [Browser & Node module](https://pmdconverter.app/tutorials/javascript-pmd-converter-module/) • [Offline install, including Termux](https://pmdconverter.app/tutorials/install-self-hosted-tools/)
+- [Site Wiki](https://github.com/gulshanhex/pmdconverter-site/wiki) • [Site releases](https://github.com/gulshanhex/pmdconverter-site/releases) • [Engine Wiki](https://github.com/gulshanhex/pmdconverter/wiki) • [Engine releases](https://github.com/gulshanhex/pmdconverter/releases)
 - [Studio architecture and recovery](docs/studio.md)
 - [Starter design format and catalog](docs/design-format.md)
 - [Verification and changed-file map](docs/verification.md)
 - [Screenshot provenance](docs/screenshots/README.md)
 
-The catalog ships **50 original editable starter designs**, five per category. Visiting cards and brochures have independent sides. Replace sample copy before printing; device fonts can be replaced by imported fonts in a draft. These layouts are separate from the 22 blank PMD presets.
+The catalog ships **50 original editable publication families and 100 editions**, five families per category. Editorial is a purpose filter within the gallery, not a separate editor. Visiting cards and brochures have independent sides. Replace sample copy before printing; device fonts can be replaced by imported fonts in a draft. These layouts are separate from the 22 blank PMD presets.
 
 ## Browser checks
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install playwright
+python -m pip install playwright pillow reportlab
 python -m playwright install chromium
 npm run build
 python test/browser/studio-smoke.py
-python test/browser/pwa-smoke.py
+python test/browser/pwa-controls-smoke.py
+python test/browser/studio-upgrade-smoke.py
+python test/browser/studio-polish-smoke.py
+python test/browser/converter-samples-smoke.py
+python test/browser/template-target-smoke.py
+python test/browser/article-language-smoke.py
+python test/browser/editorial-home-smoke.py
+python test/browser/studio-guides-smoke.py
+python test/browser/seo-smoke.py
 ```
 
 Use `PMD_TEST_CHROMIUM=/absolute/path/to/chromium` for an existing executable and `PMD_TEST_OUTPUT` to choose the Studio test’s output folder. Browser tests use synthetic files. They inspect PMD bytes and dimensions; they do not open Adobe PageMaker.
@@ -99,15 +125,19 @@ Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The loc
 
 ## Current interface captures
 
+[![Six live homepage tools including Editorial Templates](public/media/docs/site-home-editorial.webp)](https://pmdconverter.app/)
+
+[![Dark phone view of the Editorial Templates card](public/media/docs/site-home-editorial-phone.webp)](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs)
+
 ![Current PDF web workspace](public/media/docs/site-home.png)
 
-![Image converter](public/media/docs/image-tool.png)
+[![Image converter live sample and export settings](public/media/docs/image-guide-desktop.webp)](https://pmdconverter.app/tutorials/image-to-pagemaker-7-pmd/)
 
 ![Word converter](public/media/docs/word-tool.png)
 
-![Studio quick actions](public/media/docs/studio-quick-actions.png)
+[![Studio layers and lock controls on phone](public/media/docs/studio-guide-phone-layers.webp)](https://pmdconverter.app/tutorials/design-studio-edit-and-arrange/)
 
-Web/Studio images are actual interface captures using synthetic sample content. CLI images preserve actual PTY output rendered in a terminal, rather than invented transcripts.
+Web/Studio images are actual interface captures using synthetic sample content. Numbered arrows in the live guides match the adjacent written steps. CLI images preserve actual PTY output rendered in a terminal, rather than invented transcripts. Browser tests are not independent native PageMaker or physical phone tests.
 
 Choose **Word → PMD (DOC / DOCX)** in the CLI toolbox or run `pmd-converter word` to open the bundled local Word browser tool.
 

@@ -1694,6 +1694,7 @@ export async function initStudio() {
     });
   }).observe($("stage"));
   let navigation = Promise.resolve();
+  let restoreGalleryPurpose = () => {};
   window.addEventListener("popstate", () => {
     const target = new URL(location.href);
     navigation = navigation.then(async () => {
@@ -1707,8 +1708,10 @@ export async function initStudio() {
           window.history.pushState({ studioProject: true }, "", studioPath + "?project=" + encodeURIComponent(doc.id));
           return;
         }
-        if (target.hash === "#studio-designs")
+        if (target.hash === "#studio-designs") {
+          restoreGalleryPurpose(target.searchParams.get("purpose"));
           requestAnimationFrame(() => $("designs").scrollIntoView({ block: "start" }));
+        }
       }
     }).catch(error => {
       message(error.message);
@@ -1796,7 +1799,8 @@ export async function initStudio() {
                 : await backupBlob(selected.document, await publicationArtwork(selected.document));
               const data = await importBackup(file, presets);
               data.doc.title = selected.document.title;
-              window.history.replaceState({}, "", studioPath + "#studio-designs");
+              const activePurpose = purposeFilter.value;
+              window.history.replaceState({}, "", studioPath + (activePurpose === "all" ? "" : "?purpose=" + encodeURIComponent(activePurpose)) + "#studio-designs");
               await openProject(data.doc, data.assets);
               $("editor").scrollIntoView({ block: "start" });
             } catch (error) { message(error.message); }
@@ -1817,7 +1821,11 @@ export async function initStudio() {
         $("design-search").focus();
       };
       purposeFilter.onchange = $("design-category").onchange = showDesigns;
-      showDesigns();
+      restoreGalleryPurpose = purpose => {
+        purposeFilter.value = purpose && purposes.has(purpose) ? purpose : "all";
+        showDesigns();
+      };
+      restoreGalleryPurpose(query.get("purpose"));
       if (location.hash === "#studio-designs")
         requestAnimationFrame(() => $("designs").scrollIntoView({ block: "start" }));
     })

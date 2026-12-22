@@ -1,0 +1,79 @@
+name: Publish site v1.4.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - docs/releases/v1.4.0.md
+permissions:
+  contents: read
+concurrency:
+  group: site-release-v1.4.0
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'gulshanhex/pmdconverter-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Verify version, tests and scheduled content
+        run: |
+          test "$(node -p 'require("./package.json").version')" = 1.4.0
+          test -s docs/releases/v1.4.0.md
+          npm ci
+          npm run check
+          node scripts/verify-scheduled-content.mjs
+          test -s dist/index.html
+          test "$(node -p 'require("./dist/version.json").revision')" = "$GITHUB_SHA"
+      - name: Package tested source and static build
+        run: |
+          set -euo pipefail
+          package=pmdconverter-site-1.4.0
+          mkdir -p "$RUNNER_TEMP/staging/$package" "$RUNNER_TEMP/release"
+          git archive "$GITHUB_SHA" | tar -x -C "$RUNNER_TEMP/staging/$package"
+          cp -a dist "$RUNNER_TEMP/staging/$package/"
+          (cd "$RUNNER_TEMP/staging" && zip -q -r "$RUNNER_TEMP/release/$package.zip" "$package")
+          (cd "$RUNNER_TEMP/release" && sha256sum "$package.zip" > "$package.zip.sha256" && cp "$package.zip.sha256" SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          unzip -tq "$RUNNER_TEMP/release/$package.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-v1.4.0
+          path: ${{ runner.temp }}/release/
+          compression-level: 0
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-v1.4.0
+          path: ${{ runner.temp }}/release/
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-versioned-release.sh v1.4.0 "v1.4.0 — Illustrated Studio guides and Editorial templates" docs/releases/v1.4.0.md "$RUNNER_TEMP/release" pmdconverter-site-1.4.0.zip pmdconverter-site-1.4.0.zip.sha256 SHA256SUMS.txt
+  wiki:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Update existing Wiki without replacing history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/sync-wiki.sh

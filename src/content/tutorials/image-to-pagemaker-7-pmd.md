@@ -44,15 +44,15 @@ faq:
 
 ### On a phone
 
-Scroll from Image Queue to Export Settings. The **PageMaker page size** and **Image placement** dropdowns are separate, so choose them independently. Scroll to the preview to check the whole artwork and the expected output size. Do not assume the file is A4 just because you selected a portrait setting.
+Scroll from Image Queue to Export Settings. The numbered arrows show **1 PageMaker page size** and **2 Image placement**. These dropdowns are separate, so choose them independently. Scroll to the preview to check the whole artwork and the expected output size. Do not assume the file is A4 just because you selected a portrait setting.
 
-<figure class="media-figure"><a href="/media/docs/image-guide-phone.webp" target="_blank" rel="noopener"><img src="/media/docs/image-guide-phone.webp" width="390" height="844" alt="Actual image converter on a phone with the PageMaker page-size and image-placement controls highlighted" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: choose the paper size and placement in Export Settings.</figcaption></figure>
+<figure class="media-figure"><a href="/media/docs/image-guide-phone.webp" target="_blank" rel="noopener"><img src="/media/docs/image-guide-phone.webp" width="390" height="844" alt="Actual image converter on a phone with the PageMaker page-size and image-placement controls highlighted" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: 1 chooses paper size and 2 controls artwork placement.</figcaption></figure>
 
 ### On a desktop
 
 The image queue and export settings appear beside the live preview. Compare the preview with the dimensions in its inspector. Select another thumbnail to check the next file; repeat before exporting a batch.
 
-<figure class="media-figure"><a href="/media/docs/image-guide-desktop.webp" target="_blank" rel="noopener"><img src="/media/docs/image-guide-desktop.webp" width="1280" height="900" alt="Actual desktop converter with sample artwork, page size and placement settings beside the live preview" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop: check the preview before downloading.</figcaption></figure>
+<figure class="media-figure"><a href="/media/docs/image-guide-desktop.webp" target="_blank" rel="noopener"><img src="/media/docs/image-guide-desktop.webp" width="1280" height="900" alt="Actual desktop converter with sample artwork, page size and placement settings beside the live preview" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop: 1 chooses paper size and 2 controls artwork placement; check the preview before downloading.</figcaption></figure>
 
 ## Convert and verify the PMD
 

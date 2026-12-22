@@ -1,0 +1,574 @@
+{
+  "phone-start": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Choose Blank templates for a preset sheet.",
+      "Choose See all to browse the 22 blank sizes.",
+      "Choose Custom page size for your own dimensions.",
+      "Choose Import project backup to restore an editable JSON backup."
+    ]
+  },
+  "phone-create": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Choose a preset or custom dimensions.",
+      "Choose mm, in or pt.",
+      "Enter width and height for the finished page.",
+      "Choose the orientation.",
+      "Tap Create from scratch to open the editable draft."
+    ]
+  },
+  "phone-editorial": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Search by publication name.",
+      "Filter by publication type.",
+      "Choose Editorial to show editorial-purpose designs."
+    ]
+  },
+  "phone-canvas": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Open Quick actions for context-specific commands.",
+      "Open PMD export; Preview, Undo and Redo are in the same row.",
+      "Swipe this design-tools strip sideways for more tools.",
+      "Tap Canvas, Pages & layers or Properties to switch workspace."
+    ]
+  },
+  "phone-tools": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Select a zoom percentage.",
+      "Fit page to the workspace.",
+      "Show or hide guides.",
+      "Enable Snap and choose the 1, 5 or 10 pt grid."
+    ]
+  },
+  "phone-page-setup": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Choose a standard size or custom dimensions.",
+      "Select units, then enter width and height.",
+      "Choose portrait or landscape.",
+      "Tick to scale existing artwork proportionally, or leave unticked to keep positions.",
+      "Apply size to every page and side."
+    ]
+  },
+  "phone-layers": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Add another page using +.",
+      "Choose the page or card side to edit.",
+      "Duplicate the current page or use Delete this page to remove it.",
+      "Enter Select multiple mode.",
+      "Search the stack by layer name."
+    ]
+  },
+  "phone-layer-icons": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Select a layer by its name. The stack is top-first.",
+      "Toggle the padlock to lock or unlock this layer without changing the selection.",
+      "Toggle the eye to hide or show the layer. Hidden layers do not export."
+    ]
+  },
+  "phone-quick": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Edit the selected text layer; photo selection instead exposes Crop photo.",
+      "Copy or cut this layer; scroll to Paste layer to reuse it on a page in this draft.",
+      "Duplicate the selected layer.",
+      "Lock or unlock the selected layer.",
+      "Hide or show the selected layer."
+    ]
+  },
+  "phone-quick-page": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Open page size and orientation.",
+      "Duplicate the active page or add a page below.",
+      "Undo or redo changes.",
+      "Fit the page, or scroll to Print preview, Export PMD and Save editable backup."
+    ]
+  },
+  "phone-transform": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Drag the circular handle to rotate the unlocked selected object.",
+      "Drag the bottom-right handle to resize the frame."
+    ]
+  },
+  "phone-properties": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Type or replace the selected layer’s text.",
+      "Choose a font family.",
+      "Set the font size in points."
+    ]
+  },
+  "phone-text-style": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Toggle Bold.",
+      "Toggle Italic.",
+      "Align the words within their text frame.",
+      "Expand Advanced typography for line spacing and font import."
+    ]
+  },
+  "phone-typography": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Set the line spacing multiplier.",
+      "Import your local TTF or OTF font for this draft."
+    ]
+  },
+  "phone-shape": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Choose a fill with the color picker or enter its HEX code.",
+      "Enable Transparent fill for an outline-only shape.",
+      "Set the border color, then open Stroke options for width and style."
+    ]
+  },
+  "phone-stroke": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Set border width in points.",
+      "Choose Solid, Dashed or Dotted.",
+      "Adjust the opacity of the entire layer."
+    ]
+  },
+  "phone-position": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Enter X and Y coordinates in points.",
+      "Set exact width and height in points.",
+      "Enter a rotation angle in degrees.",
+      "Set numerical layer opacity."
+    ]
+  },
+  "phone-arrange": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Rename the selected layer.",
+      "Lock or unlock the selected layer.",
+      "Hide or show it without deleting it.",
+      "Duplicate the layer; Delete layer removes it."
+    ]
+  },
+  "phone-ordering": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Bring forward moves one step towards the top.",
+      "Send backward moves one step towards the bottom.",
+      "Bring to front moves to the very top.",
+      "Send to back moves to the very bottom."
+    ]
+  },
+  "phone-background": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Set the background color of the current page only.",
+      "Reset that page to white."
+    ]
+  },
+  "phone-multi": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Check how many objects are selected.",
+      "Align selected edges or centers, within the selection bounds."
+    ]
+  },
+  "phone-multi-spacing": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Distribute horizontal gaps; requires at least three unlocked visible objects with room.",
+      "Distribute vertical gaps without moving the outer objects."
+    ]
+  },
+  "phone-multi-arrange": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Duplicate the selection.",
+      "Bring selected objects to front or send to back.",
+      "Lock or unlock selected objects.",
+      "Hide or show selected objects."
+    ]
+  },
+  "phone-multi-delete": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Delete selected objects; Undo can restore them.",
+      "Clear the selection to leave batch mode."
+    ]
+  },
+  "phone-photo": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Open Crop photo for the selected photo layer.",
+      "Expand Advanced crop percentages for direct numeric edits."
+    ]
+  },
+  "phone-crop": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Choose a source crop ratio (Original, Square, Portrait, Landscape or Freeform).",
+      "Move the crop rectangle inside the original image, or resize from its bottom-right handle.",
+      "Review how the crop fills the existing photo frame."
+    ]
+  },
+  "phone-crop-apply": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Adjust Left, Top, Width and Height as percentages of the original image.",
+      "Apply crop to save the change as one undoable edit.",
+      "Cancel without changing the old crop.",
+      "Reset to start again from the original image."
+    ]
+  },
+  "phone-backup": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Wait for Saved on this device before leaving.",
+      "Download the editable project backup.",
+      "Restore a project backup as a new editable draft.",
+      "Return to All drafts to reopen local work."
+    ]
+  },
+  "phone-preview": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Verify the finished physical page dimensions.",
+      "Inspect the rendered current page.",
+      "Expand Export options for the page range and filename."
+    ]
+  },
+  "phone-export": {
+    "width": 390,
+    "height": 844,
+    "steps": [
+      "Enter the page range, or leave blank for all pages.",
+      "Enter an optional download name.",
+      "Download one PMD or a ZIP of multiple PMDs.",
+      "Download the editable Studio backup separately."
+    ]
+  },
+  "desktop-start": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Choose Blank templates for a preset sheet.",
+      "Choose See all to browse the 22 blank sizes.",
+      "Choose Custom page size for your own dimensions.",
+      "Choose Import project backup to restore an editable JSON backup."
+    ]
+  },
+  "desktop-create": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Choose publication type.",
+      "Enter a project title.",
+      "Choose a preset or custom dimensions.",
+      "Choose mm, in or pt.",
+      "Enter width and height for the finished page.",
+      "Choose the orientation.",
+      "Create from scratch to open the editable draft."
+    ]
+  },
+  "editorial": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Search by publication name.",
+      "Filter by publication type.",
+      "Choose Editorial to show editorial-purpose designs.",
+      "Choose a publication family and open the edition you want."
+    ]
+  },
+  "desktop-editor": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Open Quick actions for layer, page and workspace commands.",
+      "Undo the most recent edit; Redo is next to it.",
+      "Review the current page in Preview.",
+      "Open Export PMD.",
+      "Insert text, photo or shapes; use Page setup and view controls.",
+      "Select a page or layer in the left panel.",
+      "Edit the selected object in Properties.",
+      "Select and move objects on the central canvas."
+    ]
+  },
+  "desktop-page-setup": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Choose a standard size or custom dimensions.",
+      "Select units, then enter width and height.",
+      "Choose portrait or landscape.",
+      "Tick to scale existing artwork proportionally, or leave unticked to keep positions.",
+      "Apply size to every page and side."
+    ]
+  },
+  "desktop-layer-icons": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Select a layer by its name. The stack is top-first.",
+      "Toggle the padlock to lock or unlock this layer without changing the selection.",
+      "Toggle the eye to hide or show the layer. Hidden layers do not export."
+    ]
+  },
+  "desktop-right-layer": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Right-click a text layer name, then choose Edit text.",
+      "Copy or cut this layer for reuse in the same draft.",
+      "Duplicate the selected layer.",
+      "Lock or unlock its position and artwork.",
+      "Hide or show it without deleting it."
+    ]
+  },
+  "desktop-right-page": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Right-click a page tab to activate it and open Page size & orientation.",
+      "Duplicate the active page.",
+      "Add a page to the draft.",
+      "Preview the active page."
+    ]
+  },
+  "desktop-right-object": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Right-click on the canvas object to select it and open its layer actions.",
+      "Duplicate the object.",
+      "Bring to front or Send to back changes stacking order.",
+      "Delete layer removes it; Undo can recover the edit."
+    ]
+  },
+  "desktop-right-canvas": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Right-click the blank stage and choose Add text.",
+      "Add a photo from your device.",
+      "Insert rectangle, ellipse or line.",
+      "Save an editable backup from the Workspace commands."
+    ]
+  },
+  "desktop-transform": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Drag the circular handle to rotate the unlocked selected object.",
+      "Drag the bottom-right handle to resize the frame."
+    ]
+  },
+  "desktop-properties": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Type or replace the selected layer’s text.",
+      "Choose a font family.",
+      "Set the font size in points."
+    ]
+  },
+  "desktop-text-style": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Toggle Bold.",
+      "Toggle Italic.",
+      "Align the words within their text frame.",
+      "Expand Advanced typography for line spacing and font import."
+    ]
+  },
+  "desktop-typography": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Set the line spacing multiplier.",
+      "Import your local TTF or OTF font for this draft."
+    ]
+  },
+  "desktop-shape": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Choose a fill with the color picker or enter its HEX code.",
+      "Enable Transparent fill for an outline-only shape.",
+      "Set the border color, then open Stroke options for width and style."
+    ]
+  },
+  "desktop-stroke": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Set border width in points.",
+      "Choose Solid, Dashed or Dotted.",
+      "Adjust the opacity of the entire layer."
+    ]
+  },
+  "desktop-position": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Enter X and Y coordinates in points.",
+      "Set exact width and height in points.",
+      "Enter a rotation angle in degrees.",
+      "Set numerical layer opacity."
+    ]
+  },
+  "desktop-arrange": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Rename the selected layer.",
+      "Lock or unlock the selected layer.",
+      "Hide or show it without deleting it.",
+      "Duplicate the layer; Delete layer removes it."
+    ]
+  },
+  "desktop-ordering": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Bring forward moves one step towards the top.",
+      "Send backward moves one step towards the bottom.",
+      "Bring to front moves to the very top.",
+      "Send to back moves to the very bottom."
+    ]
+  },
+  "desktop-background": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Set the background color of the current page only.",
+      "Reset that page to white."
+    ]
+  },
+  "desktop-multi": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Check how many objects are selected.",
+      "Align selected edges or centers, within the selection bounds."
+    ]
+  },
+  "desktop-multi-spacing": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Distribute horizontal gaps; requires at least three unlocked visible objects with room.",
+      "Distribute vertical gaps without moving the outer objects."
+    ]
+  },
+  "desktop-multi-arrange": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Duplicate the selection.",
+      "Bring selected objects to front or send to back.",
+      "Lock or unlock selected objects.",
+      "Hide or show selected objects."
+    ]
+  },
+  "desktop-multi-delete": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Delete selected objects; Undo can restore them.",
+      "Clear the selection to leave batch mode."
+    ]
+  },
+  "desktop-photo": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Open Crop photo for the selected photo layer.",
+      "Expand Advanced crop percentages for direct numeric edits."
+    ]
+  },
+  "desktop-crop": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Choose a source crop ratio (Original, Square, Portrait, Landscape or Freeform).",
+      "Move the crop rectangle inside the original image, or resize from its bottom-right handle.",
+      "Review how the crop fills the existing photo frame."
+    ]
+  },
+  "desktop-crop-apply": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Adjust Left, Top, Width and Height as percentages of the original image.",
+      "Apply crop to save the change as one undoable edit.",
+      "Cancel without changing the old crop.",
+      "Reset to start again from the original image."
+    ]
+  },
+  "desktop-backup": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Wait for Saved on this device before leaving.",
+      "Download the editable project backup.",
+      "Restore a project backup as a new editable draft.",
+      "Return to All drafts to reopen local work."
+    ]
+  },
+  "desktop-preview": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Verify the finished physical page dimensions.",
+      "Inspect the rendered current page.",
+      "Expand Export options for the page range and filename."
+    ]
+  },
+  "desktop-export": {
+    "width": 1440,
+    "height": 900,
+    "steps": [
+      "Enter the page range, or leave blank for all pages.",
+      "Enter an optional download name.",
+      "Download one PMD or a ZIP of multiple PMDs.",
+      "Download the editable Studio backup separately."
+    ]
+  }
+}

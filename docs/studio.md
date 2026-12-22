@@ -1,5 +1,7 @@
 # Studio architecture and recovery
 
+Use [PMD Converter Design Studio](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/), the [numbered phone guide](https://pmdconverter.app/tutorials/design-studio-phone/) and [numbered desktop guide](https://pmdconverter.app/tutorials/design-studio-desktop/).
+
 Studio loads only on `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/` (with a legacy `/studio/` alias); converters do not import its editor. The preset catalog is shared with the 22-template library. Template links use validated slugs; project links use stable local IDs.
 
 | Module | Responsibility |
@@ -40,3 +42,7 @@ The hosted runtime verifies the same-origin endpoint at export. The packaged loo
 ## Temporary multi-selection
 
 Selection is editor state, not a new document layer or permanent group. Multiple selected layers use contextual batch operations, which mutate the existing independent layers in one undoable, autosaved revision. The shared renderer and backups retain the individual objects. Batch geometry uses visible rotated bounds; spacing keeps the outer objects fixed when positive equal gaps are possible. Locked/hidden objects must be unlocked/shown for geometry-changing operations.
+
+## Contextual editing and Editorial entry
+
+The [Editorial Templates homepage shortcut](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs) initializes the existing purpose filter after the catalog loads. Each edition opens a new local copy; navigating back restores the requested gallery filter. Direct lock/visibility controls operate on an individual layer without replacing the selection. The rotation handle, bundled Unicode Hindi font and contextual preview/export actions operate on the same draft model. The [export/backup guide](https://pmdconverter.app/tutorials/design-studio-save-and-export/) covers ranges, optional names, automatic safe resolution and restoration.

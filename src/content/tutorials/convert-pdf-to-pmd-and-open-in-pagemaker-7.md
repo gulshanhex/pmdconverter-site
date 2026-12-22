@@ -19,11 +19,37 @@ Need the desktop app to open your export? See [how to install Adobe PageMaker 7.
 
 ## Step 1: Load a PDF and choose pages
 
+On either device, the numbered picker controls are:
+
+1. **Try sample PDF** opens the built-in two-page sample without using your own document.
+2. **Output page size** chooses the original size or a standard PageMaker sheet before the PDF is opened. For example A4 Portrait fits a landscape source proportionally on A4 without stretching. Clear the loaded queue to change the target size.
+
+<figure class="media-figure"><a href="/media/docs/pdf-guide-phone-picker.webp" target="_blank" rel="noopener"><img src="/media/docs/pdf-guide-phone-picker.webp" width="390" height="844" alt="Phone PDF picker with numbered arrow 1 at Try sample PDF and 2 at Output page size" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone picker: 1 opens the sample; 2 chooses a sheet before opening the PDF.</figcaption></figure>
+
+<figure class="media-figure"><a href="/media/docs/pdf-guide-desktop-picker.webp" target="_blank" rel="noopener"><img src="/media/docs/pdf-guide-desktop-picker.webp" width="1280" height="900" alt="Desktop PDF picker with numbered arrow 1 at Try sample PDF and 2 at Output page size" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop picker: the same two controls are available beside the introduction.</figcaption></figure>
+
+
 1. Open the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/) and drop or browse one or more `.pdf` files. Your browser loads the local PDF.js engine and renders thumbnails without uploading any file.
 2. To add more PDFs without losing your existing page choices, click **Add PDF(s)** inside the Document & Pages panel.
 3. For multi-page documents, uncheck individual thumbnails or type a comma-separated range such as `1-3, 5` and press **Apply**. Selecting five pages exports five separate `.pmd` files.
 
 ## Step 2: Check layout placement and resolution
+
+**Desktop:** The numbered controls in the workbench are:
+
+1. **Page thumbnails** show the selected pages. Choose a thumbnail to preview; check or uncheck the pages to convert.
+2. **Preview** shows the selected page, including the chosen placement and margins.
+
+<figure class="media-figure"><a href="/media/docs/pdf-guide-desktop-workspace.webp" target="_blank" rel="noopener"><img src="/media/docs/pdf-guide-desktop-workspace.webp" width="1280" height="900" alt="Actual PDF desktop workspace with arrows 1 at the page thumbnail area and 2 at the preview paper" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop: choose pages on the left; inspect the preview on the right.</figcaption></figure>
+
+**Phone:** Scroll down to Export Settings. Numbered arrows show:
+
+1. **Image placement:** position the artwork inside margins or full page.
+2. **Target resolution:** the automatic target normally balances size and clarity.
+3. **JPEG quality:** adjust compression when necessary; the writer still enforces its safe format limit.
+
+<figure class="media-figure"><a href="/media/docs/pdf-guide-phone-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pdf-guide-phone-settings.webp" width="390" height="844" alt="Actual PDF phone Export Settings with arrows 1 placement, 2 target resolution and 3 JPEG quality" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: scroll down to the highlighted export controls; preview is below the workbench.</figcaption></figure>
+
 
 > **Convert now:** [Open the PDF to PMD tool](/pdf-to-pagemaker-7-pmd-converter/) to preview your selected pages and margins.
 

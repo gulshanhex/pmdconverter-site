@@ -4,13 +4,30 @@ description: "Render DOC or DOCX locally, inspect pages and export PageMaker 7 P
 slug: "word-to-pmd-converter"
 draft: false
 published: 2026-12-09
+updated: 2026-12-22
 ---
 
 Open the [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) and browse, drop or paste an unlocked **DOC** or **DOCX** file. Everything runs on your device. The hosted app verifies connectivity before conversion; the installed `pmdconverter web` app works offline.
 
+**Phone and desktop picker:** The arrow numbered **1** points to Try sample DOCX. Choose it to see real local rendering before selecting your own input.
+
+<figure class="media-figure"><a href="/media/docs/word-guide-phone-picker.webp" target="_blank" rel="noopener"><img src="/media/docs/word-guide-phone-picker.webp" width="390" height="844" alt="Word converter phone picker with arrow 1 pointing to Try sample DOCX" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: 1 opens the sample document.</figcaption></figure>
+
+<figure class="media-figure"><a href="/media/docs/word-guide-desktop-picker.webp" target="_blank" rel="noopener"><img src="/media/docs/word-guide-desktop-picker.webp" width="1280" height="900" alt="Word converter desktop picker with arrow 1 pointing to Try sample DOCX" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop: 1 opens the sample document.</figcaption></figure>
+
 1. Wait while the browser renders the document to a local PDF. Legacy Word 97–2003 DOC files are first converted to DOCX locally.
 2. Inspect every page, including Hindi text, table boundaries and pictures. Select pages or enter a range. Use **Add Word files** for another document.
 3. Choose a page placement and quality preset, then convert. Download an individual PMD or the combined ZIP.
+
+## Read the numbered workspace controls
+
+**Desktop:** 1 is the document's thumbnail area for choosing pages; 2 is the visual preview. Review the actual Word rendering, including font and table layout.
+
+<figure class="media-figure"><a href="/media/docs/word-guide-desktop-workspace.webp" target="_blank" rel="noopener"><img src="/media/docs/word-guide-desktop-workspace.webp" width="1280" height="900" alt="Real Word desktop workspace with 1 marking page thumbnails and 2 marking preview paper" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop: select a page and inspect its rendered appearance.</figcaption></figure>
+
+**Phone:** Scroll to Export Settings: 1 chooses placement, 2 target resolution and 3 JPEG quality. These affect the output image, not the source Word pagination or font encoding.
+
+<figure class="media-figure"><a href="/media/docs/word-guide-phone-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/word-guide-phone-settings.webp" width="390" height="844" alt="Word converter mobile settings with three numbered arrows for placement, resolution and JPEG quality" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: use the same settings in the vertically stacked workbench.</figcaption></figure>
 
 Each PMD page contains one rendered image; source text and table cells are not separately editable in PageMaker. The browser uses embedded fonts where supported and includes Noto Sans Devanagari for Hindi fallback. Missing original fonts, floating objects, advanced fields and browser pagination can change the layout. For exact Word pagination, export a PDF in Word and use the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/). If you need to convert a Word file to PDF first, choose **File → Save As** in Word and select PDF, then review that PDF before converting it to PMD.
 

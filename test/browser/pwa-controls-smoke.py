@@ -62,6 +62,7 @@ def main():
             update = page.locator("[data-app-update]")
             status = page.locator("[data-app-status]")
             expect(install).to_be_hidden()
+            expect(page.locator("[data-app-controls]")).to_be_hidden()
             assert page.locator("[data-app-dialog]").count() == 0
             # Simulate a browser-provided prompt; the button must only appear once available.
             page.evaluate("""() => {
@@ -86,7 +87,7 @@ def main():
             server.revision = "b"
             page.evaluate("async () => (await navigator.serviceWorker.getRegistration('/')).update()")
             expect(update).to_be_visible(timeout=90000)
-            expect(status).to_contain_text("Update ready")
+            expect(status).to_have_text("Update ready. Restart when convenient.")
             with page.expect_navigation(wait_until="domcontentloaded", timeout=30000):
                 update.click()
             expect(status).to_have_text("Ready offline", timeout=60000)

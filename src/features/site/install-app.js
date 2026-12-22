@@ -44,9 +44,13 @@ export function initAppControls() {
     } else if (!navigator.onLine) {
       status.textContent = navigator.serviceWorker?.controller ? 'Offline mode' : 'Offline setup not finished';
     } else if (!update.hidden) {
-      status.textContent = 'Update ready. Save your work before restarting.';
+      const editor=document.getElementById("studio-editor");
+      const activeWork=document.body.classList.contains("has-loaded-pdf") || (editor && !editor.hidden);
+      status.textContent = activeWork ? "Update ready. Save your work before restarting." : "Update ready. Restart when convenient.";
     } else if (installNotice) {
       status.textContent = installNotice;
+    } else if (!standalone && !hideInstall) {
+      status.textContent = 'Optional: install as an app';
     } else if (navigator.serviceWorker?.controller) {
       status.textContent = 'Ready offline';
     } else if (workerFailed || !supportsWorker) {
@@ -54,6 +58,8 @@ export function initAppControls() {
     } else {
       status.textContent = 'Preparing offline files…';
     }
+    // Ordinary browsing does not need an always-visible app-status banner.
+    root.hidden = !standalone && hideInstall && update.hidden && navigator.onLine && !installNotice && !updateError;
   }
 
   function reloadOnce() {
@@ -165,6 +171,10 @@ export function initAppControls() {
   });
 
   root.hidden = false;
+  const observer = new MutationObserver(sync);
+  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+  const editor=document.getElementById('studio-editor');
+  if(editor)observer.observe(editor,{attributes:true,attributeFilter:['hidden']});
   sync();
   if (!supportsWorker) return;
   navigator.serviceWorker.addEventListener('controllerchange', () => {

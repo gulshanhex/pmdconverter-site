@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleLibrary from './ArticleLibrary.astro';
-import { languageLabel } from '../../config/article-languages';
+import { languageLabel, locales } from '../../config/article-languages';
 import { absolute, brand, type Crumb, type StructuredData } from '../../config/site';
 import { dateLabel, pathFor, publishedEntries, sections, type Section } from '../../config/editorial';
 
@@ -59,15 +59,20 @@ const structuredData: StructuredData[] = [
           {entries.length === 0 ? (
             <div class="empty-state"><p>No published entries yet.</p></div>
           ) : (
+            <div class="article-language-filter" role="group" aria-label="Filter by language" data-language-filters hidden>
+              <button class="section-tab is-active" type="button" data-article-language-filter="all" aria-pressed="true">All languages</button>
+              {locales.filter(locale=>entries.some(entry=>entry.data.language===locale)).map(locale=><button class="section-tab" type="button" data-article-language-filter={locale} aria-pressed="false">{languageLabel[locale]}</button>)}
+              <span data-language-count role="status"></span>
+            </div>
             <div class="editorial-grid">
               {entries.map(entry => (
-                <article class="editorial-card">
+                <article class="editorial-card" data-article-language={entry.data.language}>
                   <div lang={entry.data.language}>
                     <h2><a href={pathFor(entry)}>{entry.data.title}</a></h2>
                     <p>{entry.data.description}</p>
                   </div>
                   <div class="article-meta">
-                    {entry.data.language !== "en" && <span lang={entry.data.language}>{languageLabel[entry.data.language]}</span>}
+                    <span lang={entry.data.language}>{languageLabel[entry.data.language]}</span>
                     <span><time datetime={entry.data.published!.toISOString()}>{dateLabel(entry.data.published!)}</time></span>
                     <a href={pathFor(entry)}>Read more &rarr;</a>
                   </div>
@@ -81,3 +86,26 @@ const structuredData: StructuredData[] = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const group=document.querySelector<HTMLElement>("[data-language-filters]");
+  if(group){
+    const cards=[...document.querySelectorAll<HTMLElement>("[data-article-language]")];
+    const buttons=[...group.querySelectorAll<HTMLButtonElement>("[data-article-language-filter]")];
+    const count=group.querySelector("[data-language-count]");
+    for(const button of buttons)button.addEventListener("click",()=>{
+      const language=button.dataset.articleLanguageFilter;
+      buttons.forEach(b=>{const on=b===button;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});
+      cards.forEach(card=>card.hidden=language!=="all" && card.dataset.articleLanguage!==language);
+      if(count)count.textContent=cards.filter(c=>!c.hidden).length+" articles";
+    });
+    group.hidden=false;
+  }
+</script>
+<style>
+  .article-language-filter { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 18px; }
+  .article-language-filter[hidden],.editorial-card[hidden] { display:none!important; }
+  .article-language-filter button { font:inherit; cursor:pointer; color:var(--ink); background:var(--surface); min-height:44px; }
+  .article-language-filter button.is-active { background:var(--accent-soft); border-color:var(--accent); }
+  .article-language-filter [data-language-count] { color:var(--ink-dim); font-size:12px; }
+</style>

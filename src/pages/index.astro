@@ -40,7 +40,7 @@ const structuredData: StructuredData[] = [
             <span class="toolkit-action">{tool.action}<span aria-hidden="true">→</span></span>
           </span>
           <span class="toolkit-art" aria-hidden="true">
-            <img src={`/media/tool-cards/${tool.art}.webp`} width="960" height="480" alt="" decoding="async" loading={i < 3 ? 'eager' : 'lazy'} />
+            <span class="toolkit-image" style={`--art-light: url("/media/tool-cards/${tool.art}.webp"); --art-dark: url("/media/tool-cards/${tool.art}-dark.webp");`}></span>
           </span>
         </a>
       ))}
@@ -113,15 +113,17 @@ const structuredData: StructuredData[] = [
   }
   .toolkit-action span { flex: none; }
   .toolkit-art { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
-  .toolkit-art img {
+  .toolkit-image {
     display: block;
     position: absolute;
     inset: 0 0 0 auto;
     width: 80%;
     max-width: none;
     height: 100%;
-    object-fit: contain;
-    object-position: right center;
+    background-image: var(--art-light);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
   }
   .toolkit-art::after {
     position: absolute;
@@ -129,11 +131,21 @@ const structuredData: StructuredData[] = [
     content: '';
     background: linear-gradient(90deg, var(--card-paper) 0%, var(--card-paper) 35%, color-mix(in srgb, var(--card-paper) 93%, transparent) 42%, color-mix(in srgb, var(--card-paper) 35%, transparent) 47%, transparent 52%);
   }
-  :root[data-theme="dark"] .toolkit-card {
-    color: #211f1b;
-    border-color: color-mix(in srgb, var(--card-edge) 66%, #ddc3a0);
+  :global(:root[data-theme="dark"]) .toolkit-card {
+    color: #faf7fb;
+    border-color: color-mix(in srgb, var(--card-edge) 75%, #c2b8d0);
     box-shadow: 0 3px 0 #0005, 0 8px 24px #0003;
   }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool="pdf"] { --card-paper: #130f16; --card-edge: #cf5154; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool="image"] { --card-paper: #110c15; --card-edge: #a27ae1; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool="word"] { --card-paper: #130f16; --card-edge: #488bd9; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool="studio"] { --card-paper: #151119; --card-edge: #ca528f; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool="templates"] { --card-paper: #141016; --card-edge: #c69e4e; }
+  :global(:root[data-theme="dark"]) .toolkit-image { background-image: var(--art-dark); }
+  :global(:root[data-theme="dark"]) .toolkit-card .toolkit-kind { color: #cec2d2; }
+  :global(:root[data-theme="dark"]) .toolkit-card small { color: #dfd7e2; }
+  :global(:root[data-theme="dark"]) .toolkit-card:hover { border-color: var(--card-edge); box-shadow: 0 4px 0 color-mix(in srgb, var(--card-edge) 36%, transparent), 0 10px 24px #0007; }
+  :global(:root[data-theme="dark"]) .toolkit-card .toolkit-action { background: #f2c94c; border-color: #e8ba3b; color: #211900; }
   .toolkit-help { margin-top: 1rem; }
   .toolkit-faq-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.25rem; }
   @media (max-width: 820px) {

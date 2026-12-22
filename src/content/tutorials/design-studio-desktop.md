@@ -85,6 +85,10 @@ Text fields keep normal browser text-editing shortcuts. Select an unlocked visib
 
 The [backup and export guide](/tutorials/design-studio-save-and-export/) explains how to move a project between devices, recover work, and confirm the result.
 
+## Select several objects
+
+Hold Shift and click layers or objects to choose multiple, or use **Select multiple** in Pages & layers. The Properties panel changes to batch alignment, spacing and arrangement actions. Select at least three non-overlapping layers to distribute gaps within fixed outer edges. Drag a selected object to move the selection together; these remain independent layers. See the [full editing and arrange guide](/tutorials/design-studio-edit-and-arrange/).
+
 ## Common desktop problems
 
 - **The canvas is clipped at a high zoom:** choose Fit page, then zoom in only when editing an area.

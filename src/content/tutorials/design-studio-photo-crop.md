@@ -9,6 +9,8 @@ cta:
   label: "Open Design Studio"
   href: "/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/"
 faq:
+  - question: "Do the crop ratio buttons resize my photo frame?"
+    answer: "No. Original, Square, Portrait, Landscape and Freeform choose the source crop region. The existing object frame dimensions remain unchanged; the visible-frame preview may trim additional edges to fill that frame."
   - question: "Does cropping remove pixels from my original photo?"
     answer: "No. Studio preserves the original image in the editable draft and project backup. Crop settings control the part of that image used in the layout."
   - question: "Why is a little more of my photo trimmed even when the crop is reset?"
@@ -28,8 +30,8 @@ faq:
 
 ## 2. Adjust the crop and review the visible frame
 
-1. In the **Crop photo** dialog, the **Original · crop area** view shows the source image and the chosen region. Drag inside the selected area to move it; drag the bottom-right handle to change the region size. You can do this with mouse or touch.
-2. For precise changes, adjust the **Left**, **Top**, **Width**, and **Height** percentages. Left and Top are the offset from the original image edges; Width and Height are the size of the chosen region relative to the original image. The selected region must stay inside the original image; each dimension must be at least 1%.
+1. In the **Crop photo** dialog, choose **Original**, **Square (1:1)**, **Portrait (3:4)**, **Landscape (4:3)**, or **Freeform** to set the source crop. A preset changes the region of the source image, not the dimensions of the existing photo frame. Then, in the dialog, the **Original · crop area** view shows the source image and the chosen region. Drag inside the selected area to move it; drag the bottom-right handle to change the region size. You can do this with mouse or touch.
+2. Reposition the selection as needed; dragging its resize handle or typing a width/height switches to Freeform. For precise changes, adjust the **Left**, **Top**, **Width**, and **Height** percentages. Left and Top are the offset from the original image edges; Width and Height are the size of the chosen region relative to the original image. The selected region must stay inside the original image; each dimension must be at least 1%.
 3. Watch the **Visible in photo frame** preview. This shows how the cropped source fills the photo’s current frame. A crop with a different aspect ratio from the frame may have its edges trimmed further to avoid stretching.
 
 <figure class="media-figure">

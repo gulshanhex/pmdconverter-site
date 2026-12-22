@@ -115,11 +115,83 @@ try:
             open_details(q,'background-options');hex_commit(q,'page-background-hex','#f4e0c8');assert page_bg(stored(q))=='#f4e0c8'
             prop(q,'page-background-reset').click();saved(q);assert page_bg(stored(q))=='#ffffff'
             prop(q,'undo').click();saved(q);assert page_bg(stored(q))=='#f4e0c8'
+            # Multi-object selection via desktop modifiers or deliberate mobile layer mode.
+            panel(q,'canvas',phone);prop(q,'add-ellipse').click();saved(q)
+            panel(q,'properties',phone)
+            q.locator('[data-studio-align="bottom"]').click();saved(q)
+            panel(q,'layers',phone)
+            if phone:prop(q,'multi-toggle').click()
+            buttons=q.locator('.studio-layer-button')
+            if phone:
+                buttons.nth(1).click();buttons.nth(2).click();prop(q,'multi-toggle').click()
+            else:
+                buttons.nth(1).click(modifiers=['Shift']);buttons.nth(2).click(modifiers=['Shift'])
+            panel(q,'properties',phone)
+            expect(prop(q,'batch-count')).to_have_text('3 objects selected')
+            expect(prop(q,'inspector')).to_be_hidden()
+            before_batch=page_layers(stored(q))
+            q.locator('[data-batch-layout="left"]').click();saved(q)
+            a=page_layers(stored(q));assert max(l['x'] for l in a)-min(l['x'] for l in a)<.01
+            prop(q,'undo').click();saved(q);assert page_layers(stored(q))==before_batch
+            prop(q,'redo').click();saved(q);assert page_layers(stored(q))==a
+            # Set controlled geometry then test real equal spacing and movement.
+            for i,x in enumerate([20,100,240]):
+                panel(q,'layers',phone);q.locator('.studio-layer-button').nth(i).click()
+                panel(q,'properties',phone);open_details(q,'position-options')
+                for key,val in [('x',x),('width',40),('y',60+i*50),('height',32)]:
+                    inp=prop(q,'prop-'+key);inp.fill(str(val));inp.press('Tab')
+                saved(q)
+            panel(q,'layers',phone)
+            if phone:prop(q,'multi-toggle').click()
+            for i in [0,1]:
+                q.locator('.studio-layer-button').nth(i).click(modifiers=[] if phone else ['Shift'])
+            if phone:prop(q,'multi-toggle').click()
+            panel(q,'properties',phone)
+            expect(prop(q,'batch-count')).to_have_text('3 objects selected')
+            q.locator('[data-batch-layout="horizontal"]').click();saved(q)
+            xs=sorted(l['x'] for l in page_layers(stored(q)));assert xs==[20,130,240],xs
+            panel(q,'canvas',phone);prop(q,'fit').click()
+            before_move=page_layers(stored(q))
+            prop(q,'canvas').focus();q.keyboard.press('ArrowRight');saved(q)
+            assert all(abs(a['x']+1-b['x'])<.001 for a,b in zip(before_move,page_layers(stored(q))))
+            prop(q,'undo').click();saved(q);assert page_layers(stored(q))==before_move
+            # Verify desktop canvas selection and dragging, rather than only layer-row selection.
+            if not phone:
+                prop(q,'canvas').focus();q.keyboard.press('Escape');expect(prop(q,'batch')).to_be_hidden()
+                doc=stored(q);box=prop(q,'canvas').bounding_box()
+                a,b,c=sorted(page_layers(doc),key=lambda l:l['x'])
+                def center(l):return {'x':box['x']+(l['x']+l['width']/2)*box['width']/doc['item']['width'],'y':box['y']+(l['y']+l['height']/2)*box['height']/doc['item']['height']}
+                p1,p2,p3=[center(l) for l in [a,b,c]]
+                q.mouse.click(p1['x'],p1['y']);q.keyboard.down('Shift');q.mouse.click(p2['x'],p2['y']);q.mouse.click(p3['x'],p3['y']);q.keyboard.up('Shift')
+                expect(prop(q,'batch-count')).to_have_text('3 objects selected')
+                q.mouse.move(p1['x'],p1['y']);q.mouse.down();q.mouse.move(p1['x']+12,p1['y']+12,steps=4);q.mouse.up();saved(q)
+                changed=page_layers(stored(q));assert all(abs((changed[i]['x']-before_move[i]['x'])-(changed[0]['x']-before_move[0]['x']))<.001 for i in range(3))
+                assert changed[0]['x']>before_move[0]['x']
+                prop(q,'undo').click();saved(q)
+            panel(q,'layers',phone)
+            prop(q,'layer-search').fill('not existing name');expect(q.locator('.studio-layer-button')).to_have_count(0)
+            expect(prop(q,'layer-count')).to_contain_text('3 selected')
+            prop(q,'layer-search').fill('');expect(q.locator('.studio-layer-button')).to_have_count(3)
+            panel(q,'properties',phone)
+            q.locator('[data-batch-action="lock"]').click();saved(q)
+            expect(q.locator('[data-batch-layout="left"]')).to_be_disabled()
+            q.locator('[data-batch-action="unlock"]').click();saved(q)
+            q.locator('[data-batch-action="duplicate"]').click();saved(q);assert len(page_layers(stored(q)))==6
+            prop(q,'undo').click();saved(q);assert len(page_layers(stored(q)))==3
+            # Clear selection, then continue existing single-object and crop regression.
+            panel(q,'layers',phone);q.locator('.studio-layer-button').first.click()
+            panel(q,'properties',phone);expect(prop(q,'inspector')).to_be_visible()
             # Photo crop staged changes must not touch the persisted layer on Cancel.
             panel(q,'canvas',phone);prop(q,'image').set_input_files({'name':'striped.png','mimeType':'image/png','buffer':test_image()});saved(q)
             panel(q,'properties',phone);expect(prop(q,'image-properties')).to_be_visible()
             d0=stored(q);l0=page_layers(d0)[-1];assert l0['type']=='image'
             prop(q,'crop-photo').click();expect(prop(q,'crop-dialog')).to_be_visible()
+            q.locator('[data-crop-preset="square"]').click()
+            assert abs(float(prop(q,'crop-draft-width').input_value())*360-float(prop(q,'crop-draft-height').input_value())*240)<4
+            q.locator('[data-crop-preset="portrait"]').click()
+            assert abs(float(prop(q,'crop-draft-width').input_value())*360/(float(prop(q,'crop-draft-height').input_value())*240)-.75)<.001
+            q.locator('[data-crop-preset="original"]').click()
+            expect(prop(q,'crop-draft-width')).to_have_value('100')
             crop_fields(q,0,0,50,50);direct_drag(q,phone)
             assert float(prop(q,'crop-draft-x').input_value())>2
             prop(q,'crop-cancel').click();saved(q);d=stored(q)
@@ -161,8 +233,20 @@ try:
             if phone:
                 panel(q,'layers',phone);q.locator('.studio-layer-button').first.click();panel(q,'properties',phone);expect(prop(q,'inspector')).to_be_visible();panel(q,'canvas',phone)
             assert not errors,errors;assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-            report[mode]={'crop_transaction_undo_original':True,'mouse_or_touch_crop_drag':True,'color_align_lock':True,'background_preview_export_tiff_pixels':True,'backup_reload_gallery':True,'errors':errors}
+            report[mode]={'batch_selection_align_distribute_nudge_undo_duplicate_lock':True,'crop_presets':True,'crop_transaction_undo_original':True,'mouse_or_touch_crop_drag':True,'color_align_lock':True,'background_preview_export_tiff_pixels':True,'backup_reload_gallery':True,'errors':errors}
             print(mode,'passed',flush=True);context.close()
-        browser.close()
+        context=browser.new_context(viewport={'width':320,'height':720},has_touch=True,is_mobile=True,device_scale_factor=1)
+        q=context.new_page();q.set_default_timeout(15000)
+        q.goto(base+STUDIO+'?template=a4-portrait');prop(q,'create').locator('button[type=submit]').click();saved(q)
+        prop(q,'add-rect').click();prop(q,'add-ellipse').click();saved(q)
+        panel(q,'layers',True);prop(q,'multi-toggle').click();q.locator('.studio-layer-button').nth(1).click();prop(q,'multi-toggle').click()
+        panel(q,'properties',True);expect(prop(q,'batch-count')).to_have_text('2 objects selected')
+        assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        panel(q,'canvas',True);prop(q,'image').set_input_files({'name':'striped.png','mimeType':'image/png','buffer':test_image()});saved(q)
+        panel(q,'properties',True);prop(q,'crop-photo').click();q.locator('[data-crop-preset="landscape"]').click()
+        expect(prop(q,'crop-apply')).to_be_in_viewport();expect(prop(q,'crop-cancel')).to_be_in_viewport()
+        prop(q,'crop-cancel').click()
+        report['narrow_320']={'multi_panel_no_overflow':True,'crop_actions_reachable':True}
+        context.close();browser.close()
 finally:
     server.shutdown();server.server_close();print(json.dumps(report,indent=2))

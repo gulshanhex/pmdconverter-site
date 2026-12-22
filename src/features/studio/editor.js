@@ -1,3 +1,4 @@
+import { layoutBatch } from "./selection.js";
 import {
   CATEGORIES,
   FONTS,
@@ -53,6 +54,7 @@ export async function initStudio() {
     focusSnapshot = null,
     paintToken = 0;
   let chosen = null;
+  let multiple = new Set(), multiMode = false;
   let layerClipboard = null;
   function sizeFields(prefix, onEdit = () => {}) {
     const field = suffix => $(`${prefix}-${suffix}`);
@@ -106,7 +108,18 @@ export async function initStudio() {
   const editSize = sizeFields("page-size");
   const message = (text) => ($("message").textContent = text);
   const current = () => doc && activePage(doc);
-  const selectedLayer = () => current()?.layers.find((l) => l.id === selected);
+  const selectedLayers = () => current()?.layers.filter(l => multiple.has(l.id)) || [];
+  const selectedLayer = () => multiple.size > 1 ? null : current()?.layers.find((l) => l.id === selected);
+  function selectOnly(id) { selected = id; multiple.clear(); if (id) multiple.add(id); multiMode = false; }
+  function toggleSelection(id) {
+    if (!id) return;
+    if (multiple.has(id)) multiple.delete(id); else multiple.add(id);
+    selected = multiple.size === 1 ? [...multiple][0] : null;
+  }
+  function pruneSelection() {
+    multiple = new Set(selectedLayers().map(l=>l.id));
+    selected = multiple.size === 1 ? [...multiple][0] : null;
+  }
   const snapshot = () => clone(doc);
   const inlineEditor = createTextEditor({
     element: $("inline-text"),
@@ -239,6 +252,7 @@ export async function initStudio() {
     ])
       $(id).disabled = blocked;
     $("title").disabled = blocked;
+    if(blocked) document.querySelectorAll("[data-batch-action],[data-batch-layout]").forEach(b=>b.disabled=true);
     const l = selectedLayer(), selectedLocked = l?.locked, selectedHidden = l?.hidden;
     const hiddenActions = ["studio-lock", "studio-hide", "studio-layer-name", "studio-to-front", "studio-to-back", "studio-delete", "studio-duplicate", "studio-forward", "studio-backward"];
     $("edit-text").disabled = blocked || selectedLocked || selectedLayer()?.hidden || selectedLayer()?.type !== "text";
@@ -310,6 +324,12 @@ export async function initStudio() {
     const l = selectedLayer(),
       box = $("selection");
     box.hidden = !l || l.hidden;
+    const overlays = $("multi-outline"); overlays.replaceChildren();
+    if (multiple.size > 1) for (const item of selectedLayers().filter(l=>!l.hidden)) {
+      const mark = document.createElement("div");
+      Object.assign(mark.style,{left:item.x*zoom+"px",top:item.y*zoom+"px",width:item.width*zoom+"px",height:item.height*zoom+"px",transform:"rotate("+item.rotation+"deg)"});
+      overlays.append(mark);
+    }
     if (l) {
       box.style.left = `${l.x * zoom}px`;
       box.style.top = `${l.y * zoom}px`;
@@ -364,7 +384,30 @@ export async function initStudio() {
   function inspector() {
     const l = selectedLayer();
     $("inspector").hidden = !l;
-    $("no-selection").hidden = !!l;
+    $("no-selection").hidden = !!l || multiple.size > 1;
+    const multi = selectedLayers(), batch = multi.length > 1;
+    $("batch").hidden = !batch;
+    $("multi-toggle").setAttribute("aria-pressed",String(multiMode));
+    $("multi-toggle").textContent = multiMode ? "Done selecting" : "Select multiple";
+    $("multi-help").hidden = !multiMode;
+    if (batch) {
+      const editable = multi.every(l=>!l.locked && !l.hidden);
+      $("batch-count").textContent = multi.length + " objects selected";
+      $("batch-hint").textContent = editable ? "Align and arrange independent objects together. Drag a selected object on the canvas after finishing selection. Selection is not saved as a group." : "Unlock or show all selected layers before moving or duplicating them.";
+      for (const b of document.querySelectorAll("[data-batch-layout]")) {
+        const samples = clone(multi);
+        b.disabled = blocked || !editable || !layoutBatch(samples,b.dataset.batchLayout);
+      }
+      for (const b of document.querySelectorAll("[data-batch-action]")) {
+        const action=b.dataset.batchAction;
+        const all=current().layers, indexes=multi.map(l=>all.indexOf(l));
+        const noOrderChange=action==="front" ? indexes.every((v,i)=>v===all.length-multi.length+i) :
+          action==="back" ? indexes.every((v,i)=>v===i) : false;
+        b.disabled=blocked || (["unlock","show","lock","hide"].includes(action) ?
+          !multi.some(l=>action==="unlock"?l.locked:action==="show"?l.hidden:action==="lock"?!l.locked:!l.hidden)
+          : !editable || noOrderChange || (action==="duplicate" && all.length+multi.length>500));
+      }
+    }
     if (!l) return;
     if ($("selection-state")) {
       const state = l.locked ? "This layer is locked. Unlock to edit its artwork." :
@@ -429,8 +472,35 @@ export async function initStudio() {
       for (const input of document.querySelectorAll("[data-crop]"))
         input.value = String(Number((l.crop[input.dataset.crop] * 100).toFixed(2)));
   }
+  function renderLayers() {
+    const query=$("layer-search").value.trim().toLocaleLowerCase();
+    const all=[...current().layers].reverse();
+    const visible=all.filter(l=>l.name.toLocaleLowerCase().includes(query));
+    $("layer-count").textContent=multiple.size+" selected · "+visible.length+" of "+all.length+" layers";
+    const focused=document.activeElement?.dataset?.layerId;
+    $("layers").replaceChildren();
+    for (const l of visible) {
+      const b=document.createElement("button");
+      b.className="studio-layer-button"; b.dataset.layerId=l.id;
+      b.oncontextmenu=event=>showQuickActions(event,{layerId:l.id});
+      b.textContent=`${l.locked ? "🔒 " : ""}${l.hidden ? "○ " : ""}${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
+      b.setAttribute("aria-pressed",String(multiple.has(l.id)));
+      b.onclick=event=>{
+        inlineEditor.finish();
+        if(multiMode||event.shiftKey||event.ctrlKey||event.metaKey) toggleSelection(l.id); else selectOnly(l.id);
+        render();
+      };
+      $("layers").append(b);
+      if(focused===l.id) b.focus({preventScroll:true});
+    }
+    if (!visible.length && query) {
+      const p=document.createElement("p");p.className="studio-small";p.textContent="No matching layers."; $("layers").append(p);
+    }
+  }
+  $("layer-search").oninput=()=>{if(doc)renderLayers();};
   function render({ inspector: sync = true } = {}) {
     if (!doc) return;
+    pruneSelection();
     $("home").hidden = true;
     $("editor").hidden = false;
     if (document.activeElement !== $("title")) $("title").value = doc.title;
@@ -449,26 +519,12 @@ export async function initStudio() {
       b.onclick = () =>
         mutate(() => {
           doc.activePageId = page.id;
-          selected = null;
+          $("layer-search").value=""; selectOnly(null);
         });
       $("pages").append(b);
     }
     $("remove-page").disabled = doc.pages.length <= 1 || blocked;
-    $("layers").replaceChildren();
-    for (const l of [...current().layers].reverse()) {
-      const b = document.createElement("button");
-      b.className = "studio-layer-button";
-      b.oncontextmenu = event => showQuickActions(event, { layerId: l.id });
-      b.textContent = `${l.locked ? "🔒 " : ""}${l.hidden ? "○ " : ""}${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
-      b.setAttribute("aria-pressed", String(selected === l.id));
-      b.onclick = () => {
-        selected = l.id;
-        inspector();
-        drawSelection();
-        render();
-      };
-      $("layers").append(b);
-    }
+    renderLayers();
     if (sync) {
       inspector();
       if ($("page-background")) $("page-background").value = current().background || "#ffffff";
@@ -493,8 +549,9 @@ export async function initStudio() {
     releaseImages();
     releaseFonts();
     assets = projectAssets;
+    $("layer-search").value="";
     doc = project;
-    selected = null;
+    selectOnly(null);
     history = [];
     future = [];
     blocked = false;
@@ -567,7 +624,7 @@ export async function initStudio() {
     lock = null;
     doc = null;
     syncUnload();
-    selected = null;
+    selectOnly(null);
     releaseImages();
     releaseFonts();
     $("editor").hidden = true;
@@ -733,7 +790,7 @@ export async function initStudio() {
     mutate(() => {
       const l = layer("text", doc.item);
       current().layers.push(l);
-      selected = l.id;
+      selectOnly(l.id);
     });
     showCanvasForText();
     inlineEditor.begin(selected, { selectAll: true });
@@ -752,7 +809,7 @@ export async function initStudio() {
       l.strokeWidth = 2;
       l.fillEnabled = false;
       current().layers.push(l);
-      selected = l.id;
+      selectOnly(l.id);
     });
   for (const [id, shape] of [
     ["add-rect", "rect"],
@@ -763,7 +820,7 @@ export async function initStudio() {
         const l = layer("shape", doc.item);
         l.shape = shape;
         current().layers.push(l);
-        selected = l.id;
+        selectOnly(l.id);
       });
   $("font-file").onchange = async () => {
     try {
@@ -870,7 +927,7 @@ export async function initStudio() {
         l.assetId = key;
         l.name = file.name.slice(0, 100);
         current().layers.push(l);
-        selected = l.id;
+        selectOnly(l.id);
       });
     } catch (error) {
       message(error.message);
@@ -884,7 +941,7 @@ export async function initStudio() {
       const p = { id: uid(), name: `Page ${doc.pages.length + 1}`, layers: [] };
       doc.pages.push(p);
       doc.activePageId = p.id;
-      selected = null;
+      $("layer-search").value=""; selectOnly(null);
     });
   $("duplicate-page").onclick = () =>
     mutate(() => {
@@ -896,7 +953,7 @@ export async function initStudio() {
       page.layers.forEach((l) => (l.id = uid()));
       doc.pages.splice(doc.pages.indexOf(current()) + 1, 0, page);
       doc.activePageId = page.id;
-      selected = null;
+      $("layer-search").value=""; selectOnly(null);
     });
   for (const [control, key] of [["lock", "locked"], ["hide", "hidden"]])
     $(control).onclick = () => {
@@ -914,13 +971,39 @@ export async function initStudio() {
       mutate(() => {
         doc.pages = doc.pages.filter((p) => p.id !== doc.activePageId);
         doc.activePageId = doc.pages[0].id;
-        selected = null;
+        $("layer-search").value=""; selectOnly(null);
       });
+  };
+  $("multi-toggle").onclick = () => {
+    inlineEditor.finish();
+    if (multiMode) multiMode = false; else multiMode = true;
+    render();
+  };
+  $("batch-clear").onclick = () => { selectOnly(null); render(); };
+  for (const b of document.querySelectorAll("[data-batch-layout]"))
+    b.onclick = () => { if (!b.disabled && !blocked) mutate(()=>layoutBatch(selectedLayers(), b.dataset.batchLayout)); };
+  for (const b of document.querySelectorAll("[data-batch-action]")) b.onclick = () => {
+    if (b.disabled || blocked) return;
+    const action=b.dataset.batchAction;
+    if(action==="delete" && !confirm("Delete all selected objects? Undo can restore them.")) return;
+    mutate(()=>{
+      const page=current(), items=selectedLayers(), rest=page.layers.filter(l=>!multiple.has(l.id));
+      if(action==="delete") { page.layers=rest; selectOnly(null); }
+      else if(action==="front") page.layers=[...rest,...items];
+      else if(action==="back") page.layers=[...items,...rest];
+      else if(action==="duplicate") {
+        const copies=items.map(l=>({...clone(l),id:uid(),x:l.x+8,y:l.y+8}));
+        page.layers.push(...copies); multiple=new Set(copies.map(l=>l.id)); selected=null;
+      } else for (const l of items) {
+        if(action==="lock" || action==="unlock") l.locked=action==="lock";
+        if(action==="hide" || action==="show") l.hidden=action==="hide";
+      }
+    });
   };
   $("delete").onclick = () =>
     mutate(() => {
       current().layers = current().layers.filter((l) => l.id !== selected);
-      selected = null;
+      selectOnly(null);
     });
   $("duplicate").onclick = () =>
     mutate(() => {
@@ -931,7 +1014,7 @@ export async function initStudio() {
       copy.x += 8;
       copy.y += 8;
       current().layers.push(copy);
-      selected = copy.id;
+      selectOnly(copy.id);
     });
   for (const [id, delta] of [
     ["forward", 1],
@@ -948,7 +1031,8 @@ export async function initStudio() {
     const revision = doc.revision;
     doc = value;
     doc.revision = revision + 1;
-    if (!selectedLayer()) selected = null;
+    pruneSelection();
+    if (!multiple.size) multiMode=false;
     saver.schedule();
     saver.flush();
     render();
@@ -1230,7 +1314,7 @@ export async function initStudio() {
       const copy = clone(layerClipboard.layer);
       layerClipboard.offset += 8;
       copy.id = uid(); copy.x += layerClipboard.offset; copy.y += layerClipboard.offset;
-      current().layers.push(copy); selected = copy.id;
+      current().layers.push(copy); selectOnly(copy.id);
     });
   }
   const quickActions = createQuickActions({
@@ -1241,6 +1325,13 @@ export async function initStudio() {
       const l = selectedLayer();
       const control = (id, label, danger = false) => ({ id, label, danger, disabled: $(id).disabled, run: () => $(id).click() });
       return [
+        ...(multiple.size>1 ? [{label: multiple.size+" selected objects", actions: [
+          {id:"batch-properties",label:"Batch properties",disabled:false,run:()=>switchPanel("properties",{scroll:true})},
+          ...[["duplicate","Duplicate selected"],["front","Bring selected to front"],["back","Send selected to back"],["delete","Delete selected"]].map(([key,label])=>{
+            const button=document.querySelector('[data-batch-action="'+key+'"]');
+            return {id:"batch-"+key,label,danger:key==="delete",disabled:button.disabled,run:()=>button.click()};
+          })
+        ]}] : []),
         { label: l ? l.name : "Layer", actions: [
           ...(l ? [control("edit-text", "Edit text"),
             ...(l.type === "image" && $("crop-photo") ? [control("crop-photo", "Crop photo")] : []),
@@ -1262,11 +1353,12 @@ export async function initStudio() {
     event.preventDefault();
     endGesture();
     inlineEditor.finish();
-    if (pageId && pageId !== doc.activePageId && !blocked) mutate(() => { doc.activePageId = pageId; selected = null; });
-    if (layerId) selected = layerId;
+    if (pageId && pageId !== doc.activePageId && !blocked) mutate(() => { doc.activePageId = pageId; $("layer-search").value=""; selectOnly(null); });
+    if (layerId && !multiple.has(layerId)) selectOnly(layerId);
     else if (canvas && event.clientX && event.clientY) {
       const point = coords(event);
-      selected = hitTest(current(), point.x, point.y, { includeLocked: true })?.id || null;
+      const hit = hitTest(current(), point.x, point.y, { includeLocked: true });
+      if (!multiple.has(hit?.id)) selectOnly(hit?.id || null);
     }
     render();
     quickActions.open({ x: event.clientX || undefined, y: event.clientY || undefined, focus: $("canvas") });
@@ -1287,7 +1379,17 @@ export async function initStudio() {
       return Math.hypot(point.x-x, point.y-y) < radius;
     }
     const hit = nearHandle(existing) ? existing : hitTest(current(), point.x, point.y);
-    selected = hit?.id || null;
+    if (event.shiftKey || event.ctrlKey || event.metaKey || multiMode) {
+      inlineEditor.finish(); toggleSelection(hit?.id); render(); return;
+    }
+    if (hit && multiple.size > 1 && multiple.has(hit.id)) {
+      const items=selectedLayers();
+      if(items.some(l=>l.locked || l.hidden)) return;
+      $("canvas").setPointerCapture(event.pointerId);
+      gesture={before:snapshot(),point,batch:items.map(clone),moved:false};
+      return;
+    }
+    selectOnly(hit?.id || null);
     render();
     if (!hit) return;
     $("canvas").setPointerCapture(event.pointerId);
@@ -1305,10 +1407,18 @@ export async function initStudio() {
       l = selectedLayer(),
       dx = point.x - gesture.point.x,
       dy = point.y - gesture.point.y;
-    if (!l) return;
     const snap = value => $("snap").checked && !event.altKey ? Math.round(value / Number($("grid-step").value)) * Number($("grid-step").value) : value;
     const bounded = (value, min, max) => Math.min(max, Math.max(min, value));
-    if (gesture.resize) {
+    if (gesture.batch) {
+      const first=gesture.batch[0], x=snap(first.x+dx)-first.x,y=snap(first.y+dy)-first.y;
+      const tx=bounded(x,Math.max(...gesture.batch.map(l=>-10000-l.x)),Math.min(...gesture.batch.map(l=>10000-l.x)));
+      const ty=bounded(y,Math.max(...gesture.batch.map(l=>-10000-l.y)),Math.min(...gesture.batch.map(l=>10000-l.y)));
+      for(const initial of gesture.batch) {
+        const item=current().layers.find(l=>l.id===initial.id);
+        item.x=initial.x+tx;item.y=initial.y+ty;
+      }
+    } else if (!l) return;
+    else if (gesture.resize) {
       const initial = gesture.layer, angle = initial.rotation * Math.PI/180,
         c = Math.cos(angle), s = Math.sin(angle);
       l.width = bounded(snap(initial.width + dx*c + dy*s), 2, 10000);
@@ -1343,7 +1453,26 @@ export async function initStudio() {
       return;
     }
     if (blocked) return;
+    if(event.key==="Escape" && multiple.size>1) { selectOnly(null);render();return; }
     const l = selectedLayer();
+    if (multiple.size>1) {
+      const items=selectedLayers();
+      if(items.some(l=>l.locked || l.hidden)) return;
+      if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)) {
+        event.preventDefault();
+        const step=event.shiftKey?10:1;
+        mutate(()=>{for(const item of items) {
+          if(event.key==="ArrowLeft") item.x-=step;
+          if(event.key==="ArrowRight") item.x+=step;
+          if(event.key==="ArrowUp") item.y-=step;
+          if(event.key==="ArrowDown") item.y+=step;
+        }});
+      }
+      if(event.key==="Delete"||event.key==="Backspace") {
+        event.preventDefault(); document.querySelector('[data-batch-action="delete"]').click();
+      }
+      return;
+    }
     if (!l || l.locked || l.hidden) return;
     if (event.key === "Enter" && l.type === "text") {
       event.preventDefault();
@@ -1371,7 +1500,7 @@ export async function initStudio() {
     if (!doc || event.target.closest?.("dialog[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
     if ((event.ctrlKey || event.metaKey) && event.target.closest?.("#studio-canvas,#studio-layers,#studio-pages")) {
       const key = event.key.toLowerCase();
-      if (["c", "x", "v"].includes(key)) {
+      if (["c", "x", "v"].includes(key) && (key==="v" || selectedLayer())) {
         event.preventDefault();
         key === "v" ? pasteLayer() : copyLayer(key === "x");
         return;
@@ -1380,10 +1509,10 @@ export async function initStudio() {
     if (
       (event.ctrlKey || event.metaKey) &&
       event.key.toLowerCase() === "d" &&
-      selectedLayer()
+      (selectedLayer() || multiple.size>1)
     ) {
       event.preventDefault();
-      $("duplicate").click();
+      if(multiple.size>1) document.querySelector('[data-batch-action="duplicate"]').click(); else $("duplicate").click();
       return;
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {

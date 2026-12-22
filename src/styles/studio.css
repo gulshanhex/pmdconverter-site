@@ -1080,3 +1080,12 @@
 @media (max-width: 900px) {
   .studio-tool-strip button, .studio-tool-strip .studio-file-button { font-size: 12px; }
 }
+#studio-multi-toggle { width: 100%; margin-bottom: 8px; min-height: 44px; }
+#studio-multi-toggle[aria-pressed="true"] { border: 2px solid var(--accent, #c89c29); font-weight: 700; }
+#studio-batch .studio-batch-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin-bottom: 12px; }
+#studio-batch button { min-height: 44px; overflow-wrap: anywhere; }
+#studio-batch h3 { margin: 14px 0 6px; }
+#studio-multi-outline { position: absolute; inset: 0; pointer-events: none; }
+#studio-multi-outline > div { position: absolute; border: 2px dashed #2176d2; outline: 1px solid white; pointer-events: none; }
+.studio-layer-search { display:grid; gap:4px; font-size:.82rem; margin:8px 0; }
+.studio-layer-search input { width:100%; min-width:0; padding:9px; min-height:44px; border:1px solid var(--border); border-radius:7px; background:var(--surface); color:var(--ink); font:inherit; }

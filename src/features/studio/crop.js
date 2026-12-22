@@ -25,6 +25,16 @@ export function moveCrop(rect, dx, dy) {
 export function resizeCrop(rect, dx, dy) {
   return cropField(cropField(rect, "width", rect.width + dx), "height", rect.height + dy);
 }
+// Presets crop the source, not the page frame; ratios use original image pixels.
+export function cropPreset(rect, preset, imageWidth, imageHeight) {
+  if (preset === "original") return {...FULL_CROP};
+  const aspect = {square:1, portrait:3/4, landscape:4/3}[preset];
+  if (!aspect || !(imageWidth > 0 && imageHeight > 0)) return {...rect};
+  const ratio = aspect * imageHeight / imageWidth;
+  const w = Math.min(1,ratio), h = Math.min(1,1/ratio);
+  if (w < .01 || h < .01) return null;
+  return {x:clamp(rect.x+rect.width/2-w/2,0,1-w),y:clamp(rect.y+rect.height/2-h/2,0,1-h),width:w,height:h};
+}
 export function sameCrop(a, b) {
   return Object.keys(FULL_CROP).every(key => Math.abs(a[key] - b[key]) < 1e-8);
 }
@@ -52,17 +62,24 @@ export function createCropDialog({ root, onApply }) {
       #studio-crop-dialog .crop-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
       #studio-crop-dialog label { display:grid; gap:5px; font-size:.82rem; }
       #studio-crop-dialog input { width:100%; min-width:0; min-height:44px; border:1px solid var(--border); border-radius:6px; color:var(--ink); background:var(--surface); padding:8px; font:inherit; }
+      #studio-crop-dialog .crop-presets { display:flex; flex-wrap:wrap; gap:6px; }
+      #studio-crop-dialog .crop-presets button { min-height:44px; padding-inline:10px; font-size:.84rem; }
+      #studio-crop-dialog .crop-presets button[aria-pressed=true] { outline:2px solid var(--accent, #ca9c25); background:var(--accent-soft); font-weight:700; }
       #studio-crop-dialog .crop-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
       #studio-crop-dialog .crop-actions button { min-height:44px; }
       @media(max-width:520px) {
         #studio-crop-dialog .crop-previews { grid-template-columns:1fr 1fr; gap:7px; }
         #studio-crop-dialog .crop-previews section { padding:6px; }
         #studio-crop-dialog .crop-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+        #studio-crop-dialog .crop-actions { position:sticky; bottom:0; padding:8px 0; background:var(--surface-elevated); z-index:2; border-top:1px solid var(--border); }
         #studio-crop-dialog .crop-actions button { flex:1; padding-inline:10px; }
       }
     </style>
     <h2 id="studio-crop-heading" tabindex="-1" autofocus>Crop photo</h2>
     <p class="crop-help">Drag inside the selection to move it, or drag its bottom-right handle to resize. The result fills your current photo frame; page preview also includes opacity, rotation and other layers. Your original photo stays unchanged.</p>
+    <div class="crop-presets" role="group" aria-label="Source crop ratio">
+      ${[["original","Original"],["square","Square (1:1)"],["portrait","Portrait (3:4)"],["landscape","Landscape (4:3)"],["freeform","Freeform"]].map(([value,label])=>`<button type="button" class="btn-secondary" data-crop-preset="${value}" aria-pressed="false">${label}</button>`).join("")}
+    </div><p class="crop-help">Ratios crop the original photo; the existing frame may trim further to fill. Drag to reposition; resizing or typing a new size switches to Freeform.</p>
     <div class="crop-previews">
       <section aria-label="Original photo and crop selection">
         <h3>Original · crop area</h3>
@@ -91,10 +108,21 @@ export function createCropDialog({ root, onApply }) {
     rect = stage.querySelector(".crop-rect"), handle = rect.querySelector(".crop-handle"),
     result = dialog.querySelector(".crop-output"),
     inputs = [...dialog.querySelectorAll("[data-crop-draft]")];
-  let draft, layer, image, context, drag = null;
+  let draft, layer, image, context, drag = null, activePreset = "freeform";
+  const presets = [...dialog.querySelectorAll("[data-crop-preset]")];
+  for (const button of presets) button.onclick = () => {
+    if (!draft || !image) return;
+    const next = cropPreset(draft, button.dataset.cropPreset, image.width, image.height);
+    if (!next) return;
+    draft=next; activePreset=button.dataset.cropPreset; redraw();
+  };
   const format = n => String(Number((n * 100).toFixed(2)));
   function redraw(skip = null) {
     if (!draft || !image) return;
+    for(const b of presets) {
+      b.setAttribute("aria-pressed",String(b.dataset.cropPreset===activePreset));
+      b.disabled=!cropPreset(draft,b.dataset.cropPreset,image.width,image.height);
+    }
     Object.assign(rect.style, { left: format(draft.x) + "%", top: format(draft.y) + "%", width: format(draft.width) + "%", height: format(draft.height) + "%" });
     // Keep the resize handle inside the image (also at 100% crop).
     handle.style.right = draft.x + draft.width > 0.94 ? "0" : "-14px";
@@ -112,6 +140,7 @@ export function createCropDialog({ root, onApply }) {
   for (const input of inputs) {
     input.addEventListener("input", () => {
       if (!draft || !input.value || !Number.isFinite(Number(input.value))) return;
+      activePreset="freeform";
       draft = cropField(draft, input.dataset.cropDraft, Number(input.value) / 100);
       redraw(input);
     });
@@ -137,13 +166,14 @@ export function createCropDialog({ root, onApply }) {
   stage.addEventListener("pointermove", event => {
     if (!drag || drag.id !== event.pointerId) return;
     const point = relative(event), dx = point.x - drag.point.x, dy = point.y - drag.point.y;
+    if(drag.resize) activePreset="freeform";
     draft = drag.resize ? resizeCrop(drag.before, dx, dy) : moveCrop(drag.before, dx, dy);
     redraw();
   });
   for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) stage.addEventListener(event, e => {
     if (drag?.id === e.pointerId) drag = null;
   });
-  dialog.querySelector("#studio-crop-reset").onclick = () => { draft = {...FULL_CROP}; redraw(); };
+  dialog.querySelector("#studio-crop-reset").onclick = () => { draft = {...FULL_CROP}; activePreset="original"; redraw(); };
   dialog.querySelector("#studio-crop-cancel").onclick = () => dialog.close();
   dialog.querySelector("#studio-crop-apply").onclick = () => {
     if (draft && context) onApply(context, { ...draft });
@@ -161,7 +191,7 @@ export function createCropDialog({ root, onApply }) {
     cancel: close,
     show(target, bitmap, targetContext) {
       if (dialog.open) return;
-      layer = target; image = bitmap; context = targetContext; draft = { ...target.crop };
+      layer = target; image = bitmap; context = targetContext; draft = { ...target.crop }; activePreset=sameCrop(draft,FULL_CROP)?"original":"freeform";
       const sourceScale = Math.min(420 / image.width, 230 / image.height);
       source.width = Math.max(1, Math.round(image.width * sourceScale));
       source.height = Math.max(1, Math.round(image.height * sourceScale));

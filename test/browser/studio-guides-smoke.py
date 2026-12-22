@@ -55,5 +55,5 @@ for p in sorted(guide_paths|related_paths):
         url=urlparse(urljoin(p,link))
         if url.scheme or not url.path.startswith("/"):continue
         assert path_file(url.path).exists(),(p,link)
-assert len(assets)==12,assets
+assert len(assets)==14,assets
 print(json.dumps({"studio_tutorials":len(guide_paths),"related_articles":len(related_paths),"optimized_screenshot_assets":len(assets),"faq_and_internal_links":True}))

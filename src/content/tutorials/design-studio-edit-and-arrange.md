@@ -1,6 +1,6 @@
 ---
 title: "Edit Text, Colors, Shapes and Layers in PMD Design Studio"
-description: "Change text, pick colors, position shapes and manage layer order in an editable Studio draft, with separate steps for the phone and desktop workspace."
+description: "Change text and colors, position and arrange multiple objects, and distribute layers in an editable Studio draft on phone and desktop."
 slug: "design-studio-edit-and-arrange"
 draft: false
 published: 2026-12-22
@@ -13,6 +13,8 @@ faq:
     answer: "Text alignment changes the way words are aligned inside a text frame. Align to page positions the selected object on the page, without changing its text alignment."
   - question: "Why can I not change a layer’s properties?"
     answer: "Select the layer on the canvas or from Pages & layers. If it is locked, unlock it before changing it. The available properties depend on the selected object type."
+  - question: "How can I distribute several layers evenly?"
+    answer: "Select at least three visible, unlocked layers, open Properties and choose Horizontal or Vertical under Equal spacing. The two outer objects remain fixed and the gaps become equal when there is room. If the action would overlap them, rearrange the objects first."
   - question: "Does a hidden layer appear in PMD output?"
     answer: "No. Hidden layers stay in the editable Studio project, but do not appear in the preview or PMD image."
 ---
@@ -53,11 +55,11 @@ Open **Page background** in Properties, choose a **Background color** with the v
 1. Select the object on the canvas. Drag to move it; drag near the lower-right corner to resize. If the phone selection is small, zoom in or use numeric controls instead.
 2. Use **Align to page** for Left, Center, Right, Top, Middle or Bottom. It aligns one object to the page; text alignment inside a text frame is a separate control.
 3. Expand **Position & size** for exact X/Y/width/height values in points, rotation or numeric opacity. You can use a 1, 5 or 10 pt Snap grid for drag alignment. On desktop, focus the canvas and use arrow keys (1 pt; Shift = 10 pt).
-4. Review the canvas and use Undo if you moved or resized an object incorrectly. Multi-object distribution is not provided; work on one layer at a time.
+4. Review the canvas and use Undo if you moved or resized an object incorrectly. For several objects, use the separate batch alignment and spacing controls below.
 
 ## 4. Control the order and visibility of layers
 
-1. Open **Pages & layers**. On a phone, use the workspace button; on desktop use the left-hand panel. The selected page has its own layer list.
+1. Open **Pages & layers**. On a phone, use the workspace button; on desktop use the left-hand panel. The selected page has its own layer list. Use **Find layers** to filter long lists by name; the selected count includes selected layers that are temporarily filtered from the list.
 2. Select an object by name, then use **Arrange layer** in Properties. Duplicate creates a separate object. Bring forward or Send backward moves one step; Bring to front or Send to back moves across the stack.
 3. Lock a layer to protect its position and content from accidental editing. To unlock an object, select that layer in the list and choose Unlock layer.
 4. Hide a layer to remove it from the rendered page without deleting it. Select it from the layer list and choose Show layer to bring it back.
@@ -66,6 +68,27 @@ Open **Page background** in Properties, choose a **Background color** with the v
 <figure class="media-figure" style="max-width: 420px; margin-inline: auto;">
   <a href="/media/docs/studio-guide-phone-layers.webp" target="_blank" rel="noopener"><img src="/media/docs/studio-guide-phone-layers.webp" width="390" height="844" alt="Phone layer panel with a sample page and several selectable objects" loading="lazy" decoding="async" style="height: auto;"></a>
   <figcaption>Layers are listed top-first; choose a name to reach objects that overlap.</figcaption>
+</figure>
+
+## 5. Select, align and arrange several objects together
+
+1. On a **phone**, open **Pages & layers**, tap **Select multiple**, and tap each layer you want to select or deselect. Tap **Done selecting** when you have the required objects.
+2. On a **desktop**, hold Shift while clicking layers or canvas objects, or use the same Select multiple button. Selected layers and their visible outlines identify the current selection.
+3. Open **Properties**. With two or more selected layers, the inspector shows the number of selected objects and batch actions, rather than single-object text, photo and shape settings.
+4. **Align selected objects** aligns edges or centers within the selected objects' bounding area, not to the whole page. Choose **Horizontal** or **Vertical** under **Equal spacing** for three or more objects when there is enough space between the outer objects. These commands keep the outer objects fixed and equalize the gaps; if the required spacing would overlap, the action is disabled.
+5. Use the arrange actions to Duplicate, Bring to front, Send to back, Lock, Unlock, Hide, Show or Delete the selection. Unlock or show all affected layers before changing their position or artwork. Confirm a batch deletion; Undo restores the edit.
+6. Return to **Canvas** after finishing selection and drag a selected object to move the selected objects together. Choose **Clear selection** or select one layer normally to return to the individual inspector.
+
+Multi-selection is temporary, not a permanently grouped object. Each object stays its own layer in the draft and backup. Batch edits and their results are saved; the selection itself is not a new object type.
+
+<figure class="media-figure">
+  <a href="/media/docs/studio-guide-desktop-multi.webp" target="_blank" rel="noopener"><img src="/media/docs/studio-guide-desktop-multi.webp" width="1440" height="900" alt="Desktop Studio with multiple selected layers, alignment, equal spacing and arrange actions" loading="lazy" decoding="async" style="height: auto;"></a>
+  <figcaption>Multiple selected layers use their own contextual batch properties.</figcaption>
+</figure>
+
+<figure class="media-figure" style="max-width:420px;margin-inline:auto;">
+  <a href="/media/docs/studio-guide-phone-multi.webp" target="_blank" rel="noopener"><img src="/media/docs/studio-guide-phone-multi.webp" width="390" height="844" alt="Phone Studio showing selected objects and batch alignment controls in Properties" loading="lazy" decoding="async" style="height: auto;"></a>
+  <figcaption>Use Select multiple from Pages &amp; layers, then switch to Properties for actions.</figcaption>
 </figure>
 
 ## Common problems

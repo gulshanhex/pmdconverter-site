@@ -20,6 +20,8 @@ faq:
 
 **For: Phone and desktop.** [PMD Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) creates new PageMaker-style layouts in your browser. It is not Adobe PageMaker running online. Choose the guide for your device or jump directly to the task you need.
 
+For more advanced layouts, select multiple layers on the canvas or in Pages & layers, then use the contextual batch controls in Properties. Align selected objects, distribute gaps when at least three objects have space, duplicate or move the selection together. The selection is temporary; objects remain independent layers. Crop presets choose Original, Square, Portrait, Landscape or Freeform source regions without resizing the photo frame. See the [editing guide](/tutorials/design-studio-edit-and-arrange/) and [crop guide](/tutorials/design-studio-photo-crop/) for exact steps.
+
 ## Start with your device
 
 - **[Design Studio on a phone](/tutorials/design-studio-phone/)** — use the mobile canvas, switch workspace panels, find tools and finish a small layout.

@@ -7,7 +7,8 @@ Studio loads only on `/adobe-pagemaker-7-layout-maker-and-editor-online-in-brows
 | `model.js` | Versioned document model, ten categories, points/twips sizes, validation and independent draft copies |
 | `editor.js` | UI, selection, pointer/keyboard editing, numeric properties, page/side state, undo/redo, lifecycle guards |
 | `text-editing.js` | Inline text editing, focus, keyboard controls and undo boundaries |
-| `crop.js` | Local, transactional normalized photo crop editing and frame preview |
+| `crop.js` | Local, transactional source photo crop editing, ratio presets and frame preview |
+| `selection.js` | Rotation-aware batch object bounds, alignment and equal-gap distribution |
 | `colors.js` | Shared HEX input validation |
 | `fonts.js` | Validate local font files, register project fonts and release them when switching drafts |
 | `storage.js` | IndexedDB projects/assets, atomic commits, serialized autosave, revision comparison, browser locks |
@@ -35,3 +36,7 @@ The hosted runtime verifies the same-origin endpoint at export. The packaged loo
 ## Custom page setup
 
 `pageSize()` converts mm/in/pt once to integer PMD twips and validates the writer's width/height bounds. Projects may use `templateId: "custom"` with validated sheet and output dimensions; existing preset/schema-1 drafts remain supported. `resizeProject()` changes every page together, keeps positions by default and optionally scales artwork. The editor records this as one undoable, autosaved revision. Backups and fresh imports preserve the custom geometry.
+
+## Temporary multi-selection
+
+Selection is editor state, not a new document layer or permanent group. Multiple selected layers use contextual batch operations, which mutate the existing independent layers in one undoable, autosaved revision. The shared renderer and backups retain the individual objects. Batch geometry uses visible rotated bounds; spacing keeps the outer objects fixed when positive equal gaps are possible. Locked/hidden objects must be unlocked/shown for geometry-changing operations.

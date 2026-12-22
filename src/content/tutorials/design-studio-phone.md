@@ -62,7 +62,7 @@ The mobile workspace has three choices: **Canvas**, **Pages & layers**, and **Pr
 1. Choose **Photo** and select a JPG, PNG or SVG image you own.
 2. Select the photo, open **Properties**, then choose **Crop photo**. See the [photo crop guide](/tutorials/design-studio-photo-crop/) for the crop workflow.
 3. Open **Pages & layers** to select an object that is hard to reach on the canvas, inspect the stack (use **Find layers** to search by name), add a page or choose its front/back side.
-4. To move a layer in the stack or duplicate it, use its **Arrange layer** actions from Properties or **Quick actions**. Select a locked or hidden object from the layer list to unlock or show it.
+4. To move a layer in the stack or duplicate it, use its **Arrange layer** actions from Properties or **Quick actions**. Drag the circular handle above a selected unlocked object to rotate it. Tap the padlock or eye beside a layer name in Pages & layers to lock/unlock or hide/show it directly.
 5. To arrange several layers, tap **Select multiple** in Pages & layers, tap the desired layer names, then **Done selecting**. Properties shows batch alignment, equal spacing (at least three objects with sufficient room), duplicate and arrangement actions. Return to Canvas to move the selected objects together; select one layer normally to return to the individual inspector.
 
 <figure class="media-figure" style="max-width: 420px; margin-inline: auto;">

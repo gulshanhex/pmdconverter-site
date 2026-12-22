@@ -31,7 +31,7 @@ import { normalizeHex } from "./colors.js";
 import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
-import { exportProject } from "./export.js";
+import { exportProject, studioRenderDpi, parsePageRange } from "./export.js";
 import { loadCatalog, loadEdition, searchWords, publicationMatches, publicationArtwork } from "./catalog.js";
 import { initSheetPicker } from "./sheet-picker.js";
 import { TEMPLATE_CATALOG as presets } from "../converter/template-catalog.js";
@@ -59,25 +59,31 @@ export async function initStudio() {
   function sizeFields(prefix, onEdit = () => {}) {
     const field = suffix => $(`${prefix}-${suffix}`);
     const factors = { mm: 72 / 25.4, in: 72, pt: 1 };
-    let unit = "mm";
+    let unit = "mm", exact = null;
     const read = () => {
       if (!field("width").value.trim() || !field("height").value.trim()) throw Error("Enter both page dimensions.");
-      return pageSize(Number(field("width").value), Number(field("height").value), field("unit").value);
+      return exact ? pageSize(exact.width, exact.height, "pt") : pageSize(Number(field("width").value), Number(field("height").value), field("unit").value);
     };
-    const format = value => String(Number(value.toFixed(7)));
-    const set = size => {
+    const format = value => String(Number(value.toFixed(unit === "mm" ? 1 : unit === "in" ? 4 : 2)));
+    const display = size => {
       field("width").value = format(size.width / factors[unit]);
       field("height").value = format(size.height / factors[unit]);
+    };
+    const set = size => {
+      exact = { ...size };
+      display(size);
       const match = presets.find(p => p.w === Math.round(size.width * 20) && p.h === Math.round(size.height * 20));
       field("preset").value = match?.slug || "custom";
       field("orientation").value = size.width > size.height ? "landscape" : "portrait";
     };
     field("unit").onchange = () => {
       const next = field("unit").value;
-      for (const key of ["width", "height"]) if (field(key).value) field(key).value = format(Number(field(key).value) * factors[unit] / factors[next]);
+      const previous = exact || (field("width").value && field("height").value ? {width:Number(field("width").value)*factors[unit],height:Number(field("height").value)*factors[unit]} : null);
       unit = next;
+      if (previous) { exact = previous; display(previous); }
     };
     for (const key of ["width", "height"]) field(key).oninput = () => {
+      exact = null;
       field("preset").value = "custom";
       field("orientation").value = Number(field("width").value) > Number(field("height").value) ? "landscape" : "portrait";
       onEdit(null);
@@ -93,6 +99,7 @@ export async function initStudio() {
         const value = field("width").value;
         field("width").value = field("height").value;
         field("height").value = value;
+        if (exact) exact = {width:exact.height,height:exact.width};
         field("preset").value = "custom";
         onEdit(null);
       }
@@ -324,6 +331,8 @@ export async function initStudio() {
     const l = selectedLayer(),
       box = $("selection");
     box.hidden = !l || l.hidden;
+    $("rotate-handle").hidden = !l || l.hidden || l.locked || blocked;
+    box.classList.toggle("is-locked",Boolean(l?.locked));
     const overlays = $("multi-outline"); overlays.replaceChildren();
     if (multiple.size > 1) for (const item of selectedLayers().filter(l=>!l.hidden)) {
       const mark = document.createElement("div");
@@ -472,26 +481,59 @@ export async function initStudio() {
       for (const input of document.querySelectorAll("[data-crop]"))
         input.value = String(Number((l.crop[input.dataset.crop] * 100).toFixed(2)));
   }
+  // Separate, keyboard-accessible toggle buttons avoid selecting or moving a layer
+  // just to protect it or temporarily hide it.
+  function layerToggle(l, key) {
+    const isLock = key === "locked", active = Boolean(l[key]);
+    const verb = isLock ? (active ? "Unlock" : "Lock") : (active ? "Show" : "Hide");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "studio-layer-toggle";
+    b.dataset.layerId = l.id;
+    b.dataset.layerAction = key;
+    b.disabled = blocked;
+    b.setAttribute("aria-label", verb + " layer: " + l.name);
+    b.setAttribute("aria-pressed", String(active));
+    b.title = verb + " layer";
+    // Constant SVG paths only; user-supplied layer names are never interpreted as markup.
+    const paths = isLock
+      ? (active ? '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>' : '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.8-1M12 14v3"/>')
+      : (active ? '<path d="m3 3 18 18M10.7 10.7a2 2 0 0 0 2.6 2.6M9 5.5A11 11 0 0 1 22 12a11 11 0 0 1-3.1 3.8M6.1 6.1A12 12 0 0 0 2 12c2.7 4.4 6 6.5 10 6.5a10 10 0 0 0 4-0.8"/>' : '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>');
+    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
+    b.onclick = () => {
+      inlineEditor.finish();
+      const target = current()?.layers.find(item => item.id === l.id);
+      if (target && !blocked) mutate(() => { target[key] = !target[key]; });
+    };
+    return b;
+  }
   function renderLayers() {
     const query=$("layer-search").value.trim().toLocaleLowerCase();
     const all=[...current().layers].reverse();
     const visible=all.filter(l=>l.name.toLocaleLowerCase().includes(query));
     $("layer-count").textContent=multiple.size+" selected · "+visible.length+" of "+all.length+" layers";
     const focused=document.activeElement?.dataset?.layerId;
+    const focusedAction=document.activeElement?.dataset?.layerAction;
     $("layers").replaceChildren();
     for (const l of visible) {
       const b=document.createElement("button");
       b.className="studio-layer-button"; b.dataset.layerId=l.id;
       b.oncontextmenu=event=>showQuickActions(event,{layerId:l.id});
-      b.textContent=`${l.locked ? "🔒 " : ""}${l.hidden ? "○ " : ""}${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
+      b.type="button";
+      b.textContent=`${l.type === "text" ? "T" : l.type === "image" ? "▧" : "□"}  ${l.name}`;
+      b.title=l.name;
       b.setAttribute("aria-pressed",String(multiple.has(l.id)));
       b.onclick=event=>{
         inlineEditor.finish();
         if(multiMode||event.shiftKey||event.ctrlKey||event.metaKey) toggleSelection(l.id); else selectOnly(l.id);
         render();
       };
-      $("layers").append(b);
-      if(focused===l.id) b.focus({preventScroll:true});
+      const row = document.createElement("div");
+      row.className = "studio-layer-row";
+      const lockButton = layerToggle(l, "locked"), showButton = layerToggle(l, "hidden");
+      row.append(b, lockButton, showButton);
+      $("layers").append(row);
+      if(focused===l.id) (focusedAction==="locked"?lockButton:focusedAction==="hidden"?showButton:b).focus({preventScroll:true});
     }
     if (!visible.length && query) {
       const p=document.createElement("p");p.className="studio-small";p.textContent="No matching layers."; $("layers").append(p);
@@ -760,6 +802,9 @@ export async function initStudio() {
     }
   }
   $("backup").onclick = backup;
+  $("preview-backup").onclick = backup;
+  $("continue-editing").onclick = () => $("preview-dialog").close();
+  $("export-new-layout").onclick = async () => { $("preview-dialog").close(); await home(); };
   $("error-backup").onclick = backup;
   $("retry").onclick = async () => {
     if (blocked) return;
@@ -771,9 +816,10 @@ export async function initStudio() {
     await openProject(copy, new Map(assets));
     message("A separate copy is open. The previous draft is preserved.");
   };
-  $("import").onchange = async () => {
+  async function restoreBackup(event) {
+    const input = event.currentTarget;
     try {
-      const file = $("import").files[0];
+      const file = input.files[0];
       if (!file) return;
       const data = await importBackup(file, presets);
       await openProject(data.doc, data.assets);
@@ -783,9 +829,11 @@ export async function initStudio() {
     } catch (error) {
       message(error.message);
     } finally {
-      $("import").value = "";
+      input.value = "";
     }
-  };
+  }
+  $("import").onchange = restoreBackup;
+  $("editor-import").onchange = restoreBackup;
   $("add-text").onclick = () => {
     mutate(() => {
       const l = layer("text", doc.item);
@@ -808,6 +856,9 @@ export async function initStudio() {
       l.height = 6;
       l.strokeWidth = 2;
       l.fillEnabled = false;
+      const offset = current().layers.length % 6 * 8;
+      l.x = Math.min(l.x + offset, Math.max(0, doc.item.width - l.width));
+      l.y = Math.min(l.y + offset, Math.max(0, doc.item.height - l.height));
       current().layers.push(l);
       selectOnly(l.id);
     });
@@ -819,6 +870,10 @@ export async function initStudio() {
       mutate(() => {
         const l = layer("shape", doc.item);
         l.shape = shape;
+        l.name = shape === "rect" ? "Rectangle" : "Ellipse";
+        const offset = current().layers.length % 6 * 8;
+        l.x = Math.min(l.x + offset, Math.max(0, doc.item.width - l.width));
+        l.y = Math.min(l.y + offset, Math.max(0, doc.item.height - l.height));
         current().layers.push(l);
         selectOnly(l.id);
       });
@@ -1418,7 +1473,13 @@ export async function initStudio() {
         item.x=initial.x+tx;item.y=initial.y+ty;
       }
     } else if (!l) return;
-    else if (gesture.resize) {
+    else if (gesture.rotate) {
+      const initial=gesture.layer, cx=initial.x+initial.width/2,cy=initial.y+initial.height/2;
+      const delta=(Math.atan2(point.y-cy,point.x-cx)-Math.atan2(gesture.point.y-cy,gesture.point.x-cx))*180/Math.PI;
+      let angle=((initial.rotation+delta+180)%360+360)%360-180;
+      if(event.shiftKey) angle=Math.round(angle/15)*15;
+      l.rotation=Number(angle.toFixed(1));
+    } else if (gesture.resize) {
       const initial = gesture.layer, angle = initial.rotation * Math.PI/180,
         c = Math.cos(angle), s = Math.sin(angle);
       l.width = bounded(snap(initial.width + dx*c + dy*s), 2, 10000);
@@ -1442,6 +1503,24 @@ export async function initStudio() {
       moved = gesture.moved;
     gesture = null;
     if (moved) changed(before, { immediate: true });
+  };
+  const rotateHandle=$("rotate-handle");
+  rotateHandle.onpointerdown=event=>{
+    if(event.button!==0 || blocked) return;
+    const l=selectedLayer(); if(!l || l.hidden || l.locked) return;
+    event.preventDefault(); event.stopPropagation(); inlineEditor.finish();
+    rotateHandle.setPointerCapture(event.pointerId);
+    gesture={before:snapshot(),point:coords(event),layer:clone(l),rotate:true,moved:false};
+  };
+  rotateHandle.onpointermove=event=>{if(gesture?.rotate) $("canvas").onpointermove(event);};
+  rotateHandle.onpointerup=endGesture;
+  rotateHandle.onpointercancel=endGesture;
+  rotateHandle.onkeydown=event=>{
+    if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;
+    const l=selectedLayer();if(!l || l.locked || l.hidden || blocked)return;
+    event.preventDefault();
+    const step=(event.shiftKey?15:1)*(["ArrowLeft","ArrowDown"].includes(event.key)?-1:1);
+    mutate(()=>{l.rotation=((l.rotation+step+180)%360+360)%360-180;});
   };
   $("canvas").onpointerup = endGesture;
   $("canvas").onpointercancel = endGesture;
@@ -1521,36 +1600,45 @@ export async function initStudio() {
       $(event.shiftKey ? "redo" : "undo").click();
     }
   });
-  async function preview() {
+  async function preview(exportMode = false) {
     inlineEditor.finish();
     await loadFonts(doc, assets);
     await document.fonts.ready;
     images = await loadImages(assets);
     const c = $("preview-canvas"),
-      scale = Math.min(2, 650 / doc.item.width);
+      scale = Math.min(2, 900 / Math.max(doc.item.width,doc.item.height));
     c.width = Math.round(doc.item.width * scale);
     c.height = Math.round(doc.item.height * scale);
     paintPage(c.getContext("2d"), doc, current(), images, scale);
     $("export-dimensions").textContent =
-      `${current().name} preview · Each PMD: ${mm(doc.item.width).toFixed(2)} × ${mm(doc.item.height).toFixed(2)} mm (${Math.round(doc.item.width * 20)} × ${Math.round(doc.item.height * 20)} twips). ${doc.pages.length} page(s).`;
+      `${current().name} preview · Each PMD: ${Number(mm(doc.item.width).toFixed(1))} × ${Number(mm(doc.item.height).toFixed(1))} mm. ${doc.pages.length} page(s).`;
+    $("preview-heading").textContent = exportMode ? "Export PageMaker 7 PMD" : "Print preview";
+    $("export-next").hidden = true;
+    $("export-range").value = "";
+    $("export-filename").value = "";
+    $("export-dpi").textContent = `Adaptive render target: ${studioRenderDpi(doc.item)} DPI. Output is fitted to the physical page size.`;
     $("export-status").textContent = "";
     $("preview-dialog").showModal();
   }
   $("preview").onclick = () => preview().catch((e) => message(e.message));
-  $("export").onclick = () => preview().catch((e) => message(e.message));
+  $("export").onclick = () => preview(true).catch((e) => message(e.message));
   $("confirm-export").onclick = async () => {
     const button = $("confirm-export");
     button.disabled = true;
     try {
+      const range = $("export-range").value;
+      parsePageRange(range,doc.pages.length);
       await saver.flush();
       const result = await exportProject(
         snapshot(),
         new Map(assets),
         (s) => ($("export-status").textContent = s),
+        {range,filename:$("export-filename").value},
       );
       downloadBlob(result.blob, result.filename);
       $("export-status").textContent =
         `Downloaded ${result.entries.length} PMD page(s). Your editable draft is still here.`;
+      $("export-next").hidden = false;
     } catch (error) {
       $("export-status").textContent = error.message;
     } finally {

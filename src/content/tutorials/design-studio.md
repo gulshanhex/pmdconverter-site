@@ -59,7 +59,7 @@ Wait for **Saved on this device**, then download **Project backup** (.pmd-studio
 ## Common problems
 
 - **My toolbar looks different:** see the phone or desktop guide above. On a phone, the workspace panel controls and horizontally scrollable design tools make room for the canvas.
-- **I cannot find a photo, text or shape setting:** select that object on the canvas or in Pages & layers, then open Properties. A locked layer must be unlocked before editing. Hidden layers are restored from Pages & layers.
+- **I cannot find a photo, text or shape setting:** select that object on the canvas or in Pages & layers, then open Properties. Use the padlock and eye icons beside each layer in Pages & layers to lock/unlock or hide/show it without changing your selection. A locked layer must be unlocked before editing.
 - **I need to change a PMD I already exported:** reopen its Studio draft or restore its project backup, make changes and export a new PMD. Studio cannot import the exported PMD as editable text or shapes.
 - **My draft is on another browser or domain:** transfer the editable backup instead of clearing storage or reinstalling.
 

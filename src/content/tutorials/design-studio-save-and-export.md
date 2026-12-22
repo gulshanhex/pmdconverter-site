@@ -33,7 +33,7 @@ A locked draft opened in another tab may require the separate-copy action. Autos
 1. Choose **Project backup** in the project bar to download a .pmd-studio.json file. On a phone you can also find the backup command through **Quick actions**.
 2. Save the file outside the browser, such as in your Documents or Downloads folder. It holds the layout, original images and imported fonts.
 3. To move devices or browsers, transfer that file to the new device.
-4. Open Studio home and choose **Import project backup**. Import opens a new local draft. Confirm it displays the original layout, including editable text and photo crop, before relying on the copy.
+4. Choose **Restore backup** in the editor or **Import project backup** on Studio home. Import opens a new local draft. Confirm it displays the original layout, including editable text and photo crop, before relying on the copy.
 
 Drafts do not automatically migrate across domains, browsers, profiles or devices. Clearing site storage can remove them. Keep a verified backup for important work.
 
@@ -52,7 +52,7 @@ Drafts do not automatically migrate across domains, browsers, profiles or device
 ## 4. Download PMD
 
 1. Choose **Export PMD** and review the dialog’s physical size.
-2. Confirm **Download all pages as PMD**.
+2. Use **Export options** if you need only certain pages (for example 1-3, 5), a custom download name, or want to check the adaptive render target. Choose **Download PMD / ZIP**. The dialog also offers **Download editable backup**, and after the download you can continue editing, start another layout or open the PageMaker guide.
 3. Wait for the download to finish. A single page produces a PMD; multiple pages download as one ZIP. A two-sided visiting card includes front.pmd and back.pmd; other multi-page projects have ordered page filenames.
 4. Open the exported files in desktop Adobe PageMaker to check the delivered publication. Studio itself cannot open the exported PMD as editable layers.
 

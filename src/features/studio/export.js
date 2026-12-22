@@ -2,7 +2,22 @@ import { convertImageToPmd, buildZip } from "pmd-converter";
 import { loadFonts } from "./fonts.js";
 import { paintPage, loadImages } from "./renderer.js";
 import { verifyOnline, offlineConversionMessage } from "../site/pwa.js";
-export async function exportProject(doc, assets, onStage = () => {}) {
+export function studioRenderDpi(item) {
+  return Math.min(150,Math.max(36,Math.floor(72*Math.sqrt(2_180_000/(item.width*item.height)))));
+}
+export function parsePageRange(value, count) {
+  if(!value.trim()) return Array.from({length:count},(_,i)=>i);
+  const pages=new Set();
+  for(const entry of value.split(",")){
+    const m=entry.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!m) throw Error("Use page numbers or ranges, such as 1-3, 5.");
+    const start=Number(m[1]),end=Number(m[2]||m[1]);
+    if(start<1||end<start||end>count)throw Error("Choose page numbers between 1 and "+count+".");
+    for(let page=start;page<=end;page++) pages.add(page-1);
+  }
+  return [...pages].sort((a,b)=>a-b);
+}
+export async function exportProject(doc, assets, onStage = () => {}, options = {}) {
   if (!(await verifyOnline()))
     throw Error(
       offlineConversionMessage() + " Your Studio draft is safe on this device.",
@@ -11,17 +26,9 @@ export async function exportProject(doc, assets, onStage = () => {}) {
   await document.fonts.ready;
   const images = await loadImages(assets),
     entries = [];
-  for (let i = 0; i < doc.pages.length; i++) {
-    const page = doc.pages[i],
-      dpi = Math.min(
-        150,
-        Math.max(
-          36,
-          Math.floor(
-            72 * Math.sqrt(2_180_000 / (doc.item.width * doc.item.height)),
-          ),
-        ),
-      ),
+  const indices = parsePageRange(options.range || "",doc.pages.length);
+  for (const i of indices) {
+    const page = doc.pages[i], dpi = studioRenderDpi(doc.item),
       scale = dpi / 72;
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(doc.item.width * scale);
@@ -48,7 +55,7 @@ export async function exportProject(doc, assets, onStage = () => {}) {
           placementMode: "full",
           autoFitOversized: false,
         },
-        (s) => onStage(`${i + 1}/${doc.pages.length} · ${s}`),
+        (s) => onStage(`${entries.length + 1}/${indices.length} · ${s}`),
       );
       const filename =
         doc.category === "visiting-card" && doc.pages.length === 2
@@ -61,7 +68,8 @@ export async function exportProject(doc, assets, onStage = () => {}) {
       canvas.width = canvas.height = 0;
     }
   }
+  const name = String(options.filename || "").trim().replace(/\.(pmd|zip)$/i,"").replace(/[^a-z0-9_-]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,100);
   return entries.length === 1
-    ? { blob: new Blob([entries[0].bytes]), filename: "design.pmd", entries }
-    : { blob: buildZip(entries), filename: "design-pages.zip", entries };
+    ? { blob: new Blob([entries[0].bytes]), filename: (name||"design")+".pmd", entries }
+    : { blob: buildZip(entries), filename: (name||"design-pages")+".zip", entries };
 }

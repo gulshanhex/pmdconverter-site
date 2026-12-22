@@ -47,8 +47,8 @@ faq:
 1. Double-click a text layer or select it and click **Edit text**. Type the replacement text, then press **Ctrl/Cmd+Enter** or click outside.
 2. Add a shape or photo; drag to move it and drag near the bottom-right corner to resize. Open **Position & size** to enter exact X/Y/width/height values in points or to rotate an object.
 3. In Properties choose text font family and size, bold, italic or text alignment. Use **Color** to change the selected text or shape color, border or opacity. **Align to page** moves the selected object to the chosen page edge or center.
-4. Use **Arrange layer** to change stacking order, duplicate, lock, hide or delete. A hidden layer does not export; a locked layer must be unlocked before editing.
-5. With the canvas focused, arrow keys move an unlocked selection by 1 pt and Shift uses 10 pt. Turn on **Snap** to align drags on a 1, 5 or 10 pt grid. Hold Alt while dragging to bypass the grid temporarily.
+4. Use **Arrange layer** to change stacking order, duplicate, lock, hide or delete. The padlock and eye beside each layer name also toggle lock and visibility directly. A hidden layer does not export; a locked layer must be unlocked before editing.
+5. Drag the circular rotation handle above a selected unlocked object; hold Shift for 15-degree increments. Exact rotation remains in Position & size. With the canvas focused, arrow keys move an unlocked selection by 1 pt and Shift uses 10 pt. Turn on **Snap** to align drags on a 1, 5 or 10 pt grid. Hold Alt while dragging to bypass the grid temporarily.
 
 <figure class="media-figure">
   <a href="/media/docs/studio-guide-desktop-properties.webp" target="_blank" rel="noopener"><img src="/media/docs/studio-guide-desktop-properties.webp" width="1440" height="900" alt="Desktop Properties with the selected text layer and its font controls" loading="lazy" decoding="async" style="height: auto;"></a>

@@ -13,6 +13,7 @@ export const CATEGORIES = [
   ["newsletter", "Newsletter"],
 ];
 export const FONTS = [
+  "Noto Sans Devanagari",
   "Arial",
   "Georgia",
   "Courier New",

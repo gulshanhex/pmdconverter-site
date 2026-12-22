@@ -83,6 +83,7 @@ try:
             phone=mode=='phone';context=browser.new_context(viewport={'width':width,'height':height},has_touch=phone,is_mobile=phone,device_scale_factor=1,accept_downloads=True)
             q=context.new_page();q.set_default_timeout(15000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
             q.goto(base+STUDIO+'?template=a4-portrait')
+            expect(prop(q,'new-size-width')).to_have_value('210');expect(prop(q,'new-size-height')).to_have_value('297')
             prop(q,'create').locator('button[type=submit]').click();saved(q)
             assert q.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
             if phone:
@@ -99,6 +100,8 @@ try:
             # Text is editable, HEX updates real selected model, and Undo reverses exactly.
             prop(q,'add-text').click();expect(prop(q,'inline-text')).to_be_visible();prop(q,'inline-text').fill('QA headline');prop(q,'inline-text').press('Escape');saved(q)
             panel(q,'properties',phone);expect(prop(q,'text-properties')).to_be_visible()
+            prop(q,'font').select_option('Noto Sans Devanagari');saved(q);assert page_layers(stored(q))[-1]['fontFamily']=='Noto Sans Devanagari'
+            prop(q,'font').select_option('Arial');saved(q)
             before=page_layers(stored(q))[-1]['fill']
             hex_commit(q,'fill-hex','#369');expect(prop(q,'fill')).to_have_value('#336699')
             assert page_layers(stored(q))[-1]['fill'].lower()=='#336699'
@@ -112,6 +115,28 @@ try:
             assert abs(l['x']+l['width']-d['item']['width'])<.01
             prop(q,'to-back').click();saved(q);assert page_layers(stored(q))[0]['id']==l['id']
             prop(q,'lock').click();saved(q);expect(q.locator('[data-studio-align="left"]')).to_be_disabled();prop(q,'lock').click();saved(q)
+            # Rotation handle: keyboard and real mouse/touch drag, undo returns original rotation.
+            panel(q,'canvas',phone)
+            handle=prop(q,'rotate-handle');expect(handle).to_be_visible()
+            handle.focus();q.keyboard.press('ArrowRight');saved(q)
+            assert next(item for item in page_layers(stored(q)) if item['id']==l['id'])['rotation']==1
+            prop(q,'undo').click();saved(q);assert next(item for item in page_layers(stored(q)) if item['id']==l['id'])['rotation']==0
+            # Direct controls work on non-selected rows and retain the current selection.
+            panel(q,'layers',phone)
+            row=q.locator('.studio-layer-row').first
+            selection=q.locator('.studio-layer-button[aria-pressed="true"]').get_attribute('data-layer-id')
+            lock_icon=row.locator('[data-layer-action="locked"]');eye=row.locator('[data-layer-action="hidden"]')
+            target_id=lock_icon.get_attribute('data-layer-id')
+            assert selection!=target_id
+            lock_icon.click();saved(q);expect(lock_icon).to_have_attribute('aria-pressed','true')
+            assert next(l for l in page_layers(stored(q)) if l['id']==target_id)['locked']
+            assert q.locator('.studio-layer-button[aria-pressed="true"]').get_attribute('data-layer-id')==selection
+            eye.click();saved(q);expect(eye).to_have_attribute('aria-pressed','true')
+            assert next(l for l in page_layers(stored(q)) if l['id']==target_id)['hidden']
+            prop(q,'undo').click();saved(q);expect(eye).to_have_attribute('aria-pressed','false')
+            prop(q,'redo').click();saved(q);expect(eye).to_have_attribute('aria-pressed','true')
+            eye.click();saved(q);lock_icon.click();saved(q);expect(lock_icon).to_have_attribute('aria-pressed','false')
+            panel(q,'properties',phone)
             open_details(q,'background-options');hex_commit(q,'page-background-hex','#f4e0c8');assert page_bg(stored(q))=='#f4e0c8'
             prop(q,'page-background-reset').click();saved(q);assert page_bg(stored(q))=='#ffffff'
             prop(q,'undo').click();saved(q);assert page_bg(stored(q))=='#f4e0c8'
@@ -158,13 +183,20 @@ try:
             # Verify desktop canvas selection and dragging, rather than only layer-row selection.
             if not phone:
                 prop(q,'canvas').focus();q.keyboard.press('Escape');expect(prop(q,'batch')).to_be_hidden()
+                prop(q,'canvas').evaluate("e=>e.scrollIntoView({block:'center',inline:'center'})");q.wait_for_timeout(250)
                 doc=stored(q);box=prop(q,'canvas').bounding_box()
                 a,b,c=sorted(page_layers(doc),key=lambda l:l['x'])
                 def center(l):return {'x':box['x']+(l['x']+l['width']/2)*box['width']/doc['item']['width'],'y':box['y']+(l['y']+l['height']/2)*box['height']/doc['item']['height']}
                 p1,p2,p3=[center(l) for l in [a,b,c]]
                 q.mouse.click(p1['x'],p1['y']);q.keyboard.down('Shift');q.mouse.click(p2['x'],p2['y']);q.mouse.click(p3['x'],p3['y']);q.keyboard.up('Shift')
                 expect(prop(q,'batch-count')).to_have_text('3 objects selected')
-                q.mouse.move(p1['x'],p1['y']);q.mouse.down();q.mouse.move(p1['x']+12,p1['y']+12,steps=4);q.mouse.up();saved(q)
+                # Wait for canvas redraw/state after changing selection, then for IndexedDB
+                # autosave to acknowledge the completed pointer gesture.
+                q.wait_for_timeout(250)
+                box=prop(q,'canvas').bounding_box();p1=center(a)
+                assert q.evaluate('(p)=>document.elementFromPoint(p.x,p.y)?.id',p1)=='studio-canvas'
+                q.mouse.move(p1['x'],p1['y']);q.mouse.down();q.mouse.move(p1['x']+24,p1['y']+24,steps=6);q.mouse.up()
+                q.wait_for_timeout(700);saved(q)
                 changed=page_layers(stored(q));assert all(abs((changed[i]['x']-before_move[i]['x'])-(changed[0]['x']-before_move[0]['x']))<.001 for i in range(3))
                 assert changed[0]['x']>before_move[0]['x']
                 prop(q,'undo').click();saved(q)

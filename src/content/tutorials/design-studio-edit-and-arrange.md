@@ -61,8 +61,8 @@ Open **Page background** in Properties, choose a **Background color** with the v
 
 1. Open **Pages & layers**. On a phone, use the workspace button; on desktop use the left-hand panel. The selected page has its own layer list. Use **Find layers** to filter long lists by name; the selected count includes selected layers that are temporarily filtered from the list.
 2. Select an object by name, then use **Arrange layer** in Properties. Duplicate creates a separate object. Bring forward or Send backward moves one step; Bring to front or Send to back moves across the stack.
-3. Lock a layer to protect its position and content from accidental editing. To unlock an object, select that layer in the list and choose Unlock layer.
-4. Hide a layer to remove it from the rendered page without deleting it. Select it from the layer list and choose Show layer to bring it back.
+3. Lock a layer to protect its position and content from accidental editing. Drag the circular handle above a selected unlocked object to rotate it or enter the angle in Position & size. Use the padlock beside its name in the layer list to lock or unlock without changing your selection.
+4. Hide a layer to remove it from the rendered page without deleting it. Use the eye icon beside its name to hide or show it directly.
 5. Use Delete layer only to remove the selected object. Undo can restore an accidental edit. Quick actions offers contextual layer and page commands, including copy/paste within the same draft.
 
 <figure class="media-figure" style="max-width: 420px; margin-inline: auto;">

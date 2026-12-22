@@ -95,6 +95,7 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 <meta name="robots" content={hideFromSearch ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title="PMD Converter articles" href="/rss.xml" />
 <link rel="help" type="text/plain" title="PMD Converter AI-readable guide" href="/llms.txt" />
 <link rel="help" type="text/markdown" title="PMD Converter detailed Markdown guide" href="/llms.md" />
 {!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}

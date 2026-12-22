@@ -1,4 +1,5 @@
 import { canonicalPath } from '../seo/routes.mjs';
+import { isPublicationDue } from './publication.mjs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Section = 'blog' | 'tutorials';
@@ -18,9 +19,12 @@ export const sections = {
 export const pathFor = (entry: Entry) => canonicalPath(`/${entry.collection}/${entry.data.slug}/`);
 export const dateLabel = (date: Date) => new Intl.DateTimeFormat('en', { timeZone: 'UTC', dateStyle: 'long' }).format(date);
 
+// One cutoff per static build module; no production route is generated early.
+const buildCutoff = Date.now();
 export async function publishedEntries(section: Section) {
-  const entries = await getCollection(section, entry => !entry.data.draft);
+  const entries = await getCollection(section);
   const slugs = entries.map(entry => entry.data.slug);
-  if (new Set(slugs).size !== slugs.length) throw new Error(`Duplicate published slug in ${section}.`);
-  return entries.sort((a, b) => b.data.published!.getTime() - a.data.published!.getTime());
+  if (new Set(slugs).size !== slugs.length) throw new Error(`Duplicate article slug in ${section}.`);
+  return entries.filter(entry => isPublicationDue(entry.data, buildCutoff))
+    .sort((a, b) => b.data.published!.getTime() - a.data.published!.getTime() || a.data.slug.localeCompare(b.data.slug));
 }

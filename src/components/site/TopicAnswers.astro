@@ -1,11 +1,17 @@
 ---
 import type { TopicAnswer } from '../../data/topic-faqs';
-interface Props { title: string; id: string; entries: TopicAnswer[]; }
-const { title, id, entries } = Astro.props;
+interface Props { title: string; id: string; entries: TopicAnswer[]; expanded?: boolean; }
+const { title, id, entries, expanded = false } = Astro.props;
 ---
 <section class="topic-answers" aria-labelledby={id}>
   <h2 id={id}>{title}</h2>
-  {entries.map(({ question, answer, link }) => (
+  {entries.map(({ question, answer, link }) => expanded ? (
+    <div class="article-faq">
+      <h3>{question}</h3>
+      <p>{answer}</p>
+      {link && <p><a href={link.href}>{link.label}</a></p>}
+    </div>
+  ) : (
     <details>
       <summary>{question}</summary>
       <p>{answer}</p>
@@ -15,6 +21,8 @@ const { title, id, entries } = Astro.props;
 </section>
 <style>
   .topic-answers { margin-block: 2rem; }
+  .article-faq { border-block-end: 1px solid var(--outline-variant, #8885); padding-block: .8rem; }
+  .article-faq h3 { margin: 0 0 .5rem; }
   .topic-answers details { border-block-end: 1px solid var(--outline-variant, #8885); padding: .8rem 0; }
   .topic-answers summary { cursor: pointer; font-weight: 650; }
   .topic-answers p { margin: .65rem 0 0; }

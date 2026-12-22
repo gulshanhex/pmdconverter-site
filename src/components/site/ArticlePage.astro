@@ -25,11 +25,11 @@ const language = entry.data.language;
 const alternates = articleAlternates(path);
 const published = entry.data.published!;
 const updated = entry.data.updated;
-const cta = entry.data.cta ?? {
+const cta = entry.data.cta ?? (entry.data.faqs ? null : {
   text: "Convert a PDF into individual PageMaker 7 .pmd publications locally in your browser.",
   label: "Open PDF to PMD Converter",
   href: "/pdf-to-pagemaker-7-pmd-converter/",
-};
+});
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
   { label: section.label, path: `/${entry.collection}/` },
@@ -72,8 +72,8 @@ const breadcrumbSchema: StructuredData = {
 
 const structuredData: StructuredData[] = [articleSchema, breadcrumbSchema];
 const isPageMakerInstall = entry.collection === "tutorials" && entry.data.slug === "install-pagemaker-7-windows-10-11";
-if (isPageMakerInstall) structuredData.push(topicFaqSchema(path, installAnswers));
-if (entry.data.faq) structuredData.push(topicFaqSchema(path, entry.data.faq, language));
+const articleFaqs = [...(entry.data.faq ?? []), ...(isPageMakerInstall ? installAnswers : [])];
+if (articleFaqs.length) structuredData.push(topicFaqSchema(path, articleFaqs, language));
 
 if (entry.data.video?.verified) {
   const v = entry.data.video;
@@ -145,7 +145,7 @@ if (entry.data.video?.verified) {
           <div class="prose">
             <Content />
             {isPageMakerInstall && <PageMakerDownload />}
-            {entry.data.faq && <TopicAnswers id="article-questions" title={language === "hi" ? "अक्सर पूछे जाने वाले सवाल" : "FAQs"} entries={entry.data.faq} />}
+            {entry.data.faq && <TopicAnswers id="article-questions" title={language === "hi" ? "अक्सर पूछे जाने वाले सवाल" : "FAQs"} entries={entry.data.faq} expanded={Boolean(entry.data.faqs)} />}
             {isPageMakerInstall && <TopicAnswers id="install-questions" title="PageMaker Download and Installation Questions" entries={installAnswers} />}
           </div>
 
@@ -153,10 +153,10 @@ if (entry.data.video?.verified) {
             <ArticlePager entry={entry} />
           </div>
 
-          <div class="callout-cta">
+          {cta && <div class="callout-cta">
             <p>{cta.text}</p>
             <a class="btn-primary btn-compact" href={cta.href}>{cta.label}</a>
-          </div>
+          </div>}
         </div>
 
         <ArticleLibrary currentSection={entry.collection} currentSlug={entry.data.slug} />

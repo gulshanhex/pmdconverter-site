@@ -1,0 +1,29 @@
+name: Scheduled content publish
+
+on:
+  schedule:
+    # Tuesday and Friday, 09:00 IST (03:30 UTC).
+    - cron: '30 3 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-content-publish
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger Cloudflare build
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK_URL" ]; then
+            echo "::error::CF_DEPLOY_HOOK_URL is not configured."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 45 -X POST "$CF_DEPLOY_HOOK_URL" --output /dev/null

@@ -197,6 +197,7 @@ export function validateProject(doc, presets) {
       !id(page.id) ||
       ids.has(page.id) ||
       !text(page.name, 100) ||
+      (page.background !== undefined && !color(page.background)) ||
       !Array.isArray(page.layers) ||
       page.layers.length > 500
     )

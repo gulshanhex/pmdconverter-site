@@ -25,6 +25,8 @@ import {
 } from "./storage.js";
 import { createTextEditor } from "./text-editing.js";
 import { createQuickActions } from "./quick-actions.js";
+import { createCropDialog, cropField, sameCrop } from "./crop.js";
+import { normalizeHex } from "./colors.js";
 import { loadFonts, releaseFonts, validateFont } from "./fonts.js";
 import { paintPage, loadImages, releaseImages, hitTest } from "./renderer.js";
 import { backupBlob, importBackup, downloadBlob } from "./backup.js";
@@ -44,6 +46,7 @@ export async function initStudio() {
     lock,
     blocked = false,
     zoom = 1,
+    fitActive = true,
     history = [],
     future = [],
     gesture = null,
@@ -185,6 +188,36 @@ export async function initStudio() {
     }
     changed(before, { immediate });
   }
+  const cropDialog = createCropDialog({
+    root: $("root"),
+    onApply: (target, crop) => {
+      const l = selectedLayer();
+      if (blocked || doc?.id !== target.projectId || current()?.id !== target.pageId ||
+          l?.id !== target.layerId || l.type !== "image" || l.locked || l.hidden) {
+        message("Select an unlocked, visible photo before applying a crop.");
+        return;
+      }
+      if (!sameCrop(l.crop, crop)) {
+        mutate(() => { l.crop = crop; });
+        message("Crop applied. Undo restores the previous crop.");
+      }
+    },
+  });
+  async function showCrop() {
+    inlineEditor.finish();
+    const l = selectedLayer();
+    if (blocked || l?.type !== "image" || l.locked || l.hidden || cropDialog.open) return;
+    const projectId = doc.id, pageId = current().id, layerId = l.id;
+    try {
+      const bitmaps = await loadImages(assets);
+      if (doc?.id !== projectId || current()?.id !== pageId || selected !== layerId ||
+          blocked || selectedLayer()?.locked || selectedLayer()?.hidden) return;
+      const bitmap = bitmaps.get(l.assetId);
+      if (!bitmap) throw Error("The original photo could not be loaded.");
+      cropDialog.show(l, bitmap, { projectId, pageId, layerId });
+    } catch (error) { message(error.message); }
+  }
+
   function updateDisabled() {
     for (const id of [
       "add-text",
@@ -206,18 +239,32 @@ export async function initStudio() {
     ])
       $(id).disabled = blocked;
     $("title").disabled = blocked;
-    const selectedLocked = selectedLayer()?.locked;
+    const l = selectedLayer(), selectedLocked = l?.locked, selectedHidden = l?.hidden;
+    const hiddenActions = ["studio-lock", "studio-hide", "studio-layer-name", "studio-to-front", "studio-to-back", "studio-delete", "studio-duplicate", "studio-forward", "studio-backward"];
     $("edit-text").disabled = blocked || selectedLocked || selectedLayer()?.hidden || selectedLayer()?.type !== "text";
     document
       .querySelectorAll(
         "#studio-inspector input,#studio-inspector select,#studio-inspector textarea,#studio-inspector button",
       )
-      .forEach((el) => (el.disabled = blocked || (selectedLocked && !["studio-lock", "studio-hide"].includes(el.id))));
+      .forEach((el) => (el.disabled = blocked ||
+        (selectedLocked && !["studio-lock", "studio-hide"].includes(el.id)) ||
+        (selectedHidden && !hiddenActions.includes(el.id))));
     for (const id of ["to-front", "to-back", "delete", "duplicate", "forward", "backward"])
-      $(id).disabled = blocked || !selectedLayer() || selectedLocked;
+      $(id).disabled = blocked || !l || selectedLocked;
+    if (l) {
+      const index = current().layers.indexOf(l), last = current().layers.length - 1;
+      if (index === last) $("forward").disabled = $("to-front").disabled = true;
+      if (index === 0) $("backward").disabled = $("to-back").disabled = true;
+    }
     $("duplicate-page").disabled = blocked || doc.pages.length >= 50;
     $("add-page").disabled = blocked || doc.pages.length >= 50;
     $("remove-page").disabled = blocked || doc.pages.length <= 1;
+    if ($("crop-photo")) $("crop-photo").disabled = blocked || selectedLocked ||
+      selectedLayer()?.hidden || selectedLayer()?.type !== "image";
+    for (const id of ["page-background", "page-background-hex", "page-background-reset"])
+      if ($(id)) $(id).disabled = blocked;
+    if ($("page-background-reset")) $("page-background-reset").disabled = blocked ||
+      !current().background || current().background.toLowerCase() === "#ffffff";
     $("undo").disabled = blocked || !history.length;
     $("redo").disabled = blocked || !future.length;
   }
@@ -319,6 +366,12 @@ export async function initStudio() {
     $("inspector").hidden = !l;
     $("no-selection").hidden = !!l;
     if (!l) return;
+    if ($("selection-state")) {
+      const state = l.locked ? "This layer is locked. Unlock to edit its artwork." :
+        l.hidden ? "This layer is hidden. Show it to edit its artwork." : "";
+      $("selection-state").textContent = state;
+      $("selection-state").hidden = !state;
+    }
     $("lock").setAttribute("aria-pressed", String(Boolean(l.locked)));
     $("lock").textContent = l.locked ? "Unlock layer" : "Lock layer";
     $("hide").setAttribute("aria-pressed", String(Boolean(l.hidden)));
@@ -337,7 +390,11 @@ export async function initStudio() {
     $("image-properties").hidden = l.type !== "image";
     $("fill-label").hidden = l.type === "image" || l.shape === "line" || l.fillEnabled === false;
     $("transparent").closest("label").hidden = l.shape === "line";
-    if (l.fill) $("fill").value = l.fill;
+    if ($("fill-caption")) $("fill-caption").textContent = l.type === "text" ? "Text color" : "Fill color";
+    if (l.fill) {
+      $("fill").value = l.fill;
+      if ($("fill-hex")) $("fill-hex").value = l.fill.toUpperCase();
+    }
     if (l.type === "text") {
       $("text").value = l.text;
       $("font").replaceChildren();
@@ -363,13 +420,14 @@ export async function initStudio() {
     }
     if (l.type === "shape") {
       $("stroke").value = l.stroke;
+      if ($("stroke-hex")) $("stroke-hex").value = l.stroke.toUpperCase();
       $("stroke-width").value = l.strokeWidth;
       $("transparent").checked = l.fillEnabled === false;
       $("stroke-dash").value = l.strokeDash || "solid";
     }
     if (l.type === "image")
       for (const input of document.querySelectorAll("[data-crop]"))
-        input.value = String(Math.round(l.crop[input.dataset.crop] * 100));
+        input.value = String(Number((l.crop[input.dataset.crop] * 100).toFixed(2)));
   }
   function render({ inspector: sync = true } = {}) {
     if (!doc) return;
@@ -411,11 +469,16 @@ export async function initStudio() {
       };
       $("layers").append(b);
     }
-    if (sync) inspector();
+    if (sync) {
+      inspector();
+      if ($("page-background")) $("page-background").value = current().background || "#ffffff";
+      if ($("page-background-hex")) $("page-background-hex").value = (current().background || "#ffffff").toUpperCase();
+    }
     updateDisabled();
     draw();
   }
   async function openProject(project, projectAssets, existing = false, navigate = true) {
+    cropDialog.cancel();
     inlineEditor.finish();
     const storedRevision = project.revision,
       migrated = project.schemaVersion !== SCHEMA;
@@ -465,11 +528,13 @@ export async function initStudio() {
       0.5,
     );
     $("zoom").value = String(zoom);
+    fitActive = true;
     $("editor").dataset.mobilePanel = "canvas";
     document.querySelectorAll("[data-studio-panel]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.studioPanel === "canvas")));
     render();
     await new Promise(requestAnimationFrame);
     $("fit").click();
+    if (navigate) $("editor").scrollIntoView({ block: "start" });
   }
   function selectPreset(slug) {
     chosen = slug === "custom" ? customPreset({ width: pt(210), height: pt(297) }) : presets.find((p) => p.slug === slug);
@@ -485,6 +550,7 @@ export async function initStudio() {
     $("create").scrollIntoView({ block: "nearest" });
   }
   async function home(navigate = true) {
+    cropDialog.cancel();
     inlineEditor.finish();
     if (dirty()) {
       await saver.flush();
@@ -669,9 +735,13 @@ export async function initStudio() {
       current().layers.push(l);
       selected = l.id;
     });
+    showCanvasForText();
     inlineEditor.begin(selected, { selectAll: true });
   };
-  $("edit-text").onclick = () => inlineEditor.begin(selected);
+  $("edit-text").onclick = () => {
+    showCanvasForText();
+    inlineEditor.begin(selected);
+  };
   $("add-line").onclick = () =>
     mutate(() => {
       const l = layer("shape", doc.item);
@@ -901,7 +971,9 @@ export async function initStudio() {
       focusSnapshot = doc ? snapshot() : null;
     });
     input.addEventListener("input", () => {
-      if (blocked || !doc || (id !== "title" && selectedLayer()?.locked)) return;
+      const l = selectedLayer();
+      if (blocked || !doc || (id !== "title" && l?.locked) ||
+          (!["title", "layer-name"].includes(id) && l?.hidden)) return;
       try {
         apply(input);
         changed(null, { inspector: false });
@@ -946,8 +1018,6 @@ export async function initStudio() {
     ["text", "text"],
     ["font", "fontFamily"],
     ["text-align", "align"],
-    ["fill", "fill"],
-    ["stroke", "stroke"],
     ["stroke-dash", "strokeDash"],
   ])
     bindInput(id, (input) => {
@@ -980,43 +1050,135 @@ export async function initStudio() {
   for (const input of document.querySelectorAll("[data-crop]"))
     bindInput(input.id.slice(7), (el) => {
       const l = selectedLayer();
-      if (l?.type !== "image") return;
-      const k = el.dataset.crop,
-        v = Math.max(0, Math.min(100, Number(el.value))) / 100;
-      if (k === "x" || k === "y") {
-        l.crop[k] = Math.min(0.99, v);
-        l.crop[k === "x" ? "width" : "height"] = Math.min(
-          l.crop[k === "x" ? "width" : "height"],
-          1 - l.crop[k],
-        );
-      } else
-        l.crop[k] = Math.max(
-          0.01,
-          Math.min(v, 1 - l.crop[k === "width" ? "x" : "y"]),
-        );
+      if (l?.type !== "image" || !el.value.trim()) return;
+      l.crop = cropField(l.crop, el.dataset.crop, Number(el.value) / 100);
+      for (const other of document.querySelectorAll("[data-crop]"))
+        if (other !== el) other.value = String(Number((l.crop[other.dataset.crop] * 100).toFixed(2)));
     });
+  for (const input of document.querySelectorAll("[data-crop]"))
+    input.addEventListener("change", () => {
+      const l = selectedLayer();
+      if (l?.type === "image") input.value = String(Number((l.crop[input.dataset.crop] * 100).toFixed(2)));
+    });
+
+  if ($("crop-photo")) $("crop-photo").onclick = showCrop;
+
+  // Native color input previews continuously but contributes one undo entry per
+  // picker change. The paired HEX field commits a validated color atomically.
+  function bindColor(pickerId, hexId, getTarget, getColor, setColor) {
+    const picker = $(pickerId), hex = $(hexId);
+    if (!picker) return;
+    let before = null, targetAtStart = null;
+    const canEdit = target => Boolean(doc && target && !target.locked && !target.hidden && !blocked);
+    const syncColor = target => {
+      if (!target) return;
+      const value = getColor(target);
+      picker.value = value;
+      if (hex) hex.value = value.toUpperCase();
+    };
+    const commit = () => {
+      if (before) { remember(before); before = targetAtStart = null; }
+      saver?.flush();
+      if (doc) updateDisabled();
+    };
+    picker.addEventListener("input", () => {
+      const target = getTarget(), color = normalizeHex(picker.value);
+      if (!canEdit(target) || !color || color === getColor(target)) return;
+      if (targetAtStart && targetAtStart !== target) commit();
+      if (!before) { before = snapshot(); targetAtStart = target; }
+      setColor(target, color);
+      if (hex) hex.value = color.toUpperCase();
+      changed(null, { inspector: false });
+    });
+    picker.addEventListener("change", () => {
+      // Some browsers only dispatch the final change from their native picker.
+      const target = getTarget(), color = normalizeHex(picker.value);
+      if (canEdit(target) && color && getColor(target) !== color) {
+        if (!before) before = snapshot();
+        setColor(target, color);
+        if (hex) hex.value = color.toUpperCase();
+        changed(null, { inspector: false });
+      }
+      commit();
+    });
+    picker.addEventListener("blur", commit);
+    if (!hex) return;
+    let hexTarget = null;
+    hex.addEventListener("focus", () => { hexTarget = getTarget(); });
+    const commitHex = () => {
+      const target = getTarget(), color = normalizeHex(hex.value);
+      if (!canEdit(target) || (hexTarget && hexTarget !== target)) {
+        syncColor(target);
+        hexTarget = null;
+        return;
+      }
+      if (!color) {
+        message("Use a HEX color such as #336699. Previous color kept.");
+        syncColor(target);
+        return;
+      }
+      if (getColor(target) !== color) mutate(() => setColor(target, color));
+      syncColor(target);
+    };
+    hex.addEventListener("change", commitHex);
+    hex.addEventListener("blur", () => { commitHex(); hexTarget = null; });
+    hex.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); commitHex(); }
+      if (event.key === "Escape") { event.preventDefault(); syncColor(getTarget()); hex.blur(); }
+    });
+  }
+  bindColor("fill", "fill-hex", () => {
+    const l = selectedLayer();
+    return l && l.type !== "image" && l.shape !== "line" && l.fillEnabled !== false ? l : null;
+  }, l => l.fill, (l, color) => { l.fill = color; });
+  bindColor("stroke", "stroke-hex", () => selectedLayer()?.type === "shape" ? selectedLayer() : null,
+    l => l.stroke, (l, color) => {
+      l.stroke = color;
+      // A newly chosen border color should be visible, even on an initially unoutlined shape.
+      if (!l.strokeWidth) { l.strokeWidth = 1; $("stroke-width").value = "1"; }
+    });
+  bindColor("page-background", "page-background-hex", current,
+    page => page.background || "#ffffff", (page, color) => { page.background = color; });
+  if ($("page-background-reset")) $("page-background-reset").onclick = () => {
+    if (blocked || !current() || !current().background || current().background === "#ffffff") return;
+    mutate(() => { delete current().background; });
+    message("This page's background reset to white.");
+  };
+
   for (const k of ["bold", "italic"])
     $(k).onclick = () =>
       mutate(() => {
         const l = selectedLayer();
         if (l?.type === "text") l[k] = !l[k];
       });
-  $("align-layer").onchange = () => {
-    const mode = $("align-layer").value;
-    mutate(() => {
-      const l = selectedLayer();
-      if (!l) return;
-      if (mode === "left") l.x = 0;
-      if (mode === "center") l.x = (doc.item.width - l.width) / 2;
-      if (mode === "right") l.x = doc.item.width - l.width;
-      if (mode === "top") l.y = 0;
-      if (mode === "middle") l.y = (doc.item.height - l.height) / 2;
-      if (mode === "bottom") l.y = doc.item.height - l.height;
-    });
+  function alignLayer(mode) {
+    const l = selectedLayer();
+    if (!l || blocked || l.locked || l.hidden || !["left","center","right","top","middle","bottom"].includes(mode)) return;
+    // Use the rotated object's axis-aligned bounding box, so visible edges align
+    // to the page even when an object has been rotated.
+    const angle = l.rotation * Math.PI / 180,
+      w = Math.abs(Math.cos(angle)) * l.width + Math.abs(Math.sin(angle)) * l.height,
+      h = Math.abs(Math.sin(angle)) * l.width + Math.abs(Math.cos(angle)) * l.height;
+    let x = l.x, y = l.y;
+    if (mode === "left") x = (w-l.width)/2;
+    if (mode === "center") x = (doc.item.width - l.width) / 2;
+    if (mode === "right") x = doc.item.width - (w+l.width)/2;
+    if (mode === "top") y = (h-l.height)/2;
+    if (mode === "middle") y = (doc.item.height - l.height) / 2;
+    if (mode === "bottom") y = doc.item.height - (h+l.height)/2;
+    if (Math.abs(x-l.x) > 1e-8 || Math.abs(y-l.y) > 1e-8)
+      mutate(() => { l.x = x; l.y = y; });
+  }
+  if ($("align-layer")) $("align-layer").onchange = () => {
+    alignLayer($("align-layer").value);
     $("align-layer").value = "";
   };
+  document.querySelectorAll("[data-studio-align]").forEach(button => {
+    button.onclick = () => alignLayer(button.dataset.studioAlign);
+  });
   $("zoom").onchange = () => {
     inlineEditor.finish();
+    fitActive = $("zoom").selectedOptions[0]?.dataset.fit === "true";
     zoom = Number($("zoom").value);
     draw();
   };
@@ -1024,6 +1186,7 @@ export async function initStudio() {
     inlineEditor.finish();
     const stage = $("stage");
     const style = getComputedStyle(stage);
+    fitActive = true;
     const width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const height = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     zoom = Math.max(
@@ -1080,6 +1243,7 @@ export async function initStudio() {
       return [
         { label: l ? l.name : "Layer", actions: [
           ...(l ? [control("edit-text", "Edit text"),
+            ...(l.type === "image" && $("crop-photo") ? [control("crop-photo", "Crop photo")] : []),
             { id: "copy-layer", label: "Copy layer", disabled: blocked || l.locked, run: () => copyLayer() },
             { id: "cut-layer", label: "Cut layer", disabled: blocked || l.locked, run: () => copyLayer(true) },
             control("duplicate", "Duplicate layer"), control("lock", l.locked ? "Unlock layer" : "Lock layer"),
@@ -1113,8 +1277,16 @@ export async function initStudio() {
   $("canvas").onpointerdown = (event) => {
     if (event.button !== 0 || blocked || !doc) return;
     quickActions.close();
-    const point = coords(event),
-      hit = hitTest(current(), point.x, point.y);
+    const point = coords(event), existing = selectedLayer();
+    const radius = (event.pointerType === "touch" ? 20 : 12) / zoom;
+    function nearHandle(layer) {
+      if (!layer || layer.locked || layer.hidden) return false;
+      const angle = layer.rotation * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+      const x = layer.x + layer.width/2 + layer.width/2*c - layer.height/2*s;
+      const y = layer.y + layer.height/2 + layer.width/2*s + layer.height/2*c;
+      return Math.hypot(point.x-x, point.y-y) < radius;
+    }
+    const hit = nearHandle(existing) ? existing : hitTest(current(), point.x, point.y);
     selected = hit?.id || null;
     render();
     if (!hit) return;
@@ -1123,9 +1295,7 @@ export async function initStudio() {
       before: snapshot(),
       point,
       layer: clone(hit),
-      resize:
-        Math.hypot(point.x - hit.x - hit.width, point.y - hit.y - hit.height) <
-        12 / zoom,
+      resize: nearHandle(hit),
       moved: false,
     };
   };
@@ -1137,12 +1307,19 @@ export async function initStudio() {
       dy = point.y - gesture.point.y;
     if (!l) return;
     const snap = value => $("snap").checked && !event.altKey ? Math.round(value / Number($("grid-step").value)) * Number($("grid-step").value) : value;
+    const bounded = (value, min, max) => Math.min(max, Math.max(min, value));
     if (gesture.resize) {
-      l.width = Math.max(2, snap(gesture.layer.width + dx));
-      l.height = Math.max(2, snap(gesture.layer.height + dy));
+      const initial = gesture.layer, angle = initial.rotation * Math.PI/180,
+        c = Math.cos(angle), s = Math.sin(angle);
+      l.width = bounded(snap(initial.width + dx*c + dy*s), 2, 10000);
+      l.height = bounded(snap(initial.height - dx*s + dy*c), 2, 10000);
+      // Resize in the layer's own axes and keep its rotated top-left anchored.
+      const dw = (l.width-initial.width)/2, dh = (l.height-initial.height)/2;
+      l.x = bounded(initial.x + initial.width/2 + dw*c - dh*s - l.width/2, -10000, 10000);
+      l.y = bounded(initial.y + initial.height/2 + dw*s + dh*c - l.height/2, -10000, 10000);
     } else {
-      l.x = snap(gesture.layer.x + dx);
-      l.y = snap(gesture.layer.y + dy);
+      l.x = bounded(snap(gesture.layer.x + dx), -10000, 10000);
+      l.y = bounded(snap(gesture.layer.y + dy), -10000, 10000);
     }
     if (!gesture.moved) doc.revision++;
     gesture.moved = true;
@@ -1191,7 +1368,7 @@ export async function initStudio() {
     }
   });
   document.addEventListener("keydown", (event) => {
-    if (!doc || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+    if (!doc || event.target.closest?.("dialog[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
     if ((event.ctrlKey || event.metaKey) && event.target.closest?.("#studio-canvas,#studio-layers,#studio-pages")) {
       const key = event.key.toLowerCase();
       if (["c", "x", "v"].includes(key)) {
@@ -1274,14 +1451,31 @@ export async function initStudio() {
     )
       location.assign(a.href);
   });
-  document.querySelectorAll("[data-studio-panel]").forEach((button) => {
-    button.onclick = () => {
-      inlineEditor.finish();
-      $("editor").dataset.mobilePanel = button.dataset.studioPanel;
-      document.querySelectorAll("[data-studio-panel]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-      if (button.dataset.studioPanel === "canvas") $("fit").click();
-    };
+  function switchPanel(panel, { scroll = false } = {}) {
+    inlineEditor.finish();
+    $("editor").dataset.mobilePanel = panel;
+    const buttons = [...document.querySelectorAll("[data-studio-panel]")];
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.studioPanel === panel)));
+    // Fit remains responsive; an explicitly selected zoom survives panel changes.
+    if (panel === "canvas" && fitActive) $("fit").click();
+    if (scroll) buttons.find(b => b.dataset.studioPanel === panel)?.closest(".studio-mobile-panels")?.scrollIntoView({ block: "nearest" });
+  }
+  function showCanvasForText() {
+    const mobilePanels = document.querySelector(".studio-mobile-panels");
+    if (mobilePanels && getComputedStyle(mobilePanels).display !== "none" && $("editor").dataset.mobilePanel !== "canvas")
+      switchPanel("canvas");
+  }
+  document.querySelectorAll("[data-studio-panel]").forEach(button => {
+    button.onclick = () => switchPanel(button.dataset.studioPanel, { scroll: true });
   });
+  let resizeFrame = 0;
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => {
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      if (doc && fitActive && !$("editor").hidden && $("stage").clientWidth && $("stage").clientHeight && !inlineEditor.activeId)
+        $("fit").click();
+    });
+  }).observe($("stage"));
   let navigation = Promise.resolve();
   window.addEventListener("popstate", () => {
     const target = new URL(location.href);

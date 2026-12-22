@@ -18,7 +18,7 @@ export async function siteGuide(full=false){
  '## Privacy, storage and offline tools',
  'No document-upload conversion endpoint is used. Studio projects and original images autosave in IndexedDB on the current browser origin. Project backups include editable data and image assets and import as new drafts. Use backups to move from a temporary hosting domain to a permanent domain.',
  'The hosted PWA verifies a live same-origin endpoint before conversion/export. Installed CLI, module, local static HTML/CSS/JS workspace and local Studio work offline after installation. Native Python image/PDF conversion uses Pillow and PDFium without Node. Word conversion and the visual editor require a browser. Both pmdconverter and pmd-converter launch the terminal toolbox.',
- 'A double-sided visiting card exports front.pmd and back.pmd at 85 × 55 mm. Each side remains editable in its Studio draft. The gallery includes 50 editable starter designs across ten categories; placeholder contact details must be replaced before printing.','',
+ 'A double-sided visiting card exports front.pmd and back.pmd at 85 × 55 mm. Each side remains editable in its Studio draft. The gallery includes 50 editable publications and 100 editions across ten categories, with a separate purpose filter including Editorial. Choose an edition to open a new Studio draft; replace all sample details before printing.','',
  '## Project sources','- [Engine, CLI and offline app](https://github.com/gulshanhex/pmdconverter)','- [Website and Studio source](https://github.com/gulshanhex/pmdconverter-site)',
  `- [FAQ](${absolute('/faq/')})`,`- [Privacy](${absolute('/privacy/')})`,`- [Sitemap index](${absolute('/sitemap-index.xml')})`,
  `- [Full Markdown guide](${absolute('/llms.md')})`];

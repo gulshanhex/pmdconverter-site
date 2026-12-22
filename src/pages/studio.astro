@@ -11,10 +11,10 @@ const description = 'Practice PageMaker-style layouts online for free. Create vi
 ---
 <BaseLayout title={title} description={description} canonicalPath="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/" structuredData={[topicFaqSchema("/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/", studioAnswers)]} image={{src:'/media/pmd-converter-og.png',alt:'PMD Converter tools for designing and exporting PageMaker layouts'}}>
 <section class="studio container" id="studio-root">
-  <header class="studio-heading"><div><span class="eyebrow-badge">CREATE • EDIT • PRINT</span><h1>Practice PageMaker Layouts Online</h1><p>Create a new PageMaker layout in your browser, for free. Start with a blank page or an editable Studio design, and export a new .pmd file for desktop Adobe PageMaker 7.</p></div><a href="/tutorials/design-studio/">Studio guide ↗</a></header>
+  <header class="studio-heading"><div><span class="eyebrow-badge">CREATE • EDIT • PRINT</span><h1>Practice PageMaker Layouts Online</h1><p>Create a new PageMaker layout in your browser, for free. Start with a blank page or an editable Studio design, and export a new .pmd file for desktop Adobe PageMaker 7.</p></div><nav class="studio-guide-links" aria-label="Design Studio guides"><a href="/tutorials/design-studio/">Studio guide</a><a href="/tutorials/design-studio-phone/">Phone guide</a><a href="/tutorials/design-studio-desktop/">Desktop guide</a></nav></header>
   <p id="studio-message" role="status" aria-live="polite"></p>
   <div id="studio-home">
-    <section class="studio-welcome"><div><span class="studio-step">01 / A CLEAN START</span><h2>First, choose your blank sheet.</h2><p>22 blank sizes or your own dimensions. <a href="#studio-designs">Browse 50 editable designs ↓</a>.</p></div><label class="studio-import btn-secondary">Import project backup<input id="studio-import" type="file" accept=".json,application/json" /></label></section>
+    <section class="studio-welcome"><div><span class="studio-step">01 / A CLEAN START</span><h2>Start with a blank page</h2><p>Choose one of 22 sizes or enter your own dimensions to create a layout from scratch. Prefer a ready-made layout? <a href="#studio-designs">Browse 50 editable designs ↓</a>.</p></div><label class="studio-import btn-secondary">Import project backup<input id="studio-import" type="file" accept=".json,application/json" /></label></section>
     <div id="studio-presets">
       <div class="studio-sheet-actions">
         <details id="studio-sheet-picker" class="studio-sheet-picker">
@@ -38,18 +38,132 @@ const description = 'Practice PageMaker-style layouts online for free. Create vi
     </div>
     <form id="studio-create" class="studio-create" hidden><div><span class="studio-step">02 / CREATE FROM SCRATCH</span><h2>What are you making?</h2><p id="studio-selected-preset"></p></div><div class="studio-form-grid"><label>Publication type<select id="studio-category">{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label><label>Project title<input id="studio-new-title" maxlength="200" placeholder="My next great layout" /></label><label id="studio-sided-label"><input id="studio-double" type="checkbox" /> Double-sided visiting card (Front + Back)</label></div><fieldset class="studio-size-section"><legend>Page dimensions</legend><PageSizeFields prefix="new-size" /><p class="studio-small">This is the canvas and exported PMD size. You can change it later in Page setup.</p></fieldset><p id="studio-create-error" role="alert"></p><p id="studio-size-note"></p><div class="studio-row"><button class="btn-primary" type="submit">Create from scratch →</button><button id="studio-change-size" type="button" class="btn-secondary">Change sheet</button></div></form>
     <section class="studio-drafts"><span class="studio-step">YOUR WORKSPACE</span><h2>Continue editing</h2><p>Open a Studio draft saved on this device, or import a .pmd-studio.json project backup to continue elsewhere. Studio creates new layouts. It does not run Adobe PageMaker in the browser or open and edit existing .pmd files.</p><div id="studio-drafts"></div></section>
-    <section id="studio-designs" class="studio-designs" hidden><div class="studio-design-heading"><div><h2>50 editable publications</h2><p>Choose from 100 editions for business, campaigns, cultural programmes and celebrations. Each edition opens as its own editable draft.</p></div></div><div class="studio-catalog-filters"><label>Search publications<input id="studio-design-search" type="search" placeholder="Try Diwali, bakery or wedding" /></label><label>Publication type<select id="studio-design-category"><option value="all">All publication types</option>{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label><label>Purpose<select id="studio-design-purpose"><option value="all">All purposes</option></select></label><button class="studio-text-button" id="studio-design-reset" type="button">Clear filters</button></div><p id="studio-design-count" role="status" class="studio-catalog-count"></p><div id="studio-design-list" class="studio-design-list"></div></section>
+    <section id="studio-designs" class="studio-designs" hidden><div class="studio-design-heading"><div><h2>50 editable publications</h2><p>Choose from 100 editions, including Editorial layouts, business, campaigns and celebrations. Choose Editorial under Purpose to find editorial-style publications. Each edition opens as its own editable draft.</p></div></div><div class="studio-catalog-filters"><label>Search publications<input id="studio-design-search" type="search" placeholder="Try Diwali, bakery or wedding" /></label><label>Publication type<select id="studio-design-category"><option value="all">All publication types</option>{CATEGORIES.map(([value,label])=><option value={value}>{label}</option>)}</select></label><label>Purpose<select id="studio-design-purpose"><option value="all">All purposes</option></select></label><button class="studio-text-button" id="studio-design-reset" type="button">Clear filters</button></div><p id="studio-design-count" role="status" class="studio-catalog-count"></p><div id="studio-design-list" class="studio-design-list"></div></section>
     <TopicAnswers id="studio-questions" title="PageMaker Online: Design Studio Questions" entries={studioAnswers} />
   </div>
   <div id="studio-editor" hidden>
     <div class="studio-projectbar"><label class="studio-title-label">Project title<input id="studio-title" maxlength="200" /></label><span id="studio-save-state" class="studio-save-state" role="status" aria-live="polite">Saving…</span><button id="studio-backup" type="button" class="btn-secondary">↓ Project backup</button><button id="studio-home-btn" type="button" class="btn-secondary">All drafts</button></div>
     <div id="studio-save-error" class="studio-alert" role="alert" hidden><p id="studio-save-error-text"></p><button id="studio-retry" type="button">Retry save</button><button id="studio-copy" type="button">Open a separate copy</button><button id="studio-error-backup" type="button">Download project backup</button></div>
-    <div class="studio-toolbar" role="toolbar" aria-label="Design tools"><button id="studio-quick-actions" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="studio-quick-menu">⋯ Quick actions</button><button id="studio-add-text" type="button">T Text</button><label class="studio-file-button">▧ Photo<input id="studio-image" type="file" accept="image/png,image/jpeg,image/svg+xml" /></label><button id="studio-add-rect" type="button">□ Rectangle</button><button id="studio-add-ellipse" type="button">○ Ellipse</button><button id="studio-add-line" type="button">╱ Line</button><button id="studio-edit-text" type="button">Edit text</button><button id="studio-page-setup" type="button">Page setup</button><span class="studio-divider"></span><button id="studio-undo" type="button" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button><button id="studio-redo" type="button">↷ Redo</button><label class="studio-zoom">Zoom<select id="studio-zoom"><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="2.5">250%</option><option value="3">300%</option><option value="4">400%</option><option value="5">500%</option></select></label><button id="studio-fit" type="button">Fit page</button><label><input id="studio-guides" type="checkbox" checked /> Guides</label><label class="studio-snap"><input id="studio-snap" type="checkbox" /> Snap <select id="studio-grid-step" aria-label="Snap grid spacing"><option value="5">5 pt</option><option value="10">10 pt</option><option value="1">1 pt</option></select></label><button id="studio-preview" type="button">Preview</button><button id="studio-export" type="button" class="studio-export-btn">Export PMD ↗</button></div>
-    <div class="studio-mobile-panels" role="group" aria-label="Mobile workspace"><button type="button" data-studio-panel="canvas" aria-pressed="true">Canvas</button><button type="button" data-studio-panel="layers" aria-pressed="false">Pages &amp; layers</button><button type="button" data-studio-panel="properties" aria-pressed="false">Properties</button></div>
+    <div class="studio-toolbar" aria-label="Design tools">
+      <div class="studio-toolbar-primary" role="group" aria-label="Common actions">
+        <button id="studio-quick-actions" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="studio-quick-menu" title="Show editing and page actions">⋯ Quick actions</button>
+        <button id="studio-undo" type="button" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
+        <button id="studio-redo" type="button" title="Redo (Ctrl/Cmd+Shift+Z)">↷ Redo</button>
+        <button id="studio-preview" type="button" title="Preview the printed page">Preview</button>
+        <button id="studio-export" type="button" class="studio-export-btn" title="Export PageMaker 7 PMD pages">Export PMD</button>
+      </div>
+      <div class="studio-tool-strip-heading"><strong>Design &amp; page tools</strong><span id="studio-tool-strip-hint">Swipe or scroll for more tools ↔</span></div>
+      <div class="studio-tool-strip" role="group" aria-label="Insert and view tools" aria-describedby="studio-tool-strip-hint" tabindex="0">
+        <button id="studio-add-text" type="button" title="Add an editable text layer">T Text</button>
+        <label class="studio-file-button">▧ Photo<input id="studio-image" type="file" accept="image/png,image/jpeg,image/svg+xml" aria-label="Add photo" /></label>
+        <button id="studio-add-rect" type="button">□ Rectangle</button>
+        <button id="studio-add-ellipse" type="button">○ Ellipse</button>
+        <button id="studio-add-line" type="button">╱ Line</button>
+        <button id="studio-edit-text" type="button" title="Edit selected text on the canvas">Edit text</button>
+        <button id="studio-page-setup" type="button" title="Set the page size and orientation">Page setup</button>
+        <span class="studio-divider" aria-hidden="true"></span>
+        <label class="studio-zoom">Zoom<select id="studio-zoom"><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="2.5">250%</option><option value="3">300%</option><option value="4">400%</option><option value="5">500%</option></select></label>
+        <button id="studio-fit" type="button" title="Fit the entire page to the canvas area">Fit page</button>
+        <label><input id="studio-guides" type="checkbox" checked /> Guides</label>
+        <label class="studio-snap"><input id="studio-snap" type="checkbox" /> Snap <select id="studio-grid-step" aria-label="Snap grid spacing"><option value="5">5 pt</option><option value="10">10 pt</option><option value="1">1 pt</option></select></label>
+      </div>
+    </div>
+    <div class="studio-mobile-panels" role="group" aria-label="Mobile workspace">
+      <button type="button" data-studio-panel="canvas" aria-pressed="true" aria-controls="studio-canvas-panel">Canvas</button>
+      <button type="button" data-studio-panel="layers" aria-pressed="false" aria-controls="studio-layer-panel">Pages &amp; layers</button>
+      <button type="button" data-studio-panel="properties" aria-pressed="false" aria-controls="studio-properties-panel">Properties</button>
+    </div>
     <div class="studio-editor-grid">
-      <aside class="studio-layers"><div class="studio-panel-heading"><h2>Pages &amp; layers</h2><button id="studio-add-page" type="button" aria-label="Add page">＋</button></div><div id="studio-pages" class="studio-pages" role="group" aria-label="Pages and sides"></div><button id="studio-duplicate-page" type="button" class="studio-text-button">Duplicate this page</button><button id="studio-remove-page" type="button" class="studio-text-button">Delete this page</button><p class="studio-label">LAYERS · TOP FIRST</p><div id="studio-layers"></div><p class="studio-small">Locked layers stay fixed; hidden layers do not export. Select a layer here to unlock or show it.</p></aside>
-      <section class="studio-workbench" aria-label="Design canvas"><div id="studio-dimension-bar"></div><div id="studio-stage" class="studio-stage"><div id="studio-paper" class="studio-paper"><canvas id="studio-canvas" tabindex="0" aria-label="Design canvas. Select layers with a click or touch. Use the properties panel for precise position and size."></canvas><textarea id="studio-inline-text" aria-label="Edit text on canvas" maxlength="50000" spellcheck="true" hidden></textarea><div id="studio-guide-overlay" aria-hidden="true"></div><div id="studio-selection" aria-hidden="true" hidden><span></span></div></div></div><div class="studio-canvas-footer"><span id="studio-page-label"></span><span>Arrows: nudge · Shift: 10 pt · Alt: bypass snap</span></div></section>
-      <aside class="studio-properties"><h2>Properties</h2><p id="studio-no-selection">Add something to make it yours. Then select a layer to edit.</p><div id="studio-inspector" hidden><div class="studio-row studio-layer-state"><button id="studio-lock" type="button" aria-pressed="false">Lock layer</button><button id="studio-hide" type="button" aria-pressed="false">Hide layer</button></div><label>Layer name<input id="studio-layer-name" maxlength="100" /></label><div class="studio-numbers">{[['x','X (pt)'],['y','Y (pt)'],['width','Width (pt)'],['height','Height (pt)'],['rotation','Rotation (°)'],['opacity','Opacity (%)']].map(([key,label])=><label>{label}<input id={`studio-prop-${key}`} data-prop={key} type="number" step={key==='opacity'?'1':'0.1'} /></label>)}</div><label>Layer opacity <span id="studio-opacity-value">100%</span><input id="studio-layer-opacity" type="range" min="0" max="100" step="1" /></label><div id="studio-text-properties"><p class="studio-small">Type here or double-click text on the canvas. Ctrl/Cmd+Enter finishes canvas editing.</p><label>Text<textarea id="studio-text" rows="4" maxlength="50000"></textarea></label><label>Font<select id="studio-font">{FONTS.map(font=><option>{font}</option>)}</select></label><label class="studio-file-button">Import TTF / OTF font<input id="studio-font-file" type="file" accept=".ttf,.otf,font/ttf,font/otf" /></label><p class="studio-small">Common print families use fonts available on this device. Import the original font for an exact match; it stays in your draft and backup.</p><label>Font size (pt)<input id="studio-font-size" type="number" min="1" max="500" /></label><label>Line spacing<input id="studio-line-height" type="number" min="1" max="3" step="0.05" value="1.25" /></label><div class="studio-row"><button id="studio-bold" type="button" aria-pressed="false">Bold</button><button id="studio-italic" type="button" aria-pressed="false">Italic</button></div><label>Text alignment<select id="studio-text-align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label></div><label id="studio-fill-label">Fill color<input id="studio-fill" type="color" /></label><div id="studio-shape-properties"><label class="studio-checkbox"><input id="studio-transparent" type="checkbox" /> Transparent fill (outline only)</label><label>Border color<input id="studio-stroke" type="color" /></label><label>Border width (pt)<input id="studio-stroke-width" type="number" min="0" max="30" step="0.5" /></label><label>Stroke style<select id="studio-stroke-dash"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label></div><div id="studio-image-properties"><p class="studio-small">Photo crop · percentage of the original image</p><div class="studio-numbers">{[['x','Left'],['y','Top'],['width','Width'],['height','Height']].map(([key,label])=><label>{label} (%)<input id={`studio-crop-${key}`} data-crop={key} type="number" min={key==='width'||key==='height'?'1':'0'} max="100" /></label>)}</div></div><label>Align layer<select id="studio-align-layer"><option value="">Choose alignment</option><option value="left">Left edge</option><option value="center">Horizontal center</option><option value="right">Right edge</option><option value="top">Top edge</option><option value="middle">Vertical center</option><option value="bottom">Bottom edge</option></select></label><div class="studio-row"><button id="studio-forward" type="button">Bring forward</button><button id="studio-backward" type="button">Send backward</button><button id="studio-to-front" type="button">Bring to front</button><button id="studio-to-back" type="button">Send to back</button><button id="studio-duplicate" type="button">Duplicate</button><button id="studio-delete" type="button">Delete layer</button></div></div></aside>
+      <aside class="studio-layers" id="studio-layer-panel" aria-label="Pages and layers"><div class="studio-panel-heading"><h2>Pages &amp; layers</h2><button id="studio-add-page" type="button" aria-label="Add page" title="Add another page">＋</button></div><div id="studio-pages" class="studio-pages" role="group" aria-label="Pages and sides"></div><button id="studio-duplicate-page" type="button" class="studio-text-button">Duplicate this page</button><button id="studio-remove-page" type="button" class="studio-text-button">Delete this page</button><p class="studio-label">LAYERS · TOP FIRST</p><div id="studio-layers"></div><p class="studio-small">Locked layers stay fixed; hidden layers do not export. Select a layer here to unlock or show it.</p></aside>
+      <section class="studio-workbench" id="studio-canvas-panel" aria-label="Design canvas"><div id="studio-dimension-bar"></div><div id="studio-stage" class="studio-stage"><div id="studio-paper" class="studio-paper"><canvas id="studio-canvas" tabindex="0" aria-label="Design canvas. Select layers with a click or touch. Use the properties panel for precise position and size."></canvas><textarea id="studio-inline-text" aria-label="Edit text on canvas" maxlength="50000" spellcheck="true" hidden></textarea><div id="studio-guide-overlay" aria-hidden="true"></div><div id="studio-selection" aria-hidden="true" hidden><span></span></div></div></div><div class="studio-canvas-footer"><span id="studio-page-label"></span><span class="studio-keyboard-hint">Arrows: nudge · Shift: 10 pt · Alt: bypass snap</span></div></section>
+      <aside class="studio-properties" id="studio-properties-panel" aria-label="Properties">
+        <h2>Properties</h2>
+        <p id="studio-no-selection">Select text, a photo, or a shape on the canvas or in Pages &amp; layers to edit it.</p>
+        <div id="studio-inspector" hidden>
+          <p id="studio-selection-state" class="studio-small studio-selection-state" hidden></p>
+          <section class="studio-property-group" id="studio-text-properties" aria-labelledby="studio-text-heading">
+            <h3 id="studio-text-heading">Text</h3>
+            <label>Text<textarea id="studio-text" rows="3" maxlength="50000"></textarea></label>
+            <p class="studio-small">Edit here, or use Edit text to type on the canvas.</p>
+            <label>Font family<select id="studio-font">{FONTS.map(font=><option>{font}</option>)}</select></label>
+            <label>Font size (pt)<input id="studio-font-size" type="number" min="1" max="500" /></label>
+            <div class="studio-row"><button id="studio-bold" type="button" aria-pressed="false">Bold</button><button id="studio-italic" type="button" aria-pressed="false">Italic</button></div>
+            <label>Text alignment<select id="studio-text-align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+            <details class="studio-advanced" id="studio-typography-options">
+              <summary>Advanced typography</summary>
+              <label>Line spacing<input id="studio-line-height" type="number" min="1" max="3" step="0.05" value="1.25" /></label>
+              <label class="studio-file-button">Import TTF / OTF font<input id="studio-font-file" type="file" accept=".ttf,.otf,font/ttf,font/otf" /></label>
+              <p class="studio-small">Use fonts available on your device, or import a local font. Imported fonts stay in the editable draft and backup.</p>
+            </details>
+          </section>
+          <section class="studio-property-group" id="studio-image-properties" aria-labelledby="studio-photo-heading">
+            <h3 id="studio-photo-heading">Photo</h3>
+            <button id="studio-crop-photo" type="button" class="studio-property-action">Crop photo</button>
+            <p class="studio-small">Choose which part of the original photo remains visible.</p>
+            <details class="studio-advanced" id="studio-crop-numbers">
+              <summary>Advanced crop percentages</summary>
+              <p class="studio-small">Percentage of the original image.</p>
+              <div class="studio-numbers">{[['x','Left'],['y','Top'],['width','Width'],['height','Height']].map(([key,label])=><label>{label} (%)<input id={`studio-crop-${key}`} data-crop={key} type="number" min={key==='width'||key==='height'?'1':'0'} max="100" /></label>)}</div>
+            </details>
+          </section>
+          <section class="studio-property-group" aria-labelledby="studio-color-heading">
+            <h3 id="studio-color-heading">Color</h3>
+            <div id="studio-fill-label" class="studio-color-control">
+              <span id="studio-fill-caption">Fill color</span>
+              <div class="studio-color-fields">
+                <label><span class="sr-only">Fill or text color</span><input id="studio-fill" type="color" /></label>
+                <label><span class="sr-only">Fill or text color in HEX</span><input id="studio-fill-hex" type="text" placeholder="#000000" maxlength="7" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+              </div>
+            </div>
+            <div id="studio-shape-properties">
+              <label class="studio-checkbox"><input id="studio-transparent" type="checkbox" /> Transparent fill (outline only)</label>
+              <div class="studio-color-control"><span>Border color</span><div class="studio-color-fields">
+                <label><span class="sr-only">Border color</span><input id="studio-stroke" type="color" /></label>
+                <label><span class="sr-only">Border color in HEX</span><input id="studio-stroke-hex" type="text" placeholder="#000000" maxlength="7" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+              </div></div>
+              <details class="studio-advanced" id="studio-stroke-options">
+                <summary>Stroke options</summary>
+                <label>Border width (pt)<input id="studio-stroke-width" type="number" min="0" max="30" step="0.5" /></label>
+                <label>Stroke style<select id="studio-stroke-dash"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
+              </details>
+            </div>
+            <label class="studio-opacity-label">Layer opacity <span id="studio-opacity-value">100%</span><input id="studio-layer-opacity" type="range" min="0" max="100" step="1" /></label>
+          </section>
+          <section class="studio-property-group" aria-labelledby="studio-align-heading">
+            <h3 id="studio-align-heading">Align to page</h3>
+            <div class="studio-align-buttons" role="group" aria-label="Align selected layer to the page">
+              { [['left','Left','Align to the left edge'],['center','Center','Center horizontally'],['right','Right','Align to the right edge'],['top','Top','Align to the top edge'],['middle','Middle','Center vertically'],['bottom','Bottom','Align to the bottom edge']].map(([value,label,title]) => <button data-studio-align={value} type="button" title={title}>{label}</button>)}
+            </div>
+            <select id="studio-align-layer" aria-label="Align layer" hidden><option value="">Choose alignment</option><option value="left">Left edge</option><option value="center">Horizontal center</option><option value="right">Right edge</option><option value="top">Top edge</option><option value="middle">Vertical center</option><option value="bottom">Bottom edge</option></select>
+          </section>
+          <details class="studio-property-group studio-advanced" id="studio-position-options">
+            <summary>Position &amp; size</summary>
+            <p class="studio-small">Exact dimensions and position in points, rotation in degrees.</p>
+            <div class="studio-numbers">{[['x','X (pt)'],['y','Y (pt)'],['width','Width (pt)'],['height','Height (pt)'],['rotation','Rotation (°)'],['opacity','Opacity (%)']].map(([key,label])=><label>{label}<input id={`studio-prop-${key}`} data-prop={key} type="number" step={key==='opacity'?'1':'0.1'} /></label>)}</div>
+          </details>
+          <section class="studio-property-group" aria-labelledby="studio-arrange-heading">
+            <h3 id="studio-arrange-heading">Arrange layer</h3>
+            <label>Layer name<input id="studio-layer-name" maxlength="100" /></label>
+            <div class="studio-row studio-layer-state">
+              <button id="studio-lock" type="button" aria-pressed="false">Lock layer</button><button id="studio-hide" type="button" aria-pressed="false">Hide layer</button>
+              <button id="studio-duplicate" type="button">Duplicate</button><button id="studio-delete" type="button" class="studio-danger-action">Delete layer</button>
+            </div>
+            <div class="studio-row">
+              <button id="studio-forward" type="button" title="Move one step up in the layer stack">Bring forward</button><button id="studio-backward" type="button" title="Move one step down in the layer stack">Send backward</button>
+              <button id="studio-to-front" type="button">Bring to front</button><button id="studio-to-back" type="button">Send to back</button>
+            </div>
+          </section>
+        </div>
+        <details class="studio-property-group studio-advanced" id="studio-background-options">
+          <summary>Page background</summary>
+          <p class="studio-small">Changes this page only, including its preview and PMD export.</p>
+          <div class="studio-color-control"><span>Background color</span><div class="studio-color-fields">
+            <label><span class="sr-only">Background color</span><input id="studio-page-background" type="color" value="#ffffff" /></label>
+            <label><span class="sr-only">Background color in HEX</span><input id="studio-page-background-hex" type="text" value="#ffffff" maxlength="7" autocapitalize="off" autocomplete="off" spellcheck="false" /></label>
+          </div></div>
+          <button id="studio-page-background-reset" type="button" class="studio-property-action">Reset to white</button>
+        </details>
+      </aside>
     </div>
     <p class="studio-export-note">You can edit each element in your Studio draft. Each exported PMD page contains one image.</p>
   </div>
@@ -62,7 +176,7 @@ const description = 'Practice PageMaker-style layouts online for free. Create vi
       <div class="studio-row"><button class="btn-primary" type="submit">Apply size</button><button id="studio-page-setup-cancel" type="button" class="btn-secondary">Cancel</button></div>
     </form>
   </dialog>
-  <dialog id="studio-preview-dialog" class="studio-dialog"><form method="dialog"><button aria-label="Close preview">×</button></form><h2>Print preview</h2><p id="studio-export-dimensions"></p><div class="studio-dialog-canvas"><canvas id="studio-preview-canvas"></canvas></div><p>You can edit each element in your Studio draft. Each exported PMD page contains one image.</p><button id="studio-confirm-export" type="button" class="btn-primary">Download all pages as PMD</button><p id="studio-export-status" role="status"></p></dialog>
+  <dialog id="studio-preview-dialog" class="studio-dialog" aria-labelledby="studio-preview-heading"><form method="dialog"><button aria-label="Close preview">×</button></form><h2 id="studio-preview-heading">Print preview</h2><p id="studio-export-dimensions"></p><div class="studio-dialog-canvas"><canvas id="studio-preview-canvas"></canvas></div><p><strong>PMD output:</strong> one flattened page image per PMD; text, shapes and photos are not separately editable in Adobe PageMaker 7. Keep a Studio project backup to edit your original layout later.</p><button id="studio-confirm-export" type="button" class="btn-primary">Download all pages as PMD</button><p id="studio-export-status" role="status"></p></dialog>
 </section>
 <script>
   import {initStudio} from '../features/studio/editor.js';

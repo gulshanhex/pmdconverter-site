@@ -42,10 +42,27 @@ export function wrapText(ctx, text, width) {
   }
   return result;
 }
+// Shared by the editor, print preview, export and the crop-dialog preview.
+export function paintPhoto(ctx, layer, image) {
+  const c = layer.crop,
+    sx = c.x * image.width,
+    sy = c.y * image.height,
+    sw = c.width * image.width,
+    sh = c.height * image.height,
+    ratio = Math.max(layer.width / sw, layer.height / sh),
+    dw = sw * ratio,
+    dh = sh * ratio;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, layer.width, layer.height);
+  ctx.clip();
+  ctx.drawImage(image, sx, sy, sw, sh, (layer.width - dw) / 2, (layer.height - dh) / 2, dw, dh);
+  ctx.restore();
+}
 export function paintPage(ctx, doc, page, images, scale = 1) {
   ctx.save();
   ctx.scale(scale, scale);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = page.background || "#ffffff";
   ctx.fillRect(0, 0, doc.item.width, doc.item.height);
   for (const layer of page.layers) {
     if (layer.hidden) continue;
@@ -109,25 +126,7 @@ export function paintPage(ctx, doc, page, images, scale = 1) {
     } else {
       const image = images.get(layer.assetId);
       if (image) {
-        const c = layer.crop,
-          sx = c.x * image.width,
-          sy = c.y * image.height,
-          sw = c.width * image.width,
-          sh = c.height * image.height;
-        const ratio = Math.max(layer.width / sw, layer.height / sh),
-          dw = sw * ratio,
-          dh = sh * ratio;
-        ctx.drawImage(
-          image,
-          sx,
-          sy,
-          sw,
-          sh,
-          (layer.width - dw) / 2,
-          (layer.height - dh) / 2,
-          dw,
-          dh,
-        );
+        paintPhoto(ctx, layer, image);
       }
     }
     ctx.restore();

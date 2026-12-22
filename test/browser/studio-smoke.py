@@ -41,6 +41,7 @@ def editing_checks(page):
     control('edit-text').click()
     expect(editor).to_have_value('Second headline')
     editor.press('Escape')
+    control('typography-options').locator('summary').click()
     control('line-height').fill('1.5')
     control('font').select_option('Garamond')
     control('font-file').set_input_files(ROOT/'public/assets/pdfjs/standard_fonts/LiberationSans-Regular.ttf')
@@ -57,6 +58,7 @@ def editing_checks(page):
     assert float(control('zoom').input_value()) < 5
     control('zoom').select_option('1')
     control('add-rect').click()
+    control('position-options').locator('summary').click()
     control('prop-x').fill('220')
     control('prop-opacity').fill('50')
     expect(control('opacity-value')).to_have_text('50%')
@@ -65,6 +67,7 @@ def editing_checks(page):
     control('transparent').check()
     assert control('canvas').evaluate(pixel) == [255,255,255,255]
     control('add-line').click()
+    control('stroke-options').locator('summary').click()
     control('stroke-dash').select_option('dashed')
     control('stroke-width').fill('4')
     control('prop-rotation').fill('45')
@@ -124,10 +127,10 @@ try:
   page.locator('#studio-category').select_option('visiting-card');page.locator('#studio-double').check();page.locator('#studio-new-title').fill('North Studio · visiting card');page.get_by_role('button',name='Create from scratch').click();saved(page)
   project_url=page.url
   text(page,'NORTH\nDESIGN STUDIO');page.locator('#studio-font-size').fill('22');page.locator('#studio-bold').click();page.locator('#studio-fill').fill('#1b4166');saved(page)
-  page.locator('#studio-image').set_input_files({'name':'front.png','mimeType':'image/png','buffer':png((18,107,201))});saved(page)
-  page.locator('#studio-crop-x').fill('10');page.locator('#studio-prop-width').fill('75');saved(page)
+  page.locator('#studio-image').set_input_files({'name':'front.png','mimeType':'image/png','buffer':png((18,107,201))});expect(page.locator('.studio-layer-button')).to_have_count(2);saved(page)
+  page.locator('#studio-crop-numbers summary').click();page.locator('#studio-crop-x').fill('10');page.locator('#studio-position-options summary').click();page.locator('#studio-prop-width').fill('75');saved(page)
   front=stored(page)
-  page.get_by_role('button',name='Back',exact=True).click();text(page,'GOOD DESIGN.\nGREAT FIRST IMPRESSIONS.');page.locator('#studio-image').set_input_files({'name':'back.png','mimeType':'image/png','buffer':png((42,179,139))});saved(page)
+  page.get_by_role('button',name='Back',exact=True).click();text(page,'GOOD DESIGN.\nGREAT FIRST IMPRESSIONS.');page.locator('#studio-image').set_input_files({'name':'back.png','mimeType':'image/png','buffer':png((42,179,139))});expect(page.locator('.studio-layer-button')).to_have_count(2);saved(page)
   before=stored(page);page.reload();saved(page);after=stored(page)
   (OUT/'before.json').write_text(json.dumps(before,indent=2));(OUT/'after.json').write_text(json.dumps(after,indent=2));assert before==after,(before,after)
   assert after['activePageId']==after['pages'][1]['id'];assert len(after['assets'])==2

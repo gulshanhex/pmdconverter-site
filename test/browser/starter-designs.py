@@ -17,7 +17,7 @@ def bounds(page):
 report={}
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch(headless=True);context=browser.new_context(accept_downloads=True,viewport={'width':1440,'height':1000});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  browser=p.chromium.launch(headless=True,**({'executable_path':os.environ['PMD_TEST_CHROMIUM']} if os.environ.get('PMD_TEST_CHROMIUM') else {}));context=browser.new_context(accept_downloads=True,viewport={'width':1440,'height':1000});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   designs=json.loads((ROOT/'public/assets/designs/catalog.json').read_text())['designs']
   for i,design in enumerate([] if os.environ.get('PMD_SKIP_CATALOG_IMPORTS') else designs):
    page.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/');expect(page.locator('.studio-design-card')).to_have_count(50)
@@ -42,11 +42,11 @@ try:
    page.goto(project_url);saved(page)
    for width in sizes:
     page.set_viewport_size({'width':width,'height':900});page.evaluate('t=>{document.documentElement.dataset.theme=t;scrollTo(0,0)}',theme);page.locator('#studio-fit').click();page.locator('#studio-editor').screenshot(path=OUT/f'studio-{theme}-{width}.png');assert not bounds(page)['overflow'],(theme,width,bounds(page))
-   for route,label in [('/','home'),('/pagemaker-7-blank-templates/','templates')]:
+   for route,label in [('/pdf-to-pagemaker-7-pmd-converter/','pdf'),('/pagemaker-7-blank-templates/','templates')]:
     page.goto(base+route)
     for width in sizes:
      page.set_viewport_size({'width':width,'height':900});page.evaluate('t=>document.documentElement.dataset.theme=t',theme);b=bounds(page);assert not b['overflow'] and not b['outside'],(route,theme,width,b)
-     if label=='home':
+     if label=='pdf':
       for filter in ['print','magazine','screen','all']:
        page.locator(f'[data-tpl-filter="{filter}"]').click();b=bounds(page);assert not b['overflow'] and not b['outside'],(route,theme,width,filter,b)
      if width in [320,390,1440]:page.locator('.template-catalog').screenshot(path=OUT/f'{label}-{theme}-{width}.png')

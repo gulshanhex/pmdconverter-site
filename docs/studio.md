@@ -1,12 +1,14 @@
 # Studio architecture and recovery
 
-Studio loads only on `/studio/`; converters do not import its editor. The preset catalog is shared with the 22-template library. Template links use validated slugs; project links use stable local IDs.
+Studio loads only on `/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/` (with a legacy `/studio/` alias); converters do not import its editor. The preset catalog is shared with the 22-template library. Template links use validated slugs; project links use stable local IDs.
 
 | Module | Responsibility |
 | --- | --- |
 | `model.js` | Versioned document model, ten categories, points/twips sizes, validation and independent draft copies |
 | `editor.js` | UI, selection, pointer/keyboard editing, numeric properties, page/side state, undo/redo, lifecycle guards |
 | `text-editing.js` | Inline text editing, focus, keyboard controls and undo boundaries |
+| `crop.js` | Local, transactional normalized photo crop editing and frame preview |
+| `colors.js` | Shared HEX input validation |
 | `fonts.js` | Validate local font files, register project fonts and release them when switching drafts |
 | `storage.js` | IndexedDB projects/assets, atomic commits, serialized autosave, revision comparison, browser locks |
 | `backup.js` | Editable JSON plus original images and font files; strict import validation and new-draft identity |
@@ -26,7 +28,7 @@ Web Locks give one active editor per draft when available. Atomic revision compa
 
 ## Rendering and export
 
-Coordinates are points; the selected sheet is independent of a small finished card. The shared renderer draws the same text wrapping, fonts, crop, rotation, opacity and layer order into preview and export. Guides/selection boxes are separate DOM overlays. Export passes exact twips into the public image API using full-page placement, so print margins are not applied twice. A PMD page contains one image; it is not an editable text/frame reconstruction.
+Coordinates are points; the selected sheet is independent of a small finished card. The shared renderer draws the same text wrapping, fonts, crop, rotation, opacity, page background and layer order into preview and export. Optional per-page `background` is a six-digit HEX color; older documents without it render white. The crop dialog keeps the original image asset and edits only its normalized source rectangle. Apply creates one undoable change; Cancel or Escape discards the candidate. The source selection is cover-fitted into the existing frame by the same photo renderer used for export. Guides/selection boxes are separate DOM overlays. Export passes exact twips into the public image API using full-page placement, so print margins are not applied twice. A PMD page contains one image; it is not an editable text/frame reconstruction.
 
 The hosted runtime verifies the same-origin endpoint at export. The packaged loopback runtime has an installed marker and does not require internet. Drafts stay in IndexedDB in both cases and never enter the service-worker cache.
 

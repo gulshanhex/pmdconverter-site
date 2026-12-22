@@ -15,13 +15,17 @@
       </div>
 
       <h1>Image to PageMaker 7 (.pmd) Converter (JPG, PNG & SVG)</h1>
-      <p class="hero-subtitle">Batch-convert images to .pmd with preset page sizes and offline browser processing.</p>
+      <p class="hero-subtitle">Convert JPG, PNG and SVG artwork to PageMaker 7 files in your browser. Your files are never uploaded.</p>
 
+      <details class="preset-block" open><summary class="preset-summary">Quick presets <span aria-hidden="true">⌄</span></summary><div class="preset-group" role="group" aria-label="Quick image conversion presets">
+        <button class="chip-btn is-active" type="button" data-img-preset="margins" aria-pressed="true">PageMaker Margins</button><button class="chip-btn" type="button" data-img-preset="uniform" aria-pressed="false">Uniform 0.5 in Margins</button><button class="chip-btn" type="button" data-img-preset="full" aria-pressed="false">Full Page</button><button class="chip-btn" type="button" data-img-preset="compact" aria-pressed="false">Compact File</button><button class="chip-btn" type="button" data-img-preset="high" aria-pressed="false">Max Safe Sharpness</button>
+      </div></details>
       <div class="toolbar-buttons" style="margin-top:16px;">
         <a class="btn-secondary btn-compact" href="/pdf-to-pagemaker-7-pmd-converter/">
           <svg class="md3-icon" width="15" height="15"><use href="#md3-swap"/></svg>
           <span>Need PDF to PMD? Switch tool</span>
         </a>
+        <a class="btn-secondary btn-compact" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/">Open Design Studio</a>
         <a class="btn-ghost btn-compact" href="/pagemaker-7-blank-templates/">
           <svg class="md3-icon" width="15" height="15"><use href="#md3-grid"/></svg>
           <span>22 Blank Templates</span>
@@ -71,6 +75,8 @@
         </div>
       </div>
 
+      <div class="converter-sample-row"><button type="button" class="btn-secondary btn-compact" data-try-sample>Try sample image</button><small>Explore the preview without choosing your own image.</small></div>
+      <p class="converter-output-note">PMD contains one flattened artwork image per page. Use Design Studio to create editable layouts from scratch.</p>
       <div id="img-status-shell" class="collapse-shell" data-open="false" aria-hidden="true" inert>
         <div class="collapse-inner">
           <div id="img-status-banner" class="status-banner" role="status" aria-live="polite">
@@ -82,3 +88,10 @@
     </div>
   </div>
 </section>
+
+<script>
+const imageOptions=document.querySelector<HTMLDetailsElement>("#image-converter-app .preset-block");
+const phone=matchMedia("(max-width: 920px)");
+const syncOptions=()=>{if(imageOptions)imageOptions.open=!phone.matches;};
+syncOptions();phone.addEventListener("change",syncOptions);
+</script>

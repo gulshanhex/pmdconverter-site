@@ -82,7 +82,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'terms',
     icon: 'schema',
     question: 'What are OLE2 / CFB Binary Stream and Uncompressed RGB TIFF + JFIF?',
-    leadHtml: 'These are the internal storage layers written by the converter to represent a PageMaker publication. Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7.',
+    leadHtml: 'Simply put, the converter puts a picture of your page into a PageMaker-compatible file. These are the internal formats used to store the picture and its preview. Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7.',
     bulletsHtml: [
       '<strong>OLE2 / CFB container:</strong> PageMaker 7 files use Microsoft’s Compound File Binary structure organized into 512-byte sectors (this writer enforces up to 109 FAT sectors, ~6.75 MB capacity).',
       '<strong>JFIF JPEG image stream:</strong> Stores the compressed page artwork along with physical DPI tags in its APP0 header.',
@@ -192,7 +192,7 @@ export const faqEntries: FaqEntry[] = [
     cat: 'technical',
     icon: 'hd',
     question: 'How does the Adaptive 300 DPI Solver prevent 6.75 MB overflow errors?',
-    leadHtml: 'It calculates safe pixel headroom first and steps down resolution or JPEG quality only if a dense page exceeds the 109-sector limit.',
+    leadHtml: 'In plain language, the converter automatically chooses the sharpest safe resolution and reduces it if necessary so the PageMaker file does not exceed its size limit. The technical process calculates safe pixel headroom and retries with lower resolution or JPEG quality.',
     bulletsHtml: [
       '<strong>Stream capacity limit:</strong> This implementation enforces <code>fatCount &le; 109</code> (~6.75 MB total payload for RGB TIFF preview + JFIF JPEG stream).',
       '<strong>Area-based start DPI:</strong> Caps initial pixel count safely below ~2.18M pixels so uncompressed RGB TIFF fits reliably.',

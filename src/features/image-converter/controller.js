@@ -7,6 +7,7 @@ import { showImagePreview } from './preview.js';
 import { renderImageThumbs, updateImageSelectionSummary } from './thumbs.js';
 import { convertSelectedImages, hideImageProgress, revokeImageOutputs, setImageStatus } from './batch.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
+import { bindSampleFile } from '../site/sample-file.js';
 
 function clearLoadedImages() {
   for (const item of imgState.items) {
@@ -90,6 +91,21 @@ async function loadImageFiles(fileList, { append = false, fromRedirect = false }
 
 export async function initImageConverterPage() {
   if (!imgDom.dropzone) return;
+  bindSampleFile("image",files=>loadImageFiles(files),()=>imgState.isConverting||imgState.items.length>0,setImageStatus);
+  document.querySelector("[data-convert-another]")?.addEventListener("click",()=>{imgDom.clearBtn.click();imgDom.dropzone.scrollIntoView({block:"center"});});
+  const presetButtons=[...document.querySelectorAll("[data-img-preset]")];
+  for(const button of presetButtons)button.onclick=()=>{
+    const mode=button.dataset.imgPreset;
+    imgDom.placementMode.value=["uniform","full"].includes(mode)?mode:"margins";
+    imgDom.dpiPreset.value=mode==="compact"?"96":"auto";
+    imgDom.jpegQuality.value=mode==="compact"?"82":mode==="high"?"96":"92";
+    imgDom.jpegQualityVal.textContent=imgDom.jpegQuality.value+"%";
+    presetButtons.forEach(b=>{b.classList.toggle("is-active",b===button);b.setAttribute("aria-pressed",String(b===button));});
+    if(imgState.items.length)showImagePreview(imgState.activeIndex);
+  };
+  const clearPresets=()=>presetButtons.forEach(b=>{b.classList.remove("is-active");b.setAttribute("aria-pressed","false");});
+  for(const control of [imgDom.placementMode,imgDom.dpiPreset,imgDom.jpegQuality])control.addEventListener("input",clearPresets);
+
 
   let pendingAppend = false;
   const openPicker = (append = false) => {

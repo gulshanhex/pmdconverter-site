@@ -388,3 +388,9 @@ body.has-loaded-pdf .dropzone-hero-icon {
   margin-left: auto;
   flex-shrink: 0;
 }
+
+.converter-sample-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-block:12px; }
+.converter-sample-row small,.converter-output-note { color:var(--ink-dim); font-size:.82rem; line-height:1.5; }
+body.has-loaded-pdf .converter-sample-row { display:none; }
+.converter-output-note { margin-block:10px; }
+.converter-next-actions { flex-wrap:wrap; margin-top:12px; }

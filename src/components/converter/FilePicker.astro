@@ -131,6 +131,7 @@ import { TEMPLATE_CATALOG } from '../../features/converter/template-catalog.js';
         </div>
       </div>
 
+      <div class="converter-sample-row"><button type="button" class="btn-secondary btn-compact" data-try-sample>Try sample {word ? "DOCX" : "PDF"}</button><small>Explore the preview with a built-in sample. Your own file is not needed.</small></div>
       {!word && <label class="pdf-target-choice">Output page size<select id="pdf-target-preset"><option value="original">Keep original PDF page size</option>{TEMPLATE_CATALOG.map(p=><option value={p.slug}>{p.name}</option>)}</select><small>Choose before opening a PDF. Other page sizes are fitted proportionally, with no stretching.</small></label>}
       <!-- Inline Password Unlock Box -->
       <div id="password-shell" class="collapse-shell" data-open="false" aria-hidden="true" inert>

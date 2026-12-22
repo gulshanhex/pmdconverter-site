@@ -36,7 +36,7 @@ export const INFO_TOPICS = {
   "presets": {
     title: "Quick Presets",
     qa: [
-      ["What do presets do?", "Clicking a preset automatically fills Placement Mode, DPI, and JPEG quality in one click."],
+      ["What do presets do?", "A preset sets where the artwork sits on the sheet, how sharp it should be and how much it is compressed. You can fine-tune these choices after adding a file."],
       ["Which one should a beginner choose?", "Keep <strong>PageMaker Margins</strong> for everyday documents, or pick another preset if you need borderless full-bleed or small file size."]
     ]
   },

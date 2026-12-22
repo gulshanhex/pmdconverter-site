@@ -7,6 +7,7 @@ import { openPdfFiles, destroyLoadedDocs } from './documents.js';
 import { closePasswordPrompt } from './password.js';
 import { cancelImageRedirect } from './image-redirect.js';
 import { consumePendingFiles } from '../site/image-handoff.js';
+import { bindSampleFile } from '../site/sample-file.js';
 
 function extractDroppedFiles(dataTransfer) {
   if (!dataTransfer) return [];
@@ -38,6 +39,7 @@ export function bindFilePicker(openFiles = openPdfFiles) {
     dom.pdfInput.setAttribute('aria-label', 'Choose Word documents');
   }
   syncDropzoneLabel();
+  bindSampleFile(kind, files=>openFiles(files), ()=>state.isOpening||state.isConverting||state.docs.length>0, setStatus);
   const target=document.getElementById("pdf-target-preset");
   if(target){
     const slug=new URLSearchParams(location.search).get("template");
@@ -74,6 +76,7 @@ export function bindFilePicker(openFiles = openPdfFiles) {
 
   dom.addMoreBtn.addEventListener("click", () => triggerFilePicker(true));
 
+  document.querySelector("[data-convert-another]")?.addEventListener("click",()=>{ dom.clearBtn.click();dom.dropzone.scrollIntoView({block:"center"}); });
   dom.clearBtn.addEventListener("click", async () => {
     if (state.isOpening || state.isConverting) return;
     cancelImageRedirect();

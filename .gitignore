@@ -8,3 +8,6 @@ work/
 .venv/
 __pycache__/
 *.py[cod]
+
+# Synced from the pinned engine during prebuild.
+public/licenses/pagemaker/

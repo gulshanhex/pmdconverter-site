@@ -1,5 +1,6 @@
 ---
 import { brand, primaryLinks } from '../../config/site';
+import { reverseTools } from '../../config/reverse-tools';
 import ThemeToggle from './ThemeToggle.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import type { PageLanguage } from '../../config/article-languages';
@@ -16,8 +17,9 @@ const toolLinks = [
   { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },
   { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#studio-designs', label: 'Editorial templates', desc: 'Browse editable newspapers, brochures, invitations and more', icon: 'grid' },
   { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'grid' },
+  ...reverseTools.map(tool=>({href:tool.path,label:tool.label,desc:tool.description,icon:'swap'} as const)),
 ] as const;
-const toolsActive = toolLinks.slice(0, 4).some(tool => isActive(tool.href));
+const toolsActive = toolLinks.some(tool => isActive(tool.href));
 ---
 <header class="topbar">
   <div class="container topbar-inner">

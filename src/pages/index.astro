@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TopicAnswers from '../components/site/TopicAnswers.astro';
 import { homeAnswers, topicFaqSchema } from '../data/topic-faqs';
 import Icon from '../components/site/Icon.astro';
+import { reverseTools } from '../config/reverse-tools';
 import ToolCardIcon from '../components/site/ToolCardIcon.astro';
 import { absolute, brand, type StructuredData } from '../config/site';
 
 const title = 'Free Adobe PageMaker 7 (.pmd) Converter — PDF, Word & Image';
-const description = 'Free PageMaker converter toolkit: convert PDF, Word DOC/DOCX, JPG, JPEG, PNG or SVG to PMD, practice page layouts online, browse editable Editorial publications, and download 22 blank PageMaker templates.';
+const description = 'Free PageMaker converter toolkit: convert PDF, Word DOC/DOCX, JPG, JPEG, PNG or SVG to PMD, practice page layouts online, browse editable Editorial publications, download 22 blank PageMaker templates, and recover readable PMD pages into PDF, Word or images.';
 const tools = [
   { kind: 'CONVERT DOCUMENTS', path: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF → PMD Converter', description: 'Select PDF pages and export PageMaker 7 files.', action: 'Convert PDF', art: 'pdf' },
   { kind: 'CONVERT ARTWORK', path: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image → PMD Converter', description: 'Convert JPG, JPEG, PNG or SVG artwork to PMD.', action: 'Convert image', art: 'image' },
@@ -16,6 +17,7 @@ const tools = [
   { kind: 'START FROM A BLANK PAGE', path: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', description: 'Choose a PageMaker size such as A4, A3 or Letter.', action: 'Browse templates', art: 'templates' },
   { kind: 'START WITH A READY-MADE DESIGN', path: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs', label: 'Editorial Templates', description: 'Browse editable newspaper, newsletter and editorial-style layouts.', action: 'Browse Editorial', art: 'editorial' },
 ];
+tools.push(...reverseTools);
 const structuredData: StructuredData[] = [
   topicFaqSchema('/', homeAnswers),
   { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': absolute('/#webpage'), name: title, description, url: absolute('/') },
@@ -41,7 +43,7 @@ const structuredData: StructuredData[] = [
             <span class="toolkit-action">{tool.action}<span aria-hidden="true">→</span></span>
           </span>
           <span class="toolkit-art" aria-hidden="true">
-            <span class="toolkit-image" style={`--art-light: url("/media/tool-cards/${tool.art}.webp"); --art-dark: url("/media/tool-cards/${tool.art}-dark.webp");`}></span>
+            <span class="toolkit-image" style={`--art-light: url("/media/tool-cards/${tool.art}.${tool.art.startsWith("reverse-") ? "svg" : "webp"}"); --art-dark: url("/media/tool-cards/${tool.art}${tool.art.startsWith("reverse-") ? ".svg" : "-dark.webp"}");`}></span>
           </span>
         </a>
       ))}
@@ -83,6 +85,8 @@ const structuredData: StructuredData[] = [
   .toolkit-card[data-tool="word"] { --card-paper: #fef7ea; --card-edge: #2864b2; }
   .toolkit-card[data-tool="studio"] { --card-paper: #fef4ea; --card-edge: #a5206e; }
   .toolkit-card[data-tool="templates"] { --card-paper: #fef7ea; --card-edge: #a27820; }
+  .toolkit-card[data-tool^="reverse-"] { --card-edge: #8862aa; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool^="reverse-"] { --card-paper: #151119; --card-edge: #aa82d1; }
   .toolkit-card-convert { grid-column: span 2; }
   .toolkit-card[data-tool="editorial"] { --card-paper: #fcf5e8; --card-edge: #6e498b; }
   .toolkit-card-create { grid-column: span 2; min-height: 185px; }

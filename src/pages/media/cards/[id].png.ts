@@ -1,3 +1,4 @@
+import { reverseTools } from '../../../config/reverse-tools';
 import type { APIRoute } from 'astro';
 import sharp from 'sharp';
 import mark from '../../../../public/favicon.svg?raw';
@@ -7,6 +8,7 @@ import { pageCard } from '../../../config/site';
 
 export async function getStaticPaths() {
   const cards = [
+    ...reverseTools.map(tool=>[tool.path,tool.label,'PAGEMAKER RECOVERY']),
     ['/', 'PMD Converter: PageMaker Tools', 'TOOLKIT'],
     ['/pdf-to-pagemaker-7-pmd-converter/', 'PDF to PageMaker 7', 'PDF CONVERTER'],
     ['/word-doc-and-docx-to-pagemaker-7-pmd-converter/', 'Word to PageMaker 7', 'DOC / DOCX CONVERTER'],

@@ -1,5 +1,6 @@
 ---
 import { brand, projectOwner } from '../../config/site';
+import { reverseTools } from '../../config/reverse-tools';
 import Icon from './Icon.astro';
 
 type FooterLink = { label: string; href: string; info?: string; infoLabel?: string };
@@ -12,6 +13,7 @@ const groups: { label: string; links: FooterLink[] }[] = [
       { label: 'Word to PMD', href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/' },
       { label: 'Design Studio', href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/' },
       { label: 'Blank page sizes', href: '/pagemaker-7-blank-templates/', info: 'templates', infoLabel: 'Info about 22 blank PageMaker presets' },
+      ...reverseTools.map(tool=>({label:tool.label,href:tool.path})),
     ],
   },
   {

@@ -6,4 +6,8 @@ for (const name of ["pdfjs", "templates"]) {
   await mkdir(target, { recursive: true });
   await cp(source, target, { recursive: true });
 }
-console.log("Synced verified PDF.js and templates from pmd-converter.");
+const notices = new URL("../public/licenses/pagemaker/", import.meta.url);
+await mkdir(notices, { recursive: true });
+await cp(new URL("scripts/native-pmd/licenses/", root), new URL("licenses/", notices), { recursive: true });
+await cp(new URL("scripts/native-pmd/README.md", root), new URL("source-and-build.md", notices));
+console.log("Synced verified PDF.js, templates and PageMaker importer notices from pmd-converter.");

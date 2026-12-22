@@ -13,10 +13,10 @@ faq:
   - question: "Can I open a PMD file in a PDF reader?"
     answer: "No. A .pmd is a PageMaker publication, not a PDF. Use desktop PageMaker to export a PDF, or ask the author for an exported copy. Changing the file extension does not convert it."
   - question: "How do I convert a PMD file to PDF online for free?"
-    answer: "This site does not offer an online PMD-to-PDF converter or viewer. If you have desktop PageMaker with a configured PDF export, open the PMD and choose File → Export → Adobe PDF. Otherwise, ask the sender to export the file."
+    answer: "Choose the PMD to PDF recovery tool and review the available pages. If recovery is incomplete, use desktop PageMaker. If you have desktop PageMaker with a configured PDF export, open the PMD and choose File → Export → Adobe PDF. Otherwise, ask the sender to export the file."
 ---
 
-**Quick answer:** A PageMaker .pmd file is a publication, not a PDF. Open it in a working copy of Adobe PageMaker and use **File → Export → Adobe PDF** if the PDF export and Acrobat Distiller are configured. PMD Converter does not open existing PMDs or convert them to PDF in the browser.
+**Quick answer:** A PageMaker .pmd file is a publication, not a PDF. Open it in a working copy of Adobe PageMaker and use **File → Export → Adobe PDF** if the PDF export and Acrobat Distiller are configured. Alternatively, try the [browser-based PMD to PDF recovery tool](/pmd-to-pdf-converter/). It exports readable pages, not every original PageMaker effect.
 
 ## 1. How to open a PageMaker PMD file
 
@@ -26,7 +26,7 @@ faq:
 
 ## 2. How to convert a PMD file to PDF in desktop PageMaker
 
-If you only need to view the PageMaker file online, ask the sender to save the PMD as a PDF first. Open that exported PDF in your browser. This site is not a PMD viewer or an online PMD-to-PDF converter.
+If you only need to view the PageMaker file online, ask the sender to save the PMD as a PDF first. Open that exported PDF in your browser. You can also try the [PMD to PDF recovery tool](/pmd-to-pdf-converter/) and compare the recovered pages with the reference PDF.
 
 1. Choose **File → Export → Adobe PDF**. Adobe’s [legacy PageMaker PDF guide](https://www.adobe.com/fr/products/pdfs/PDFforPrint.pdf#page=33) describes this workflow with Acrobat Distiller. The option depends on the desktop setup; installing a PDF reader alone does not configure it.
 2. Select the pages and output settings available on that machine. Save the PDF under a new name.

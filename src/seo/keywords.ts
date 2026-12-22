@@ -1,3 +1,4 @@
+import { reverseTools } from '../config/reverse-tools';
 const pdf = '/pdf-to-pagemaker-7-pmd-converter/';
 const word = '/word-doc-and-docx-to-pagemaker-7-pmd-converter/';
 const image = '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/';
@@ -6,6 +7,7 @@ const templates = '/pagemaker-7-blank-templates/';
 const install = '/tutorials/install-pagemaker-7-windows-10-11/';
 
 const groups: Record<string, string> = {
+  '/tutorials/recover-pagemaker-files-to-pdf-word-images/': 'recover PageMaker files in browser|PMD to PDF tutorial|PMD to Word DOCX recovery|PM6 file converter guide|P65 file conversion tutorial|export PageMaker pages as images',
   '/tutorials/image-to-pagemaker-7-pmd/': 'how to convert JPG to PageMaker 7|PNG to PMD step by step|SVG image to PMD tutorial|image to PageMaker converter guide|photo to PMD on phone|PageMaker 7 image export settings',
   '/tutorials/kruti-dev-devlys-unicode-mangal-pagemaker-font-fix/': 'Kruti Dev font problem PageMaker 7|DevLys Hindi font boxes|Mangal Unicode PageMaker Hindi typing|PageMaker Hindi font not showing|fix Hindi text in PageMaker 7|legacy Hindi font versus Unicode',
 
@@ -91,6 +93,7 @@ export function keywordsFor(path: string, title = ''): string[] {
     'free PageMaker converter', 'Adobe PageMaker converter online', 'PageMaker 7 converter', 'Adobe PageMaker 7 toolkit',
     'create a PMD file', 'free PageMaker 7 tools', 'browser-local PMD conversion', 'PageMaker DTP tools',
     'PageMaker editorial templates', 'editable newspaper templates', 'PageMaker newsletter layouts', 'editorial publication design gallery',
+    ...reverseTools.flatMap(tool=>split(tool.keywords)),
     ...[pdf, word, image, studio, templates, install, '/tutorials/', '/hi/', '/hinglish/', '/faq/',
       '/blog/pagemaker-android-apk-ya-browser/', '/blog/adobe-pagemaker-online-vs-design-studio/',
       '/tutorials/install-fonts-for-pagemaker-7/', '/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/'].flatMap(key => split(groups[key])),
@@ -102,5 +105,7 @@ export function keywordsFor(path: string, title = ''): string[] {
       'Adobe PageMaker 7 ' + name + ' page size', name + ' blank PMD download', name + ' PageMaker margins',
     ]);
   }
+  const reverse = reverseTools.find(tool=>tool.path===path);
+  if(reverse) return unique(split(reverse.keywords));
   return unique(split(groups[path] ?? ''));
 }

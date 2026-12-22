@@ -45,7 +45,7 @@ const structuredData: StructuredData[] = [
           <li><strong>Word documents:</strong> DOC/DOCX conversion downloads bundled local renderer code and Devanagari fonts. Images and styles inside documents are processed locally; remote document resources are blocked.
           </li>
           <li><strong>When you choose a PDF:</strong> The converter lazily fetches the local PDF.js engine (<code>pdf.mjs</code>, Web Worker, and any needed CMaps, standard fonts, ICC profile, or WASM image decoders) and the PageMaker 7 template binaries from this same origin.</li>
-          <li><strong>Zero file uploads:</strong> There is no conversion API or upload endpoint. PDF/Word decoding, canvas rendering, OLE2 binary packaging, and ZIP creation all execute inside your browser tab.</li>
+          <li><strong>Zero file uploads:</strong> There is no conversion API or upload endpoint. PDF/Word decoding, PageMaker publication recovery in a local WebAssembly worker, canvas rendering, OLE2 binary packaging, and ZIP creation all execute inside your browser tab.</li>
         </ul>
 
         <h2>What is stored locally</h2>

@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absolute, type StructuredData } from '../../config/site';
+import { reverseTools, formatLabels } from '../../config/reverse-tools';
+import Icon from '../site/Icon.astro';
+type Tool = typeof reverseTools[number];
+const { tool } = Astro.props as { tool: Tool };
+const legacy = tool.accept !== '.pmd';
+const questions = [
+  {q: 'Can I convert every PageMaker file?', a: 'No. Recovery depends on the actual file contents and available graphics, fonts and page data. Preview the recovered pages before exporting. Some native or damaged publications may not be supported.'},
+  {q: 'Does my publication leave my device?', a: 'No. The file is read in your browser. The hosted app may need an internet connection for verification, but your publication is not uploaded.'},
+  {q: 'Can I edit an existing PMD in Design Studio?', a: 'No. Design Studio creates new editable project drafts, not native PageMaker file editing. This tool recovers readable pages into other formats, and does not repair or rewrite the original publication.'},
+  {q: 'Will the exported result look exactly like PageMaker?', a: 'Not always. Original fonts, linked graphics and unsupported layout effects may be missing or approximate. Compare with the original and inspect the export before printing or submitting it.'},
+  ...(tool.formats.includes('docx' as never) ? [{q:'Does this export a native Microsoft Word DOC file?',a:'DOCX layout mode inserts recovered page images; text extraction is available only if readable text exists. RTF is a separate Word-compatible format, not binary .doc. Original text and shapes are not automatically reconstructed as editable Word layout objects.'}] : []),
+];
+const structuredData: StructuredData[] = [
+  {'@context':'https://schema.org','@type':'WebApplication', name:tool.title, url:absolute(tool.path), applicationCategory:'UtilitiesApplication', operatingSystem:'Modern web browser', description:tool.description, isAccessibleForFree:true, offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
+  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
+];
+---
+<BaseLayout title={tool.title} description={tool.description + ' Browser-local processing; preview first, no file upload.'} canonicalPath={tool.path} structuredData={structuredData}>
+ <section class="container page-section reverse-app" data-reverse-tool data-accept={tool.accept}>
+  <header class="page-header">
+    <span class="eyebrow-badge">{legacy ? 'LEGACY PAGEMAKER RECOVERY · BETA' : 'PAGEMAKER FILE RECOVERY'}</span>
+    <h1>{tool.title}</h1>
+    <p class="page-lead">{tool.description} Original publication remains unchanged.</p>
+  </header>
+  <div class="reverse-panel">
+    <label class="reverse-drop" for="reverse-source">
+      <Icon name="upload" size={32}/>
+      <strong>Choose a PageMaker {tool.accept} file</strong>
+      <span>or drop it here · Processing stays in your browser</span>
+      <input id="reverse-source" type="file" accept={tool.accept}/>
+    </label>
+    <p class="reverse-muted">{legacy ? "Legacy import is experimental and recovery may vary across publications. " : ""}Recoverable content only. Missing fonts, linked images and unsupported effects can change the result. Review the preview before exporting.</p>
+    <p role="status" aria-live="polite" id="reverse-status">Choose a file to begin.</p>
+  </div>
+  <div class="reverse-workbench" hidden>
+    <section class="reverse-panel">
+      <h2>Recovered page preview</h2>
+      <p id="reverse-file"></p>
+      <div id="reverse-warnings" role="status"></div>
+      <div class="reverse-preview"><img id="reverse-preview" alt="Recovered PageMaker page preview"/></div>
+      <div class="reverse-nav">
+        <button type="button" class="btn-secondary" id="reverse-prev">Previous</button>
+        <span id="reverse-page" aria-live="polite"></span>
+        <button type="button" class="btn-secondary" id="reverse-next">Next</button>
+      </div>
+    </section>
+    <section class="reverse-panel">
+      <h2>Export recovered pages</h2>
+      <label for="reverse-format">Output format</label>
+      <select id="reverse-format">{tool.formats.map(format => <option value={format}>{formatLabels[format]}</option>)}</select>
+      <label for="reverse-dpi">Raster resolution</label>
+      <select id="reverse-dpi"><option value="96">96 DPI · screen</option><option selected value="150">150 DPI · standard</option><option value="300">300 DPI · higher resolution</option></select>
+      <p class="reverse-muted" id="reverse-format-help">Higher DPI cannot restore missing details. Multiple images download as a ZIP.</p>
+      <button id="reverse-export" type="button" class="btn-primary">Convert and download</button>
+      <p role="status" id="reverse-progress" aria-live="polite"></p>
+      <a id="reverse-download" class="btn-secondary" hidden>Download again</a>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to use browser-local recovery.</p></noscript>
+ </section>
+ <section class="container page-section">
+   <h2>How to recover PageMaker pages</h2>
+   <ol class="reverse-steps">
+    <li><strong>Choose the original publication.</strong> Use a {tool.accept} file, not a renamed PDF or image.</li>
+    <li><strong>Inspect the recovered preview.</strong> Navigate through the pages and read any recovery warnings.</li>
+    <li><strong>Choose an output format.</strong> Choose the resolution when exporting raster images or visual page documents.</li>
+    <li><strong>Convert and download.</strong> Compare the result against your original; multi-page image exports are packed in a ZIP.</li>
+   </ol>
+   <p><a href="/tutorials/recover-pagemaker-files-to-pdf-word-images/">Read the complete PageMaker recovery tutorial</a> for phone and desktop.</p>
+   <h2>Other PageMaker recovery tools</h2>
+   <div class="reverse-links">{reverseTools.filter(item=>item.path!==tool.path).map(item=><a class="btn-secondary" href={item.path}>{item.label} →</a>)}</div>
+   <p class="reverse-muted">Native import uses <a href="https://github.com/gulshanhex/pmdconverter/tree/main/scripts/native-pmd">open-source libpagemaker/librevenge compiled to WebAssembly</a>. <a href="/licenses/pagemaker/source-and-build.md">Source, build instructions and license notices</a>.</p>
+   <h2>Frequently asked questions</h2>
+   {questions.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}
+ </section>
+</BaseLayout>
+<script>
+ import { mountReverseTool } from '../../features/reverse/controller';
+ mountReverseTool();
+</script>
+<style>
+.reverse-panel{padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--border,#b6aabf);border-radius:14px;margin-block:1rem;min-width:0}
+.reverse-drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem;border:2px dashed var(--accent,#ab8520);border-radius:12px;padding:1.4rem;cursor:pointer}
+.reverse-drop input{max-width:100%;font:inherit}
+.reverse-drop:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.reverse-drop[data-drag]{background:color-mix(in srgb,var(--accent,#ab8520) 12%,transparent)}
+.reverse-muted{font-size:.9rem;opacity:.85}
+.reverse-workbench:not([hidden]){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}
+.reverse-workbench h2{font-size:1.15rem;margin-top:0}
+.reverse-workbench select{display:block;width:100%;font:inherit;color:inherit;background:var(--surface,#8881);border:1px solid var(--border,#a38f9a);border-radius:8px;min-height:44px;padding:.55rem;margin:.3rem 0 1rem}
+.reverse-workbench option{color:#222;background:#fff}
+.reverse-preview{display:grid;place-items:center;background:#7772;border-radius:8px;min-height:160px;padding:1rem;overflow:hidden}
+.reverse-preview img{display:block;width:auto;max-width:100%;height:auto;max-height:65vh;object-fit:contain;background:#fff;box-shadow:0 3px 18px #0003}
+.reverse-nav,.reverse-links{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1rem}
+.reverse-nav span{flex:1;text-align:center;min-width:4rem}
+.reverse-links{margin-bottom:1rem}
+.reverse-steps li{margin:.5rem 0}
+.reverse-panel [hidden]{display:none!important}
+#reverse-warnings{overflow-wrap:anywhere}
+#reverse-file{overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--border,#a38f9a);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:760px){.reverse-workbench:not([hidden]){grid-template-columns:minmax(0,1fr)}.reverse-preview img{max-height:50vh}.reverse-nav button{min-height:44px}}
+</style>

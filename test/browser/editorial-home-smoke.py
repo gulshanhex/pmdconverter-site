@@ -24,7 +24,7 @@ try:
   for w in [320,390,768,1024,1440]:
    for theme in ['light','dark']:
     q.set_viewport_size({'width':w,'height':900});q.goto(base+'/');q.evaluate("(t)=>document.documentElement.dataset.theme=t",theme)
-    expect(q.locator('.toolkit-card')).to_have_count(6)
+    expect(q.locator('.toolkit-card')).to_have_count(11)
     assert q.evaluate("""()=>document.documentElement.scrollWidth<=innerWidth+1 && [...document.querySelectorAll('.toolkit-card')].every(c=>{const b=c.getBoundingClientRect(),s=c.querySelector('.toolkit-action').getBoundingClientRect();return s.left>=b.left&&s.right<=b.right&&s.bottom<=b.bottom})"""),(w,theme)
     art=q.locator('[data-tool=editorial] .toolkit-image').evaluate("e=>getComputedStyle(e).backgroundImage")
     assert ('editorial-dark.webp' if theme=='dark' else 'editorial.webp') in art

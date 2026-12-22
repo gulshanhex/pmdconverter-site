@@ -6,11 +6,20 @@ export const detailedGuide = `
 | Preserve PDF page appearance | PDF to PMD | One flattened PMD per selected PDF page, or ZIP |
 | Convert DOC/DOCX | Word to PMD | Local Word rendering to PDF, shared preview and PMD/ZIP |
 | Place a photo, logo or scan | Image to PMD | Image placed on a chosen or matching page |
+| Recover an existing PageMaker publication | PMD recovery tools | Best-effort PDF, visual DOCX/RTF, text-only DOCX where available, or images |
 | Create/edit individual text, photos and shapes | Design Studio | Editable browser draft/JSON backup; flattened PMD export |
 | Start with a truly blank PageMaker publication | Blank templates | Native blank .pmd download at one of 22 sizes |
 | Script image/PDF conversions | Node CLI/API or independent Python | Local files without document uploads |
 
 PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool does not turn flattened PDF/Word artwork into native editable PageMaker text. Generated files and all bundled templates have been tested and confirmed to open natively in Adobe PageMaker 7. Automated byte, geometry, browser and cross-language parity tests provide additional structural coverage. Do not promise lossless Word layout, OCR, editable PMD text or guaranteed AI/search rankings.
+
+## Reverse PageMaker recovery: complete workflow
+
+1. Choose the matching tool: /pmd-to-pdf-converter/, /pmd-to-word-doc-docx-converter/, /pmd-to-image-jpg-png-svg-converter/; for legacy extensions use /pagemaker-6-pm6-file-converter/ or /pagemaker-6-5-p65-file-converter/.
+2. Select the original publication on the device. A recognized generated PMD or blank template is decoded locally; other readable PageMaker publications use the browser WebAssembly importer.
+3. Review recovered page count, geometry, preview and limitations. Font substitution, missing linked graphics and unsupported effects can change the result.
+4. Download PDF, image-based DOCX or genuine Word-compatible RTF, or extracted-text DOCX only when native text was recovered. Binary .doc export is not supported. Image options: PNG, JPG/JPEG, SVG, WebP, BMP, TIFF/TIF; multiple image pages download in a ZIP. Higher DPI cannot restore lost detail. SVG may embed original raster artwork.
+5. The hosted tool verifies online availability but never uploads the publication. The installed browser app works offline. Recovery does not edit the original PMD, restore Studio layers or guarantee native PageMaker appearance.
 
 ## PDF to PMD: complete workflow
 

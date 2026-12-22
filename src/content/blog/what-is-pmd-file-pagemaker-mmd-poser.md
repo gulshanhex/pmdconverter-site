@@ -80,4 +80,4 @@ Avoid uploading an unknown PMD to generic file-identification sites, especially 
 
 ## Choose the right conversion workflow
 
-If you have a valid printed-page PDF, [convert it to a PageMaker 7 PMD](/pdf-to-pagemaker-7-pmd-converter/) for a required visual publication, with 100% private browser-local processing and no uploads. Online verification is required during hosted export; installed local tools work offline. The converter cannot read existing PMD documents, MMD character files or Poser morph data, and its flattened output does not retain separately editable native text.
+If you have a valid printed-page PDF, [convert it to a PageMaker 7 PMD](/pdf-to-pagemaker-7-pmd-converter/) for a required visual publication, with 100% private browser-local processing and no uploads. Online verification is required during hosted export; installed local tools work offline. The separate [PMD recovery tool](/pmd-to-pdf-converter/) can preview readable PageMaker publications; MMD character files and Poser morph data are unsupported. Flattened PMD output does not retain separately editable native text.

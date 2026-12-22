@@ -360,6 +360,8 @@
 }
 
 .nav-dropdown-menu {
+  max-height: min(70vh, 600px);
+  overflow-y: auto;
   position: absolute;
   top: calc(100% + 10px);
   left: 0;

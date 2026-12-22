@@ -1,4 +1,5 @@
 ---
+import { reversePaths } from '../../config/reverse-tools';
 import { absolute, brand, preview, pageCard, projectOwner, type StructuredData } from '../../config/site';
 
 import { keywordsFor } from '../../seo/keywords';
@@ -42,6 +43,7 @@ const ogLocale = supportedLocales[language];
 const localeAlternates = [...new Set(alternates.map(item => item.language === 'x-default' ? undefined : supportedLocales[item.language]))]
   .filter(locale => locale && locale !== ogLocale);
 const toolPaths = new Set([
+  ...reversePaths,
   '/pdf-to-pagemaker-7-pmd-converter/',
   '/word-doc-and-docx-to-pagemaker-7-pmd-converter/',
   '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/',

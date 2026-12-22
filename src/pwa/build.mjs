@@ -15,7 +15,7 @@ async function* tree(root, relative = '') {
 
 function shouldStore(path) {
   return /^(?:_astro\/|assets\/(?:pdfjs|templates|designs)\/|media\/(?:designs|publications|tool-cards|samples)\/|assets\/word\/|icons\/|templates\/|pagemaker-7-blank-templates\/|downloads\/templates\/)/.test(path) ||
-    ['index.html', 'pdf-to-pagemaker-7-pmd-converter/index.html', 'word-doc-and-docx-to-pagemaker-7-pmd-converter/index.html', 'jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/index.html', 'adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/index.html', 'pagemaker-7-blank-templates/index.html', 'assets/designs/catalog.json', 'offline.html', 'manifest.webmanifest',
+    ['pmd-to-pdf-converter/index.html','pmd-to-word-doc-docx-converter/index.html','pmd-to-image-jpg-png-svg-converter/index.html','pagemaker-6-pm6-file-converter/index.html','pagemaker-6-5-p65-file-converter/index.html','index.html', 'pdf-to-pagemaker-7-pmd-converter/index.html', 'word-doc-and-docx-to-pagemaker-7-pmd-converter/index.html', 'jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/index.html', 'adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/index.html', 'pagemaker-7-blank-templates/index.html', 'assets/designs/catalog.json', 'offline.html', 'manifest.webmanifest',
      'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'search-index.json'].includes(path);
 }
 

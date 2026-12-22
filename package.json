@@ -1,6 +1,6 @@
 {
   "name": "pmdconverter-site",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "license": "MIT",
   "description": "The Astro/PWA website for PMD Converter.",
   "repository": {
@@ -51,7 +51,7 @@
     "html-to-image": "1.11.13",
     "jszip": "3.10.1",
     "pdf-lib": "1.17.1",
-    "pmd-converter": "github:gulshanhex/pmdconverter#822453c3a9ebf33fb4dc0304096746ae685fe610",
+    "pmd-converter": "github:gulshanhex/pmdconverter#e1ea2cf6d436faca6cb58c4aa93eed9f81c6f8cd",
     "sharp": "0.35.6"
   }
 }

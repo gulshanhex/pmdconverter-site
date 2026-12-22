@@ -23,7 +23,7 @@ const toolLinks = [
   { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'templates' },
   ...reverseTools.map(tool=>({href:tool.path,label:tool.label,desc:tool.description,icon:tool.art} as const)),
 ] as const;
-const toolsActive = toolLinks.some(tool => isActive(tool.href));
+const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks.some(link=>link.label!=='Converter' && isActive(link.href));
 ---
 <header class="topbar">
   <div class="container topbar-inner">
@@ -60,7 +60,7 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href));
       </div>
       {primaryLinks.filter(link => link.label !== 'Converter').map(link => (
         <a class="nav-pill" href={link.href} aria-current={isActive(link.href) ? 'location' : undefined}>
-          <Icon name={link.icon} />
+          {link.label === "Templates" ? <ToolCardIcon name="templates" size={18} /> : <Icon name={link.icon} />}
           {link.label}
         </a>
       ))}

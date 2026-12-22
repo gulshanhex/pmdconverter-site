@@ -67,7 +67,7 @@ Check the folder where you were working, your external storage and the original 
 4. Verify linked images, fonts and document dimensions.
 5. Save a new working version only after checking it.
 
-Keep the recovered source separate from the faulty publication. A backup that opens but has missing assets may still contain useful native text and layout information.
+Keep the recovered source separate from the faulty publication. A backup that opens but has missing assets may still contain useful native text and layout information. If you have only the working copy, try the [PMD to PDF recovery tool](/pmd-to-pdf-converter/) to preview any readable pages. It cannot repair the original publication; compare any recovered PDF against a known proof before use.
 
 For context, Adobe's [PageMaker transition guide](https://wwwimages.adobe.com/www.adobe.com/products/pagemaker/pdfs/pm_id_conversionguide.pdf) discusses migrating legacy publication content into InDesign. Do not assume a current InDesign release can open every old PageMaker file: its import compatibility depends on the version and the document itself.
 

@@ -12,8 +12,8 @@ faqs:
   - q: "Can PMD Converter convert an MMD or Poser PMD file?"
     a: "No. This site creates PageMaker-compatible image-based PMDs and separately recovers supported existing PageMaker publications into PDF, Word or images. MMD models and Poser morph targets are unrelated data and are not supported. Identify the original application before choosing a recovery tool; changing the extension does not convert the file."
     link:
-      href: /pdf-to-pagemaker-7-pmd-converter/
-      label: PDF to PageMaker 7 PMD Converter
+      href: /pmd-to-pdf-converter/
+      label: Recover supported PageMaker PMD pages to PDF
   - q: "Can I open a PMD file in an ordinary PDF reader?"
     a: "No, the PMD extension does not denote the PDF format. If the publication originated in PageMaker, open it in compatible desktop software and export a PDF through a supported workflow. If it belongs to an animation project, use the relevant model or scene application instead."
   - q: "How can I tell whether my PMD file is a PageMaker document?"

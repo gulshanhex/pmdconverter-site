@@ -450,3 +450,7 @@ body.has-loaded-pdf .converter-sample-row { display:none; }
   .tool-hero .hero-eyebrow .eyebrow-badge { padding: 4px 8px; font-size:.7rem; }
   .tool-hero .hero-eyebrow .eyebrow-note { font-size:.74rem; }
 }
+
+/* Studio is a layout workspace, not a native PMD editor. Keep its
+   tool identity visible on the entry screen without touching the canvas. */
+.studio-heading .hero-eyebrow { display: flex; align-items: center; }

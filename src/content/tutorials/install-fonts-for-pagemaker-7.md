@@ -4,7 +4,7 @@ description: "Restore a missing font in an existing PageMaker publication on Win
 slug: "install-fonts-for-pagemaker-7"
 draft: false
 published: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-22
 cta:
   text: "Once the publication looks right, check how to export and verify the PDF."
   label: "Open the PMD to PDF tutorial"
@@ -38,3 +38,5 @@ If the exact font is installed but the text still differs, compare the rendered 
 ## Verify your output
 
 Check missing characters, line wraps, headlines, page numbers and print output, not just whether the font appears in the menu. Then [export a test PDF](/tutorials/open-pagemaker-pmd-and-export-pdf/) and review it separately. These steps are for text in an editable original publication. They cannot restore editable text in a [flattened, image-based PMD](/blog/what-you-can-change-in-an-image-based-pmd/).
+
+For a dedicated diagnosis of legacy Hindi encoding and Unicode fonts, read [Kruti Dev, DevLys and Mangal font troubleshooting](/tutorials/kruti-dev-devlys-unicode-mangal-pagemaker-font-fix/).

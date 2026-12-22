@@ -4,6 +4,7 @@ description: "Convert single or multi-page PDFs into one-page PageMaker 7 (.pmd)
 slug: "convert-pdf-to-pmd-and-open-in-pagemaker-7"
 draft: false
 published: 2026-12-07
+updated: 2026-12-22
 ---
 
 **Quick answer:** Open the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/), drop your PDF, pick the pages you want, and click **Convert**. Each selected PDF page exports as one separate `.pmd` publication — for example, selecting `1-3, 5` produces four `.pmd` files (skipping page 4) plus a single ZIP archive — ready to open directly in Adobe PageMaker 7.
@@ -42,3 +43,5 @@ Because both the JPEG stream and RGB TIFF preview are embedded inside the `.pmd`
 Converting from Android? Follow the [phone-first PDF to PMD tutorial (Hinglish)](/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/).
 
 > **Ready to export?** [Go to the PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/).
+
+**New: Try sample PDF** before selecting an original document. The Output page size selector lets you keep the original page size or choose a standard PageMaker sheet before opening a PDF. Different source sizes are fitted proportionally.

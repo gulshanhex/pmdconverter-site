@@ -36,7 +36,7 @@ const structuredData: StructuredData[] = [topicFaqSchema("/word-doc-and-docx-to-
     steps={[
       { number: '01', title: 'Upload DOC or DOCX', icon: 'upload', text: 'Choose a DOC or DOCX file, drag it into the converter, or paste it from your device. The document is processed locally.' },
       { number: '02', title: 'Review Word preview', icon: 'doc', text: 'Inspect the rendered pages, including Hindi text, fonts, tables, images, page breaks and complex layouts before exporting.' },
-      { number: '03', title: 'Select pages and convert', icon: 'task-alt', text: 'Choose the pages you need, set the PageMaker size and placement options, then export the selected pages as PMD files.' },
+      { number: '03', title: 'Select pages and convert', icon: 'task-alt', text: 'Choose the pages you need, review the rendered page size and choose the placement options, then export the selected pages as PMD files.' },
       { number: '04', title: 'Download PMD or ZIP', icon: 'download', text: 'Download individual files or all selected pages in a ZIP, then open the generated publications in Adobe PageMaker 7.' },
     ]}
   />
@@ -44,7 +44,7 @@ const structuredData: StructuredData[] = [topicFaqSchema("/word-doc-and-docx-to-
     <h2>Word to PageMaker: review before exporting</h2>
     <p>Use the same tool to convert DOC to PMD or DOCX to PMD. Word pages are rendered in your browser through a local PDF, then exported as an image per PMD page. Original text is not separately editable in PageMaker. Fonts and page breaks can differ from Word; inspect the preview, especially complex tables and layouts.</p>
     <p>DOC means Word 97–2003; encrypted DOC, Word 6/95 and macros are unsupported. Limits: 20 MB per document, 80 MB per batch and 100 rendered pages. Split larger documents or save them as PDF in Word.</p>
-    <a href="/tutorials/word-to-pmd-converter/">Word to PMD tutorial →</a>
+    <div class="toolbar-buttons"><a class="btn-secondary btn-compact" href="/tutorials/word-to-pmd-converter/">Word to PMD tutorial →</a><a class="btn-secondary btn-compact" href="/tutorials/kruti-dev-devlys-unicode-mangal-pagemaker-font-fix/">Hindi font troubleshooting →</a></div>
   </section>
   <div class="container"><TopicAnswers id="word-questions" title="Word to PageMaker Questions" entries={wordAnswers} /></div>
   <script>

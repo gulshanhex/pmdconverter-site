@@ -11,6 +11,7 @@ import { releaseThumbCanvases } from './thumbnails.js';
 import { cancelImageRedirect } from './image-redirect.js';
 import { routeIncomingFiles } from '../site/image-handoff.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
+import { fitPdfPage, targetPreset } from './target-page.js';
 
 let activeOpenToken = 0;
 
@@ -50,6 +51,9 @@ export async function openPdfFiles(fileList, { append = false, prepared = false 
   cancelImageRedirect();
 
   state.isOpening = true;
+  const targetInput=document.getElementById("pdf-target-preset");
+  const selectedPreset=targetPreset(targetInput?.value);
+  if(targetInput) targetInput.disabled=true;
   const myOpenToken = ++activeOpenToken;
   const previousDropTitle = dom.dropzoneTitle.textContent;
   const previousDropHint = dom.dropzoneHint.textContent;
@@ -92,7 +96,8 @@ export async function openPdfFiles(fileList, { append = false, prepared = false 
         }
         closePasswordPrompt();
 
-        const firstPage = await pdfDoc.getPage(1);
+        const loadPage=async p=>fitPdfPage(await pdfDoc.getPage(p),selectedPreset);
+        const firstPage = await loadPage(1);
         const firstPointSize = firstPage.getViewport({ scale: 1 });
         const pages = [];
         const selected = new Set();
@@ -111,6 +116,7 @@ export async function openPdfFiles(fileList, { append = false, prepared = false 
           size: file.size,
           task,
           pdfDoc,
+          loadPage,
           numPages: pdfDoc.numPages,
           pages,
           selected,
@@ -170,6 +176,7 @@ export async function openPdfFiles(fileList, { append = false, prepared = false 
   } finally {
     if (myOpenToken === activeOpenToken) {
       state.isOpening = false;
+      if(targetInput) targetInput.disabled=state.docs.length>0;
       dom.pdfInput.value = "";
     }
   }

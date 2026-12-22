@@ -107,11 +107,11 @@ const structuredData: StructuredData[] = [
                 <a class="btn-primary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${template.slug}`}>Start designing on {template.name}</a>
                 <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
                   <Icon name="download" size={18} />
-                  <span class="sr-only">Download {template.name} (.pmd)</span>
+                  <span>Download</span>
                 </a>
               </>
             )}
-            <a class="btn-secondary" href="/pdf-to-pagemaker-7-pmd-converter/">
+            <a class="btn-secondary" href={`/pdf-to-pagemaker-7-pmd-converter/?template=${template.slug}`}>
               Convert a PDF to {template.name}
             </a>
           </div>
@@ -148,7 +148,7 @@ const structuredData: StructuredData[] = [
         <div class="prose">
           <h2>About the {template.name} Template</h2>
           <p>
-            This downloadable <code>.pmd</code> file is a clean, empty Adobe PageMaker 7.0 publication built directly from our verified 22-template PageMaker corpus. Its OLE2/Compound File Binary container stores valid Document Setup extents (<code>{template.w} &times; {template.h} twips</code>, <code>{template.pagemakerMode}</code> orientation), master spread margins, and zero placed shapes or external file links.
+            Open this blank <code>.pmd</code> in Adobe PageMaker 7 to start designing at the correct size with margin guides already set. It contains no placed artwork or linked files. For technical reference, PageMaker stores these dimensions internally as {template.w} &times; {template.h} twips (1,440 twips = 1 inch), in its compound-file format.
           </p>
 
           <h2>Where It Can Be Used</h2>

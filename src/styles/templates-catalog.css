@@ -320,3 +320,7 @@
 }
 
 [data-template-expand] { margin-top: 1rem; }
+
+.template-card-footer .tpl-dl-icon-btn, .tpl-detail-download { width:auto; min-width:44px; flex:0 1 auto; padding:8px 12px; gap:6px; white-space:nowrap; }
+.template-card-footer { flex-wrap:wrap; }
+@media(max-width:420px) { .template-card-footer .tpl-dl-icon-btn { padding-inline:8px; font-size:12px; } }

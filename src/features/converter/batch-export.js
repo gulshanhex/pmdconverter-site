@@ -68,7 +68,7 @@ async function convertSelectedPages() {
 
       try {
         if (!pageInfo.page) {
-          pageInfo.page = await doc.pdfDoc.getPage(pageInfo.pageNumber);
+          pageInfo.page = await (doc.loadPage ? doc.loadPage(pageInfo.pageNumber) : doc.pdfDoc.getPage(pageInfo.pageNumber));
           pageInfo.pointSize = pageInfo.page.getViewport({ scale: 1 });
         }
         const res = await convertSinglePage(pdfjs, pageInfo, opts, stageText => {

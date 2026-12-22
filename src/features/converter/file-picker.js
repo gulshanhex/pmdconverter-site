@@ -38,6 +38,15 @@ export function bindFilePicker(openFiles = openPdfFiles) {
     dom.pdfInput.setAttribute('aria-label', 'Choose Word documents');
   }
   syncDropzoneLabel();
+  const target=document.getElementById("pdf-target-preset");
+  if(target){
+    const slug=new URLSearchParams(location.search).get("template");
+    if([...target.options].some(o=>o.value===slug))target.value=slug;
+    // Loaded previews must not silently change when the size selector changes.
+    const refresh=()=>{target.disabled=state.docs.length>0 || state.isOpening || state.isConverting;};
+    new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:["class"]});
+    refresh();
+  }
   consumePendingFiles(kind).then(files => {
     if (files.length) openFiles(files);
     else if (new URLSearchParams(location.search).has('handoff')) setStatus('The transferred files expired or browser storage is unavailable. Return to the original tool and retry the selection.', 'error');

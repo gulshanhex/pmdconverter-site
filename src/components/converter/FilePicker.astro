@@ -1,6 +1,7 @@
 ---
 const { kind = 'pdf' } = Astro.props;
 const word = kind === 'word';
+import { TEMPLATE_CATALOG } from '../../features/converter/template-catalog.js';
 ---
 <section class="hero-section" id="converter-app">
   <div class="container hero-layout">
@@ -130,6 +131,7 @@ const word = kind === 'word';
         </div>
       </div>
 
+      {!word && <label class="pdf-target-choice">Output page size<select id="pdf-target-preset"><option value="original">Keep original PDF page size</option>{TEMPLATE_CATALOG.map(p=><option value={p.slug}>{p.name}</option>)}</select><small>Choose before opening a PDF. Other page sizes are fitted proportionally, with no stretching.</small></label>}
       <!-- Inline Password Unlock Box -->
       <div id="password-shell" class="collapse-shell" data-open="false" aria-hidden="true" inert>
         <div class="collapse-inner">
@@ -170,3 +172,9 @@ const word = kind === 'word';
   const syncOptions = () => { if (options) options.open = !phone.matches; };
   syncOptions(); phone.addEventListener('change', syncOptions);
 </script>
+
+<style>
+.pdf-target-choice { display:grid; gap:.35rem; font-weight:650; font-size:.875rem; margin-block:12px; }
+.pdf-target-choice select { min-height:44px; width:100%; min-width:0; padding:8px; color:var(--ink); background:var(--surface); border:1px solid var(--border); border-radius:8px; font:inherit; }
+.pdf-target-choice small { font-weight:400; color:var(--ink-dim); }
+</style>

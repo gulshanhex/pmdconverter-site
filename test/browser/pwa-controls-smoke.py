@@ -49,8 +49,9 @@ def main():
             browser = p.chromium.launch(**opts)
             context = browser.new_context(viewport={"width": 390, "height": 844},
                                           is_mobile=True, has_touch=True)
-            # Make the unavailable-native-prompt branch deterministic.
-            context.add_init_script("""window.addEventListener('beforeinstallprompt', e => {
+            # Exercise legacy Chromium's native prompt path deterministically.
+            context.add_init_script("""Object.defineProperty(navigator, 'install', {value: undefined});
+            window.addEventListener('beforeinstallprompt', e => {
               if (!e.synthetic) { e.preventDefault(); e.stopImmediatePropagation(); }
             }, true);""")
             page = context.new_page()
@@ -60,12 +61,9 @@ def main():
             install = page.locator("[data-app-install]")
             update = page.locator("[data-app-update]")
             status = page.locator("[data-app-status]")
-            dialog = page.locator("[data-app-dialog]")
-            install.click()
-            expect(dialog).to_be_visible()
-            page.get_by_role("button", name="Close installation instructions").click()
-            expect(dialog).to_be_hidden()
-            # Simulate the browser-provided prompt; verify cancellation does not hide Install.
+            expect(install).to_be_hidden()
+            assert page.locator("[data-app-dialog]").count() == 0
+            # Simulate a browser-provided prompt; the button must only appear once available.
             page.evaluate("""() => {
               const e = new Event('beforeinstallprompt', {cancelable:true});
               e.synthetic = true;
@@ -73,9 +71,11 @@ def main():
               e.userChoice = Promise.resolve({outcome:'dismissed'});
               window.dispatchEvent(e);
             }""")
+            expect(install).to_be_visible()
             install.click()
             assert page.evaluate("window.testPrompted")
-            expect(install).to_be_visible()
+            # A consumed legacy event cannot be prompted again until a fresh event arrives.
+            expect(install).to_be_hidden()
             expect(status).to_have_text("Ready offline", timeout=90000)
             expect(update).to_be_hidden()
             assert not context.new_cdp_session(page).send("Page.getInstallabilityErrors")["installabilityErrors"]
@@ -94,11 +94,30 @@ def main():
             keys = page.evaluate("caches.keys()")
             assert any(k.endswith("-b") for k in keys)
             assert not any(k.endswith("-a") for k in keys)
-            install.click()
-            expect(dialog).to_be_visible()
+            expect(install).to_be_hidden()
+            assert page.locator("[data-app-dialog]").count() == 0
             assert not errors, errors
+
+            # Modern native API: cancel, retry, and accept using the actual button.
+            modern = browser.new_context()
+            modern.add_init_script("""Object.defineProperty(navigator, 'install', {value: async () => {
+              window.nativeInstallCalls = (window.nativeInstallCalls || 0) + 1;
+              if (window.nativeInstallCalls === 1) throw new DOMException('Dismissed', 'AbortError');
+              return {};
+            }});""")
+            modern_page = modern.new_page()
+            modern_page.goto(base)
+            modern_install = modern_page.locator("[data-app-install]")
+            expect(modern_install).to_be_visible()
+            modern_install.click()
+            expect(modern_install).to_be_visible()
+            modern_page.wait_for_function("window.nativeInstallCalls === 1")
+            modern_install.click()
+            expect(modern_install).to_be_hidden()
+            assert modern_page.evaluate("window.nativeInstallCalls") == 2
+            assert modern_page.locator("[data-app-dialog]").count() == 0
             browser.close()
-            print("Install fallback, prompt path, installability, real worker activation/reload and post-update controls passed.")
+            print("Native-only install visibility, both prompt paths, installability, service-worker update/reload passed.")
     finally:
         server.shutdown()
         server.server_close()

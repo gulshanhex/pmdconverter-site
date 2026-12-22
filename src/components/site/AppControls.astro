@@ -1,10 +1,10 @@
 <div class="app-controls container" data-app-controls hidden>
   <div class="app-controls__identity">
     <span class="app-controls__label">PMD Converter app</span>
-    <span class="app-controls__status" data-app-status role="status"></span>
+    <span class="app-controls__status" data-app-status role="status" tabindex="-1"></span>
   </div>
   <div class="app-controls__buttons">
-    <button type="button" class="app-controls__button" data-app-install>Install app</button>
+    <button type="button" class="app-controls__button" data-app-install hidden>Install app</button>
     <button type="button" class="app-controls__button" data-app-update hidden>Restart to update</button>
   </div>
 </div>
@@ -30,7 +30,7 @@
     font: inherit; font-weight: 680;
   }
   .app-controls__button:hover { background: #657cb121; }
-  .app-controls__button:focus-visible, .app-install-dialog__close:focus-visible {
+  .app-controls__button:focus-visible {
     outline: 2px solid #5984e8; outline-offset: 3px;
   }
   @media (max-width: 640px) { .app-controls__label { display: none; } }

@@ -5,27 +5,32 @@ export function initAppControls() {
   const install = root.querySelector('[data-app-install]');
   const update = root.querySelector('[data-app-update]');
   const status = root.querySelector('[data-app-status]');
-  // The dialog is a separate sibling of <main>, not a child of the app controls.
-  const dialog = document.querySelector('[data-app-dialog]');
   if (!install || !update || !status) return;
   root.dataset.initialized = 'true';
 
   const displayModes = [matchMedia('(display-mode: standalone)'), matchMedia('(display-mode: window-controls-overlay)')];
   const supportsWorker = window.isSecureContext && 'serviceWorker' in navigator;
-  let promptEvent;
+  // New Web Install API where available; otherwise use the one-shot native prompt.
+  const supportsWebInstall = window.isSecureContext && typeof navigator.install === 'function';
+  const installState = window.__pmdInstallState ?? { prompt: null, installed: false };
+  let installing = false;
+  let installNotice = '';
   let registration;
   let offeredUpdate;
   let restarting = false;
   let reloadStarted = false;
   let restartTimer;
   let updateError = '';
-  let installedHere = false;
   let workerFailed = false;
   let lastCheck = 0;
 
   function sync() {
-    const standalone = installedHere || displayModes.some(mode => mode.matches) || navigator.standalone === true;
-    install.hidden = standalone;
+    const standalone = installState.installed || displayModes.some(mode => mode.matches) || navigator.standalone === true;
+    const hideInstall = standalone || (!supportsWebInstall && !installState.prompt);
+    if (hideInstall && document.activeElement === install) status.focus();
+    install.hidden = hideInstall;
+    if (installing) install.setAttribute('aria-disabled', 'true');
+    else install.removeAttribute('aria-disabled');
     const waiting = registration?.waiting;
     if (waiting) offeredUpdate = waiting;
     update.hidden = !waiting || !navigator.serviceWorker?.controller;
@@ -40,6 +45,8 @@ export function initAppControls() {
       status.textContent = navigator.serviceWorker?.controller ? 'Offline mode' : 'Offline setup not finished';
     } else if (!update.hidden) {
       status.textContent = 'Update ready. Save your work before restarting.';
+    } else if (installNotice) {
+      status.textContent = installNotice;
     } else if (navigator.serviceWorker?.controller) {
       status.textContent = 'Ready offline';
     } else if (workerFailed || !supportsWorker) {
@@ -47,14 +54,6 @@ export function initAppControls() {
     } else {
       status.textContent = 'Preparing offline files…';
     }
-  }
-
-  function showInstallHelp() {
-    if (!dialog || dialog.open) return;
-    if (typeof dialog.showModal === 'function') {
-      try { dialog.showModal(); return; } catch { /* Older browser fallback. */ }
-    }
-    dialog.setAttribute('open', '');
   }
 
   function reloadOnce() {
@@ -80,11 +79,14 @@ export function initAppControls() {
 
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
-    promptEvent = event;
+    installState.prompt = event;
+    installNotice = '';
+    sync();
   });
   window.addEventListener('appinstalled', () => {
-    promptEvent = undefined;
-    installedHere = true;
+    installState.prompt = null;
+    installState.installed = true;
+    installNotice = 'App installed.';
     sync();
   });
   for (const mode of displayModes) {
@@ -99,16 +101,32 @@ export function initAppControls() {
   });
 
   install.addEventListener('click', async () => {
-    if (!promptEvent) { showInstallHelp(); return; }
-    const event = promptEvent;
-    promptEvent = undefined;
+    if (installing || install.hidden) return;
+    installing = true;
+    installNotice = '';
+    install.setAttribute('aria-disabled', 'true');
     try {
-      const result = await event.prompt();
-      const choice = await (event.userChoice ?? result);
-      installedHere = choice?.outcome === 'accepted';
+      if (supportsWebInstall) {
+        // Browser-owned installation consent; call directly within the user click.
+        await navigator.install();
+        installState.installed = true;
+        installState.prompt = null;
+        installNotice = 'App installed or opened.';
+      } else if (installState.prompt) {
+        const event = installState.prompt;
+        installState.prompt = null; // The event can only be used once.
+        const result = await event.prompt();
+        const choice = await (event.userChoice ?? result);
+        if (choice?.outcome === 'accepted') installState.installed = true;
+        installNotice = choice?.outcome === 'accepted' ? 'App installed.' : 'Installation canceled.';
+      }
+    } catch (error) {
+      installNotice = error?.name === 'AbortError' ? 'Installation canceled.' : 'Browser could not start installation.';
+    } finally {
+      installing = false;
       sync();
-    } catch {
-      showInstallHelp();
+      const notice = installNotice;
+      setTimeout(() => { if (installNotice === notice) { installNotice = ''; sync(); } }, 3500);
     }
   });
 

@@ -88,10 +88,6 @@
 }
 
 @media (max-width: 540px) {
-  .container {
-    padding-inline: 14px;
-  }
-
   .panel-card,
   .preview-shell,
   .dropzone {

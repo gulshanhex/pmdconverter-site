@@ -47,7 +47,7 @@ const { title, intro, steps, supported, routing } = Astro.props;
 
 <style>
   .workflow-section {
-    padding: clamp(24px, 4vw, 44px) 0 clamp(30px, 5vw, 56px);
+    padding-block: clamp(24px, 4vw, 44px) clamp(30px, 5vw, 56px);
   }
 
   .workflow-heading {
@@ -169,7 +169,8 @@ const { title, intro, steps, supported, routing } = Astro.props;
   @media (max-width: 620px) {
     .workflow-heading { grid-template-columns: 1fr; gap: 10px; }
     .workflow-grid { grid-template-columns: 1fr; }
-    .workflow-card { min-height: 0; }
+    .workflow-card { min-height: 0; padding: 14px; }
+    .workflow-card-top { margin-bottom: 12px; }
     .workflow-note { grid-template-columns: 1fr; }
     .workflow-privacy { grid-column: auto; }
   }

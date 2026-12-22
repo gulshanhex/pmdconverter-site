@@ -154,3 +154,14 @@ Select a file (up to 64 MiB), review recovered pages and warnings, then choose a
 [![Actual desktop recovery preview](public/media/docs/reverse-desktop-preview.webp)](https://pmdconverter.app/tutorials/recover-pagemaker-files-to-pdf-word-images/)
 
 [![Actual phone recovery preview](public/media/docs/reverse-phone-preview.webp)](https://pmdconverter.app/tutorials/recover-pagemaker-files-to-pdf-word-images/)
+
+### Legacy format tools and automatic file routing
+
+The homepage lists nine reverse tools (PMD, PM6 and P65 × PDF, Word and Images). Together with the six existing tool/design/template cards, there are 15 cards. Existing combined legacy URLs remain available.
+
+| Legacy input | PDF | Word | Images |
+|---|---|---|---|
+| PM6 (6.0) | [PDF](https://pmdconverter.app/pm6-to-pdf-converter/) | [Word](https://pmdconverter.app/pm6-to-word-doc-docx-converter/) | [Images](https://pmdconverter.app/pm6-to-image-jpg-png-svg-converter/) |
+| P65 (6.5) | [PDF](https://pmdconverter.app/p65-to-pdf-converter/) | [Word](https://pmdconverter.app/p65-to-word-doc-docx-converter/) | [Images](https://pmdconverter.app/p65-to-image-jpg-png-svg-converter/) |
+
+Selecting, dropping or pasting a supported file into a different converter displays a warning, then transfers it through short-lived browser-local storage and automatically opens the correct page. A wrong PageMaker version preserves the intended PDF, Word or image output family. Unknown files are not redirected; mixed batches present links for each destination. No document upload is involved. Native recovery limitations remain unchanged.

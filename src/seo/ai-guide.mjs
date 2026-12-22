@@ -15,7 +15,7 @@ PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool 
 
 ## Reverse PageMaker recovery: complete workflow
 
-1. Choose the matching tool: /pmd-to-pdf-converter/, /pmd-to-word-doc-docx-converter/, /pmd-to-image-jpg-png-svg-converter/; for legacy extensions use /pagemaker-6-pm6-file-converter/ or /pagemaker-6-5-p65-file-converter/.
+1. Choose the matching tool: /pmd-to-pdf-converter/, /pmd-to-word-doc-docx-converter/, /pmd-to-image-jpg-png-svg-converter/; for legacy extensions use /pm6-to-pdf-converter/, /pm6-to-word-doc-docx-converter/, /pm6-to-image-jpg-png-svg-converter/, /p65-to-pdf-converter/, /p65-to-word-doc-docx-converter/ or /p65-to-image-jpg-png-svg-converter/. Supported wrong-file selections warn and then transfer locally to the matching converter.
 2. Select the original publication on the device. A recognized generated PMD or blank template is decoded locally; other readable PageMaker publications use the browser WebAssembly importer.
 3. Review recovered page count, geometry, preview and limitations. Font substitution, missing linked graphics and unsupported effects can change the result.
 4. Download PDF, image-based DOCX or genuine Word-compatible RTF, or extracted-text DOCX only when native text was recovered. Binary .doc export is not supported. Image options: PNG, JPG/JPEG, SVG, WebP, BMP, TIFF/TIF; multiple image pages download in a ZIP. Higher DPI cannot restore lost detail. SVG may embed original raster artwork.

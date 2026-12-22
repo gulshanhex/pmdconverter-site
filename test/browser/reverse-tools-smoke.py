@@ -46,9 +46,9 @@ try:
    for theme in ['light','dark']:
     q.set_viewport_size({'width':width,'height':900});q.goto(base+'/')
     q.evaluate('(t)=>document.documentElement.dataset.theme=t',theme)
-    expect(q.locator('.toolkit-card')).to_have_count(11)
-    assert q.locator('.toolkit-card').all()[-2].get_attribute('data-tool')=='reverse-pm6'
-    assert q.locator('.toolkit-card').all()[-1].get_attribute('data-tool')=='reverse-p65'
+    expect(q.locator('.toolkit-card')).to_have_count(15)
+    assert q.locator('.toolkit-card').all()[-6].get_attribute('data-tool')=='reverse-pm6-pdf'
+    assert q.locator('.toolkit-card').all()[-1].get_attribute('data-tool')=='reverse-p65-image'
     for route in routes:
      q.goto(base+route);q.evaluate('(t)=>document.documentElement.dataset.theme=t',theme)
      assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(route,width,theme)

@@ -1,4 +1,4 @@
-import { reverseTools } from '../config/reverse-tools';
+import { reverseAllTools } from '../config/reverse-tools';
 import { detailedGuide } from './ai-guide.mjs';
 import { studioAnswers, imageAnswers, wordAnswers, installAnswers, existingFileAnswers } from '../data/topic-faqs';
 import {faqEntries,faqPlainText}from'../data/faq';
@@ -14,7 +14,7 @@ export async function siteGuide(full=false){
  `- [Image to PMD converter](${absolute('/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/')}): Convert images into PageMaker publications.`,
  `- [PMD Design Studio](${absolute('/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/')}): Create newspaper, visiting card, ID card, brochure, flyer, poster, certificate, invitation, letterhead and newsletter layouts.`,
  `- [22 PageMaker 7 blank templates](${absolute('/pagemaker-7-blank-templates/')}): Verified page sizes, exact twips and direct PMD downloads.`,'',
- ...reverseTools.map(tool=>`- [${tool.label}](${absolute(tool.path)}): ${tool.description}`),'',
+ ...reverseAllTools.map(tool=>`- [${tool.label}](${absolute(tool.path)}): ${tool.description}`),'',
  '## Tutorials',...tutorials.map(e=>`- [${e.data.title}](${absolute(pathFor(e))}): ${e.data.description}`),'',
  '## Guides',...blog.map(e=>`- [${e.data.title}](${absolute(pathFor(e))}): ${e.data.description}`),'',
  '## Privacy, storage and offline tools',

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fileKind, groupFiles, savePendingFiles, consumePendingFiles } from '../src/features/site/image-handoff.js';
+import { fileKind, groupFiles, savePendingFiles, consumePendingFiles, targetFor, outputForFormat } from '../src/features/site/image-handoff.js';
 import { inspectDocxZip, validateWordFile, WORD_LIMITS } from '../src/features/word-converter/render.js';
 
 test('file routing accepts common Word MIME types and extension-only files', () => {
@@ -25,4 +25,14 @@ test('Word limits reject empty, oversized, malformed and expanded ZIP bombs befo
   assert.throws(() => inspectDocxZip(zip), /80 MB/);
   view.setUint32(24, 80, true); assert.deepEqual(inspectDocxZip(zip), { expanded: 80, count: 1 });
   view.setUint32(24, 0xffffffff, true); assert.throws(() => inspectDocxZip(zip), /ZIP64/);
+});
+
+test('legacy and PMD file routing preserves the chosen reverse output',()=>{
+  assert.deepEqual(['A.PMD','B.PM6','C.P65'].map(name=>fileKind(new File(['a'],name))),['pmd','pm6','p65']);
+  for(const kind of ['pmd','pm6','p65']){
+    assert.equal(targetFor(kind,'pdf').path,`/${kind}-to-pdf-converter/`);
+    assert.equal(targetFor(kind,'word').path,`/${kind}-to-word-doc-docx-converter/`);
+    assert.equal(targetFor(kind,'image').path,`/${kind}-to-image-jpg-png-svg-converter/`);
+  }
+  assert.equal(outputForFormat('docx-text'),'word');assert.equal(outputForFormat('tiff'),'image');assert.equal(outputForFormat('pdf'),'pdf');
 });

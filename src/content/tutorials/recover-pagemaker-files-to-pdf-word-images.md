@@ -19,13 +19,15 @@ faq:
 
 ## 1. Choose the correct recovery tool
 
+If you select, drop or paste a supported file into the wrong converter, a warning appears and the site moves that file locally to the matching tool. When switching between PMD, PM6 and P65, it preserves the selected PDF, Word or image output family. No document is uploaded; unknown formats stay on the same page with an explanation.
+
 | Input and goal | Open |
 | --- | --- |
 | PMD to PDF | [PDF recovery](/pmd-to-pdf-converter/) |
 | PMD to Word document | [Word recovery](/pmd-to-word-doc-docx-converter/) |
 | PMD to PNG, JPG, SVG or other images | [Image recovery](/pmd-to-image-jpg-png-svg-converter/) |
-| PageMaker 6.0 PM6 | [PM6 recovery](/pagemaker-6-pm6-file-converter/) |
-| PageMaker 6.5 P65 | [P65 recovery](/pagemaker-6-5-p65-file-converter/) |
+| PageMaker 6.0 PM6 | [PDF](/pm6-to-pdf-converter/) · [Word](/pm6-to-word-doc-docx-converter/) · [Images](/pm6-to-image-jpg-png-svg-converter/) |
+| PageMaker 6.5 P65 | [PDF](/p65-to-pdf-converter/) · [Word](/p65-to-word-doc-docx-converter/) · [Images](/p65-to-image-jpg-png-svg-converter/) |
 
 ## 2. Open a publication
 

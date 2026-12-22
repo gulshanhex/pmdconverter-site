@@ -1,4 +1,4 @@
-import { reverseTools } from '../config/reverse-tools';
+import { reverseAllTools } from '../config/reverse-tools';
 import type { APIRoute } from 'astro';
 import publications from '../../public/assets/designs/catalog.json';
 import { pathFor, publishedEntries } from '../config/editorial';
@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
   ]);
 
   const items: SearchItem[] = [
-    ...reverseTools.map(tool=>({title:tool.title,description:tool.description,url:tool.path,kind:'Tool' as const,keywords:tool.keywords.replaceAll("|"," ")})),
+    ...reverseAllTools.map(tool=>({title:tool.title,description:tool.description,url:tool.path,kind:'Tool' as const,keywords:tool.keywords.replaceAll("|"," ")})),
     { title: 'PMD Converter: PageMaker 7 Toolkit', description: 'Find the browser converters, Design Studio and blank PMD templates.', url: '/', kind: 'Page' },
     { title: 'Word to PMD Converter', description: 'Convert DOC and DOCX to PageMaker locally through PDF preview, then download PMDs or ZIP.', url: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', kind: 'Tool', keywords: 'word to pagemaker converter online free doc to pmd docx to pmd microsoft word' },
     { title: 'PMD Design Studio', description: 'Create layouts with editable text, photos and shapes. Autosave drafts, back up projects and export PageMaker pages.', url: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', kind: 'Tool', keywords: 'design studio visiting card brochure poster newspaper certificate invitation letterhead newsletter autosave draft' },

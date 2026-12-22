@@ -4,10 +4,12 @@ const STORE_NAME = 'pending-images';
 const LEGACY_KEY = 'latest';
 const MAX_AGE = 120_000;
 const MAX_BYTES = 80 * 1024 * 1024;
-export const TOOL_ROUTES = { pdf: '/pdf-to-pagemaker-7-pmd-converter/', image: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', word: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/' };
-export const TOOL_LABELS = { pdf: 'PDF to PMD', image: 'Image to PMD', word: 'Word to PMD' };
+export const TOOL_ROUTES = { pdf: '/pdf-to-pagemaker-7-pmd-converter/', image: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', word: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', pmd: '/pmd-to-pdf-converter/', pm6: '/pm6-to-pdf-converter/', p65: '/p65-to-pdf-converter/' };
+export const TOOL_LABELS = { pdf: 'PDF to PMD', image: 'Image to PMD', word: 'Word to PMD', pmd: 'PMD to PDF', pm6: 'PM6 to PDF', p65: 'P65 to PDF' };
 
 export function fileKind(file) {
+  const native = /\.(pmd|pm6|p65)$/i.exec(file?.name || '');
+  if (native) return native[1].toLowerCase();
   if (/\.pdf$/i.test(file?.name || '') || file?.type === 'application/pdf') return 'pdf';
   if (/\.docx?$/i.test(file?.name || '') || /application\/(?:msword|vnd.openxmlformats-officedocument.wordprocessingml.document)$/.test(file?.type || '')) return 'word';
   if (/\.(?:png|jpe?g|svg)$/i.test(file?.name || '') || file?.type?.startsWith('image/')) return 'image';
@@ -15,7 +17,7 @@ export function fileKind(file) {
 }
 
 export function groupFiles(files) {
-  const groups = { pdf: [], image: [], word: [], unsupported: [] };
+  const groups = { pdf: [], image: [], word: [], pmd: [], pm6: [], p65: [], unsupported: [] };
   for (const file of Array.from(files || [])) groups[fileKind(file) || 'unsupported'].push(file);
   return groups;
 }
@@ -66,12 +68,24 @@ export async function consumePendingFiles(kind) {
   } catch { return []; }
 }
 
+export function targetFor(kind, output = 'pdf') {
+  if (!['pmd','pm6','p65'].includes(kind)) return { path: TOOL_ROUTES[kind], label: TOOL_LABELS[kind] };
+  const suffix = output === 'word' ? 'word-doc-docx-converter' : output === 'image' ? 'image-jpg-png-svg-converter' : 'pdf-converter';
+  return { path: `/${kind}-to-${suffix}/`, label: `${kind.toUpperCase()} to ${output === 'word' ? 'Word' : output === 'image' ? 'Images' : 'PDF'}` };
+}
+export function outputForFormat(format) {
+  if (['docx','docx-text','rtf'].includes(format)) return 'word';
+  if (['png','jpg','jpeg','svg','webp','bmp','tiff','tif'].includes(format)) return 'image';
+  return 'pdf';
+}
+let routingRevision = 0;
 /** Retain mixed groups with explicit links; only navigate once bytes are saved. */
-export async function routeIncomingFiles(current, files, status) {
+export async function routeIncomingFiles(current, files, status, { output = 'pdf' } = {}) {
+  const revision = ++routingRevision;
   const groups = groupFiles(files);
   const other = Object.keys(TOOL_ROUTES).filter(kind => kind !== current && groups[kind].length);
-  const accepted = groups[current];
-  if (!accepted.length && !other.length) { status('Choose PDF, DOC, DOCX or supported image files.', 'error'); return []; }
+  const accepted = groups[current] || [];
+  if (!accepted.length && !other.length) { status('Unsupported file type. Choose PDF, DOC, DOCX, a supported image, PMD, PM6 or P65.', 'error'); return []; }
   document.getElementById('file-handoff-options')?.remove();
   try {
     for (const kind of other) await savePendingFiles(kind, groups[kind]);
@@ -80,8 +94,11 @@ export async function routeIncomingFiles(current, files, status) {
     return [];
   }
   if (!accepted.length && other.length === 1 && !groups.unsupported.length) {
-    status(`Opening ${TOOL_LABELS[other[0]]} with your file${groups[other[0]].length > 1 ? 's' : ''}…`, 'info', true);
-    location.assign(TOOL_ROUTES[other[0]] + '?handoff=1');
+    const target = targetFor(other[0], output);
+    status(`Wrong file type for this converter. Opening ${target.label} with your selected file${groups[other[0]].length > 1 ? 's' : ''}… No upload required.`, 'info', true);
+    // Leave the warning visible before the automatic same-origin navigation.
+    await new Promise(resolve => setTimeout(resolve, 1300));
+    if (revision === routingRevision) location.assign(target.path + '?handoff=1');
     return [];
   }
   if (other.length || groups.unsupported.length) {
@@ -92,11 +109,12 @@ export async function routeIncomingFiles(current, files, status) {
     panel.append(label);
     for (const kind of other) {
       const link = document.createElement('a'); link.className = 'btn-secondary btn-compact';
-      link.href = TOOL_ROUTES[kind] + '?handoff=1'; link.textContent = `${TOOL_LABELS[kind]} · ${groups[kind].length} file(s) →`;
+      const target = targetFor(kind, output);
+      link.href = target.path + '?handoff=1'; link.textContent = `${target.label} · ${groups[kind].length} file(s) →`;
       panel.append(link);
     }
-    if (groups.unsupported.length) { const note = document.createElement('p'); note.textContent = `${groups.unsupported.length} unsupported file(s): choose PDF, DOC, DOCX or an image.`; panel.append(note); }
-    (document.querySelector('.upload-panel') || document.querySelector('main')).append(panel);
+    if (groups.unsupported.length) { const note = document.createElement('p'); note.textContent = `${groups.unsupported.length} unsupported file(s): choose PDF, DOC, DOCX, an image, PMD, PM6 or P65.`; panel.append(note); }
+    (document.querySelector('[data-reverse-tool] .reverse-panel') || document.querySelector('.upload-panel') || document.querySelector('main')).append(panel);
   }
   return accepted;
 }

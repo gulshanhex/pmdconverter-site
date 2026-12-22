@@ -1,3 +1,4 @@
+import { consumePendingFiles, routeIncomingFiles, outputForFormat } from '../site/image-handoff.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
 
 export function mountReverseTool() {
@@ -10,6 +11,13 @@ export function mountReverseTool() {
  const format=get<HTMLSelectElement>('format'), dpi=get<HTMLSelectElement>('dpi'), button=get<HTMLButtonElement>('export'), download=get<HTMLAnchorElement>('download'), progress=get('progress'), help=get('format-help');
  const workbench=root.querySelector<HTMLElement>('.reverse-workbench')!, drop=root.querySelector<HTMLElement>('.reverse-drop')!;
  type Recovered = Awaited<ReturnType<typeof import('pmd-converter/reverse').parsePmd>>;
+ const kind = root.dataset.accept!.slice(1);
+ const batch = document.createElement('select');
+ batch.setAttribute('aria-label','Choose transferred publication'); batch.hidden=true;
+ status.insertAdjacentElement('afterend',batch);
+ let pendingFiles:File[]=[];
+ let routing = false;
+ const routeStatus=(message:string)=>{status.textContent=message;status.scrollIntoView({block:'nearest'});};
  let recovered:Recovered|null = null, filename='publication', page=0, revision=0, previewUrl='', downloadUrl='';
  const clearUrl=()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);if(downloadUrl)URL.revokeObjectURL(downloadUrl);previewUrl=downloadUrl='';download.hidden=true;download.removeAttribute('href');preview.removeAttribute('src')};
  function updateFormat(){
@@ -31,9 +39,7 @@ export function mountReverseTool() {
  async function open(file:File){
    const token=++revision;
    clearUrl();recovered=null;workbench.hidden=true;progress.textContent='';button.disabled=true;
-   if(!file.name.toLowerCase().endsWith(root!.dataset.accept!)){
-      status.textContent='Choose a '+root!.dataset.accept+' publication for this tool.';return;
-   }
+
    if(file.size>64*1024*1024){status.textContent='This file exceeds the 64 MB browser recovery limit.';return;}
    status.textContent='Reading publication in your browser…';
    try{
@@ -49,10 +55,30 @@ export function mountReverseTool() {
     workbench.hidden=false;status.textContent='Preview ready. Review the recovered content before exporting.';showPage();updateFormat();
    }catch(err){if(token===revision)status.textContent='Unable to recover this publication: '+(err instanceof Error?err.message:String(err));}
  }
- input.addEventListener('change',()=>{const file=input.files?.[0];if(file)void open(file);input.value='';});
+ function loadBatch(files:File[]){
+   pendingFiles=files;batch.replaceChildren();
+   for(const [i,file] of files.entries()){const option=document.createElement('option'); option.value=String(i);option.textContent=file.name;batch.append(option);}
+   batch.hidden=files.length<2;
+   if(files[0])void open(files[0]);
+ }
+ batch.addEventListener('change',()=>{const file=pendingFiles[Number(batch.value)];if(file)void open(file);});
+ async function incoming(files:File[]){
+   if(routing)return;
+   routing=true;
+   try{
+     const accepted=await routeIncomingFiles(kind,files,routeStatus,{output:outputForFormat(format.value)});
+     if(accepted.length)loadBatch(accepted);
+   }finally{routing=false;}
+ }
+ input.addEventListener('change',()=>{const files=Array.from(input.files||[]);if(files.length)void incoming(files);input.value='';});
+ if(new URLSearchParams(location.search).has('handoff')){
+   consumePendingFiles(kind).then((files:File[])=>{if(files.length)loadBatch(files);else routeStatus('Transferred files expired or storage is unavailable. Select the original file again.');});
+ }
  for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.dataset.drag='true';});
  for(const event of ['dragleave','drop'])drop.addEventListener(event,e=>{e.preventDefault();delete drop.dataset.drag;});
- drop.addEventListener('drop',e=>{const file=e.dataTransfer?.files[0];if(file)void open(file);});
+ window.addEventListener('dragover',event=>{if(event.dataTransfer?.types.includes('Files'))event.preventDefault();});
+ window.addEventListener('drop',event=>{const files=Array.from(event.dataTransfer?.files||[]);if(files.length){event.preventDefault();void incoming(files);}});
+ window.addEventListener('paste',event=>{const files=Array.from(event.clipboardData?.files||[]);if(files.length){event.preventDefault();void incoming(files);}});
  prev.addEventListener('click',()=>{if(page>0){page--;showPage();}});
  next.addEventListener('click',()=>{if(recovered&&page<recovered.pages.length-1){page++;showPage();}});
  format.addEventListener('change',updateFormat);

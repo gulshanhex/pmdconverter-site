@@ -46,10 +46,14 @@ try:
     context = browser.new_context(viewport={'width':1280,'height':960})
     if os.environ.get('PMD_TEST_OFFLINE') == '1':
         context.add_init_script("Object.defineProperty(navigator,'onLine',{get:()=>false})")
+    # Marketing analytics is configured on public pages. Do not execute that
+    # external script in a document-conversion test; only its fixed GET is allowed.
+    gtm_url = 'https://www.googletagmanager.com/gtm.js?id=GTM-WKGLN767'
+    context.route(gtm_url, lambda route: route.abort())
     page = context.new_page()
     errors = []; external = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.on('request', lambda request: external.append(request.url) if not request.url.startswith(base) and not request.url.startswith(('data:', 'blob:')) else None)
+    page.on('request', lambda request: external.append(request.url) if not request.url.startswith(base) and not request.url.startswith(('data:', 'blob:')) and not (request.url == gtm_url and request.method == 'GET' and not request.post_data) else None)
     for name, minimum in [('word-acceptance.docx',2), ('word-native.doc',1), ('word-overflow.docx',3)]:
         page.goto(base + '/word-doc-and-docx-to-pagemaker-7-pmd-converter/')
         choose(page, FIX / name)

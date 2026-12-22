@@ -1,0 +1,5 @@
+---
+import ReverseTool from '../components/reverse/ReverseTool.astro';
+import { reverseTools } from '../config/reverse-tools';
+---
+<ReverseTool tool={reverseTools.find(tool=>tool.path==='/pm6-to-image-jpg-png-svg-converter/')!} />

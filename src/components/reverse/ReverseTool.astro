@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { absolute, type StructuredData } from '../../config/site';
-import { reverseTools, formatLabels } from '../../config/reverse-tools';
+import { reverseTools, reverseAllTools, formatLabels } from '../../config/reverse-tools';
 import Icon from '../site/Icon.astro';
-type Tool = typeof reverseTools[number];
+type Tool = typeof reverseAllTools[number];
 const { tool } = Astro.props as { tool: Tool };
 const legacy = tool.accept !== '.pmd';
 const questions = [
@@ -23,14 +23,14 @@ const structuredData: StructuredData[] = [
   <header class="page-header">
     <span class="eyebrow-badge">{legacy ? 'LEGACY PAGEMAKER RECOVERY · BETA' : 'PAGEMAKER FILE RECOVERY'}</span>
     <h1>{tool.title}</h1>
-    <p class="page-lead">{tool.description} Original publication remains unchanged.</p>
+    <p class="page-lead">{tool.description} Original publication remains unchanged. Other supported file types open the appropriate converter automatically.</p>
   </header>
   <div class="reverse-panel">
     <label class="reverse-drop" for="reverse-source">
       <Icon name="upload" size={32}/>
       <strong>Choose a PageMaker {tool.accept} file</strong>
       <span>or drop it here · Processing stays in your browser</span>
-      <input id="reverse-source" type="file" accept={tool.accept}/>
+      <input id="reverse-source" type="file" accept=".pmd,.pm6,.p65,.pdf,.doc,.docx,.png,.jpg,.jpeg,.svg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg,image/svg+xml"/>
     </label>
     <p class="reverse-muted">{legacy ? "Legacy import is experimental and recovery may vary across publications. " : ""}Recoverable content only. Missing fonts, linked images and unsupported effects can change the result. Review the preview before exporting.</p>
     <p role="status" aria-live="polite" id="reverse-status">Choose a file to begin.</p>

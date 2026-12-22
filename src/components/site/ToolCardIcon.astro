@@ -49,8 +49,8 @@ const { name } = Astro.props;
   </>}
   {name.startsWith('reverse-') && <>
     <rect x="3" y="3" width="25" height="29" rx="5" fill="#8c1659"/>
-    <text x="15" y="20" fill="#fff" font-size="8" text-anchor="middle" font-weight="800">{name==='reverse-pm6'?'PM6':name==='reverse-p65'?'P65':'PMD'}</text>
-    <rect x="24" y="21" width="17" height="20" rx="4" fill={name==='reverse-pdf'?'#d43c3c':name==='reverse-word'?'#1764b1':'#6554c7'}/>
+    <text x="15" y="20" fill="#fff" font-size="8" text-anchor="middle" font-weight="800">{name.startsWith('reverse-pm6')?'PM6':name.startsWith('reverse-p65')?'P65':'PMD'}</text>
+    <rect x="24" y="21" width="17" height="20" rx="4" fill={name.endsWith('-pdf')?'#d43c3c':name.endsWith('-word')?'#1764b1':'#6554c7'}/>
     <path d="M15 33h8m-3-3 3 3-3 3M28 28h9m-9 4h9m-9 4h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/>
   </>}
 </svg>

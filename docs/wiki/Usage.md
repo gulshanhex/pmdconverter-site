@@ -54,3 +54,14 @@ For exact printer source layouts, export a verified PDF from the original author
 Select a file (up to 64 MiB), review recovered pages and warnings, then choose an output. Visual PDF, DOCX and Word-compatible RTF preserve the recovered appearance as page images; native text can be exported separately to DOCX when available. Genuine binary DOC is not supported. Image formats: PNG, JPG/JPEG, SVG, WebP, BMP, TIFF/TIF; multi-page image outputs are ZIP archives. Native recovery can omit artwork, substitute fonts or change placement; inspect every page before printing. Generated PMD Converter pages are flattened and cannot recover original editable objects. This is not an existing PMD editor or a new Python/CLI reverse API. Hosted export uses its availability check, not document uploads; the installed browser workspace can run offline.
 
 [Numbered phone and desktop recovery guide](https://pmdconverter.app/tutorials/recover-pagemaker-files-to-pdf-word-images/)
+
+### Legacy format tools and automatic file routing
+
+The homepage lists nine reverse tools (PMD, PM6 and P65 × PDF, Word and Images). Together with the six existing tool/design/template cards, there are 15 cards. Existing combined legacy URLs remain available.
+
+| Legacy input | PDF | Word | Images |
+|---|---|---|---|
+| PM6 (6.0) | [PDF](https://pmdconverter.app/pm6-to-pdf-converter/) | [Word](https://pmdconverter.app/pm6-to-word-doc-docx-converter/) | [Images](https://pmdconverter.app/pm6-to-image-jpg-png-svg-converter/) |
+| P65 (6.5) | [PDF](https://pmdconverter.app/p65-to-pdf-converter/) | [Word](https://pmdconverter.app/p65-to-word-doc-docx-converter/) | [Images](https://pmdconverter.app/p65-to-image-jpg-png-svg-converter/) |
+
+Selecting, dropping or pasting a supported file into a different converter displays a warning, then transfers it through short-lived browser-local storage and automatically opens the correct page. A wrong PageMaker version preserves the intended PDF, Word or image output family. Unknown files are not redirected; mixed batches present links for each destination. No document upload is involved. Native recovery limitations remain unchanged.

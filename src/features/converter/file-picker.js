@@ -35,7 +35,7 @@ export function bindFilePicker(openFiles = openPdfFiles) {
     dom.dropzone?.setAttribute('aria-label', [title, hint, action].filter(Boolean).join(' '));
   }
   if (wordMode) {
-    dom.pdfInput.accept = '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,image/*';
+    dom.pdfInput.accept = '.pmd,.pm6,.p65,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,image/*';
     dom.pdfInput.setAttribute('aria-label', 'Choose Word documents');
   }
   syncDropzoneLabel();

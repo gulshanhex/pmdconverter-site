@@ -1,5 +1,5 @@
 ---
 import ReverseTool from '../components/reverse/ReverseTool.astro';
-import { reverseTools } from '../config/reverse-tools';
+import { reverseAllTools } from '../config/reverse-tools';
 ---
-<ReverseTool tool={reverseTools[3]} />
+<ReverseTool tool={reverseAllTools.find(tool=>tool.path==='/pagemaker-6-pm6-file-converter/')!} />

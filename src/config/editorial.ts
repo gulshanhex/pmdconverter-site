@@ -8,12 +8,12 @@ export const sections = {
   blog: {
     title: 'Adobe PageMaker 7 & PMD Blog',
     label: 'Blog',
-    description: 'Explore PageMaker online practice, PMD tools for Android, blank page sizes and margins, and what you can edit in an image-based PageMaker file.',
+    description: 'Explore PageMaker 7 creation, PMD/PM6/P65 recovery to PDF, Word and images, Android tools, blank templates and editable Studio projects.',
   },
   tutorials: {
     title: 'Adobe PageMaker 7 & PMD Tutorials',
     label: 'Tutorials',
-    description: 'Learn how to install Adobe PageMaker 7 on Windows 7, 10 and 11, convert files to PMD and create new layouts in PMD Design Studio on a phone or desktop.',
+    description: 'Learn how to install Adobe PageMaker 7 on Windows 7, 10 and 11, create PMD files, recover existing PMD, PM6 and P65 publications, and design new layouts in PMD Design Studio on a phone or desktop.',
   },
 } as const;
 export const pathFor = (entry: Entry) => canonicalPath(`/${entry.collection}/${entry.data.slug}/`);

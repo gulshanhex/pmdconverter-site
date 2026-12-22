@@ -68,7 +68,7 @@ self.addEventListener('fetch', (event) => {
     // (including canonical URLs) do not remain stuck in an old app cache.
     if (navigation) {
       try {
-        return await fetch(request);
+        return await fetch(request, { cache: 'no-cache' });
       } catch {
         if (path) {
           const cached = await cache.match(path);

@@ -6,9 +6,16 @@ export type TopicAnswer = {
   link?: { href: string; label: string };
 };
 
+const recoveryAnswers: TopicAnswer[] = [
+  { question: 'How do I convert PMD, PM6 or P65 to PDF without Adobe PageMaker?', answer: 'Choose the matching browser recovery tool, select the original publication, review each readable page and download a PDF. PageMaker 6.0 (.pm6) and 6.5 (.p65) recovery is experimental. Fonts, linked art and unsupported effects can differ. No desktop PageMaker installation or document upload is required.', link: { href: '/tutorials/recover-pagemaker-files-to-pdf-word-images/', label: 'PageMaker recovery steps for all three versions' } },
+  { question: 'Can I convert PageMaker files to Word or JPG, PNG and SVG?', answer: 'Yes. Readable PMD, PM6 and P65 files can be exported to visual DOCX/RTF, text-only DOCX if text is recoverable, or JPG, PNG, SVG, WebP, BMP and TIFF images. Visual Word exports contain page images; binary DOC is not supported and SVG may contain raster artwork.', link: { href: '/pmd-to-word-doc-docx-converter/', label: 'Open PMD to Word' } },
+  { question: 'Can I create PM6 or P65 files from PDF, Word or images?', answer: 'No. Creation tools output PageMaker 7 (.pmd) files. PageMaker 6.0 (.pm6) and 6.5 (.p65) are supported as recovery inputs only; use the corresponding recovery converter for PDF, Word or image output.' },
+];
+
 export const homeAnswers: TopicAnswer[] = [
-  { question: 'What is PMD Converter?', answer: 'PMD Converter is a free toolkit for creating Adobe PageMaker 7 PMD files. Use the PDF, Word DOC and DOCX, or JPG, JPEG and PNG converters; design a new layout in Studio; or download a blank PageMaker template. The Editorial Templates card opens the filtered Studio publication gallery.' },
+  { question: 'What is PMD Converter?', answer: 'PMD Converter creates PageMaker 7 (.pmd) files from PDF, Word and images and recovers readable PageMaker 7 (.pmd), 6.0 (.pm6) or 6.5 (.p65) publications to PDF, DOCX, RTF or images. It also offers Design Studio, blank PMD templates and editable Editorial designs. The browser processes files locally without document uploads.' },
   { question: 'Can I make a PageMaker 7 PMD online without installing Adobe PageMaker?', answer: 'Yes. Use a converter for a finished PDF, Word file or image, or start a new layout in Design Studio. The hosted tool needs internet to verify an export, but your files are processed on your device. To open the resulting .pmd as a publication, use desktop PageMaker.', link: { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'Practice PageMaker layouts online' } },
+  ...recoveryAnswers,
   { question: 'Will a new PMD be editable or open in a browser?', answer: 'Converter and Studio exports are image-based, so individual text and shapes are not editable in the exported file. Studio can reopen its own editable project backup, not an existing .pmd. To view readable pages from existing publications, try the separate PMD to PDF recovery tool or export from desktop PageMaker.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Open a PMD file and export it to PDF' } },
 ];
 
@@ -45,8 +52,9 @@ export const installAnswers: TopicAnswer[] = [
 ];
 
 export const existingFileAnswers: TopicAnswer[] = [
+  ...recoveryAnswers,
   { question: 'How do I open an existing Adobe PageMaker PMD file?', answer: 'In a working licensed copy of Adobe PageMaker, choose File → Open and select the .pmd publication. Keep its original fonts and linked artwork available to check the layout.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Open and inspect a PageMaker publication' } },
-  { question: 'How do I convert a PageMaker PMD file to PDF?', answer: 'Open the publication in desktop PageMaker. Check its fonts and linked graphics, then use File → Export → Adobe PDF if PDF export and Acrobat Distiller are configured. Inspect the exported PDF. If you do not have a working installation, ask the author to export it.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Follow the desktop PMD to PDF tutorial' } },
+  { question: 'How do I convert a PageMaker PMD file to PDF?', answer: 'Use the browser PMD to PDF recovery tool, review the recovered pages, and download PDF without installing Adobe PageMaker. For the most faithful native export, use desktop PageMaker with the original fonts and artwork and File → Export → Adobe PDF if Distiller is configured.', link: { href: '/tutorials/open-pagemaker-pmd-and-export-pdf/', label: 'Follow the desktop PMD to PDF tutorial' } },
   { question: 'Can I view PageMaker files online or convert PMD to PDF here?', link: { href: '/pmd-to-pdf-converter/', label: 'Open the PMD to PDF recovery tool' }, answer: 'Yes, the separate recovery converter can preview readable PMD pages and export a PDF. Native file recovery may be incomplete; check any warnings and compare with the original. Renaming a .pmd file to .pdf does not convert it.' },
 ];
 

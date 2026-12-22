@@ -6,8 +6,8 @@ import { existingFileAnswers, faqQuestion } from '../data/topic-faqs';
 import { faqEntries, faqPlainText } from '../data/faq';
 import { absolute, type Crumb, type StructuredData } from '../config/site';
 
-const title = 'PageMaker PMD FAQ: How to Open or Export Files | PMD Converter';
-const description = 'How to open a PageMaker PMD, export an existing PMD to PDF in desktop PageMaker, or create a new PMD from a PDF or image in your browser.';
+const title = 'PageMaker PMD, PM6 & P65 FAQ: Open and Convert Files';
+const description = 'Learn to recover PageMaker 7 PMD, 6.0 PM6 and 6.5 P65 to PDF, Word or images, or create new PMD files from PDF, Word and images in your browser.';
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
   { label: 'FAQ', path: '/faq/' },
@@ -46,14 +46,14 @@ const structuredData: StructuredData[] = [
       <header class="page-header">
         <div class="label-with-info" style="margin-bottom:8px;">
           <Icon name="quiz" size={26} class="section-head-icon" />
-          <h1 style="margin:0;">PageMaker PMD: Frequently Asked Questions</h1>
+          <h1 style="margin:0;">PageMaker PMD, PM6 &amp; P65: Frequently Asked Questions</h1>
         </div>
         <p class="page-lead">
-          Find out how to open a PageMaker publication, export it to PDF in desktop PageMaker, or create a new <code>.pmd</code> from a PDF or image.
+          Recover readable PageMaker 7, 6.5 and 6.0 files to PDF, Word or images without desktop PageMaker, or create new PageMaker 7 PMD files locally. Native recovery may be incomplete.
         </p>
       </header>
 
-      <TopicAnswers id="open-and-export-pmd" title="Open an Existing PMD or Export It to PDF" entries={existingFileAnswers} />
+      <TopicAnswers id="open-and-export-pmd" title="Open and convert existing PMD, PM6 and P65 publications" entries={existingFileAnswers} />
 
       <div class="section-head faq-head" style="margin-bottom:18px;">
         <div class="faq-filters" role="group" aria-label="Filter FAQ topics">

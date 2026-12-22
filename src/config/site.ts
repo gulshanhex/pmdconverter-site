@@ -46,6 +46,7 @@ export const discoveryHeaders: AstroIntegration = {
         '  Referrer-Policy: strict-origin-when-cross-origin',
         '  X-Content-Type-Options: nosniff',
         ...(preview ? ['  X-Robots-Tag: noindex, nofollow'] : []),
+        ...[...new Set([...staticPages, '/blog/*', '/tutorials/*', '/pagemaker-7-blank-templates/*', '/robots.txt', '/sitemap.xml', '/sitemap-index.xml', '/rss.xml', '/llms.txt', '/llms.md', '/llms-full.txt', '/version.json', '/search-index.json'])].flatMap(path => [path, '  Cache-Control: no-cache, max-age=0, must-revalidate']),
         '/_astro/*',
         '  Cache-Control: public, max-age=31536000, immutable',
         '/sw.js',

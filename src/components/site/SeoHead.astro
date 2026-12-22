@@ -28,7 +28,7 @@ const {
   language = "en",
   alternates = [],
   ogType = 'website',
-  image = canonicalPath === '/' ? { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PDF, image and design tools' } : pageCard(canonicalPath || '/404', title),
+  image = canonicalPath === '/' ? { src: '/media/pmd-converter-og.png', alt: 'PMD Converter logo and PageMaker conversion toolkit' } : pageCard(canonicalPath || '/404', title),
   published,
   updated,
   structuredData = [],
@@ -49,7 +49,7 @@ const toolPaths = new Set([
   '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/',
   '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/',
 ]);
-const isTool = Boolean(canonicalPath && toolPaths.has(canonicalPath));
+const isTool = Boolean(canonicalPath && (canonicalPath === "/" || toolPaths.has(canonicalPath)));
 const suppliedApp = structuredData.find(item => item['@type'] === 'WebApplication' || item['@type'] === 'SoftwareApplication');
 const pageData = structuredData
   .filter(item => item !== suppliedApp && item['@type'] !== 'WebPage')
@@ -100,6 +100,7 @@ const safeJson = (obj: StructuredData) => JSON.stringify(obj).replace(/</g, '\\u
 <link rel="alternate" type="application/rss+xml" title="PMD Converter articles" href="/rss.xml" />
 <link rel="help" type="text/plain" title="PMD Converter AI-readable guide" href="/llms.txt" />
 <link rel="help" type="text/markdown" title="PMD Converter detailed Markdown guide" href="/llms.md" />
+<link rel="help" type="text/plain" title="PMD Converter complete AI-readable reference" href="/llms-full.txt" />
 {!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 {!hideFromSearch && canonicalUrl && alternates.map(item => <link rel="alternate" hreflang={item.language} href={absolute(item.path)} />)}
 <meta property="og:site_name" content={brand} />

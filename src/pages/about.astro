@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { absolute, brand, githubUrl, projectOwner, type Crumb, type StructuredData } from '../config/site';
 
-const title = `About ${brand} — How the PDF to PageMaker 7 Converter Works`;
-const description = 'Learn how PMD Converter builds native PageMaker 7 (.pmd) publications inside your browser, including image-based output, twips limits, and 22 blank presets.';
+const title = `About ${brand} — How PageMaker Creation & Recovery Work`;
+const description = 'How PMD Converter creates PageMaker 7 PMD and recovers readable PMD, PM6 and P65 publications to PDF, Word or images in your browser.';
 const crumbs: Crumb[] = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about/' },
@@ -51,7 +51,7 @@ const structuredData: StructuredData[] = [
         <ul>
           <li><strong>Coordinate limit:</strong> Adobe PageMaker 7 stores page geometry as signed 16-bit twips (<code>20 twips = 1 pt</code>, <code>1,440 twips = 1 in</code>), capping dimensions at <code>32,767 × 65,534 twips</code> (<code>22.75 × 45.51 in</code>). Enabling <em>Auto-fit oversized pages</em> scales larger sheets proportionally inside those bounds.</li>
           <li><strong>Stream capacity:</strong> This implementation enforces <code>fatCount ≤ 109</code> FAT sectors (~6.75 MB payload). The adaptive DPI solver automatically adjusts resolution or JPEG quality across passes when a dense page approaches that limit.</li>
-          <li><strong>Scope &amp; companions:</strong> Use <a href="/">PDF to PMD</a> for documents, <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for JPG/JPEG/PNG/SVG artwork, and <a href="/pagemaker-7-blank-templates/">Blank Templates</a> for 22 empty starter files. Use <a href="/word-doc-and-docx-to-pagemaker-7-pmd-converter/">Word to PMD</a> for DOC/DOCX rendered locally through PDF preview. Editable text reconstruction and reverse PMD-to-PDF conversion are outside the supported scope. Review our <a href="/terms/">Terms &amp; Conditions</a> and <a href="/faq/">FAQ</a> for details.</li>
+          <li><strong>Scope &amp; companions:</strong> Use <a href="/pdf-to-pagemaker-7-pmd-converter/">PDF to PMD</a> for documents, <a href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Image to PMD</a> for JPG/JPEG/PNG/SVG artwork, and <a href="/pagemaker-7-blank-templates/">Blank Templates</a> for 22 empty starter files. Use <a href="/word-doc-and-docx-to-pagemaker-7-pmd-converter/">Word to PMD</a> for DOC/DOCX rendered locally through PDF preview. Separate <a href="/tutorials/recover-pagemaker-files-to-pdf-word-images/">recovery tools</a> preview readable PageMaker 7 PMD, 6.0 PM6 and 6.5 P65 files and export PDF, DOCX, RTF or images. Native layout fidelity may vary. New PageMaker exports target PMD 7 only; text and shapes cannot be reconstructed as editable native objects. Review our <a href="/terms/">Terms &amp; Conditions</a> and <a href="/faq/">FAQ</a> for details.</li>
         </ul>
 
         <h2 id="open-source-modes">Three open-source ways to use PMD Converter</h2>

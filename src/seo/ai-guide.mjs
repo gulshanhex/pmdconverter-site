@@ -6,7 +6,7 @@ export const detailedGuide = `
 | Preserve PDF page appearance | PDF to PMD | One flattened PMD per selected PDF page, or ZIP |
 | Convert DOC/DOCX | Word to PMD | Local Word rendering to PDF, shared preview and PMD/ZIP |
 | Place a photo, logo or scan | Image to PMD | Image placed on a chosen or matching page |
-| Recover an existing PageMaker publication | PMD recovery tools | Best-effort PDF, visual DOCX/RTF, text-only DOCX where available, or images |
+| Recover an existing PageMaker 7 PMD, 6.0 PM6 or 6.5 P65 publication | Matching recovery tools | Best-effort PDF, visual DOCX/RTF, text-only DOCX where available, or images |
 | Create/edit individual text, photos and shapes | Design Studio | Editable browser draft/JSON backup; flattened PMD export |
 | Start with a truly blank PageMaker publication | Blank templates | Native blank .pmd download at one of 22 sizes |
 | Script image/PDF conversions | Node CLI/API or independent Python | Local files without document uploads |
@@ -23,7 +23,7 @@ PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool 
 
 ## PDF to PMD: complete workflow
 
-1. Open the PDF tool at the site root. Choose Browse PDF, drop a PDF, or paste a file from the clipboard.
+1. Open /pdf-to-pagemaker-7-pmd-converter/. Choose Browse PDF, drop a PDF, or paste a file from the clipboard.
 2. On a phone, expand Conversion options to change presets. Once loaded, review thumbnails and the page preview. Select pages/ranges rather than exporting unwanted pages.
 3. Choose a blank preset or matching source size, placement and rendering quality/DPI. Review margins and any auto-fit for oversized pages; preview and output use the same physical page geometry.
 4. Convert, then download each .pmd or the ZIP. Each selected page is a separate publication; a multi-page source does not become one editable multi-page PageMaker document.
@@ -43,9 +43,9 @@ PMD means Adobe PageMaker publication, not Markdown or MikuMikuDance. This tool 
 2. Choose page dimensions/preset and placement. Check orientation, aspect ratio, margins, crop and white background behind transparency in preview. Image detail is limited by the original resolution; increasing output DPI cannot recover missing pixels.
 3. Convert and download each PMD or ZIP. Keep the original image for edits. EXIF orientation is applied locally.
 
-## File handoff between the three converters
+## File handoff between converter families
 
-PDF, image and Word tools transfer the actual selected files in all six directions when browse/drop/paste identifies another supported type. Mixed groups are routed by type. A transferred file should arrive without selecting it again. Transfers expire after two minutes. If browser storage is blocked, the transfer expired, or the new tool reports no file, choose the file again; do not claim a filename alone was converted. Storage is local to this origin/browser.
+PDF, image, Word, PMD, PM6 and P65 tools transfer the actual selected files between supported input families when browse/drop/paste identifies another supported type. Mixed groups are routed by type. A transferred file should arrive without selecting it again. Transfers expire after two minutes. If browser storage is blocked, the transfer expired, or the new tool reports no file, choose the file again; do not claim a filename alone was converted. Storage is local to this origin/browser.
 
 ## Design Studio: build an editable layout
 

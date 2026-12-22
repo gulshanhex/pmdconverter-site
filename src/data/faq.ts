@@ -208,7 +208,7 @@ export const faqEntries: FaqEntry[] = [
     bulletsHtml: [
       '<strong>How to open:</strong> Launch Adobe PageMaker 7.0 and use <em>File &rarr; Open</em> on any exported <code>.pmd</code> file.',
       '<strong>If guides don’t show:</strong> Press <code>Ctrl+;</code> (<em>View &rarr; Show Guides</em>) and <code>Ctrl+0</code> (<em>Fit in Window</em>) to inspect the pink/blue margin box.',
-      '<strong>Older PageMaker 6.5 note:</strong> PM 6.5 (<code>.p65</code>) cannot open native PM 7 (<code>.pmd</code>) files.'
+      '<strong>Older PageMaker 6.5 note:</strong> PM 6.5 (<code>.p65</code>) cannot open native PM 7 (<code>.pmd</code>) files. For existing older files use <a href="/pagemaker-6-pm6-file-converter/">PageMaker 6.0 PM6 recovery</a> or <a href="/pagemaker-6-5-p65-file-converter/">PageMaker 6.5 P65 recovery</a>; export PDF, Word or images, not newer editable native files.'
     ]
   },
   {

@@ -8,13 +8,13 @@ export const GET: APIRoute = () => new Response(preview
     '# Product names are not invented user-agent tokens. Twitterbot is a link-preview bot, not proof of Grok access.',
     'User-agent: *',
     ...['Googlebot','Googlebot-Image','Googlebot-News','Google-Extended','bingbot',
-      'GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User',
+      'GPTBot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Applebot','Applebot-Extended','ClaudeBot','Claude-SearchBot','Claude-User',
       'MistralAI-User','MistralAI-Index','MistralAI-Training',
       'meta-externalagent','meta-externalfetcher','meta-webindexer','facebookexternalhit','Twitterbot']
       .map(agent => `User-agent: ${agent}`),
     'Allow: /','Disallow: /*?*project=','Disallow: /*?*verify=',
     '',`Sitemap: ${absolute('/sitemap-index.xml')}`,'',
     '# Crawl rules are not authentication and do not guarantee indexing or citations.',
-    '# Human and AI-readable site guide: /llms.txt','# Detailed Markdown guide: /llms.md',''
+    '# Human and AI-readable site guide: /llms.txt','# Detailed Markdown guide: /llms-full.txt',''
   ].join('\n'),
  {headers:{'Content-Type':'text/plain; charset=utf-8'}});

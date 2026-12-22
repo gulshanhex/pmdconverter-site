@@ -10,7 +10,7 @@ import '../styles/templates-catalog.css';
 import '../styles/faq.css';
 import '../styles/responsive.css';
 import '../styles/editorial.css';
-import type { Crumb, StructuredData } from '../config/site';
+import { absolute, type Crumb, type StructuredData } from '../config/site';
 import type { LanguageAlternate, PageLanguage } from '../config/article-languages';
 import { canonicalPath as normalizePath } from '../seo/routes.mjs';
 import { reverseTools } from '../config/reverse-tools';
@@ -79,7 +79,7 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
     image={image}
     published={published}
     updated={updated}
-    structuredData={structuredData}
+    structuredData={path !== "/" && !noindex && !structuredData.some(item => item["@type"] === "BreadcrumbList") ? [...structuredData, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.label, item: absolute(item.path) })) }] : structuredData}
   />
   <script is:inline>
     // Capture the native prompt before deferred UI modules are loaded.

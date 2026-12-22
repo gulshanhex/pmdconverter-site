@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.4 — 2026-12-22
+
+- Clarified PageMaker 7 creation and 6.x/7 recovery across raw HTML, metadata, FAQ and the AI-readable guides.
+- Added explicit crawl-discovery cache revalidation and automated static crawler/schema checks.
+
 ## 1.4.0 — 2026-12-22
 
 - Add a dedicated Editorial Templates homepage card and direct filtered gallery entry, with light and dark artwork and matching icon.

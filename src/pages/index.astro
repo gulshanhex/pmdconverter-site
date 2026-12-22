@@ -7,8 +7,8 @@ import { reverseTools } from '../config/reverse-tools';
 import ToolCardIcon from '../components/site/ToolCardIcon.astro';
 import { absolute, brand, type StructuredData } from '../config/site';
 
-const title = 'Free Adobe PageMaker 7 (.pmd) Converter — PDF, Word & Image';
-const description = 'Free PageMaker converter toolkit: convert PDF, Word DOC/DOCX, JPG, JPEG, PNG or SVG to PMD, practice page layouts online, browse editable Editorial publications, download 22 blank PageMaker templates, and recover readable PMD pages into PDF, Word or images.';
+const title = 'PMD Converter – Adobe PageMaker 7, 6.5 & 6 File Converter';
+const description = 'Free online PageMaker converter: PDF, Word and images to PMD (7.0); recover PMD, PM6 (6.0) and P65 (6.5) to PDF, DOCX or images. Private browser processing.';
 const tools = [
   { kind: 'CONVERT DOCUMENTS', path: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF → PMD Converter', description: 'Select PDF pages and export PageMaker 7 files.', action: 'Convert PDF', art: 'pdf' },
   { kind: 'CONVERT ARTWORK', path: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image → PMD Converter', description: 'Convert JPG, JPEG, PNG or SVG artwork to PMD.', action: 'Convert image', art: 'image' },
@@ -20,7 +20,7 @@ const tools = [
 tools.push(...reverseTools);
 const structuredData: StructuredData[] = [
   topicFaqSchema('/', homeAnswers),
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': absolute('/#webpage'), name: title, description, url: absolute('/') },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: brand, applicationCategory: 'UtilitiesApplication', featureList: ['PDF, DOC/DOCX, JPG, PNG and SVG to PageMaker 7 PMD', 'PageMaker 7 PMD to PDF, DOCX, RTF and images', 'Experimental PageMaker 6.0 PM6 and 6.5 P65 recovery to PDF, DOCX, RTF and images', 'JPG, PNG, SVG, WebP, BMP and TIFF output', 'Editable Studio drafts and 22 blank PMD templates', 'Browser-local conversion; no publication uploads'] },
   { '@context': 'https://schema.org', '@type': 'ItemList', name: brand + ' tools',
     itemListElement: tools.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, name: tool.label, url: new URL(tool.path, absolute('/')).href })),
   },
@@ -29,9 +29,9 @@ const structuredData: StructuredData[] = [
 <BaseLayout title={title} description={description} canonicalPath="/" structuredData={structuredData}>
   <section class="container page-section toolkit">
     <header class="page-header">
-      <span class="eyebrow-badge">ADOBE PAGEMAKER 7 FILES</span>
-      <h1>Free Adobe PageMaker 7 (.pmd) Converter — PDF, Word & Image</h1>
-      <p class="page-lead">Convert files directly in your browser — 100% private, offline-ready, and no upload required.</p>
+      <span class="eyebrow-badge">ADOBE PAGEMAKER 7.0 · 6.5 · 6.0</span>
+      <h1>Adobe PageMaker Converter: PMD, PM6 & P65</h1>
+      <p class="page-lead">Create PageMaker 7 (.pmd) files from PDF, Word or images, or recover readable PageMaker 7, 6.5 (.p65) and 6.0 (.pm6) files to PDF, Word and images. Everything is processed locally in your browser, without document uploads. Hosted exports require internet verification.</p>
     </header>
     <h2 id="choose-tool">Choose a tool</h2>
     <div class="toolkit-grid" aria-labelledby="choose-tool">
@@ -48,8 +48,9 @@ const structuredData: StructuredData[] = [
         </a>
       ))}
     </div>
+    <p class="toolkit-help">Need help recovering an older publication? Read the <a href="/tutorials/recover-pagemaker-files-to-pdf-word-images/">PMD, PM6 and P65 recovery tutorial</a>. New publications export as PageMaker 7 PMD only; exporting to the older PM6 or P65 file formats is not supported.</p>
     <p class="toolkit-help">New to PageMaker? Start with the <a href="/tutorials/install-pagemaker-7-windows-10-11/">PageMaker 7 installation guide</a>, <a href="/tutorials/">browse tutorials</a>, or <a href="/faq/">read the FAQs</a>.</p>
-    <TopicAnswers id="toolkit-questions" title="PMD Converter and PageMaker 7 questions" entries={homeAnswers} />
+    <TopicAnswers id="toolkit-questions" title="PMD, PM6 and P65 conversion questions" entries={homeAnswers} />
     <div class="toolkit-faq-cta">
       <a class="btn-secondary btn-compact" href="/faq/"><Icon name="quiz" size={16} /> Open the full FAQ page</a>
       <a class="btn-secondary btn-compact" href="/terms/"><Icon name="doc" size={16} /> Terms &amp; Conditions</a>

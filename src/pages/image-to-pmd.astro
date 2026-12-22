@@ -4,13 +4,20 @@ import TopicAnswers from '../components/site/TopicAnswers.astro';
 import { imageAnswers, topicFaqSchema } from '../data/topic-faqs';
 import ImageFilePicker from '../components/image-converter/ImageFilePicker.astro';
 import ImageWorkbench from '../components/image-converter/ImageWorkbench.astro';
+import { howToSchema } from '../seo/howto';
 import HowItWorks from '../components/converter/HowItWorks.astro';
 import { absolute, brand, type StructuredData } from '../config/site';
 
 const title = 'JPG, PNG & SVG to Adobe PageMaker 7 (.pmd) Converter';
-const description = 'Convert JPG, JPEG or PNG images to Adobe PageMaker 7 (.pmd) online. Choose paper size, margins and placement, then download one PMD per image or a batch ZIP.';
+const description = 'Convert JPG, JPEG, PNG or SVG images to Adobe PageMaker 7 (.pmd) online. Choose paper size, margins and placement, then download one PMD per image or a batch ZIP.';
 
-const structuredData: StructuredData[] = [
+const workflowSteps = [
+      { number: '01', title: 'Upload an image', icon: 'upload', text: 'Choose a JPG, JPEG, PNG or SVG file, or drag and drop images into the converter. Batch selection is supported.' },
+      { number: '02', title: 'Choose page size', icon: 'ruler', text: 'Select a blank PageMaker size or match the page to your image. Choose portrait or landscape and set the placement.' },
+      { number: '03', title: 'Preview placement', icon: 'image', text: 'Check the image scale, aspect ratio, margins, crop and background in the local preview before exporting.' },
+      { number: '04', title: 'Export and download', icon: 'download', text: 'Convert each selected image into a PageMaker 7 PMD file, then download individual files or a batch ZIP.' },
+    ];
+const structuredData: StructuredData[] = [howToSchema('/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', title, workflowSteps),
   topicFaqSchema("/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/", imageAnswers),
   {
     '@context': 'https://schema.org',
@@ -46,13 +53,12 @@ const structuredData: StructuredData[] = [
     intro="Place one or more images on a PageMaker sheet, check the result, and export a PMD for each selected image."
     supported="JPG, JPEG, PNG and SVG files."
     routing="If you choose a PDF or a DOC/DOCX file here, PMD Converter automatically opens the matching tool and loads your file there."
-    steps={[
-      { number: '01', title: 'Upload an image', icon: 'upload', text: 'Choose a JPG, JPEG, PNG or SVG file, or drag and drop images into the converter. Batch selection is supported.' },
-      { number: '02', title: 'Choose page size', icon: 'ruler', text: 'Select a blank PageMaker size or match the page to your image. Choose portrait or landscape and set the placement.' },
-      { number: '03', title: 'Preview placement', icon: 'image', text: 'Check the image scale, aspect ratio, margins, crop and background in the local preview before exporting.' },
-      { number: '04', title: 'Export and download', icon: 'download', text: 'Convert each selected image into a PageMaker 7 PMD file, then download individual files or a batch ZIP.' },
-    ]}
+    steps={workflowSteps}
   />
+  <section class="container page-section">
+    <h2>Need to convert an existing PageMaker file instead?</h2>
+    <p>This tool creates PageMaker 7 (.pmd) files only. To recover a readable publication from Adobe PageMaker 7, 6.0 or 6.5, use <a href="/pmd-to-pdf-converter/">PMD to PDF</a>, <a href="/pagemaker-6-pm6-file-converter/">PM6 recovery</a> or <a href="/pagemaker-6-5-p65-file-converter/">P65 recovery</a>. PDF, Word and image outputs are available; native recovery can be incomplete.</p>
+  </section>
   <div class="container"><p><a class="btn-secondary btn-compact" href="/tutorials/image-to-pagemaker-7-pmd/">Read the Image to PMD guide →</a></p></div>
   <div class="container"><TopicAnswers id="image-questions" title="JPG and PNG to PMD Questions" entries={imageAnswers} /></div>
 

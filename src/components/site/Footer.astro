@@ -1,6 +1,6 @@
 ---
 import { brand, projectOwner } from '../../config/site';
-import { reverseTools } from '../../config/reverse-tools';
+import { reverseAllTools } from '../../config/reverse-tools';
 import Icon from './Icon.astro';
 
 type FooterLink = { label: string; href: string; info?: string; infoLabel?: string };
@@ -13,7 +13,8 @@ const groups: { label: string; links: FooterLink[] }[] = [
       { label: 'Word to PMD', href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/' },
       { label: 'Design Studio', href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/' },
       { label: 'Blank page sizes', href: '/pagemaker-7-blank-templates/', info: 'templates', infoLabel: 'Info about 22 blank PageMaker presets' },
-      ...reverseTools.map(tool=>({label:tool.label,href:tool.path})),
+      { label: 'Editorial Templates', href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs' },
+      ...reverseAllTools.map(tool=>({label:tool.label,href:tool.path})),
     ],
   },
   {
@@ -54,7 +55,7 @@ const groups: { label: string; links: FooterLink[] }[] = [
             <Icon name="info" size={14} />
           </button>
         </div>
-        <p>Convert PDF, Word and images to PageMaker 7 on your device.</p>
+        <p>Create PageMaker 7 PMD from PDF, Word or images; recover readable PMD, PM6 and P65 files to PDF, Word or images on your device.</p>
       </div>
       {groups.map(group => (
         <nav class="footer-col" aria-label={group.label}>

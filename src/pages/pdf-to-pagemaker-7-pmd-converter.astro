@@ -7,6 +7,7 @@ import Results from '../components/converter/Results.astro';
 import Preview from '../components/converter/Preview.astro';
 import TemplateCatalog from '../components/converter/TemplateCatalog.astro';
 import FaqSection from '../components/converter/FaqSection.astro';
+import { howToSchema } from '../seo/howto';
 import HowItWorks from '../components/converter/HowItWorks.astro';
 import { absolute, pageCard, type StructuredData } from '../config/site';
 import { faqEntries, faqPlainText } from '../data/faq';
@@ -14,7 +15,13 @@ import { faqEntries, faqPlainText } from '../data/faq';
 const title = 'Free PDF to Adobe PageMaker 7 (.pmd) Converter Online';
 const description = 'Convert PDF to Adobe PageMaker 7 (.pmd) online for free. Preview PDF pages, set margins and export one PMD per selected page or a ZIP. No document uploads.';
 
-const structuredData: StructuredData[] = [
+const workflowSteps = [
+      { number: '01', title: 'Upload or paste PDF', icon: 'upload', text: 'Choose a PDF, drag and drop it, or paste it from your device. Your file stays in the browser while the local PDF engine reads it.' },
+      { number: '02', title: 'Select pages and layout', icon: 'tune', text: 'Choose one page or a range, then select PageMaker margins, a blank template, orientation and placement for the exported publication.' },
+      { number: '03', title: 'Preview and convert', icon: 'task-alt', text: 'Review thumbnails and page placement before converting. Each selected PDF page becomes one PageMaker 7 PMD publication.' },
+      { number: '04', title: 'Download PMD or ZIP', icon: 'download', text: 'Download individual PMD files or all selected pages together as a ZIP, then open the output in Adobe PageMaker 7.' },
+    ];
+const structuredData: StructuredData[] = [howToSchema('/pdf-to-pagemaker-7-pmd-converter/', title, workflowSteps),
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -79,13 +86,12 @@ const structuredData: StructuredData[] = [
     intro="The converter keeps the workflow simple: choose your pages, check the PageMaker layout, and download the PMD files you need."
     supported="PDF files."
     routing="If you choose a DOC/DOCX file or a JPG, JPEG, PNG or SVG image here, PMD Converter automatically opens the matching tool and loads your file there."
-    steps={[
-      { number: '01', title: 'Upload or paste PDF', icon: 'upload', text: 'Choose a PDF, drag and drop it, or paste it from your device. Your file stays in the browser while the local PDF engine reads it.' },
-      { number: '02', title: 'Select pages and layout', icon: 'tune', text: 'Choose one page or a range, then select PageMaker margins, a blank template, orientation and placement for the exported publication.' },
-      { number: '03', title: 'Preview and convert', icon: 'task-alt', text: 'Review thumbnails and page placement before converting. Each selected PDF page becomes one PageMaker 7 PMD publication.' },
-      { number: '04', title: 'Download PMD or ZIP', icon: 'download', text: 'Download individual PMD files or all selected pages together as a ZIP, then open the output in Adobe PageMaker 7.' },
-    ]}
+    steps={workflowSteps}
   />
+  <section class="container page-section">
+    <h2>Need to convert an existing PageMaker file instead?</h2>
+    <p>This tool creates PageMaker 7 (.pmd) files only. To recover a readable publication from Adobe PageMaker 7, 6.0 or 6.5, use <a href="/pmd-to-pdf-converter/">PMD to PDF</a>, <a href="/pagemaker-6-pm6-file-converter/">PM6 recovery</a> or <a href="/pagemaker-6-5-p65-file-converter/">P65 recovery</a>. PDF, Word and image outputs are available; native recovery can be incomplete.</p>
+  </section>
   <section class="container page-section quick-answers" aria-labelledby="quick-answers-heading">
     <h2 id="quick-answers-heading">Quick answers</h2>
     <div class="quick-answers-grid">

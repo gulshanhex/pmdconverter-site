@@ -1,4 +1,5 @@
 ---
+import { howToSchema } from '../../seo/howto';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { absolute, type StructuredData } from '../../config/site';
 import { reverseTools, reverseAllTools, formatLabels } from '../../config/reverse-tools';
@@ -15,6 +16,7 @@ const hasPdf = tool.formats.includes('pdf' as never);
 const hasWord = tool.formats.includes('docx' as never);
 const hasImage = tool.formats.includes('png' as never);
 const output = [hasPdf?'PDF':'',hasWord?'Word':'',hasImage?'Images':''].filter(Boolean).join(' / ');
+const version = ext === "PM6" ? "6.0" : ext === "P65" ? "6.5" : "7";
 const shortTitle = `${ext} to ${output} Converter`;
 const steps = [
  {number:'01',title:`Add a ${ext} file`,text:'Browse, drag or paste your publication. The file stays on your device.',icon:'upload'},
@@ -32,7 +34,8 @@ const questions = [
   ...(tool.formats.includes('docx' as never) ? [{q:'Does this export a native Microsoft Word DOC file?',a:'DOCX layout mode inserts recovered page images; text extraction is available only if readable text exists. RTF is a separate Word-compatible format, not binary .doc. Original text and shapes are not automatically reconstructed as editable Word layout objects.'}] : []),
 ];
 const structuredData: StructuredData[] = [
-  {'@context':'https://schema.org','@type':'WebApplication', name:tool.title, url:absolute(tool.path), applicationCategory:'UtilitiesApplication', operatingSystem:'Modern web browser', description:tool.description, isAccessibleForFree:true, offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
+  howToSchema(tool.path, tool.title, steps),
+  {'@context':'https://schema.org','@type':'WebApplication', name:tool.title, url:absolute(tool.path), applicationCategory:'UtilitiesApplication', operatingSystem:'Modern web browser', description:tool.description, featureList:[`Read ${tool.accept} PageMaker publications in the browser`, ...tool.formats.map(format=>formatLabels[format]), 'Local page preview and export without document uploads', 'Best-effort native recovery'], isAccessibleForFree:true, offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
 ];
 ---
@@ -43,10 +46,10 @@ const structuredData: StructuredData[] = [
     <div class="hero-copy">
      <div class="hero-eyebrow">
       <ToolCardIcon name={tool.art} size={42} />
-      <span class="eyebrow-badge"><Icon name="verified" size={14}/>{legacy ? 'LEGACY RECOVERY · BETA' : 'Adobe PageMaker 7'}</span>
+      <span class="eyebrow-badge"><Icon name="verified" size={14}/>{legacy ? `Adobe PageMaker ${version} · BETA` : 'Adobe PageMaker 7'}</span>
       <span class="eyebrow-note">.{ext.toLowerCase()} → {output}</span>
      </div>
-     <h1>{shortTitle}</h1>
+     <h1>{shortTitle} <span class="sr-only">for Adobe PageMaker {version}</span></h1>
      <p class="hero-subtitle">{tool.description} Review the preview before exporting; files stay on your device.</p>
      <div class="reverse-hero-features">
       <span class="chip-mini"><Icon name="cloud-off" size={15}/> Local processing</span>

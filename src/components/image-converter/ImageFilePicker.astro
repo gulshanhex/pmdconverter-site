@@ -1,7 +1,10 @@
-<section class="hero-section" id="image-converter-app">
+---
+import ToolCardIcon from "../site/ToolCardIcon.astro";
+---
+<section class="hero-section tool-hero" data-hero-art="image" id="image-converter-app" style={`--tool-art:url("/media/tool-cards/image.webp");--tool-art-dark:url("/media/tool-cards/image-dark.webp")`}>
   <div class="container hero-layout">
     <div class="hero-copy">
-      <div class="hero-eyebrow">
+      <div class="hero-eyebrow"><ToolCardIcon name="image" size={42} />
         <span class="inline-control">
           <span class="eyebrow-badge">
             <svg class="md3-icon" width="14" height="14"><use href="#md3-verified"/></svg>

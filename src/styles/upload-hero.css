@@ -394,3 +394,59 @@ body.has-loaded-pdf .dropzone-hero-icon {
 body.has-loaded-pdf .converter-sample-row { display:none; }
 .converter-output-note { margin-block:10px; }
 .converter-next-actions { flex-wrap:wrap; margin-top:12px; }
+
+/* Per-tool hero artwork. Keep the same theme tokens, with a soft background
+   rather than a second card/box. Content and the file picker remain readable. */
+.tool-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.tool-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: var(--tool-art);
+  background-repeat: no-repeat;
+  background-position: left clamp(12px, 7vw, 108px) center;
+  background-size: clamp(420px, 48vw, 700px) auto;
+  opacity: .15;
+  mask-image: radial-gradient(ellipse 75% 83% at 40% 50%, #000 30%, transparent 96%);
+}
+:root[data-theme="dark"] .tool-hero::before {
+  background-image: var(--tool-art-dark, var(--tool-art));
+  opacity: .17;
+}
+.tool-hero .hero-layout { position: relative; z-index: 0; }
+.tool-hero .hero-eyebrow { align-items: center; }
+.tool-hero .hero-eyebrow > .tool-card-icon { filter: drop-shadow(0 2px 3px #0002); }
+@media (max-width: 920px) {
+  .tool-hero::before {
+    background-size: min(92vw, 590px) auto;
+    background-position: right top 28px;
+    opacity: .15;
+    mask-image: radial-gradient(ellipse 90% 47% at 73% 20%, #000 10%, transparent 98%);
+  }
+  :root[data-theme="dark"] .tool-hero::before { opacity: .17; }
+}
+.reverse-app.has-recovered .reverse-hero{padding-block:20px 18px}
+.reverse-app.has-recovered .reverse-drop{min-height:150px;padding:22px;gap:12px}
+.reverse-app.has-recovered .reverse-drop .dropzone-hero-icon{display:none}
+/* Mobile must retain the tool identity as well as the site title. */
+@media (max-width: 920px) {
+  .tool-hero .hero-eyebrow {
+    display: flex;
+    order: -1;
+    margin: 0;
+    gap: 6px;
+  }
+  .tool-hero .hero-eyebrow .tool-card-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+  .tool-hero .hero-eyebrow .eyebrow-badge { padding: 4px 8px; font-size:.7rem; }
+  .tool-hero .hero-eyebrow .eyebrow-note { font-size:.74rem; }
+}

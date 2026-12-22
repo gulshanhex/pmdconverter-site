@@ -1,20 +1,26 @@
 ---
-import Icon from './Icon.astro';
+import ToolCardIcon from './ToolCardIcon.astro';
+import { reverseTools } from '../../config/reverse-tools';
 interface Props { path: string }
 const { path } = Astro.props;
 const tools = [
-  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD', icon: 'swap' },
+  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD', icon: 'pdf' },
   { href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD', icon: 'image' },
-  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD', icon: 'doc' },
-  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'Design Studio', icon: 'edit-note' },
+  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD', icon: 'word' },
+  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'Design Studio', icon: 'studio' },
 ] as const;
+const reverse = reverseTools.find(t=>t.path===path);
+const related = reverse ? [
+ ...reverseTools.filter(t=>t.accept===reverse.accept && t.path!==path).map(t=>({href:t.path,label:t.label.replace(' Converter',''),icon:t.art})),
+ {href:'/pdf-to-pagemaker-7-pmd-converter/',label:'PDF to PMD',icon:'pdf'}
+] : tools.filter(tool=>tool.href!==path);
 ---
 <nav class="container tool-switcher" aria-label="Other PageMaker tools">
   <ul>
-    {tools.filter(tool => tool.href !== path).map(tool => (
+    {related.map(tool => (
       <li>
         <a href={tool.href}>
-          <Icon name={tool.icon} size={16} />
+          <ToolCardIcon name={tool.icon} size={22} />
           <span>{tool.label}</span>
         </a>
       </li>

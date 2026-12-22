@@ -15,7 +15,7 @@ assert len(routes)==len(set(routes)) and len(routes)>45,len(routes)
 report={'routes':len(routes),'cases':0,'errors':[]}
 try:
  with sync_playwright() as p:
-  for engine in ['chromium','webkit']:
+  for engine in os.environ.get('PMD_TEST_BROWSERS','chromium,webkit').split(','):
    opts={'headless':True}
    if engine=='chromium' and (binary:=os.environ.get('PMD_TEST_CHROMIUM')):opts['executable_path']=binary
    b=getattr(p,engine).launch(**opts);c=b.new_context();q=c.new_page();q.on('pageerror',lambda e:report['errors'].append(str(e)))

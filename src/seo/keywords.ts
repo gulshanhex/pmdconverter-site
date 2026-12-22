@@ -7,6 +7,7 @@ const templates = '/pagemaker-7-blank-templates/';
 const install = '/tutorials/install-pagemaker-7-windows-10-11/';
 
 const groups: Record<string, string> = {
+  '/blog/pmd-pm6-p65-converter-pdf-word-images/': 'PMD PM6 P65 file converter guide|PageMaker 6.5 P65 to PDF guide|PageMaker 6.0 PM6 to Word guide|PageMaker recovery formats|PMD to image ZIP tutorial|PageMaker legacy file recovery online',
   '/tutorials/recover-pagemaker-files-to-pdf-word-images/': 'recover PageMaker files in browser|PMD to PDF tutorial|PMD to Word DOCX recovery|PM6 file converter guide|P65 file conversion tutorial|export PageMaker pages as images',
   '/tutorials/image-to-pagemaker-7-pmd/': 'how to convert JPG to PageMaker 7|PNG to PMD step by step|SVG image to PMD tutorial|image to PageMaker converter guide|photo to PMD on phone|PageMaker 7 image export settings',
   '/tutorials/kruti-dev-devlys-unicode-mangal-pagemaker-font-fix/': 'Kruti Dev font problem PageMaker 7|DevLys Hindi font boxes|Mangal Unicode PageMaker Hindi typing|PageMaker Hindi font not showing|fix Hindi text in PageMaker 7|legacy Hindi font versus Unicode',

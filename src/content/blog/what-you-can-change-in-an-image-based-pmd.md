@@ -50,3 +50,7 @@ A valid blank template is a different case: it contains no placed artwork and ca
 For an existing source, edit it in the original program and reconvert. For a new layout, use Studio and retain its backup before exporting. An exported PMD is not a Studio backup or an editable reconstruction of source artwork.
 
 <div class="callout-cta"><p>Open the Studio to create a new design and keep a portable editable project backup.</p><a class="btn-primary btn-compact" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/">Create a new Studio layout</a></div>
+
+## Can a flattened PageMaker PMD be converted back?
+
+Yes, supported generated PMDs can be recovered into [PDF](/pmd-to-pdf-converter/), [Word](/pmd-to-word-doc-docx-converter/) or [images](/pmd-to-image-jpg-png-svg-converter/) in the browser. This is not an undo operation: the exported page contains flattened image pixels, so the original text, font objects and layout layers do not reappear. Use visual DOCX or RTF for a page-image document. Native text-only DOCX works only when readable text was actually recovered from a native publication. See the [recovery guide](/tutorials/recover-pagemaker-files-to-pdf-word-images/) for the new preview, output choices and automatic file routing.

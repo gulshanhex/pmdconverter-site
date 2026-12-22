@@ -3,11 +3,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { absolute, type StructuredData } from '../../config/site';
 import { reverseTools, reverseAllTools, formatLabels } from '../../config/reverse-tools';
 import Icon from '../site/Icon.astro';
+import ToolCardIcon from '../site/ToolCardIcon.astro';
+import HowItWorks from '../converter/HowItWorks.astro';
+import TopicAnswers from '../site/TopicAnswers.astro';
 type Tool = typeof reverseAllTools[number];
 const { tool } = Astro.props as { tool: Tool };
 const legacy = tool.accept !== '.pmd';
+const ext = tool.accept.slice(1).toUpperCase();
+const art = tool.art === 'reverse-pm6' || tool.art === 'reverse-p65' ? tool.art+'-pdf' : tool.art;
+const hasPdf = tool.formats.includes('pdf' as never);
+const hasWord = tool.formats.includes('docx' as never);
+const hasImage = tool.formats.includes('png' as never);
+const output = [hasPdf?'PDF':'',hasWord?'Word':'',hasImage?'Images':''].filter(Boolean).join(' / ');
+const shortTitle = `${ext} to ${output} Converter`;
+const steps = [
+ {number:'01',title:`Add a ${ext} file`,text:'Browse, drag or paste your publication. The file stays on your device.',icon:'upload'},
+ {number:'02',title:'Review recovered pages',text:'Inspect each page, dimensions and recovery notes. Native fonts or graphics may differ.',icon:'doc'},
+ {number:'03',title:'Choose export settings',text:'Select a supported output and raster quality. Higher DPI does not restore missing detail.',icon:'tune'},
+ {number:'04',title:'Convert and download',text:'Save the recovered file; multiple images download as a ZIP. Compare it with the original.',icon:'download'},
+];
+
 const questions = [
   {q: 'Can I convert every PageMaker file?', a: 'No. Recovery depends on the actual file contents and available graphics, fonts and page data. Preview the recovered pages before exporting. Some native or damaged publications may not be supported.'},
+  {q:'What if I choose a different file type?',a:'A supported file selected in the wrong converter shows a warning and transfers locally to the matching tool. The file does not need to be selected again. Unsupported files stay on the original page.'},
   {q: 'Does my publication leave my device?', a: 'No. The file is read in your browser. The hosted app may need an internet connection for verification, but your publication is not uploaded.'},
   {q: 'Can I edit an existing PMD in Design Studio?', a: 'No. Design Studio creates new editable project drafts, not native PageMaker file editing. This tool recovers readable pages into other formats, and does not repair or rewrite the original publication.'},
   {q: 'Will the exported result look exactly like PageMaker?', a: 'Not always. Original fonts, linked graphics and unsupported layout effects may be missing or approximate. Compare with the original and inspect the export before printing or submitting it.'},
@@ -18,63 +36,102 @@ const structuredData: StructuredData[] = [
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
 ];
 ---
-<BaseLayout title={tool.title} description={tool.description + ' Browser-local processing; preview first, no file upload.'} canonicalPath={tool.path} structuredData={structuredData}>
- <section class="container page-section reverse-app" data-reverse-tool data-accept={tool.accept}>
-  <header class="page-header">
-    <span class="eyebrow-badge">{legacy ? 'LEGACY PAGEMAKER RECOVERY · BETA' : 'PAGEMAKER FILE RECOVERY'}</span>
-    <h1>{tool.title}</h1>
-    <p class="page-lead">{tool.description} Original publication remains unchanged. Other supported file types open the appropriate converter automatically.</p>
-  </header>
-  <div class="reverse-panel">
-    <label class="reverse-drop" for="reverse-source">
-      <Icon name="upload" size={32}/>
-      <strong>Choose a PageMaker {tool.accept} file</strong>
-      <span>or drop it here · Processing stays in your browser</span>
-      <input id="reverse-source" type="file" accept=".pmd,.pm6,.p65,.pdf,.doc,.docx,.png,.jpg,.jpeg,.svg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg,image/svg+xml"/>
-    </label>
-    <p class="reverse-muted">{legacy ? "Legacy import is experimental and recovery may vary across publications. " : ""}Recoverable content only. Missing fonts, linked images and unsupported effects can change the result. Review the preview before exporting.</p>
-    <p role="status" aria-live="polite" id="reverse-status">Choose a file to begin.</p>
-  </div>
-  <div class="reverse-workbench" hidden>
-    <section class="reverse-panel">
-      <h2>Recovered page preview</h2>
-      <p id="reverse-file"></p>
-      <div id="reverse-warnings" role="status"></div>
-      <div class="reverse-preview"><img id="reverse-preview" alt="Recovered PageMaker page preview"/></div>
-      <div class="reverse-nav">
-        <button type="button" class="btn-secondary" id="reverse-prev">Previous</button>
-        <span id="reverse-page" aria-live="polite"></span>
-        <button type="button" class="btn-secondary" id="reverse-next">Next</button>
-      </div>
-    </section>
-    <section class="reverse-panel">
-      <h2>Export recovered pages</h2>
+<BaseLayout title={tool.title} description={tool.description + ' Browser-local processing; preview first, no file upload.'} canonicalPath={tool.path} structuredData={structuredData} home={true} crumbs={[{label:"Home",path:"/"},{label:shortTitle,path:tool.path}]}>
+ <div class="reverse-app" data-reverse-tool data-accept={tool.accept}>
+  <section id="converter-app" class="hero-section tool-hero reverse-hero" data-hero-art={art} style={`--tool-art:url("/media/tool-cards/${art}.webp");--tool-art-dark:url("/media/tool-cards/${art}.webp")`}>
+   <div class="container hero-layout">
+    <div class="hero-copy">
+     <div class="hero-eyebrow">
+      <ToolCardIcon name={tool.art} size={42} />
+      <span class="eyebrow-badge"><Icon name="verified" size={14}/>{legacy ? 'LEGACY RECOVERY · BETA' : 'Adobe PageMaker 7'}</span>
+      <span class="eyebrow-note">.{ext.toLowerCase()} → {output}</span>
+     </div>
+     <h1>{shortTitle}</h1>
+     <p class="hero-subtitle">{tool.description} Review the preview before exporting; files stay on your device.</p>
+     <div class="reverse-hero-features">
+      <span class="chip-mini"><Icon name="cloud-off" size={15}/> Local processing</span>
+      <span class="chip-mini"><Icon name="doc" size={15}/> Page preview</span>
+      <span class="chip-mini"><Icon name="download" size={15}/> Download output</span>
+     </div>
+     <p class="reverse-hero-note"><Icon name="info" size={17}/><span>{legacy ? 'Legacy import is experimental. ' : ''}Recoverable content only. Missing fonts, linked artwork or unsupported effects can change the result.</span></p>
+    </div>
+    <div class="upload-panel reverse-panel">
+     <div class="dropzone-header-row">
+      <span class="dropzone-caption"><Icon name="upload" size={16}/> Choose a PageMaker {ext} publication</span>
+      <span class="eyebrow-note">Up to 64 MB</span>
+     </div>
+     <label class="dropzone reverse-drop" for="reverse-source" tabindex="0" aria-label={`Browse or drop ${ext} publications`}>
+      <input id="reverse-source" type="file" accept=".pmd,.pm6,.p65,.pdf,.doc,.docx,.png,.jpg,.jpeg,.svg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg,image/svg+xml" hidden/>
+      <span class="dropzone-hero-icon" aria-hidden="true"><ToolCardIcon name={tool.art} size={40}/></span>
+      <span class="dropzone-pill">
+       <span class="dropzone-pill-text"><strong id="reverse-drop-title">{ext} files</strong><span>Browse, drop or paste</span></span>
+       <span class="pill-cta"><Icon name="folder-open" size={16}/> Browse {ext}</span>
+      </span>
+      <span class="dropzone-meta-row">
+       <span class="meta-icon-item"><Icon name="cloud-off" size={14}/> No document upload</span>
+       <span class="meta-icon-item"><Icon name="aspect" size={14}/> Review page sizes</span>
+       <span class="meta-icon-item"><Icon name="swap" size={14}/> Smart file routing</span>
+      </span>
+     </label>
+     {!legacy && <div class="converter-sample-row"><button type="button" class="btn-secondary btn-compact" id="reverse-sample">Try sample PMD</button><small>Preview a generated PageMaker publication without your own file.</small></div>}
+     <p class="converter-output-note">Other supported files automatically open the correct tool after a warning. Original files are never overwritten.</p>
+     <div class="status-banner reverse-status-banner" id="reverse-status-box" role="status" aria-live="polite"><span class="spinner" id="reverse-spinner" hidden aria-hidden="true"></span><span id="reverse-status">Choose a file to begin.</span></div>
+    </div>
+   </div>
+  </section>
+  <section class="container workbench-section workbench-grid reverse-workbench" hidden>
+   <div class="workbench-controls">
+    <section class="panel-card reverse-panel" aria-labelledby="reverse-options-heading">
+     <div class="card-header"><div><span class="workflow-kicker">STEP 2 · EXPORT SETTINGS</span><h2 id="reverse-options-heading">Convert recovered pages</h2><p class="section-desc">Choose the output and review the publication before download.</p></div><ToolCardIcon name={tool.art} size={36}/></div>
+     <div class="reverse-field">
       <label for="reverse-format">Output format</label>
       <select id="reverse-format">{tool.formats.map(format => <option value={format}>{formatLabels[format]}</option>)}</select>
+     </div>
+     <div class="reverse-field">
       <label for="reverse-dpi">Raster resolution</label>
       <select id="reverse-dpi"><option value="96">96 DPI · screen</option><option selected value="150">150 DPI · standard</option><option value="300">300 DPI · higher resolution</option></select>
-      <p class="reverse-muted" id="reverse-format-help">Higher DPI cannot restore missing details. Multiple images download as a ZIP.</p>
-      <button id="reverse-export" type="button" class="btn-primary">Convert and download</button>
-      <p role="status" id="reverse-progress" aria-live="polite"></p>
-      <a id="reverse-download" class="btn-secondary" hidden>Download again</a>
+     </div>
+     <p class="reverse-muted" id="reverse-format-help">Higher DPI cannot restore missing details. Multi-page image outputs download as a ZIP.</p>
+     <div class="reverse-actions">
+      <button id="reverse-export" type="button" class="btn-primary" disabled><Icon name="download" size={18}/> Convert and download</button>
+      <a id="reverse-download" class="btn-secondary" hidden><Icon name="download" size={16}/> Download again</a>
+      <button id="reverse-reset" type="button" class="btn-secondary">Convert another</button>
+     </div>
+     <p role="status" id="reverse-progress" aria-live="polite"></p>
     </section>
-  </div>
-  <noscript><p>Enable JavaScript to use browser-local recovery.</p></noscript>
- </section>
- <section class="container page-section">
-   <h2>How to recover PageMaker pages</h2>
-   <ol class="reverse-steps">
-    <li><strong>Choose the original publication.</strong> Use a {tool.accept} file, not a renamed PDF or image.</li>
-    <li><strong>Inspect the recovered preview.</strong> Navigate through the pages and read any recovery warnings.</li>
-    <li><strong>Choose an output format.</strong> Choose the resolution when exporting raster images or visual page documents.</li>
-    <li><strong>Convert and download.</strong> Compare the result against your original; multi-page image exports are packed in a ZIP.</li>
-   </ol>
+    <section class="panel-card reverse-panel reverse-info" aria-labelledby="reverse-info-heading">
+     <div class="card-header"><div><h2 id="reverse-info-heading">Recovered publication</h2><p class="section-desc" id="reverse-file"></p></div></div>
+     <div id="reverse-warnings" role="status"></div>
+     <p class="reverse-muted">Compare with your original publication, especially for missing fonts or graphics. Exported images cannot restore original editable objects.</p>
+    </section>
+   </div>
+   <aside class="workbench-preview reverse-panel" aria-label="Recovered page preview">
+    <div class="preview-shell">
+     <div class="preview-toolbar">
+      <div class="preview-nav reverse-nav">
+       <button type="button" class="icon-btn" id="reverse-prev" aria-label="Previous"><Icon name="chevron-left" size={20}/></button>
+       <span id="reverse-page" class="preview-indicator" aria-live="polite"></span>
+       <button type="button" class="icon-btn" id="reverse-next" aria-label="Next"><Icon name="chevron-right" size={20}/></button>
+      </div>
+      <span class="chip-mini">Recovered preview</span>
+     </div>
+     <div class="preview-mockup-frame reverse-preview"><img id="reverse-preview" alt="Recovered PageMaker page preview"/></div>
+     <div class="inspector-grid reverse-inspector">
+      <div class="inspector-item"><span class="inspector-label">Page size (mm)</span><strong class="inspector-value" id="reverse-size">—</strong></div>
+      <div class="inspector-item"><span class="inspector-label">Pages</span><strong class="inspector-value" id="reverse-count">—</strong></div>
+     </div>
+    </div>
+   </aside>
+  </section>
+  <noscript><p class="container">Enable JavaScript to use browser-local recovery.</p></noscript>
+ </div>
+ <HowItWorks title={`How ${ext} to ${output} works`} intro="Inspect the recovered preview before you save a new downloadable file." steps={steps} supported={`PageMaker ${tool.accept} files. Output: ${output}.`} routing="The correct tool opens automatically for another supported file type. Mixed selections keep separate destination links."/>
+ <section class="container page-section reverse-help">
+   <h2>Related PageMaker recovery tools</h2>
+   <div class="reverse-links">{reverseTools.filter(item=>item.path!==tool.path).map(item=><a class="reverse-tool-link" href={item.path}><ToolCardIcon name={item.art} size={28}/><span>{item.label}</span><span aria-hidden="true">→</span></a>)}</div>
    <p><a href="/tutorials/recover-pagemaker-files-to-pdf-word-images/">Read the complete PageMaker recovery tutorial</a> for phone and desktop.</p>
-   <h2>Other PageMaker recovery tools</h2>
-   <div class="reverse-links">{reverseTools.filter(item=>item.path!==tool.path).map(item=><a class="btn-secondary" href={item.path}>{item.label} →</a>)}</div>
    <p class="reverse-muted">Native import uses <a href="https://github.com/gulshanhex/pmdconverter/tree/main/scripts/native-pmd">open-source libpagemaker/librevenge compiled to WebAssembly</a>. <a href="/licenses/pagemaker/source-and-build.md">Source, build instructions and license notices</a>.</p>
-   <h2>Frequently asked questions</h2>
-   {questions.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}
+   <TopicAnswers id="reverse-faq" title={`${ext} conversion questions`} entries={questions.map(({q,a})=>({question:q,answer:a}))} />
  </section>
 </BaseLayout>
 <script>
@@ -82,26 +139,49 @@ const structuredData: StructuredData[] = [
  mountReverseTool();
 </script>
 <style>
-.reverse-panel{padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--border,#b6aabf);border-radius:14px;margin-block:1rem;min-width:0}
-.reverse-drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem;border:2px dashed var(--accent,#ab8520);border-radius:12px;padding:1.4rem;cursor:pointer}
-.reverse-drop input{max-width:100%;font:inherit}
-.reverse-drop:focus-within{outline:3px solid var(--accent);outline-offset:3px}
-.reverse-drop[data-drag]{background:color-mix(in srgb,var(--accent,#ab8520) 12%,transparent)}
-.reverse-muted{font-size:.9rem;opacity:.85}
-.reverse-workbench:not([hidden]){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}
-.reverse-workbench h2{font-size:1.15rem;margin-top:0}
-.reverse-workbench select{display:block;width:100%;font:inherit;color:inherit;background:var(--surface,#8881);border:1px solid var(--border,#a38f9a);border-radius:8px;min-height:44px;padding:.55rem;margin:.3rem 0 1rem}
-.reverse-workbench option{color:#222;background:#fff}
-.reverse-preview{display:grid;place-items:center;background:#7772;border-radius:8px;min-height:160px;padding:1rem;overflow:hidden}
-.reverse-preview img{display:block;width:auto;max-width:100%;height:auto;max-height:65vh;object-fit:contain;background:#fff;box-shadow:0 3px 18px #0003}
-.reverse-nav,.reverse-links{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1rem}
-.reverse-nav span{flex:1;text-align:center;min-width:4rem}
-.reverse-links{margin-bottom:1rem}
-.reverse-steps li{margin:.5rem 0}
-.reverse-panel [hidden]{display:none!important}
-#reverse-warnings{overflow-wrap:anywhere}
-#reverse-file{overflow-wrap:anywhere}
-details{border-bottom:1px solid var(--border,#a38f9a);padding:.75rem 0}
-summary{cursor:pointer;font-weight:700}
-@media(max-width:760px){.reverse-workbench:not([hidden]){grid-template-columns:minmax(0,1fr)}.reverse-preview img{max-height:50vh}.reverse-nav button{min-height:44px}}
+.reverse-app{min-width:0}
+.reverse-hero-features{display:flex;flex-wrap:wrap;gap:8px;margin-block:1rem}
+.reverse-hero-note{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--ink-muted);max-width:56ch;line-height:1.5}
+.reverse-hero-note > :global(svg){flex-shrink:0;margin-top:3px;color:var(--accent-ink)}
+:global(:root[data-theme="dark"]) .reverse-hero-note > :global(svg){color:var(--accent)}
+.reverse-drop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.reverse-drop[data-drag]{border-color:var(--accent);background:var(--surface-hover)}
+.reverse-hero .upload-panel{max-width:100%;min-width:0}
+.reverse-status-banner{min-height:44px;overflow-wrap:anywhere}
+.reverse-panel{min-width:0}
+.reverse-workbench[hidden]{display:none!important}
+.reverse-workbench:not([hidden]){padding-block:20px 48px;padding-left:max(var(--container-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--container-gutter),env(safe-area-inset-right,0px))}
+.reverse-field{margin-block:12px}
+.reverse-field label{display:block;font-size:.88rem;font-weight:650;color:var(--ink-muted);margin-bottom:6px}
+.reverse-field select,:global(.reverse-batch-select){display:block;width:100%;min-width:0;min-height:46px;font:inherit;color:var(--ink);background:var(--surface-elevated);border:1px solid var(--border);border-radius:var(--radius-input);padding:.6rem .8rem}
+:global(.reverse-batch-select[hidden]){display:none!important}
+.reverse-field select:disabled{opacity:.65}
+.reverse-muted{font-size:.86rem;color:var(--ink-muted);line-height:1.5}
+.reverse-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.reverse-actions .btn-primary{display:flex;align-items:center;justify-content:center;gap:7px;flex:1 1 220px;min-height:46px}
+.reverse-actions .btn-secondary{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.reverse-actions [hidden]{display:none!important}
+#reverse-progress:empty{display:none}
+#reverse-progress{margin-bottom:0;font-size:.88rem;color:var(--ink-muted);overflow-wrap:anywhere}
+.reverse-preview{display:grid;place-items:center;min-height:210px;overflow:hidden}
+.reverse-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:66vh;object-fit:contain;background:#fff;box-shadow:0 3px 18px #0003}
+.reverse-inspector{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reverse-info #reverse-warnings:not(:empty){padding:12px;border:1px solid var(--border);background:var(--surface-elevated);border-radius:var(--radius-input);margin-bottom:12px;color:var(--ink-muted);font-size:.86rem}
+#reverse-warnings ul{padding-left:20px;margin:.45rem 0 0}
+#reverse-file,#reverse-warnings{overflow-wrap:anywhere}
+.reverse-help{padding-block:12px 44px}
+.reverse-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px;margin:16px 0}
+.reverse-tool-link{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px;min-height:48px;border:1px solid var(--border);border-radius:var(--radius-input);color:var(--ink);background:var(--surface);font-size:.88rem;font-weight:650;text-decoration:none}
+.reverse-tool-link:hover{background:var(--surface-hover);text-decoration:none}
+.reverse-tool-link > span:first-of-type{flex:1}
+@media(max-width:920px){
+ .reverse-workbench .workbench-preview{order:-1}
+ .reverse-hero-features{order:3;margin:0}
+ .reverse-hero-note{order:4;margin:0}
+ .reverse-hero .hero-subtitle{margin:0}
+ .reverse-preview img{max-height:53vh}
+ .reverse-nav .icon-btn{min-width:44px;min-height:44px}
+ .reverse-hero .upload-panel{gap:10px}
+}
+@media(max-width:480px){.reverse-actions .btn-secondary{flex:1;justify-content:center}.reverse-preview{min-height:160px}.reverse-workbench .panel-card{padding:15px}}
 </style>

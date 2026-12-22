@@ -588,3 +588,25 @@
 .mobile-nav a { border: 1px solid var(--border); border-radius: var(--radius-pill); }
 .page-breadcrumbs { padding-top: 14px; padding-bottom: 14px; }
 .page-breadcrumbs + .page-section, .page-breadcrumbs + .hero-section { padding-top: 24px; }
+
+/* Tool menu shares exactly the same artwork icons as the homepage. */
+.tool-menu-group {
+  display: block;
+  padding: 8px 12px 3px;
+  font-size: .69rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.nav-dropdown-item > .tool-card-icon,
+.mobile-nav a > .tool-card-icon { align-self: center; }
+.nav-dropdown-item[aria-current],
+.mobile-nav a[aria-current] {
+  background: var(--accent-soft);
+  border-radius: var(--radius-input);
+}
+.mobile-nav[data-open="true"] .mobile-nav-inner {
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
+}

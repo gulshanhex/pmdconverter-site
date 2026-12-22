@@ -1,6 +1,6 @@
 ---
 title: "Can You Use Adobe PageMaker Online? Desktop PageMaker vs. Design Studio"
-description: "Choose between Adobe PageMaker on the desktop and an online layout tool. Learn which can open an existing PMD, make a new design, or preserve editable work."
+description: "Choose desktop PageMaker, browser recovery or Design Studio. Learn which can recover an existing publication, make a new design or preserve editable work."
 slug: "adobe-pagemaker-online-vs-design-studio"
 draft: false
 published: 2026-12-11
@@ -14,18 +14,19 @@ faq:
     answer: "No. PMD Design Studio is a separate free layout tool. It saves editable Studio projects and exports new PMDs, but does not run desktop Adobe PageMaker or edit existing PMD publications."
 ---
 
-**Short answer:** PMD Design Studio does not run Adobe PageMaker in a browser. It lets you create a new layout online and export it as a .pmd for the desktop app. If you already have a .pmd and need to open or edit it, start with desktop PageMaker instead.
+**Short answer:** PMD Design Studio does not run Adobe PageMaker in a browser. It lets you create a new layout online and export it as a .pmd for the desktop app. If you already have a PageMaker publication and need a PDF, Word document or images, try the browser recovery tools. For native editing of existing text, shapes and linked content, use desktop PageMaker.
 
 ## PageMaker online editor or desktop software: which do you need?
 
-Use the free Studio when you want to practice page layout in a browser and create a new PMD. For the original Adobe menus or to open an existing PageMaker publication, use desktop PageMaker instead.
+Use the free Studio when you want to practice page layout in a browser and create a new PMD. For the original Adobe menus or native editing of an existing publication, use desktop PageMaker. For visual inspection or export, the [recovery tools](/tutorials/recover-pagemaker-files-to-pdf-word-images/) can recover supported pages in the browser.
 
 ## Choose based on what you already have
 
 | Starting point | Use | Why |
 | --- | --- | --- |
 | A blank idea for a visiting card, flyer or brochure | [PMD Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) | Start with a blank sheet or a Studio starter design and arrange your own text, shapes and images. |
-| An existing PageMaker .pmd from a teacher or classmate | Desktop Adobe PageMaker | Studio does not import existing PMDs. Follow the [open and export PMD tutorial](/tutorials/open-pagemaker-pmd-and-export-pdf/) if you need a PDF copy. |
+| An existing PageMaker .pmd from a teacher or classmate | [PMD to PDF](/pmd-to-pdf-converter/) or desktop Adobe PageMaker | Recover readable pages in the browser; use desktop PageMaker for native editing and exact compatibility. Studio does not import existing PMDs. |
+| An older .pm6 or .p65 publication | [PM6 to PDF](/pm6-to-pdf-converter/) or [P65 to PDF](/p65-to-pdf-converter/) | Experimental legacy recovery; inspect font and artwork warnings. |
 | A finished PDF, image or Word file | The [PDF](/pdf-to-pagemaker-7-pmd-converter/), [image](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) or [Word](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) converter | These make new image-based PMD output from your source. They do not turn the source text into editable PageMaker text. |
 | A .pmd-studio.json backup | PMD Design Studio | Restore the Studio project and make changes to its individual elements before exporting a new PMD. |
 

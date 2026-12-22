@@ -13,6 +13,7 @@ import '../styles/editorial.css';
 import type { Crumb, StructuredData } from '../config/site';
 import type { LanguageAlternate, PageLanguage } from '../config/article-languages';
 import { canonicalPath as normalizePath } from '../seo/routes.mjs';
+import { reverseTools } from '../config/reverse-tools';
 import Breadcrumbs from '../components/site/Breadcrumbs.astro';
 import SeoHead from '../components/site/SeoHead.astro';
 import IconSprite from '../components/site/IconSprite.astro';
@@ -54,7 +55,7 @@ const {
   home = false,
 } = Astro.props;
 const path = normalizePath(canonicalPath || Astro.url.pathname);
-const showToolSwitcher = ['/pdf-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'].includes(path);
+const showToolSwitcher = ['/pdf-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/'].includes(path) || reverseTools.some(tool=>tool.path===path);
 const pageLabels: Record<string, string> = {
   '/': 'Home', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/': 'Image to PMD Converter',
   '/word-doc-and-docx-to-pagemaker-7-pmd-converter/': 'Word to PMD Converter', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/': 'Design Studio',

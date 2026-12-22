@@ -65,3 +65,11 @@ The homepage lists nine reverse tools (PMD, PM6 and P65 × PDF, Word and Images)
 | P65 (6.5) | [PDF](https://pmdconverter.app/p65-to-pdf-converter/) | [Word](https://pmdconverter.app/p65-to-word-doc-docx-converter/) | [Images](https://pmdconverter.app/p65-to-image-jpg-png-svg-converter/) |
 
 Selecting, dropping or pasting a supported file into a different converter displays a warning, then transfers it through short-lived browser-local storage and automatically opens the correct page. A wrong PageMaker version preserves the intended PDF, Word or image output family. Unknown files are not redirected; mixed batches present links for each destination. No document upload is involved. Native recovery limitations remain unchanged.
+
+### Converter interface and 3D artwork
+
+All forward and reverse converter pages share the original hero/dropzone, file browser, theme tokens, tool icons, preview frame and contextual export panels. Phone layouts keep safe gutters and show preview ahead of export settings. Wrong-file routing, native recovery and downloads are unchanged; failed replacements retain the previous usable preview.
+
+The homepage and tool menus share the same fifteen tool identities. Nine original Blender-rendered transparent WebP reverse illustrations are below 20 KB each and match the tool-specific hero backgrounds in both themes. See [artwork build source](https://github.com/gulshanhex/pmdconverter-site/tree/main/scripts/brand-art).
+
+[Updated numbered recovery tutorial](https://pmdconverter.app/tutorials/recover-pagemaker-files-to-pdf-word-images/) includes actual phone and desktop screenshots. [Choosing PMD, PM6 and P65 output](https://pmdconverter.app/blog/pmd-pm6-p65-converter-pdf-word-images/) explains format tradeoffs.

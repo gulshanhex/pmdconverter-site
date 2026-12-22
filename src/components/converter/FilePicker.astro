@@ -1,12 +1,13 @@
 ---
 const { kind = 'pdf' } = Astro.props;
 const word = kind === 'word';
+import ToolCardIcon from '../site/ToolCardIcon.astro';
 import { TEMPLATE_CATALOG } from '../../features/converter/template-catalog.js';
 ---
-<section class="hero-section" id="converter-app">
+<section class="hero-section tool-hero" data-hero-art={word ? "word" : "pdf"} id="converter-app" style={`--tool-art:url("/media/tool-cards/${word?"word":"pdf"}.webp");--tool-art-dark:url("/media/tool-cards/${word?"word":"pdf"}-dark.webp")`}>
   <div class="container hero-layout">
     <div class="hero-copy">
-      <div class="hero-eyebrow">
+      <div class="hero-eyebrow"><ToolCardIcon name={word ? "word" : "pdf"} size={42} />
         <span class="inline-control">
           <span class="eyebrow-badge">
             <svg class="md3-icon" width="14" height="14"><use href="#md3-verified"/></svg>

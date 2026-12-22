@@ -43,7 +43,7 @@ const structuredData: StructuredData[] = [
             <span class="toolkit-action">{tool.action}<span aria-hidden="true">→</span></span>
           </span>
           <span class="toolkit-art" aria-hidden="true">
-            <span class="toolkit-image" style={`--art-light: url("/media/tool-cards/${tool.art}.${tool.art.startsWith("reverse-") ? "svg" : "webp"}"); --art-dark: url("/media/tool-cards/${tool.art}${tool.art.startsWith("reverse-") ? ".svg" : "-dark.webp"}");`}></span>
+            <span class="toolkit-image" style={`--art-light: url("/media/tool-cards/${tool.art}.webp"); --art-dark: url("/media/tool-cards/${tool.art}${tool.art.startsWith("reverse-") ? ".webp" : "-dark.webp"}");`}></span>
           </span>
         </a>
       ))}
@@ -132,6 +132,13 @@ const structuredData: StructuredData[] = [
     background-repeat: no-repeat;
     background-position: right center;
   }
+  .toolkit-card[data-tool^="reverse-"] .toolkit-image { width: 73%; background-size: 107% auto; }
+  .toolkit-card[data-tool^="reverse-"][data-tool$="-pdf"] { --card-edge: #c53a37; }
+  .toolkit-card[data-tool^="reverse-"][data-tool$="-word"] { --card-edge: #2864b2; }
+  .toolkit-card[data-tool^="reverse-"][data-tool$="-image"] { --card-edge: #8050b9; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool^="reverse-"][data-tool$="-pdf"] { --card-edge: #cf5154; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool^="reverse-"][data-tool$="-word"] { --card-edge: #488bd9; }
+  :global(:root[data-theme="dark"]) .toolkit-card[data-tool^="reverse-"][data-tool$="-image"] { --card-edge: #a27ae1; }
   .toolkit-art::after {
     position: absolute;
     inset: 0;

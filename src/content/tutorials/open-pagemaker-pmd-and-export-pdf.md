@@ -26,7 +26,7 @@ faq:
 
 ## 2. How to convert a PMD file to PDF in desktop PageMaker
 
-If you only need to view the PageMaker file online, ask the sender to save the PMD as a PDF first. Open that exported PDF in your browser. You can also try the [PMD to PDF recovery tool](/pmd-to-pdf-converter/) and compare the recovered pages with the reference PDF.
+If you only need to view the publication online, try [PMD to PDF](/pmd-to-pdf-converter/), [PM6 to PDF](/pm6-to-pdf-converter/) or [P65 to PDF](/p65-to-pdf-converter/) according to the original extension. Choose Browse, review each recovered page and the notes, and download a PDF. Ask the sender for a reference PDF if details are missing or exact layout is required. The [illustrated recovery guide](/tutorials/recover-pagemaker-files-to-pdf-word-images/) shows the current phone and desktop interface.
 
 1. Choose **File → Export → Adobe PDF**. Adobe’s [legacy PageMaker PDF guide](https://www.adobe.com/fr/products/pdfs/PDFforPrint.pdf#page=33) describes this workflow with Acrobat Distiller. The option depends on the desktop setup; installing a PDF reader alone does not configure it.
 2. Select the pages and output settings available on that machine. Save the PDF under a new name.

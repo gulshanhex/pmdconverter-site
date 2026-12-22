@@ -1,7 +1,7 @@
 ---
-const { name } = Astro.props;
+const { name, size = 36 } = Astro.props;
 ---
-<svg class="tool-card-icon" viewBox="0 0 44 44" width="36" height="36" aria-hidden="true" focusable="false">
+<svg class="tool-card-icon" viewBox="0 0 44 44" width={size} height={size} style={`--tool-icon-size:${size}px`} data-tool-icon={name} aria-hidden="true" focusable="false">
   {name === 'pdf' && <>
     <rect x="3" y="4" width="22" height="28" rx="5" fill="#d43c3c"/>
     <path d="M20 4v6h5" fill="#fff" fill-opacity=".4"/>
@@ -54,4 +54,4 @@ const { name } = Astro.props;
     <path d="M15 33h8m-3-3 3 3-3 3M28 28h9m-9 4h9m-9 4h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/>
   </>}
 </svg>
-<style>.tool-card-icon { display: block; flex: 0 0 36px; }</style>
+<style>.tool-card-icon { display: block; width: var(--tool-icon-size); height: var(--tool-icon-size); flex: 0 0 var(--tool-icon-size); }</style>

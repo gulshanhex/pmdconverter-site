@@ -10,7 +10,7 @@ faqs:
   - q: "Are all PMD files created by Adobe PageMaker?"
     a: "No. Several unrelated applications use the PMD extension. A PageMaker publication can contain print layout data, while MikuMikuDance uses PMD for three-dimensional character models. Poser uses the extension for external binary morph data. Identify the application's origin before deciding which software can open the file."
   - q: "Can PMD Converter convert an MMD or Poser PMD file?"
-    a: "No. This site's tools create Adobe PageMaker-compatible, image-based PMD output from supported documents and images. They do not import, edit or convert MMD models, Poser morph targets or existing PageMaker files. Only use this converter for the supported document-to-PageMaker workflow."
+    a: "No. This site creates PageMaker-compatible image-based PMDs and separately recovers supported existing PageMaker publications into PDF, Word or images. MMD models and Poser morph targets are unrelated data and are not supported. Identify the original application before choosing a recovery tool; changing the extension does not convert the file."
     link:
       href: /pdf-to-pagemaker-7-pmd-converter/
       label: PDF to PageMaker 7 PMD Converter
@@ -48,7 +48,7 @@ Adobe's [PageMaker transition guide](https://wwwimages.adobe.com/www.adobe.com/p
 
 A native document created with PageMaker can preserve editable text and graphics. In contrast, this website's PDF, Word and image converters generate image-based PMD pages. A page can be visually correct while the original text and shapes are flattened. Keep the original PDF, DOCX or editable design for subsequent corrections.
 
-The online Design Studio is another workflow for new layouts. It maintains editable Studio drafts and backups, not native PageMaker objects. It does not open an existing .PMD.
+For an existing PageMaker publication, [PMD to PDF](/pmd-to-pdf-converter/) is a separate browser recovery workflow. Review its warnings; native styles and linked graphics may differ. The online Design Studio is another workflow for new layouts. It maintains editable Studio drafts and backups, not native PageMaker objects. It does not open an existing .PMD.
 
 ## 2. MikuMikuDance PMD model
 

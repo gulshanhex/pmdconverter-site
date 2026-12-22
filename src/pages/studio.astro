@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCardIcon from '../components/site/ToolCardIcon.astro';
 import TopicAnswers from '../components/site/TopicAnswers.astro';
 import { studioAnswers, topicFaqSchema } from '../data/topic-faqs';
 import {TEMPLATE_CATALOG} from '../features/converter/template-catalog.js';
@@ -13,7 +14,7 @@ const description = 'Practice PageMaker-style layouts online for free. Create vi
 ---
 <BaseLayout title={title} description={description} canonicalPath="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/" structuredData={[topicFaqSchema("/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/", studioAnswers)]} image={{src:'/media/pmd-converter-og.png',alt:'PMD Converter tools for designing and exporting PageMaker layouts'}}>
 <section class="studio container" id="studio-root">
-  <header class="studio-heading"><div><span class="eyebrow-badge">CREATE • EDIT • PRINT</span><h1>Practice PageMaker Layouts Online</h1><p>Create a new PageMaker layout in your browser, for free. Start with a blank page or an editable Studio design, and export a new .pmd file for desktop Adobe PageMaker 7.</p></div><nav class="studio-guide-links" aria-label="Design Studio guides"><a href="/tutorials/design-studio/">Studio guide</a><a href="/tutorials/design-studio-phone/">Phone guide</a><a href="/tutorials/design-studio-desktop/">Desktop guide</a></nav></header>
+  <header class="studio-heading"><div><div class="hero-eyebrow"><ToolCardIcon name="studio" size={42} /><span class="eyebrow-badge">CREATE • EDIT • PRINT</span></div><h1>Practice PageMaker Layouts Online</h1><p>Create a new PageMaker layout in your browser, for free. Start with a blank page or an editable Studio design, and export a new .pmd file for desktop Adobe PageMaker 7.</p></div><nav class="studio-guide-links" aria-label="Design Studio guides"><a href="/tutorials/design-studio/">Studio guide</a><a href="/tutorials/design-studio-phone/">Phone guide</a><a href="/tutorials/design-studio-desktop/">Desktop guide</a></nav></header>
   <p id="studio-message" role="status" aria-live="polite"></p>
   <div id="studio-home">
     <section class="studio-welcome"><div><span class="studio-step">01 / A CLEAN START</span><h2>Start with a blank page</h2><p>Choose one of 22 sizes or enter your own dimensions to create a layout from scratch. Prefer a ready-made layout? <a href="#studio-designs">Browse 50 editable designs ↓</a>.</p></div><label class="studio-import btn-secondary">Import project backup<input id="studio-import" type="file" accept=".json,application/json" /></label></section>

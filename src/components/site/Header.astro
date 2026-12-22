@@ -5,19 +5,23 @@ import ThemeToggle from './ThemeToggle.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import type { PageLanguage } from '../../config/article-languages';
 import Icon from './Icon.astro';
+import ToolCardIcon from './ToolCardIcon.astro';
 import { canonicalPath } from '../../seo/routes.mjs';
 interface Props { language?: PageLanguage; pagePath?: string; }
 const { language = "en", pagePath } = Astro.props;
 const path = pagePath || canonicalPath(Astro.url.pathname);
-const isActive = (href: string) => href.startsWith('/#') ? path === '/' : path.startsWith(href);
+// The older combined pages are still public. Highlight their family’s
+// primary recovery entry rather than leaving the Tools menu unselected.
+const navPath = path === '/pagemaker-6-pm6-file-converter/' ? '/pm6-to-pdf-converter/' : path === '/pagemaker-6-5-p65-file-converter/' ? '/p65-to-pdf-converter/' : path;
+const isActive = (href: string) => href.startsWith('/#') ? path === '/' : navPath.startsWith(href);
 const toolLinks = [
-  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'swap' },
+  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'pdf' },
   { href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert JPG, JPEG, PNG or SVG to .pmd', icon: 'image' },
-  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'doc' },
-  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'edit-note' },
-  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#studio-designs', label: 'Editorial templates', desc: 'Browse editable newspapers, brochures, invitations and more', icon: 'grid' },
-  { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'grid' },
-  ...reverseTools.map(tool=>({href:tool.path,label:tool.label,desc:tool.description,icon:'swap'} as const)),
+  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'word' },
+  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'studio' },
+  { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs', label: 'Editorial templates', desc: 'Browse editable newspapers, brochures, invitations and more', icon: 'editorial' },
+  { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'templates' },
+  ...reverseTools.map(tool=>({href:tool.path,label:tool.label,desc:tool.description,icon:tool.art} as const)),
 ] as const;
 const toolsActive = toolLinks.some(tool => isActive(tool.href));
 ---
@@ -42,14 +46,15 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href));
           <Icon name="expand-more" size={16} />
         </button>
         <div id="tools-dropdown-menu" class="nav-dropdown-menu" role="menu" data-open="false" inert>
-          {toolLinks.map(tool => (
+          {toolLinks.map((tool, index) => (
+            <>{[0,6,9,12].includes(index) && <span class="tool-menu-group" role="presentation">{index===0?"Create & convert":index===6?"PageMaker 7 recovery":index===9?"PageMaker 6.0 recovery":"PageMaker 6.5 recovery"}</span>}
             <a role="menuitem" class="nav-dropdown-item" href={tool.href} aria-current={isActive(tool.href) ? 'location' : undefined}>
-              <Icon name={tool.icon} size={18} />
+              <ToolCardIcon name={tool.icon} size={29} />
               <span>
                 <strong>{tool.label}</strong>
                 <small>{tool.desc}</small>
               </span>
-            </a>
+            </a></>
           ))}
         </div>
       </div>
@@ -76,11 +81,12 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href));
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" inert>
     <div class="mobile-nav-inner">
       <span class="mobile-nav-section">Tools</span>
-      {toolLinks.map(tool => (
+      {toolLinks.map((tool, index) => (
+        <>{[6,9,12].includes(index) && <span class="mobile-nav-section">{index===6?"PageMaker 7 recovery":index===9?"PageMaker 6.0 recovery":"PageMaker 6.5 recovery"}</span>}
         <a href={tool.href} aria-current={isActive(tool.href) ? 'location' : undefined}>
-          <Icon name={tool.icon} size={18} />
+          <ToolCardIcon name={tool.icon} size={29} />
           {tool.label}
-        </a>
+        </a></>
       ))}
       <span class="mobile-nav-section">Resources</span>
       <a href="/tutorials/" aria-current={isActive('/tutorials/') ? 'location' : undefined}><Icon name="doc" size={18} />Tutorials</a>

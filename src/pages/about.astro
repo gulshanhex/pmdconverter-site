@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { absolute, brand, githubUrl, type Crumb, type StructuredData } from '../config/site';
+import { absolute, brand, githubUrl, projectOwner, type Crumb, type StructuredData } from '../config/site';
 
 const title = `About ${brand} — How the PDF to PageMaker 7 Converter Works`;
 const description = 'Learn how PMD Converter builds native PageMaker 7 (.pmd) publications inside your browser, including image-based output, twips limits, and 22 blank presets.';
@@ -36,6 +36,7 @@ const structuredData: StructuredData[] = [
       <header class="page-header">
         <h1>About {brand}</h1>
         <p class="page-lead">{brand} converts PDF pages into Adobe PageMaker 7 (<code>.pmd</code>) publications directly in your browser using PDF.js and a local OLE2 Compound Binary writer.</p>
+        <p><small>Project owner and developer: <a href={projectOwner.github}>{projectOwner.name} ({projectOwner.handle})</a>.</small></p>
       </header>
 
       <div class="prose">

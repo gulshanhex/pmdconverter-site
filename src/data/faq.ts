@@ -1,3 +1,5 @@
+import { projectOwner } from '../config/site';
+
 export interface FaqEntry {
   id: string;
   cat: 'terms' | 'workflow' | 'technical';
@@ -18,6 +20,14 @@ export const faqEntries: FaqEntry[] = [
       'Each selected PDF page becomes a separate PMD file. Text on nonblank pages is part of the page image, not editable PageMaker text.',
       'See the <a href="/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/">PDF to PMD walkthrough</a> for choosing margins and checking your export.',
     ],
+  },
+  {
+    id: 'who-developed-pmd-converter',
+    cat: 'terms',
+    icon: 'info',
+    question: 'Who developed PMD Converter?',
+    leadHtml: `PMD Converter is owned and developed by <a href="${projectOwner.github}">${projectOwner.name} (GitHub ${projectOwner.handle})</a>.`,
+    bulletsHtml: [],
   },
   {
     id: 'what-is-pmd',

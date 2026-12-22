@@ -1,5 +1,5 @@
 ---
-import { brand } from '../../config/site';
+import { brand, projectOwner } from '../../config/site';
 import Icon from './Icon.astro';
 
 type FooterLink = { label: string; href: string; info?: string; infoLabel?: string };
@@ -73,6 +73,7 @@ const groups: { label: string; links: FooterLink[] }[] = [
       ))}
     </div>
     <div class="footer-bottom">
+      <span>Owner &amp; developer: <a href={projectOwner.github}>{projectOwner.name} ({projectOwner.handle})</a></span>
       <span>Document conversion runs locally in your browser.</span>
       <span>Built with PDF.js (Apache-2.0) and a browser-local Compound Binary writer.</span>
     </div>

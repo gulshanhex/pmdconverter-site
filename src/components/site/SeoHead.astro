@@ -1,5 +1,5 @@
 ---
-import { absolute, brand, preview, pageCard, type StructuredData } from '../../config/site';
+import { absolute, brand, preview, pageCard, projectOwner, type StructuredData } from '../../config/site';
 
 import { keywordsFor } from '../../seo/keywords';
 
@@ -53,7 +53,9 @@ const pageData = structuredData
   .filter(item => item !== suppliedApp && item['@type'] !== 'WebPage')
   .map(item => (['BlogPosting', 'TechArticle'].includes(String(item['@type'])) && keywords.length ? { ...item, keywords } : item));
 const baseData: StructuredData[] = canonicalUrl ? [
-  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), name: brand, url: absolute('/'), inLanguage: ['en', 'hi', 'hi-Latn'] },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), name: brand, url: absolute('/'), inLanguage: ['en', 'hi', 'hi-Latn'],
+    creator: { '@type': 'Person', name: projectOwner.name, url: projectOwner.github, sameAs: [projectOwner.github] },
+  },
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonicalUrl + '#webpage', url: canonicalUrl, name: title, description, inLanguage: language, isAccessibleForFree: true, isPartOf: { '@id': absolute('/#website') },
     primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, caption: image.alt },
     ...(keywords.length ? { keywords } : {}),

@@ -1,0 +1,41 @@
+name: IndexNow (PMD)
+run-name: IndexNow PMD — ${{ inputs.dry_run && 'dry run' || 'notify' }}
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        description: Validate production sitemap, canonicals and key without submitting
+        default: true
+        required: true
+      expected_revision:
+        type: string
+        description: Optional exact successfully deployed Git SHA from /version.json
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-pmd-production
+  cancel-in-progress: false
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validate production and optionally submit
+        env:
+          INDEXNOW_KEY_PMD: ${{ secrets.INDEXNOW_KEY_PMD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          EXPECTED_REVISION: ${{ inputs.expected_revision }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
+          if [[ -n "$EXPECTED_REVISION" ]]; then args+=("--expect-revision=$EXPECTED_REVISION"); fi
+          node scripts/submit-indexnow.mjs "${args[@]}"

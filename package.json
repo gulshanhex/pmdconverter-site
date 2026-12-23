@@ -39,6 +39,8 @@
     "test": "node --test",
     "check": "npm test && npm run build",
     "prebuild": "node scripts/sync-engine-assets.mjs",
+    "postbuild": "node scripts/write-indexnow-key.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "predev": "node scripts/sync-engine-assets.mjs",
     "test:browser": "python3 test/browser/studio-smoke.py"
   },

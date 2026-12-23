@@ -173,3 +173,9 @@ All forward and reverse converter pages share the original hero/dropzone, file b
 The homepage and tool menus share the same fifteen tool identities. Nine original Blender-rendered transparent WebP reverse illustrations are below 20 KB each and match the tool-specific hero backgrounds in both themes. See [artwork build source](https://github.com/gulshanhex/pmdconverter-site/tree/main/scripts/brand-art).
 
 [Updated numbered recovery tutorial](https://pmdconverter.app/tutorials/recover-pagemaker-files-to-pdf-word-images/) includes actual phone and desktop screenshots. [Choosing PMD, PM6 and P65 output](https://pmdconverter.app/blog/pmd-pm6-p65-converter-pdf-word-images/) explains format tradeoffs.
+
+### IndexNow notifications
+
+See [the PMD-specific IndexNow setup](docs/indexnow.md) for the build-time
+`INDEXNOW_KEY_PMD` variable, safe dry runs and manual post-deployment notices.
+The key is never committed or included in runtime JavaScript.

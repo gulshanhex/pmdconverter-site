@@ -11,3 +11,8 @@ __pycache__/
 
 # Synced from the pinned engine during prebuild.
 public/licenses/pagemaker/
+
+# Build-time credentials (example contains no secret).
+.env
+.env.*
+!.env.example

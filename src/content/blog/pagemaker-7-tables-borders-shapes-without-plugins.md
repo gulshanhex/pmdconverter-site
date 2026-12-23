@@ -15,7 +15,7 @@ faqs:
     a: "Yes, a supported DOC or DOCX file can be rendered and exported as image-based PMD pages. Check the Word preview for correct column widths, borders and text rendering. The table will be visible, but individual cells and text will not be recreated as native editable PageMaker objects."
     link:
       href: /word-doc-and-docx-to-pagemaker-7-pmd-converter/
-      label: Convert a Word table document to PMD
+      label: Convert a Word table document to PageMaker 7 (.pmd)
   - q: "Does the online Design Studio have a native editable table tool?"
     a: "Studio provides new layout tools for text, rectangles, circles, lines and photos. You can manually arrange those objects into a small visual grid and save an editable Studio backup. It does not provide native PageMaker table cells, spreadsheet calculations or individual editable table objects in its flattened PMD output."
 ---
@@ -24,7 +24,7 @@ To add a simple table in Adobe PageMaker 7 without installing extra plugins, dra
 
 A college DTP exercise may require a weekly timetable with five columns, a certificate border or a box of service charges. A native grid is useful because you can demonstrate separate lines, text and shapes during a practical. For a long financial table, maintaining the content separately is often easier.
 
-If you have already made a table in Word, try the [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) for a visual publication. Document processing is 100% private locally in your browser with no upload. Hosted export needs online verification; installed local tools operate offline.
+If you have already made a table in Word, try the [Word to PageMaker 7 (.pmd) Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) for a visual publication. Document processing is 100% private locally in your browser with no upload. Hosted export needs online verification; installed local tools operate offline.
 
 ## Choose the right approach
 
@@ -87,4 +87,4 @@ For a certificate, draw an outside rectangle inside the page margins, set a suit
 
 The browser [Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) lets you add text, rectangles and lines as independent layers. Use Select multiple and Align selected objects, or Equal spacing for three or more layers when there is room. Arrange a small practice grid, then save the editable Studio project. It does not contain native spreadsheet-like table cells and does not open existing PMD publications.
 
-For longer tables prepared in an existing Word document, [convert the reviewed Word layout to PMD](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) with 100% private browser-local processing and no uploads. Hosted export requires online verification; installed local tools work offline. Inspect the preview and retain the original editable Word table because exported PMD artwork is flattened.
+For longer tables prepared in an existing Word document, [convert the reviewed Word layout to PageMaker 7 (.pmd)](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) with 100% private browser-local processing and no uploads. Hosted export requires online verification; installed local tools work offline. Inspect the preview and retain the original editable Word table because exported PMD artwork is flattened.

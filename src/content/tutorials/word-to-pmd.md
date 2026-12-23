@@ -7,7 +7,7 @@ published: 2026-12-09
 updated: 2026-12-22
 ---
 
-Open the [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) and browse, drop or paste an unlocked **DOC** or **DOCX** file. Everything runs on your device. The hosted app verifies connectivity before conversion; the installed `pmdconverter web` app works offline.
+Open the [Word to PageMaker 7 (.pmd) Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) and browse, drop or paste an unlocked **DOC** or **DOCX** file. Everything runs on your device. The hosted app verifies connectivity before conversion; the installed `pmdconverter web` app works offline.
 
 **Phone and desktop picker:** The arrow numbered **1** points to Try sample DOCX. Choose it to see real local rendering before selecting your own input.
 
@@ -29,9 +29,9 @@ Open the [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter
 
 <figure class="media-figure"><a href="/media/docs/word-guide-phone-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/word-guide-phone-settings.webp" width="390" height="844" alt="Word converter mobile settings with three numbered arrows for placement, resolution and JPEG quality" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: use the same settings in the vertically stacked workbench.</figcaption></figure>
 
-Each PMD page contains one rendered image; source text and table cells are not separately editable in PageMaker. The browser uses embedded fonts where supported and includes Noto Sans Devanagari for Hindi fallback. Missing original fonts, floating objects, advanced fields and browser pagination can change the layout. For exact Word pagination, export a PDF in Word and use the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/). If you need to convert a Word file to PDF first, choose **File → Save As** in Word and select PDF, then review that PDF before converting it to PMD.
+Each PMD page contains one rendered image; source text and table cells are not separately editable in PageMaker. The browser uses embedded fonts where supported and includes Noto Sans Devanagari for Hindi fallback. Missing original fonts, floating objects, advanced fields and browser pagination can change the layout. For exact Word pagination, export a PDF in Word and use the [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/). If you need to convert a Word file to PDF first, choose **File → Save As** in Word and select PDF, then review that PDF before converting it to PMD.
 
-> **Try the tool:** [Open Word to PMD](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) and check the rendered pages before exporting.
+> **Try the tool:** [Open Word to PageMaker 7 (.pmd)](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) and check the rendered pages before exporting.
 
 The renderer honors explicit and saved page breaks and splits overflowing content into additional pages. Long table rows or paragraphs that are taller than one page may cross page boundaries. Review them before export. DOC conversion approximates some legacy features. Files requiring text-only recovery are rejected because that would discard formatting, tables and images; encrypted DOC, Word 6/95 and macros are unsupported.
 
@@ -41,4 +41,4 @@ PDF, image and Word pickers recognize the other formats and carry the actual fil
 
 ![Actual local Word PDF preview with Hindi, a table and embedded artwork](/media/docs/word-preview.png)
 
-> **Ready to convert?** [Go to the Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/).
+> **Ready to convert?** [Go to the Word to PageMaker 7 (.pmd) Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/).

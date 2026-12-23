@@ -13,7 +13,7 @@ faqs:
     a: "No. The converter packages selected PDF pages as image-based PMD output. It does not automatically calculate booklet signatures, printer spreads, creep or duplex orientation. Prepare the desired reader-order pages or properly imposed sheet-side PDF in separate software before converting the relevant pages and checking their physical size."
     link:
       href: /pdf-to-pagemaker-7-pmd-converter/
-      label: Convert prepared PDF pages to PMD
+      label: Convert prepared PDF pages to PageMaker 7 (.pmd)
   - q: "Can I print a booklet if my document has only six pages?"
     a: "Yes, a simple folded saddle-stitched booklet requires page positions in multiples of four. For six content pages, plan two extra blank or useful pages to form an eight-page booklet. Decide where the added pages belong before imposing the document so the cover and back remain in their intended positions."
   - q: "Should A4 landscape booklet printing flip on the short or long edge?"
@@ -95,4 +95,4 @@ With a manual duplex printer, use the application's front-side and back-side set
 
 If the receiver explicitly wants A4 PMD sheet-side artwork rather than an A5 reader-order publication, prepare an imposed PDF first in suitable publishing or imposition software. Confirm each PDF page is one landscape A4 side and contains the two correctly positioned pages.
 
-Then [convert your prepared PDF to PMD](/pdf-to-pagemaker-7-pmd-converter/) and confirm the output size. Processing is 100% private in the browser without file uploads. Hosted export verification requires internet; installed local tools can work offline. The result contains flattened page artwork, not individually editable text or an automatically imposed booklet. Keep the original source and a folded proof.
+Then [convert your prepared PDF to PageMaker 7 (.pmd)](/pdf-to-pagemaker-7-pmd-converter/) and confirm the output size. Processing is 100% private in the browser without file uploads. Hosted export verification requires internet; installed local tools can work offline. The result contains flattened page artwork, not individually editable text or an automatically imposed booklet. Keep the original source and a folded proof.

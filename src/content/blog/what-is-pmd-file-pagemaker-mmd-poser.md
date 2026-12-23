@@ -24,7 +24,7 @@ A .PMD file is not always an Adobe PageMaker document. The same extension can id
 
 A BCA student downloading a DTP assignment may encounter search results for PMD model editors or animation tools. Those applications are not suitable for a PageMaker newspaper or brochure. The confusion occurs because file extensions are short labels, not globally unique descriptions of every file format.
 
-If your intended output is Adobe PageMaker 7, try the [PDF to PMD converter](/pdf-to-pagemaker-7-pmd-converter/) with a supported PDF source. Processing is 100% private in your browser, with no file upload. Hosted export requires online verification; installed local tools work offline.
+If your intended output is Adobe PageMaker 7, try the [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemaker-7-pmd-converter/) with a supported PDF source. Processing is 100% private in your browser, with no file upload. Hosted export requires online verification; installed local tools work offline.
 
 ## Three unrelated PMD formats
 

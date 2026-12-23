@@ -13,7 +13,7 @@ faqs:
     a: "Yes, the Word converter accepts DOC and DOCX input and prepares image-based PMD output. Confirm the page size and carefully check every Hindi line in the rendered preview. The PMD will contain visual page artwork rather than independently editable Word text. Preserve the original document for client corrections."
     link:
       href: /word-doc-and-docx-to-pagemaker-7-pmd-converter/
-      label: Word to PMD Converter
+      label: Word to PageMaker 7 (.pmd) Converter
   - q: "Should I use a 5 by 7 inch or 6 by 8 inch wedding card?"
     a: "Both can be useful starting dimensions, but there is no single mandatory wedding invitation size in India. Ask your printer about stock, folds, envelope dimensions and finishing allowances. A five-by-seven-inch card has a trim size of 127 by 177.8 millimetres, before adding any required bleed."
   - q: "How can I correct a name after the card is converted to PMD?"
@@ -24,7 +24,7 @@ You can create a Hindi wedding invitation in Microsoft Word by setting the card 
 
 Consider a local printing order for a simple one-sided shadi card. The customer provides names, ceremony dates, timings and venue. Your first task is checking the information, not downloading a random decorative border. A beautiful invitation with an incorrect date can become an expensive reprint.
 
-Use the [Word DOC and DOCX to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) after preparing the invitation. Document processing is 100% private in your browser, with no upload. Hosted export verification needs an internet connection; the installed local toolbox can work offline.
+Use the [Word DOC and DOCX to PageMaker 7 (.pmd) Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) after preparing the invitation. Document processing is 100% private in your browser, with no upload. Hosted export verification needs an internet connection; the installed local toolbox can work offline.
 
 ## 1. Choose the card size
 
@@ -103,4 +103,4 @@ The resulting PMD is image-based. It does not turn Word paragraphs into native P
 
 Print one sample or request a proof. Compare the card with the customer-approved content, making sure the number of copies, size and paper finish are agreed separately. Check Hindi conjuncts and matras, event dates, phone numbers, address and the safe distance from trim edges. Keep both the source and final approved output.
 
-After approval, [convert your final Word wedding card to PMD](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) privately in your browser. Document processing is 100% local with no upload; hosted export needs online verification, and installed local tools can work offline. Retaining the DOCX makes later corrections easier.
+After approval, [convert your final Word wedding card to PageMaker 7 (.pmd)](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) privately in your browser. Document processing is 100% local with no upload; hosted export needs online verification, and installed local tools can work offline. Retaining the DOCX makes later corrections easier.

@@ -17,14 +17,14 @@ faqs:
     a: "Haan, supported DOC ya DOCX file ko browser mein open karke rendered page preview check karein. Hindi text sahi dikhe tab PMD export karein. Output page image-based hoga; original Hindi letters native PageMaker text objects nahi banenge. Hosted export ke liye online verification ki zarurat hai."
     link:
       href: "/word-doc-and-docx-to-pagemaker-7-pmd-converter/"
-      label: "Word file ka PMD preview aur export karein"
+      label: "Word file ka PageMaker 7 (.pmd) preview aur export karein"
 ---
 
 PageMaker 7 mein Hindi typing ya box font problem fix karne ke liye pehle original Kruti Dev 010 font install karein, correct legacy keyboard mapping use karein aur text encoding verify karein. Unicode Hindi ko seedha Kruti Dev font dena solution nahi hai. Print se pehle matra aur conjuncts check karna zaroori hai.
 
 India mein DTP operators ko aksar purane shadi card, school notice aur newspaper ki Hindi copy modify karni padti hai. Kayi baar file ek computer par sahi aur doosre computer par galat dikhti hai. Original PMD ki duplicate copy banakar testing shuru karein.
 
-**Word se PMD ready karein:** [Word to PMD Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein apni Hindi DOC/DOCX file ka preview dekhein. Processing 100% private, browser-local hai aur document upload nahi hota. Hosted export online verification maangta hai; installed local toolbox offline chal sakta hai.
+**Word se PMD ready karein:** [Word to PageMaker 7 (.pmd) Converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein apni Hindi DOC/DOCX file ka preview dekhein. Processing 100% private, browser-local hai aur document upload nahi hota. Hosted export online verification maangta hai; installed local toolbox offline chal sakta hai.
 
 ## Problem identify karein: font, mapping ya rendering?
 
@@ -90,4 +90,4 @@ Agar preview galat hai, us version ko export mat karein. Word se correctly rende
 - Customer se naam, address, venue aur phone numbers approve karayein.
 - Original editable PMD, linked artwork aur approved proof alag save rakhein.
 
-**Hindi layout verify karke export karein:** [DOC/DOCX to PMD tool](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein correctly rendered pages select karein. Document upload nahi hota; processing device par hoti hai. Hosted site ko export verification ke waqt connection chahiye, jabki installed toolbox offline chal sakta hai. Generated PMD flattened image hai, isliye original editable Word copy sambhal kar rakhein.
+**Hindi layout verify karke export karein:** [DOC/DOCX to PageMaker 7 (.pmd) tool](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) mein correctly rendered pages select karein. Document upload nahi hota; processing device par hoti hai. Hosted site ko export verification ke waqt connection chahiye, jabki installed toolbox offline chal sakta hai. Generated PMD flattened image hai, isliye original editable Word copy sambhal kar rakhein.

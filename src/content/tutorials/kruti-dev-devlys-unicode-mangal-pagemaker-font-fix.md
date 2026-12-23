@@ -6,7 +6,7 @@ published: 2026-12-22
 draft: false
 cta:
   text: "If your source PDF already displays the Hindi correctly, convert its visual pages to PMD locally."
-  label: "Open PDF to PMD"
+  label: "Open PDF to PageMaker 7 (.pmd)"
   href: "/pdf-to-pagemaker-7-pmd-converter/"
 faq:
   - question: "Why are Hindi letters showing as squares in PageMaker 7?"
@@ -21,7 +21,7 @@ faq:
 
 **Quick answer:** Hindi text that appears as boxes or Latin-looking characters may have a missing font, a legacy font-encoding mismatch or a rendering problem. Restore the exact original font first, then compare a copy of the document with a known-good reference. Do not replace every font blindly.
 
-<div class="callout-cta"><p>If the font looks correct in a reference PDF, you can keep its visual appearance in a new image-based PMD.</p><a class="btn-primary btn-compact" href="/pdf-to-pagemaker-7-pmd-converter/">Open PDF to PMD</a></div>
+<div class="callout-cta"><p>If the font looks correct in a reference PDF, you can keep its visual appearance in a new image-based PMD.</p><a class="btn-primary btn-compact" href="/pdf-to-pagemaker-7-pmd-converter/">Open PDF to PageMaker 7 (.pmd)</a></div>
 
 ## Identify the problem before choosing a font
 
@@ -58,6 +58,6 @@ For a new text layout on phone or desktop, open Design Studio, create a blank pa
 - **Unicode words look different in PageMaker:** Test the same text in a Unicode-aware editor. If it renders correctly there but not PageMaker, use a verified PDF copy rather than guessing font substitutions.
 - **The exported PMD cannot be edited as text:** Reopen the Word document or Studio backup. Converters do not recreate the characters from flattened page images.
 
-<div class="callout-cta"><p>Already have a Word document with correctly rendered Hindi? Review its preview first.</p><a class="btn-primary btn-compact" href="/word-doc-and-docx-to-pagemaker-7-pmd-converter/">Open Word to PMD</a></div>
+<div class="callout-cta"><p>Already have a Word document with correctly rendered Hindi? Review its preview first.</p><a class="btn-primary btn-compact" href="/word-doc-and-docx-to-pagemaker-7-pmd-converter/">Open Word to PageMaker 7 (.pmd)</a></div>
 
 Related guides: [install fonts on Windows](/tutorials/install-fonts-for-pagemaker-7/), [create and edit Studio layers](/tutorials/design-studio-edit-and-arrange/), [save Studio backups and export](/tutorials/design-studio-save-and-export/).

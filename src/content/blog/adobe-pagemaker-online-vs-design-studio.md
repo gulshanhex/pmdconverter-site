@@ -26,8 +26,8 @@ Use the free Studio when you want to practice page layout in a browser and creat
 | --- | --- | --- |
 | A blank idea for a visiting card, flyer or brochure | [PMD Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) | Start with a blank sheet or a Studio starter design and arrange your own text, shapes and images. |
 | An existing PageMaker .pmd from a teacher or classmate | [PMD to PDF](/pmd-to-pdf-converter/) or desktop Adobe PageMaker | Recover readable pages in the browser; use desktop PageMaker for native editing and exact compatibility. Studio does not import existing PMDs. |
-| An older .pm6 or .p65 publication | [PM6 to PDF](/pm6-to-pdf-converter/) or [P65 to PDF](/p65-to-pdf-converter/) | Experimental legacy recovery; inspect font and artwork warnings. |
-| A finished PDF, image or Word file | The [PDF](/pdf-to-pagemaker-7-pmd-converter/), [image](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) or [Word](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) converter | These make new image-based PMD output from your source. They do not turn the source text into editable PageMaker text. |
+| An older .pm6 or .p65 publication | [PM6 to PDF recovery](/pm6-to-pdf-converter/) or [P65 to PDF recovery](/p65-to-pdf-converter/) | Experimental legacy recovery; inspect font and artwork warnings. |
+| A finished PDF, image or Word file | The [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemaker-7-pmd-converter/), [Image to PageMaker 7 (.pmd) converter](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) or [Word to PageMaker 7 (.pmd) converter](/word-doc-and-docx-to-pagemaker-7-pmd-converter/) converter | These make new image-based PMD output from your source. They do not turn the source text into editable PageMaker text. |
 | A .pmd-studio.json backup | PMD Design Studio | Restore the Studio project and make changes to its individual elements before exporting a new PMD. |
 
 ## Practice a layout in the browser, not the old PageMaker menus

@@ -15,7 +15,7 @@ faqs:
     a: "The browser converter can create a new image-based PMD from a correct PDF, but it cannot restore the original native editable paragraphs, graphics or master pages. Retain the old PMD and its assets for access in compatible software. A visual PMD is a fallback deliverable, not full document recovery."
     link:
       href: /pdf-to-pagemaker-7-pmd-converter/
-      label: Convert a verified PDF proof to PMD
+      label: Convert a verified PDF proof to PageMaker 7 (.pmd)
   - q: "Does a Studio project backup open my old desktop PMD designs?"
     a: "No. Studio project backups preserve designs created inside this site's browser Studio and are a separate project format. They do not import existing PageMaker PMD documents. Keep the original desktop publications and their related assets separately, and use a Studio backup only for Studio-created work."
 ---

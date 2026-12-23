@@ -11,7 +11,7 @@ faqs:
     a: "No. Auto Best Fit targets up to 300 DPI, subject to the actual page geometry and the converter's stream budget. Dense or large pages may need a lower resolution or compression adjustment. Inspect the estimated output and the exported publication before relying on it for a printing order."
     link:
       href: /pdf-to-pagemaker-7-pmd-converter/
-      label: Check PDF to PMD export settings
+      label: Check PDF to PageMaker 7 (.pmd) export settings
   - q: "Should a PageMaker printing job use RGB or CMYK?"
     a: "Follow the printer's specified color workflow. Offset process printing uses CMYK inks, while a digital printer may accept managed RGB artwork and perform internal conversion. A browser-converted PMD contains flattened imagery and is not a native CMYK, spot color or separation-preserving production file. Request a proof when color matters."
   - q: "Are 150 DPI settings suitable for professional printing?"
@@ -90,4 +90,4 @@ If your print shop requires native CMYK separations, spot inks or a specific PDF
 
 Before approving an offset or digital print job, check dimensions, bleed, legibility, unwanted artifacts, final effective resolution and the printer's proof. Preserve the original editable source and approved print PDF.
 
-For a required visual PMD deliverable, [open PDF to PMD export settings](/pdf-to-pagemaker-7-pmd-converter/) and review the adaptive output. All document processing is 100% private locally in the browser without upload. Hosted export needs online verification; installed local tools support offline use. Always keep the original print-ready artwork separately.
+For a required visual PMD deliverable, [open PDF to PageMaker 7 (.pmd) export settings](/pdf-to-pagemaker-7-pmd-converter/) and review the adaptive output. All document processing is 100% private locally in the browser without upload. Hosted export needs online verification; installed local tools support offline use. Always keep the original print-ready artwork separately.

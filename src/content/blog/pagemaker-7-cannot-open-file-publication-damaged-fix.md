@@ -11,7 +11,7 @@ faqs:
     a: "No. The recovery tools can read supported page data, but they do not repair a damaged native PMD publication. If you still have a correct PDF of the damaged document, you can convert its visible pages into a new image-based PMD. Recovering original editable text blocks and objects requires a valid source or usable backup."
     link:
       href: /pdf-to-pagemaker-7-pmd-converter/
-      label: Rebuild a PMD from an available PDF
+      label: Create a new PageMaker 7 (.pmd) from an available PDF
   - q: "Why does PageMaker say it cannot open my PMD file?"
     a: "Possible causes include an incomplete transfer, damaged document data, an incompatible publication format, missing access permissions or a problem with the local PageMaker installation. First copy the file safely and test a known-good publication in the same application. The message alone does not identify the exact cause."
   - q: "Can I rename a PDF to PMD to recover my publication?"

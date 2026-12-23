@@ -16,9 +16,9 @@ const path = pagePath || canonicalPath(Astro.url.pathname);
 const navPath = path === '/pagemaker-6-pm6-file-converter/' ? '/pm6-to-pdf-converter/' : path === '/pagemaker-6-5-p65-file-converter/' ? '/p65-to-pdf-converter/' : path;
 const isActive = (href: string) => href.startsWith('/#') ? path === '/' : navPath.startsWith(href);
 const toolLinks = [
-  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD Converter', desc: 'Convert single or multi-page PDFs to .pmd', icon: 'pdf' },
-  { href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert JPG, JPEG, PNG or SVG to .pmd', icon: 'image' },
-  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker', icon: 'word' },
+  { href: '/pdf-to-pagemaker-7-pmd-converter/', label: 'PDF to PMD Converter', desc: 'Convert PDFs to PageMaker 7 (.pmd)', icon: 'pdf' },
+  { href: '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', label: 'Image to PMD Converter', desc: 'Convert JPG, JPEG, PNG or SVG to PageMaker 7 (.pmd)', icon: 'image' },
+  { href: '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', label: 'Word to PMD Converter', desc: 'Convert DOC and DOCX to PageMaker 7 (.pmd)', icon: 'word' },
   { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', label: 'PMD Design Studio', desc: 'Create layouts with text, photos and shapes', icon: 'studio' },
   { href: '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs', label: 'Editorial templates', desc: 'Browse editable newspapers, brochures, invitations and more', icon: 'editorial' },
   { href: '/pagemaker-7-blank-templates/', label: '22 Blank PMD Templates', desc: 'Download 28 KB PageMaker 7 presets', icon: 'templates' },
@@ -48,7 +48,7 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks
         </button>
         <div id="tools-dropdown-menu" class="nav-dropdown-menu" role="menu" data-open="false" inert>
           {toolLinks.map((tool, index) => (
-            <>{[0,6,9,12].includes(index) && <span class="tool-menu-group" role="presentation">{index===0?"Create & convert":index===6?"PageMaker 7 recovery":index===9?"PageMaker 6.0 recovery":"PageMaker 6.5 recovery"}</span>}
+            <>{[0,6,9,12].includes(index) && <span class="tool-menu-group" role="presentation">{index===0?"Create PageMaker 7 (.pmd)":index===6?"PageMaker 7 recovery":index===9?"Legacy PageMaker 6.0 recovery":"Legacy PageMaker 6.5 recovery"}</span>}
             <a role="menuitem" class="nav-dropdown-item" href={tool.href} aria-current={isActive(tool.href) ? 'location' : undefined}>
               <ToolCardIcon name={tool.icon} size={29} />
               <span>
@@ -85,7 +85,7 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks
       <ShareTrigger language={language} mobile />
       <span class="mobile-nav-section">Tools</span>
       {toolLinks.map((tool, index) => (
-        <>{[6,9,12].includes(index) && <span class="mobile-nav-section">{index===6?"PageMaker 7 recovery":index===9?"PageMaker 6.0 recovery":"PageMaker 6.5 recovery"}</span>}
+        <>{[0,6,9,12].includes(index) && <span class="mobile-nav-section">{index===0?"Create PageMaker 7 (.pmd)":index===6?"PageMaker 7 recovery":index===9?"Legacy PageMaker 6.0 recovery":"Legacy PageMaker 6.5 recovery"}</span>}
         <a href={tool.href} aria-current={isActive(tool.href) ? 'location' : undefined}>
           <ToolCardIcon name={tool.icon} size={29} />
           {tool.label}

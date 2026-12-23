@@ -12,7 +12,7 @@ faq:
     answer: "No. Design Studio creates new layouts, supports editable Studio drafts and backup files, and exports new image-based PMDs for desktop PageMaker."
 ---
 
-**Quick answer:** When the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/) converts a nonblank PDF page, all original text, fonts, tables, and vector drawings are flattened into one embedded raster artwork frame inside the `.pmd` publication. In Adobe PageMaker 7, you can freely manipulate that artwork as a graphic frame and add new PageMaker elements on top, while individual PDF paragraphs remain flattened pixels.
+**Quick answer:** When the [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/) converts a nonblank PDF page, all original text, fonts, tables, and vector drawings are flattened into one embedded raster artwork frame inside the `.pmd` publication. In Adobe PageMaker 7, you can freely manipulate that artwork as a graphic frame and add new PageMaker elements on top, while individual PDF paragraphs remain flattened pixels.
 
 <div class="callout-cta"><p>Want to make a new layout with independently editable text, shapes and photos? Start with Studio, not an existing PMD.</p><a class="btn-primary btn-compact" href="/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/">Open Design Studio</a></div>
 
@@ -41,7 +41,7 @@ A valid blank template is a different case: it contains no placed artwork and ca
 
 ## When to use blank templates vs. source edits
 
-- If you need to rewrite body paragraphs or change table values, edit the original document and re-export the PDF before running the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/).
+- If you need to rewrite body paragraphs or change table values, edit the original document and re-export the PDF before running the [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/).
 - If a PDF page is completely empty white, leave **Smart blank-page detection** enabled so pages matching any of the 22 PageMaker presets export as native 28,160-byte blank `.pmd` layouts with zero raster artwork.
 - Follow the [PDF to PageMaker 7 conversion tutorial](/tutorials/convert-pdf-to-pmd-and-open-in-pagemaker-7/) to walk through a full conversion and guide check.
 
@@ -53,4 +53,4 @@ For an existing source, edit it in the original program and reconvert. For a new
 
 ## Can a flattened PageMaker PMD be converted back?
 
-Yes, supported generated PMDs can be recovered into [PDF](/pmd-to-pdf-converter/), [Word](/pmd-to-word-doc-docx-converter/) or [images](/pmd-to-image-jpg-png-svg-converter/) in the browser. This is not an undo operation: the exported page contains flattened image pixels, so the original text, font objects and layout layers do not reappear. Use visual DOCX or RTF for a page-image document. Native text-only DOCX works only when readable text was actually recovered from a native publication. See the [recovery guide](/tutorials/recover-pagemaker-files-to-pdf-word-images/) for the new preview, output choices and automatic file routing.
+Yes, supported generated PMDs can be recovered into [PMD to PDF](/pmd-to-pdf-converter/), [PMD to Word](/pmd-to-word-doc-docx-converter/) or [PMD to images](/pmd-to-image-jpg-png-svg-converter/) in the browser. This is not an undo operation: the exported page contains flattened image pixels, so the original text, font objects and layout layers do not reappear. Use visual DOCX or RTF for a page-image document. Native text-only DOCX works only when readable text was actually recovered from a native publication. See the [recovery guide](/tutorials/recover-pagemaker-files-to-pdf-word-images/) for the new preview, output choices and automatic file routing.

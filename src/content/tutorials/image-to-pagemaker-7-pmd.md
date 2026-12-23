@@ -6,7 +6,7 @@ published: 2026-12-22
 draft: false
 cta:
   text: "Try the built-in artwork before choosing your own image. Processing stays on your device."
-  label: "Open Image to PMD Converter"
+  label: "Open Image to PageMaker 7 (.pmd) Converter"
   href: "/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/"
 faq:
   - question: "Can I convert JPG, PNG and SVG to PMD without uploading them?"
@@ -21,11 +21,11 @@ faq:
 
 **Quick answer:** Open the Image to PMD converter, select a JPG, PNG or SVG, choose a page-size and placement setting, then check the preview and export. Each selected image becomes a new PageMaker 7 publication with embedded artwork. It is not an editable reconstruction of the original graphics.
 
-<div class="callout-cta"><p>Try the built-in sample artwork without giving the site a personal file.</p><a class="btn-primary btn-compact" href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Try Image to PMD</a></div>
+<div class="callout-cta"><p>Try the built-in sample artwork without giving the site a personal file.</p><a class="btn-primary btn-compact" href="/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/">Try Image to PageMaker 7 (.pmd)</a></div>
 
 ## Start with a sample or your own artwork
 
-1. Open the [Image to PMD Converter](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/).
+1. Open the [Image to PageMaker 7 (.pmd) Converter](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/).
 2. Tap or click **Try sample image** to see the process without choosing personal content. For your own image use **Browse Image**, or drag the file into the upload box on a computer.
 3. In **Image Queue**, check the selected items. Choose **Add Image(s)** to append more files. Use **Clear** if you want to reset the queue.
 4. Select an image thumbnail to inspect that artwork. The selection checkboxes, rather than the currently previewed thumbnail alone, determine what will export.

@@ -11,7 +11,7 @@ faqs:
     a: "Yes. Capture clear photographs or scans of the notes as supported images, inspect their appearance and export the selected pages through the image converter. The handwriting is retained as visual artwork, not recognised as editable PageMaker text. Keep the scan and check the resulting PMD for legibility."
     link:
       href: /jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/
-      label: Convert scanned images to PMD
+      label: Convert scanned images to PageMaker 7 (.pmd)
   - q: "Does PMD Converter recognise handwriting using OCR?"
     a: "No. The image converter renders the supplied picture into flattened PageMaker-compatible artwork. It does not recognise handwriting, reconstruct paragraphs or make the writing searchable. If you need editable text, use a separate suitable recognition or transcription process, proofread its output and author native text in desktop PageMaker."
   - q: "What is a suitable resolution for scanning a document?"
@@ -77,7 +77,7 @@ Retake a poor-quality scan rather than relying on an export setting to repair lo
 
 The converter's Auto Best Fit setting targets up to 300 DPI, but actual resolution depends on page geometry and the available stream budget. More densely packed pages can require lower resolution. Check the output instead of promising a particular print quality.
 
-For an existing scanned PDF rather than separate photos, use the corresponding [PDF converter](/pdf-to-pagemaker-7-pmd-converter/) to select its relevant pages.
+For an existing scanned PDF rather than separate photos, use the corresponding [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemaker-7-pmd-converter/) to select its relevant pages.
 
 ## Step 5: Keep the pages organised
 

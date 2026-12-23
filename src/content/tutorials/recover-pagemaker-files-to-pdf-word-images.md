@@ -24,11 +24,11 @@ If you select, drop or paste a supported file into the wrong converter, a warnin
 
 | Input and goal | Open |
 | --- | --- |
-| PMD to PDF | [PDF recovery](/pmd-to-pdf-converter/) |
-| PMD to Word document | [PMD to Word Converter](/pmd-to-word-doc-docx-converter/) |
-| PMD to PNG, JPG, SVG or other images | [Image recovery](/pmd-to-image-jpg-png-svg-converter/) |
-| PageMaker 6.0 PM6 | [PDF](/pm6-to-pdf-converter/) · [PM6 to Word Converter](/pm6-to-word-doc-docx-converter/) · [Images](/pm6-to-image-jpg-png-svg-converter/) |
-| PageMaker 6.5 P65 | [PDF](/p65-to-pdf-converter/) · [P65 to Word Converter](/p65-to-word-doc-docx-converter/) · [Images](/p65-to-image-jpg-png-svg-converter/) |
+| PMD to PDF | [PMD to PDF](/pmd-to-pdf-converter/) |
+| PMD to Word document | [PMD to Word](/pmd-to-word-doc-docx-converter/) |
+| PMD to PNG, JPG, SVG or other images | [PMD to images](/pmd-to-image-jpg-png-svg-converter/) |
+| PageMaker 6.0 PM6 | [PM6 to PDF recovery](/pm6-to-pdf-converter/) · [PM6 to Word recovery](/pm6-to-word-doc-docx-converter/) · [PM6 to images recovery](/pm6-to-image-jpg-png-svg-converter/) |
+| PageMaker 6.5 P65 | [P65 to PDF recovery](/p65-to-pdf-converter/) · [P65 to Word recovery](/p65-to-word-doc-docx-converter/) · [P65 to images recovery](/p65-to-image-jpg-png-svg-converter/) |
 
 ## 2. Open a publication
 

@@ -7,7 +7,7 @@ published: 2026-12-07
 updated: 2026-12-22
 ---
 
-**Quick answer:** Open the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/), drop your PDF, pick the pages you want, and click **Convert**. Each selected PDF page exports as one separate `.pmd` publication — for example, selecting `1-3, 5` produces four `.pmd` files (skipping page 4) plus a single ZIP archive — ready to open directly in Adobe PageMaker 7.
+**Quick answer:** Open the [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/), drop your PDF, pick the pages you want, and click **Convert**. Each selected PDF page exports as one separate `.pmd` publication — for example, selecting `1-3, 5` produces four `.pmd` files (skipping page 4) plus a single ZIP archive — ready to open directly in Adobe PageMaker 7.
 
 Need the desktop app to open your export? See [how to install Adobe PageMaker 7.0 on Windows 7, 10 and 11](/tutorials/install-pagemaker-7-windows-10-11/).
 
@@ -29,7 +29,7 @@ On either device, the numbered picker controls are:
 <figure class="media-figure"><a href="/media/docs/pdf-guide-desktop-picker.webp" target="_blank" rel="noopener"><img src="/media/docs/pdf-guide-desktop-picker.webp" width="1280" height="900" alt="Desktop PDF picker with numbered arrow 1 at Try sample PDF and 2 at Output page size" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Desktop picker: the same two controls are available beside the introduction.</figcaption></figure>
 
 
-1. Open the [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/) and drop or browse one or more `.pdf` files. Your browser loads the local PDF.js engine and renders thumbnails without uploading any file.
+1. Open the [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/) and drop or browse one or more `.pdf` files. Your browser loads the local PDF.js engine and renders thumbnails without uploading any file.
 2. To add more PDFs without losing your existing page choices, click **Add PDF(s)** inside the Document & Pages panel.
 3. For multi-page documents, uncheck individual thumbnails or type a comma-separated range such as `1-3, 5` and press **Apply**. Selecting five pages exports five separate `.pmd` files.
 
@@ -51,7 +51,7 @@ On either device, the numbered picker controls are:
 <figure class="media-figure"><a href="/media/docs/pdf-guide-phone-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pdf-guide-phone-settings.webp" width="390" height="844" alt="Actual PDF phone Export Settings with arrows 1 placement, 2 target resolution and 3 JPEG quality" loading="lazy" decoding="async" style="height:auto;"></a><figcaption>Phone: scroll down to the highlighted export controls; preview is below the workbench.</figcaption></figure>
 
 
-> **Convert now:** [Open the PDF to PMD tool](/pdf-to-pagemaker-7-pmd-converter/) to preview your selected pages and margins.
+> **Convert now:** [Open the PDF to PageMaker 7 (.pmd) tool](/pdf-to-pagemaker-7-pmd-converter/) to preview your selected pages and margins.
 
 - **PageMaker Margins (default):** Scales the rendered page proportionally inside PageMaker's pink/blue margin guide rectangle.
 - **Uniform 0.5 in Margins / Full Page:** Use **Uniform 0.5 in** for symmetric outer borders, or **Full Page (No Margins)** for borderless slides and pre-margined artwork.
@@ -68,6 +68,6 @@ Because both the JPEG stream and RGB TIFF preview are embedded inside the `.pmd`
 
 Converting from Android? Follow the [phone-first PDF to PMD tutorial (Hinglish)](/tutorials/phone-se-pdf-ko-pmd-kaise-banaye/).
 
-> **Ready to export?** [Go to the PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/).
+> **Ready to export?** [Go to the PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/).
 
 **New: Try sample PDF** before selecting an original document. The Output page size selector lets you keep the original page size or choose a standard PageMaker sheet before opening a PDF. Different source sizes are fitted proportionally.

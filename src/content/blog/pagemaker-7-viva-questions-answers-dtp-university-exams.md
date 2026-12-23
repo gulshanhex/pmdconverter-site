@@ -126,4 +126,4 @@ Adobe's [PageMaker transition guide](https://wwwimages.adobe.com/www.adobe.com/p
 | What is PDF? | A portable document format for sharing pages. |
 | What is a linked graphic? | An external image referenced by a publication. |
 
-When you need a finished PDF submitted in PMD format, use the [PDF to PMD converter](/pdf-to-pagemaker-7-pmd-converter/). Processing is 100% private in your browser, without file upload; verification during hosted export requires the internet, and installed local tools support offline operation. Keep an original editable PageMaker project if your instructor tests native object editing.
+When you need a finished PDF submitted in PMD format, use the [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemaker-7-pmd-converter/). Processing is 100% private in your browser, without file upload; verification during hosted export requires the internet, and installed local tools support offline operation. Keep an original editable PageMaker project if your instructor tests native object editing.

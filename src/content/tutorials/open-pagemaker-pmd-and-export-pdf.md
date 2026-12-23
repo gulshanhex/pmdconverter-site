@@ -16,7 +16,7 @@ faq:
     answer: "Choose the PMD to PDF recovery tool and review the available pages. If recovery is incomplete, use desktop PageMaker. If you have desktop PageMaker with a configured PDF export, open the PMD and choose File → Export → Adobe PDF. Otherwise, ask the sender to export the file."
 ---
 
-**Quick answer:** A PageMaker .pmd file is a publication, not a PDF. Open it in a working copy of Adobe PageMaker and use **File → Export → Adobe PDF** if the PDF export and Acrobat Distiller are configured. Alternatively, try the [browser-based PMD to PDF recovery tool](/pmd-to-pdf-converter/). It exports readable pages, not every original PageMaker effect.
+**Quick answer:** A PageMaker .pmd file is a publication, not a PDF. Open it in a working copy of Adobe PageMaker and use **File → Export → Adobe PDF** if the PDF export and Acrobat Distiller are configured. Alternatively, try the [PMD to PDF](/pmd-to-pdf-converter/). It exports readable pages, not every original PageMaker effect.
 
 ## 1. How to open a PageMaker PMD file
 
@@ -26,7 +26,7 @@ faq:
 
 ## 2. How to convert a PMD file to PDF in desktop PageMaker
 
-If you only need to view the publication online, try [PMD to PDF](/pmd-to-pdf-converter/), [PM6 to PDF](/pm6-to-pdf-converter/) or [P65 to PDF](/p65-to-pdf-converter/) according to the original extension. Choose Browse, review each recovered page and the notes, and download a PDF. Ask the sender for a reference PDF if details are missing or exact layout is required. The [illustrated recovery guide](/tutorials/recover-pagemaker-files-to-pdf-word-images/) shows the current phone and desktop interface.
+If you only need to view the publication online, try [PMD to PDF](/pmd-to-pdf-converter/), [PM6 to PDF recovery](/pm6-to-pdf-converter/) or [P65 to PDF recovery](/p65-to-pdf-converter/) according to the original extension. Choose Browse, review each recovered page and the notes, and download a PDF. Ask the sender for a reference PDF if details are missing or exact layout is required. The [illustrated recovery guide](/tutorials/recover-pagemaker-files-to-pdf-word-images/) shows the current phone and desktop interface.
 
 1. Choose **File → Export → Adobe PDF**. Adobe’s [legacy PageMaker PDF guide](https://www.adobe.com/fr/products/pdfs/PDFforPrint.pdf#page=33) describes this workflow with Acrobat Distiller. The option depends on the desktop setup; installing a PDF reader alone does not configure it.
 2. Select the pages and output settings available on that machine. Save the PDF under a new name.

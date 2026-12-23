@@ -11,7 +11,7 @@ faqs:
     a: "Canva design link ko native PMD file ki tarah PageMaker mein open nahi kar sakte. Canva se PDF Print, PNG ya JPG download karein aur usko supported converter mein use karein. Output PMD mein poori design ek flattened artwork hoti hai; Canva ke individual objects alag editable nahi hote."
     link:
       href: /pdf-to-pagemaker-7-pmd-converter/
-      label: Canva PDF se PMD banayein
+      label: Canva PDF se PageMaker 7 (.pmd) banayein
   - q: "Kya Photoshop PSD ko directly PMD mein convert kiya ja sakta hai?"
     a: "Is browser converter mein PSD file direct supported nahi hai. Photoshop mein original layered PSD save rakhkar finished design ki PNG ya high quality JPEG copy nikaalein. Jis layout mein multiple pages hote hain, unka proper PDF bhi intermediate format ho sakta hai. PMD mein native Photoshop layers nahi milengi."
   - q: "Canva ka PDF Print conversion ke liye achha hai ya PNG?"
@@ -24,7 +24,7 @@ Canva ya Photoshop ki design ko PageMaker 7 mein kholne ke liye pehle design PDF
 
 Maan lijiye college mein DTP practical submit karna hai aur aapne visiting card Canva par banaya. Teacher ko PMD chahiye, Photoshop ka PSD ya Canva share link nahi. Is situation mein pehle teacher se confirm karein ki sirf design appearance chahiye ya native PageMaker editing bhi demonstrate karni hai.
 
-Agar finished PDF ready hai to [PDF se PMD banayein](/pdf-to-pagemaker-7-pmd-converter/). Document processing 100% private browser ke andar hoti hai, file upload nahi hota. Hosted tool mein export ke liye online verification zaroori hai; installed local toolbox offline kaam kar sakta hai.
+Agar finished PDF ready hai to [PDF se PageMaker 7 (.pmd) banayein](/pdf-to-pagemaker-7-pmd-converter/). Document processing 100% private browser ke andar hoti hai, file upload nahi hota. Hosted tool mein export ke liye online verification zaroori hai; installed local toolbox offline kaam kar sakta hai.
 
 ## Kaunsa format use karein?
 

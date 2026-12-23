@@ -24,7 +24,7 @@ To convert an SVG vector logo into PageMaker 7 PMD, select the self-contained SV
 
 A local shop might receive a logo from a designer using Inkscape or another vector editor, then need it in a PageMaker-based visiting card or flyer. Before converting, confirm that the final product requires a visual logo rather than fully editable vector paths or a particular production color separation.
 
-Open the [SVG and image to PMD converter](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) with a verified source file. Document processing is 100% private locally in your browser, with no upload. Hosted export requires online verification; installed local tools can work offline.
+Open the [SVG and image to PageMaker 7 (.pmd) converter](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) with a verified source file. Document processing is 100% private locally in your browser, with no upload. Hosted export requires online verification; installed local tools can work offline.
 
 ## SVG versus converted PMD artwork
 
@@ -82,4 +82,4 @@ In PageMaker, the embedded image frame can be moved, resized or cropped as an im
 
 Professional press jobs may require vector line art, spot color inks, precise CMYK values or special overprint settings. A flattened RGB preview and JPEG artwork do not preserve those native production attributes. Supply the appropriate original or print-ready source if your printer requests them.
 
-For a finished static logo requiring visual PMD output, [convert the reviewed SVG to PMD](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) privately through browser-local processing with no file upload. Hosted export needs online verification; installed local tools can operate offline. Keep the SVG, check the exported artwork at its intended print size and revise from the source whenever necessary.
+For a finished static logo requiring visual PMD output, [convert the reviewed SVG to PageMaker 7 (.pmd)](/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) privately through browser-local processing with no file upload. Hosted export needs online verification; installed local tools can operate offline. Keep the SVG, check the exported artwork at its intended print size and revise from the source whenever necessary.

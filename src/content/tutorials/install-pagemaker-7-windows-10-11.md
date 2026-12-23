@@ -15,7 +15,7 @@ If you registered PageMaker with Adobe, check **Registered products** under your
 
 The project has an [existing third-party installer archive listed below](#installer-download). It is not an official Adobe download, and its authenticity, license and compatibility have not been independently verified. Prefer your own licensed installation media, verify any archive you obtain before use, and never share a serial number. See [Adobe's PageMaker support notice](https://www.adobe.com/support/products/pagemaker.html).
 
-Only need to turn an existing PDF into a PageMaker file? Use our [PDF to PMD Converter](/pdf-to-pagemaker-7-pmd-converter/) directly in your browser without installing PageMaker on your device. It creates a PageMaker 7 publication containing flattened page images, not editable text and shapes.
+Only need to turn an existing PDF into a PageMaker file? Use our [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/) directly in your browser without installing PageMaker on your device. It creates a PageMaker 7 publication containing flattened page images, not editable text and shapes.
 
 ## How to install Adobe PageMaker 7.0 on a Windows PC or laptop
 

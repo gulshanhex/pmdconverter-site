@@ -25,9 +25,9 @@ If you have a PageMaker publication, choose a browser recovery tool according to
 
 | PageMaker source | PDF | Word | Images |
 | --- | --- | --- | --- |
-| PMD | [PDF](/pmd-to-pdf-converter/) | [Word](/pmd-to-word-doc-docx-converter/) | [Images](/pmd-to-image-jpg-png-svg-converter/) |
-| PM6 | [PDF](/pm6-to-pdf-converter/) | [Word](/pm6-to-word-doc-docx-converter/) | [Images](/pm6-to-image-jpg-png-svg-converter/) |
-| P65 | [PDF](/p65-to-pdf-converter/) | [Word](/p65-to-word-doc-docx-converter/) | [Images](/p65-to-image-jpg-png-svg-converter/) |
+| PMD | [PMD to PDF](/pmd-to-pdf-converter/) | [PMD to Word](/pmd-to-word-doc-docx-converter/) | [PMD to images](/pmd-to-image-jpg-png-svg-converter/) |
+| PM6 | [PM6 to PDF recovery](/pm6-to-pdf-converter/) | [PM6 to Word recovery](/pm6-to-word-doc-docx-converter/) | [PM6 to images recovery](/pm6-to-image-jpg-png-svg-converter/) |
+| P65 | [P65 to PDF recovery](/p65-to-pdf-converter/) | [P65 to Word recovery](/p65-to-word-doc-docx-converter/) | [P65 to images recovery](/p65-to-image-jpg-png-svg-converter/) |
 
 Keep a backup of the original. The PageMaker 6.x recovery tools are experimental and native files can contain fonts, effects and linked artwork the reader cannot fully reproduce. File extensions alone do not prove the contents are compatible.
 

@@ -6,6 +6,7 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import type { PageLanguage } from '../../config/article-languages';
 import Icon from './Icon.astro';
 import ToolCardIcon from './ToolCardIcon.astro';
+import ShareTrigger from './ShareTrigger.astro';
 import { canonicalPath } from '../../seo/routes.mjs';
 interface Props { language?: PageLanguage; pagePath?: string; }
 const { language = "en", pagePath } = Astro.props;
@@ -72,6 +73,7 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks
         <span class="search-trigger-label">Search</span>
         <kbd class="search-kbd">/</kbd>
       </button>
+      <ShareTrigger language={language} />
       <div class="inline-control">
         <ThemeToggle />
       </div>
@@ -80,6 +82,7 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" inert>
     <div class="mobile-nav-inner">
+      <ShareTrigger language={language} mobile />
       <span class="mobile-nav-section">Tools</span>
       {toolLinks.map((tool, index) => (
         <>{[6,9,12].includes(index) && <span class="mobile-nav-section">{index===6?"PageMaker 7 recovery":index===9?"PageMaker 6.0 recovery":"PageMaker 6.5 recovery"}</span>}

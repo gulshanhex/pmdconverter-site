@@ -1,0 +1,18 @@
+---
+import { strings } from '../../features/site/share-options.mjs';
+import type { PageLanguage } from '../../config/article-languages';
+interface Props { language?: PageLanguage; mobile?: boolean; }
+const {language='en',mobile=false}=Astro.props;
+const t=strings[language] || strings.en;
+---
+<button type="button" class:list={["pmd-share-trigger", mobile ? "pmd-share-drawer" : "pmd-share-navbar"]} data-open-share aria-label={t.title} title={t.title} aria-haspopup="dialog" aria-controls="pmd-share-dialog">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg>
+  {mobile && <span>{t.title}</span>}
+</button>
+<style>
+  .pmd-share-trigger {display:inline-flex;align-items:center;justify-content:center;gap:9px;height:40px;min-width:40px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface-elevated);color:var(--ink);font:600 .86rem var(--font-display);cursor:pointer;flex-shrink:0;}
+  .pmd-share-trigger:hover {background:var(--surface-hover);}
+  .pmd-share-trigger:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+  .pmd-share-drawer {justify-content:flex-start;min-height:46px;padding-inline:12px;width:100%;}
+  @media(max-width:480px){.pmd-share-navbar{display:none;}}
+</style>

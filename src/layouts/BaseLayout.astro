@@ -22,6 +22,7 @@ import ToolSwitcher from '../components/site/ToolSwitcher.astro';
 import AppControls from '../components/site/AppControls.astro';
 import Footer from '../components/site/Footer.astro';
 import SearchModal from '../components/site/SearchModal.astro';
+import ShareDialog from '../components/site/ShareDialog.astro';
 import InfoPopover from '../components/converter/InfoPopover.astro';
 
 interface Props {
@@ -123,6 +124,7 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
   </main>
   <Footer />
   <SearchModal />
+  <ShareDialog url={new URL(noindex ? "/" : path, "https://pmdconverter.app").href} title={noindex ? "PMD Converter" : title} language={language} />
   <InfoPopover />
   <script>
     import { setupFloatingInfoPopovers } from '../features/converter/help-popover.js';

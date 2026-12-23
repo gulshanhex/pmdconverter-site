@@ -1,0 +1,47 @@
+---
+import { apps, strings } from '../../features/site/share-options.mjs';
+import type { PageLanguage } from '../../config/article-languages';
+interface Props { url:string; title:string; language?:PageLanguage; }
+const {url,title,language='en'}=Astro.props;
+const t=strings[language] || strings.en;
+---
+<dialog id="pmd-share-dialog" class="pmd-share-dialog" aria-labelledby="pmd-share-title" data-url={url} data-title={title} data-language={language}>
+  <div class="pmd-share-head"><h2 id="pmd-share-title">{t.title}</h2><button type="button" class="pmd-share-close" data-share-close aria-label={t.close}>×</button></div>
+  <div class="pmd-share-actions"><button type="button" data-share-native hidden>{t.native}</button><button type="button" data-share-copy="link">{t.copy}</button><button type="button" data-share-copy="message">{t.message}</button></div>
+  <p class="pmd-share-heading">{t.suggested}</p>
+  <div class="pmd-share-apps" data-share-recommended></div>
+  <details data-share-details><summary>{t.more}</summary><div class="pmd-share-apps" data-share-more>
+    {Object.entries(apps).map(([key,app])=> app.direct ? <a data-share-app={key} target={key==='email'?undefined:'_blank'} rel="noopener noreferrer"><span class="pmd-share-mark" style={`--mark:${app.color}`} aria-hidden="true">{app.mark}</span><span data-share-name>{app.name}</span></a> : <button type="button" data-share-app={key}><span class="pmd-share-mark" style={`--mark:${app.color}`} aria-hidden="true">{app.mark}</span><span data-share-name>{app.name}</span><small data-share-method>{t.paste}</small></button>)}
+  </div></details>
+  <p class="pmd-share-help" data-share-help>{t.helpWeb}</p><p class="pmd-share-status" data-share-status role="status" aria-live="polite"></p>
+  <textarea data-share-manual aria-label={t.input} readonly rows="3" hidden></textarea>
+</dialog>
+<script>
+  import { initShare } from '../../features/site/share.js';
+  initShare();
+</script>
+<style>
+  .pmd-share-dialog {box-sizing:border-box;width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);padding:20px;border:1px solid var(--border);border-radius:18px;background:var(--surface-elevated);color:var(--ink);box-shadow:0 18px 70px #0006;overflow:auto;}
+  .pmd-share-dialog:not([open]){display:none;}
+  .pmd-share-dialog::backdrop{background:#0008;backdrop-filter:blur(3px);}
+  .pmd-share-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .pmd-share-head h2 {font-size:1.2rem;margin:0;}
+  .pmd-share-close{width:40px;height:40px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:1.45rem;cursor:pointer;}
+  .pmd-share-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:16px;}
+  .pmd-share-actions button:first-child {grid-column:1 / -1;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .pmd-share-actions button,.pmd-share-apps > :is(a,button){font:inherit;font-size:.88rem;font-weight:600;min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;}
+  .pmd-share-actions button {padding:7px;}
+  .pmd-share-heading {font-size:.8rem;font-weight:700;color:var(--ink-muted);margin:0 0 6px;}
+  .pmd-share-apps {display:grid;grid-template-columns:1fr;gap:5px;}
+  .pmd-share-apps > :is(a,button){display:flex;align-items:center;gap:8px;padding:7px 10px;text-align:left;min-width:0;}
+  .pmd-share-apps > :is(a,button):hover,.pmd-share-actions button:hover,.pmd-share-close:hover {background:var(--surface-hover);color:var(--ink);}
+  .pmd-share-mark{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:var(--mark);color:white;font-size:.8rem;font-weight:800;flex:none;}
+  .pmd-share-apps small {margin-inline-start:auto;color:var(--ink-muted);font-size:.71rem;text-align:right;}
+  details {margin-top:14px;border-top:1px solid var(--border);}
+  summary {padding:11px 3px;font-weight:650;font-size:.85rem;cursor:pointer;}
+  .pmd-share-help,.pmd-share-status {font-size:.79rem;line-height:1.5;color:var(--ink-muted);margin:12px 0 0;overflow-wrap:anywhere;}
+  .pmd-share-status:empty {display:none;}
+  textarea {box-sizing:border-box;width:100%;margin-top:10px;background:var(--canvas);color:var(--ink);border:1px solid var(--border);padding:8px;border-radius:8px;resize:vertical;}
+  [hidden]{display:none!important;}
+  :is(button,a,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>

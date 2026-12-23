@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "@fontsource/noto-sans-devanagari": "5.2.8",
-    "@quirekit/lit-doc": "0.3.2",
+    "@quirekit/lit-doc": "0.3.3",
     "astro": "7.4.14",
     "docx-preview": "0.4.1",
     "fflate": "0.8.3",

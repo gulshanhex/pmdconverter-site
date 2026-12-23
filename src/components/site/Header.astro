@@ -27,7 +27,7 @@ const toolLinks = [
 const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks.some(link=>link.label!=='Converter' && isActive(link.href));
 ---
 <header class="topbar">
-  <div class="container topbar-inner">
+  <div class="container topbar-inner" data-nosnippet>
     <a class="brand" href="/" aria-label={`${brand} home`}>
       <img width="40" height="40" src="/icons/icon-192.png" alt="PMD Converter logo" fetchpriority="high" />
       <span class="brand-text"><span class="brand-name">{brand}</span></span>
@@ -81,7 +81,7 @@ const toolsActive = toolLinks.some(tool => isActive(tool.href)) && !primaryLinks
     </div>
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" inert>
-    <div class="mobile-nav-inner">
+    <div class="mobile-nav-inner" data-nosnippet>
       <ShareTrigger language={language} mobile />
       <span class="mobile-nav-section">Tools</span>
       {toolLinks.map((tool, index) => (

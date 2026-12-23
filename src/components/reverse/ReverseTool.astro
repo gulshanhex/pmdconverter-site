@@ -18,28 +18,42 @@ const hasImage = tool.formats.includes('png' as never);
 const output = [hasPdf?'PDF':'',hasWord?'Word':'',hasImage?'Images':''].filter(Boolean).join(' / ');
 const version = ext === "PM6" ? "6.0" : ext === "P65" ? "6.5" : "7";
 const shortTitle = `${ext} to ${output} Converter`;
+const wordOnly = hasWord && !hasPdf && !hasImage;
+const description = wordOnly ? tool.description : tool.description + ' Browser-local processing; preview first, no file upload.';
+const quickAnswer = ext === 'PMD'
+ ? 'Convert a PageMaker 7 (.pmd) publication into a Word DOCX or RTF in your browser. Choose visual DOCX to keep recovered page appearance as images, or text-only DOCX to edit the readable text that can be extracted. You do not need desktop PageMaker, but recovery can be incomplete.'
+ : ext === 'PM6'
+ ? 'Convert a PageMaker 6.0 (.pm6) publication into Word DOCX or RTF using experimental browser recovery. Visual DOCX preserves the recovered page as images; text-only DOCX is available only if the file contains recoverable text. For PageMaker 7 .pmd files, use the separate PMD to Word converter.'
+ : 'Convert a PageMaker 6.5 (.p65) publication into Word DOCX or RTF using experimental browser recovery. Export page images in a visual Word document, or extract recoverable text to a separate text-only DOCX. Original fonts, linked images and layout effects may not be fully recovered.';
+const crumbs = [{label:'Home',path:'/'},{label:shortTitle,path:tool.path}];
 const steps = [
  {number:'01',title:`Add a ${ext} file`,text:'Browse, drag or paste your publication. The file stays on your device.',icon:'upload'},
  {number:'02',title:'Review recovered pages',text:'Inspect each page, dimensions and recovery notes. Native fonts or graphics may differ.',icon:'doc'},
- {number:'03',title:'Choose export settings',text:'Select a supported output and raster quality. Higher DPI does not restore missing detail.',icon:'tune'},
- {number:'04',title:'Convert and download',text:'Save the recovered file; multiple images download as a ZIP. Compare it with the original.',icon:'download'},
+ {number:'03',title:'Choose export settings',text:wordOnly?'Choose visual DOCX, text-only DOCX (if readable text is available), or RTF. Raster quality affects visual output.':'Select a supported output and raster quality. Higher DPI does not restore missing detail.',icon:'tune'},
+ {number:'04',title:'Convert and download',text:wordOnly?'Download the recovered Word document and check it in Word or a compatible editor.':'Save the recovered file; multiple images download as a ZIP. Compare it with the original.',icon:'download'},
 ];
 
 const questions = [
+  ...(wordOnly ? [
+    {q:`How do I convert a ${ext} file to a Word document online?`,a:`Select your PageMaker ${version} publication (.${ext.toLowerCase()}), review recovered pages, choose visual DOCX or text-only DOCX if available, and download the Word document. RTF is also supported. The file is processed in your browser, without uploading the document.`},
+    {q:`Is the ${ext} to Word output editable?`,a:'Visual DOCX and RTF contain recovered page images, not editable text and shapes. Choose DOCX · extract readable text when the source contains recoverable text. You can edit that extracted text in Word, but its original layout, typography, tables and graphics are not reconstructed. Image-only files do not get editable text through OCR.'},
+    {q:`Can I export ${ext} as a Word .doc file?`,a:'No. The converter exports genuine DOCX or RTF; RTF is Word-compatible but is not binary .doc. Open the result in Word or a compatible desktop editor and use its Save As feature if you need the old .doc format.'},
+  ] : []),
   {q: 'Can I convert every PageMaker file?', a: 'No. Recovery depends on the actual file contents and available graphics, fonts and page data. Preview the recovered pages before exporting. Some native or damaged publications may not be supported.'},
   {q:'What if I choose a different file type?',a:'A supported file selected in the wrong converter shows a warning and transfers locally to the matching tool. The file does not need to be selected again. Unsupported files stay on the original page.'},
   {q: 'Does my publication leave my device?', a: 'No. The file is read in your browser. The hosted app may need an internet connection for verification, but your publication is not uploaded.'},
   {q: 'Can I edit an existing PMD in Design Studio?', a: 'No. Design Studio creates new editable project drafts, not native PageMaker file editing. This tool recovers readable pages into other formats, and does not repair or rewrite the original publication.'},
   {q: 'Will the exported result look exactly like PageMaker?', a: 'Not always. Original fonts, linked graphics and unsupported layout effects may be missing or approximate. Compare with the original and inspect the export before printing or submitting it.'},
-  ...(tool.formats.includes('docx' as never) ? [{q:'Does this export a native Microsoft Word DOC file?',a:'DOCX layout mode inserts recovered page images; text extraction is available only if readable text exists. RTF is a separate Word-compatible format, not binary .doc. Original text and shapes are not automatically reconstructed as editable Word layout objects.'}] : []),
+  ...(hasWord && !wordOnly ? [{q:'Does this export a native Microsoft Word DOC file?',a:'DOCX layout mode inserts recovered page images; text extraction is available only if readable text exists. RTF is a separate Word-compatible format, not binary .doc. Original text and shapes are not automatically reconstructed as editable Word layout objects.'}] : []),
 ];
 const structuredData: StructuredData[] = [
   howToSchema(tool.path, tool.title, steps),
+  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.label,item:absolute(item.path)}))},
   {'@context':'https://schema.org','@type':'WebApplication', name:tool.title, url:absolute(tool.path), applicationCategory:'UtilitiesApplication', operatingSystem:'Modern web browser', description:tool.description, featureList:[`Read ${tool.accept} PageMaker publications in the browser`, ...tool.formats.map(format=>formatLabels[format]), 'Local page preview and export without document uploads', 'Best-effort native recovery'], isAccessibleForFree:true, offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
 ];
 ---
-<BaseLayout title={tool.title} description={tool.description + ' Browser-local processing; preview first, no file upload.'} canonicalPath={tool.path} structuredData={structuredData} home={true} crumbs={[{label:"Home",path:"/"},{label:shortTitle,path:tool.path}]}>
+<BaseLayout title={tool.title} description={description} canonicalPath={tool.path} structuredData={structuredData} home={true} crumbs={crumbs}>
  <div class="reverse-app" data-reverse-tool data-accept={tool.accept}>
   <section id="converter-app" class="hero-section tool-hero reverse-hero" data-hero-art={art} style={`--tool-art:url("/media/tool-cards/${art}.webp");--tool-art-dark:url("/media/tool-cards/${art}.webp")`}>
    <div class="container hero-layout">
@@ -50,7 +64,7 @@ const structuredData: StructuredData[] = [
       <span class="eyebrow-note">.{ext.toLowerCase()} → {output}</span>
      </div>
      <h1>{shortTitle} <span class="sr-only">for Adobe PageMaker {version}</span></h1>
-     <p class="hero-subtitle">{tool.description} Review the preview before exporting; files stay on your device.</p>
+     <p class="hero-subtitle">{wordOnly ? quickAnswer : tool.description + " Review the preview before exporting; files stay on your device."}</p>
      <div class="reverse-hero-features">
       <span class="chip-mini"><Icon name="cloud-off" size={15}/> Local processing</span>
       <span class="chip-mini"><Icon name="doc" size={15}/> Page preview</span>
@@ -128,13 +142,24 @@ const structuredData: StructuredData[] = [
   </section>
   <noscript><p class="container">Enable JavaScript to use browser-local recovery.</p></noscript>
  </div>
+ {wordOnly && <section class="container page-section reverse-help">
+   <h2>Choose the right Word output for your {ext} file</h2>
+   <p>The converter reads recoverable PageMaker data locally; an internet connection may be required by the hosted app for verification. Your document is not uploaded.</p>
+   <ul class="reverse-word-options">
+     <li><strong>Visual DOCX:</strong> A real Word document containing images of the recovered pages, useful for preserving their appearance. Page contents are not individually editable.</li>
+     <li><strong>Text-only DOCX:</strong> Extracts readable native text when available. Text is editable but the original page layout, fonts, tables, images and styles are not rebuilt; no OCR is included for image-only files.</li>
+     <li><strong>RTF:</strong> Word-compatible rich text file containing recovered page images. This is not the older binary DOC format; if you need .doc, save it in a compatible Word editor after download.</li>
+   </ul>
+   <p>Recovery is best-effort: missing fonts, linked images, unsupported effects or damaged files can change the result. Preview and compare before sharing, printing or submitting. {legacy && 'PageMaker 6.x import is experimental; not every legacy file is recoverable.'}</p>
+   <p>Have a different extension? {reverseTools.filter(item=>item.formats.includes('docx' as never) && item.path!==tool.path).map((item,index)=><>{index>0 && ' · '}<a href={item.path}>{item.label.replace(' → ',' to ')}</a></>)}.</p>
+ </section>}
  <HowItWorks title={`How ${ext} to ${output} works`} intro="Inspect the recovered preview before you save a new downloadable file." steps={steps} supported={`PageMaker ${tool.accept} files. Output: ${output}.`} routing="The correct tool opens automatically for another supported file type. Mixed selections keep separate destination links."/>
  <section class="container page-section reverse-help">
    <h2>Related PageMaker recovery tools</h2>
    <div class="reverse-links">{reverseTools.filter(item=>item.path!==tool.path).map(item=><a class="reverse-tool-link" href={item.path}><ToolCardIcon name={item.art} size={28}/><span>{item.label}</span><span aria-hidden="true">→</span></a>)}</div>
    <p><a href="/tutorials/recover-pagemaker-files-to-pdf-word-images/">Read the complete PageMaker recovery tutorial</a> for phone and desktop.</p>
    <p class="reverse-muted">Native import uses <a href="https://github.com/gulshanhex/pmdconverter/tree/main/scripts/native-pmd">open-source libpagemaker/librevenge compiled to WebAssembly</a>. <a href="/licenses/pagemaker/source-and-build.md">Source, build instructions and license notices</a>.</p>
-   <TopicAnswers id="reverse-faq" title={`${ext} conversion questions`} entries={questions.map(({q,a})=>({question:q,answer:a}))} />
+   <TopicAnswers id="reverse-faq" title={wordOnly ? `${ext} to Word conversion questions` : `${ext} conversion questions`} entries={questions.map(({q,a})=>({question:q,answer:a}))} />
  </section>
 </BaseLayout>
 <script>
@@ -173,6 +198,7 @@ const structuredData: StructuredData[] = [
 #reverse-warnings ul{padding-left:20px;margin:.45rem 0 0}
 #reverse-file,#reverse-warnings{overflow-wrap:anywhere}
 .reverse-help{padding-block:12px 44px}
+.reverse-word-options{padding-inline-start:1.3rem;line-height:1.65}.reverse-word-options li{margin-block:.65rem}
 .reverse-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px;margin:16px 0}
 .reverse-tool-link{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px;min-height:48px;border:1px solid var(--border);border-radius:var(--radius-input);color:var(--ink);background:var(--surface);font-size:.88rem;font-weight:650;text-decoration:none}
 .reverse-tool-link:hover{background:var(--surface-hover);text-decoration:none}

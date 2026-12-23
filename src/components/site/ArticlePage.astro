@@ -101,7 +101,7 @@ if (entry.data.video?.verified) {
 ---
 <BaseLayout
   crumbs={crumbs}
-  title={`${entry.data.title} — ${brand}`}
+  title={isPageMakerInstall ? entry.data.title : `${entry.data.title} — ${brand}`}
   description={entry.data.description}
   canonicalPath={path}
   language={language}

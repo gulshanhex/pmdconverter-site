@@ -7,7 +7,7 @@ published: 2026-12-11
 updated: 2026-12-24
 ---
 
-**Quick answer:** Start with your own licensed Adobe PageMaker 7.0 installer. The basic setup steps are the same on Windows 7, 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 10 or 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
+**Quick answer:** Start with This Adobe PageMaker 7.0 installer archive. The basic setup steps are the same on Windows 7, 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 10 or 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
 
 ## How to install Adobe PageMaker 7.0 on a Windows PC or laptop
 

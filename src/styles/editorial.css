@@ -937,3 +937,11 @@
 .inline-search-results[hidden] {
   display: none;
 }
+
+/* Real PageMaker compatibility step media; keep the full annotated frame visible. */
+.compatibility-figure { padding: clamp(6px, 1.5vw, 12px); margin: .7rem 0 1.65rem; }
+.compatibility-figure video, .compatibility-figure img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 930; object-fit: contain; background: #17151e; }
+
+.compatibility-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:10px; font-size:.875rem; }
+.compatibility-controls button { min-height:42px; border:1px solid var(--border); border-radius:var(--radius-input); background:var(--surface); color:var(--ink); padding:8px 14px; font:inherit; font-weight:700; cursor:pointer; }
+.compatibility-controls button:focus-visible, .compatibility-controls a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }

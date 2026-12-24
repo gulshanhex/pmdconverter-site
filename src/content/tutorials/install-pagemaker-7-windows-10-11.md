@@ -4,10 +4,10 @@ description: "Learn how to source PageMaker 7.0 safely, check 32/64-bit compatib
 slug: "install-pagemaker-7-windows-10-11"
 draft: false
 published: 2026-12-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-**Quick answer:** Start with your own licensed Adobe PageMaker 7.0 installer. The basic setup steps are the same on Windows 7, 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
+**Quick answer:** Start with your own licensed Adobe PageMaker 7.0 installer. The basic setup steps are the same on Windows 7, 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 10 or 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
 
 ## Downloading / Sourcing PageMaker 7.0
 
@@ -32,14 +32,47 @@ Before installing on Windows 10, check **Settings → System → About → Syste
 
 The same licensed-media steps apply if setup runs on your Windows 7 machine. We have not verified a fresh Windows 7 installation. [Microsoft ended Windows 7 support](https://support.microsoft.com/en-gb/windows/deployment/updates-lifecycle/what-does-it-mean-if-windows-isn-t-supported), so do not install Windows 7 just to run PageMaker. If your assignment requires it, a licensed college lab machine is a better starting point.
 
-## Windows 11: PageMaker installs but will not open
+## Windows 10 and 11 troubleshooting: PageMaker 7.0 installs but does not open
 
-1. Try launching the installed app normally first. If it fails, note the exact error. If **setup** never finished, that's a different problem from an installed app failing to open.
-2. In Windows **Get Help**, search for **Run the Windows Program Compatibility troubleshooter** and follow Microsoft's prompts for the installed PageMaker app. See [Microsoft's guide to running older apps](https://support.microsoft.com/en-gb/windows/apps/make-older-apps-or-programs-compatible-with-the-latest-version-of-windows).
-3. If you need to review app-specific settings, right-click the installed PageMaker executable, usually pm70.exe, then choose **Properties → Compatibility**. Apply and test one change at a time. Undo changes that do not help; do not disable Windows security features to make the app launch.
-4. Repeat the blank-publication save and reopen test. If PageMaker still will not open, note **Settings → System → About → System type** and the error before asking your lab or IT desk for help.
+If PageMaker 7.0 was installed successfully but now crashes, shows an error, or does not open, first note the exact message. This is different from an installer that never completed. Try the **Program Compatibility troubleshooter** in Windows Get Help, where available; see [Microsoft's guidance for older apps](https://support.microsoft.com/en-gb/windows/apps/make-older-apps-or-programs-compatible-with-the-latest-version-of-windows). The annotated clips below show an already-configured PageMaker shortcut on Windows 11. On Windows 10, try the same options if present. The clips loop silently when visible; use the playback controls to pause. The final step is a screenshot.
 
-We have seen PageMaker launch on an already-configured Windows 11 machine. We have not verified a clean installation on all three Windows versions, or which compatibility setting is required on a different machine.
+### 1. Find Adobe PageMaker 7.0
+
+Open Windows Search or Start, find Adobe PageMaker 7.0, then right-click the app.
+
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp" width="1440" height="930" aria-label="Find Adobe PageMaker 7.0"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4" type="video/mp4" /></video><figcaption>1. Find Adobe PageMaker 7.0</figcaption></figure>
+
+### 2. Open file location
+
+Choose **Open file location** to find the installed PageMaker shortcut.
+
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
+
+### 3. Open Properties
+
+Right-click the Adobe PageMaker 7.0 shortcut and select **Properties**. The target is normally Pm70.exe.
+
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp" width="1440" height="930" aria-label="Open Properties"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4" type="video/mp4" /></video><figcaption>3. Open Properties</figcaption></figure>
+
+### 4. Open Compatibility
+
+Select the **Compatibility** tab in Properties. If the shortcut has no such tab, use Properties on its target executable.
+
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp" width="1440" height="930" aria-label="Open Compatibility"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4" type="video/mp4" /></video><figcaption>4. Open Compatibility</figcaption></figure>
+
+### 5. Check compatibility settings
+
+Try **Run this program in compatibility mode for: Windows XP (Service Pack 3)**. If needed, try **Reduced color mode: 8-bit (256) color**. The recording also shows administrator mode already selected; only test that option if required and you trust the licensed installation. Change one setting at a time; undo changes that do not help.
+
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp" width="1440" height="930" aria-label="Check compatibility settings"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4" type="video/mp4" /></video><figcaption>5. Check compatibility settings</figcaption></figure>
+
+### 6. Apply and test again
+
+If the options are greyed out, **Change settings for all users** may be available with administrator permission. Click **Apply** if enabled, then **OK**. Close Properties and relaunch PageMaker. Create a blank publication, save it with a new name, and reopen it.
+
+<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp" alt="Apply and test again" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply and test again</figcaption></figure>
+
+If PageMaker still does not open, note the exact error and **Settings → System → About → System type** before asking your lab or IT desk for help. Do not disable Windows security or approve unknown executables. These clips demonstrate where to find the settings and the existing values, not a newly applied fix. Compatibility varies by Windows build and architecture; this is not a guaranteed solution.
 
 ## Do you need to install PageMaker to make a new layout?
 

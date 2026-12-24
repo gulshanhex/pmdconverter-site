@@ -116,7 +116,7 @@ Normal installation ke liye **Typical** select karo. Destination check karke **N
 
 #### 14. Apni user details bharo
 
-Individual ya Business choose karke apni details enter karo; recording mein personal values blur hain.
+Apne hisaab se **Individual** ya **Business** choose karo. **First Name**, **Last Name** aur **Company** mein apni details bharo (company name agar lagu ho). Ye registration details hain; recording mein dikhaye gaye naam bharna zaroori nahi hai.
 
 <figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Apni user details bharo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Apni user details bharo</figcaption></figure>
 

@@ -27,7 +27,7 @@ Right-click your legitimate installer ZIP and select Extract All.
 
 Choose a destination, then click Extract.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="Choose an extraction folder"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. Choose an extraction folder</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="Choose an extraction folder"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. Choose an extraction folder<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 3. Open the extracted folder
 
@@ -45,7 +45,7 @@ Open the inner installer folder if the archive contains one.
 
 Open the PageMaker installation folder.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="Open the PageMaker 7.0 folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. Open the PageMaker 7.0 folder</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="Open the PageMaker 7.0 folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. Open the PageMaker 7.0 folder<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 ### Start Setup safely
 
@@ -105,31 +105,31 @@ Typical is the standard setup option. Review the destination, then click Next.
 
 Choose **Individual** or **Business** as appropriate. Enter your own **First Name**, **Last Name** and **Company** (if applicable). These are registration details; you do not need to use the example names shown in the recording.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Fill in your own user information" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Fill in your own user information</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Fill in your own user information" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Fill in your own user information<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 15. Locate your license information
 
 Find your own licensed serial. This recording shows a text document next to Setup.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="Locate your license information"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. Locate your license information</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="Locate your license information"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. Locate your license information<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 16. Open your license document
 
 Use only the serial number issued for your own licensed copy. Details are blurred.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="Open your license document"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. Open your license document</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="Open your license document"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. Open your license document<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 17. Enter the licensed serial number
 
 Enter the serial for your own licensed copy and click Next.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="Enter the licensed serial number"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. Enter the licensed serial number</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="Enter the licensed serial number"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. Enter the licensed serial number<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 18. Confirm your details
 
 Check your information and click Yes if the displayed details are correct.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="Confirm your details"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. Confirm your details</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="Confirm your details"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. Confirm your details<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 ### Install and finish
 
@@ -143,7 +143,7 @@ Select the color profiles you need, then click Next.
 
 Confirm the installation settings and click Next to start copying files.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="Review the setup settings" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Review the setup settings</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="Review the setup settings" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Review the setup settings<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 21. Wait for installation
 

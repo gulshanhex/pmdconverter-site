@@ -40,31 +40,31 @@ Sirf PMD file banani hai? [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemake
 
 ZIP par right-click karke **Extract All** choose karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/01-extract-zip.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/01-extract-zip.webp" alt="ZIP file extract karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>1. ZIP file extract karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/01-extract-zip.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/01-extract-zip.webp?revision=163d367" alt="ZIP file extract karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>1. ZIP file extract karo</figcaption></figure>
 
 #### 2. Extract destination select karo
 
 Folder select karo aur **Extract** click karo. Sabhi files ek hi folder mein rehni chahiye.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="Extract destination select karo"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. Extract destination select karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp?revision=163d367" width="1440" height="930" aria-label="Extract destination select karo"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Extract destination select karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 #### 3. Extracted folder kholo
 
 Desktop ya selected destination mein extracted folder double-click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/03-open-extracted-folder.webp" width="1440" height="930" aria-label="Extracted folder kholo"><source src="/media/docs/pagemaker-installation/03-open-extracted-folder.mp4" type="video/mp4" /></video><figcaption>3. Extracted folder kholo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/03-open-extracted-folder.webp?revision=163d367" width="1440" height="930" aria-label="Extracted folder kholo"><source src="/media/docs/pagemaker-installation/03-open-extracted-folder.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Extracted folder kholo</figcaption></figure>
 
 #### 4. Andar wala folder kholo
 
 Agar ZIP ke andar ek aur folder hai toh use kholo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/04-open-inner-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/04-open-inner-folder.webp" alt="Andar wala folder kholo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>4. Andar wala folder kholo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/04-open-inner-folder.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/04-open-inner-folder.webp?revision=163d367" alt="Andar wala folder kholo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>4. Andar wala folder kholo</figcaption></figure>
 
 #### 5. PageMaker 7.0 folder kholo
 
 Installer ki files wale **Pagemaker 7.0** folder mein jao.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="PageMaker 7.0 folder kholo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. PageMaker 7.0 folder kholo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp?revision=163d367" alt="PageMaker 7.0 folder kholo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. PageMaker 7.0 folder kholo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 ### Setup safely start karo
 
@@ -72,25 +72,25 @@ Installer ki files wale **Pagemaker 7.0** folder mein jao.
 
 **Setup** naam ki Application select karo; BMP image ya configuration file nahi.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/06-select-setup.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/06-select-setup.webp" alt="Setup application dhoondho" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>6. Setup application dhoondho</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/06-select-setup.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/06-select-setup.webp?revision=163d367" alt="Setup application dhoondho" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>6. Setup application dhoondho</figcaption></figure>
 
 #### 7. Setup run karo
 
 Trusted installer par right-click karo. Zarurat ho toh **Run as administrator** select karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/07-run-as-admin.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/07-run-as-admin.webp" alt="Setup run karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>7. Setup run karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/07-run-as-admin.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/07-run-as-admin.webp?revision=163d367" alt="Setup run karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>7. Setup run karo</figcaption></figure>
 
 #### 8. Windows security prompt check karo
 
 Setup.exe ka source verify kiya hai tabhi **Yes** click karo; doubt ho toh No.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/08-uac-confirmation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/08-uac-confirmation.webp" alt="Windows security prompt check karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>8. Windows security prompt check karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/08-uac-confirmation.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/08-uac-confirmation.webp?revision=163d367" alt="Windows security prompt check karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>8. Windows security prompt check karo</figcaption></figure>
 
 #### 9. Setup wizard shuru karo
 
 Welcome screen par baaki apps band karke **Next** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/09-welcome-next.webp" width="1440" height="930" aria-label="Setup wizard shuru karo"><source src="/media/docs/pagemaker-installation/09-welcome-next.mp4" type="video/mp4" /></video><figcaption>9. Setup wizard shuru karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/09-welcome-next.webp?revision=163d367" width="1440" height="930" aria-label="Setup wizard shuru karo"><source src="/media/docs/pagemaker-installation/09-welcome-next.mp4?revision=163d367" type="video/mp4" /></video><figcaption>9. Setup wizard shuru karo</figcaption></figure>
 
 ### Installation configure karo
 
@@ -98,25 +98,25 @@ Welcome screen par baaki apps band karke **Next** click karo.
 
 Available options se language choose karo. Recording mein U.S. English hai. **Next** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/10-choose-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/10-choose-language.webp" alt="Installation language choose karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>10. Installation language choose karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/10-choose-language.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/10-choose-language.webp?revision=163d367" alt="Installation language choose karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>10. Installation language choose karo</figcaption></figure>
 
 #### 11. License ki language choose karo
 
 Agreement padhne ke liye apni language choose karke **Next** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/11-license-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/11-license-language.webp" alt="License ki language choose karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>11. License ki language choose karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/11-license-language.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/11-license-language.webp?revision=163d367" alt="License ki language choose karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>11. License ki language choose karo</figcaption></figure>
 
 #### 12. License agreement padho
 
 Terms padhkar sahmat ho tabhi **Accept** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/12-read-license.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/12-read-license.webp" alt="License agreement padho" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>12. License agreement padho</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/12-read-license.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/12-read-license.webp?revision=163d367" alt="License agreement padho" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>12. License agreement padho</figcaption></figure>
 
 #### 13. Typical installation chuno
 
 Normal installation ke liye **Typical** select karo. Destination check karke **Next** dabao.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/13-typical-installation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/13-typical-installation.webp" alt="Typical installation chuno" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>13. Typical installation chuno</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/13-typical-installation.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/13-typical-installation.webp?revision=163d367" alt="Typical installation chuno" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>13. Typical installation chuno</figcaption></figure>
 
 ### Apna licensed serial enter karo
 
@@ -124,31 +124,31 @@ Normal installation ke liye **Typical** select karo. Destination check karke **N
 
 Apne hisaab se **Individual** ya **Business** choose karo. **First Name**, **Last Name** aur **Company** mein apni details bharo (company name agar lagu ho). Ye registration details hain; recording mein dikhaye gaye naam bharna zaroori nahi hai.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Apni user details bharo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Apni user details bharo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp?revision=163d367" alt="Apni user details bharo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Apni user details bharo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 #### 15. Apne license details locate karo
 
 Apna valid licensed serial taiyar rakho. Recording mein license note Setup ke paas ek text document ke roop mein hai.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="Apne license details locate karo"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. Apne license details locate karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp?revision=163d367" width="1440" height="930" aria-label="Apne license details locate karo"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4?revision=163d367" type="video/mp4" /></video><figcaption>15. Apne license details locate karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 #### 16. License note open karo
 
 Apne license record se number check karo. Recording mein serial ko blur kiya gaya hai.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="License note open karo"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. License note open karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp?revision=163d367" width="1440" height="930" aria-label="License note open karo"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4?revision=163d367" type="video/mp4" /></video><figcaption>16. License note open karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 #### 17. Serial enter karke Next karo
 
 Apni licensed copy ka serial number enter karo, phir **Next** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="Serial enter karke Next karo"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. Serial enter karke Next karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp?revision=163d367" width="1440" height="930" aria-label="Serial enter karke Next karo"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4?revision=163d367" type="video/mp4" /></video><figcaption>17. Serial enter karke Next karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 #### 18. Details confirm karo
 
 Name, company aur serial check karo. Sahi hain toh **Yes** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="Details confirm karo"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. Details confirm karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp?revision=163d367" width="1440" height="930" aria-label="Details confirm karo"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4?revision=163d367" type="video/mp4" /></video><figcaption>18. Details confirm karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 ### Installation complete karo
 
@@ -156,37 +156,37 @@ Name, company aur serial check karo. Sahi hain toh **Yes** click karo.
 
 Zarurat ke hisaab se Input, Monitor, Printer aur Proofer profiles choose karo, phir **Next** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/19-choose-color-profiles.webp" width="1440" height="930" aria-label="Color profiles select karo"><source src="/media/docs/pagemaker-installation/19-choose-color-profiles.mp4" type="video/mp4" /></video><figcaption>19. Color profiles select karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/19-choose-color-profiles.webp?revision=163d367" width="1440" height="930" aria-label="Color profiles select karo"><source src="/media/docs/pagemaker-installation/19-choose-color-profiles.mp4?revision=163d367" type="video/mp4" /></video><figcaption>19. Color profiles select karo</figcaption></figure>
 
 #### 20. Setup settings review karo
 
 Configuration aur destination check karke **Next** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="Setup settings review karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Setup settings review karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp?revision=163d367" alt="Setup settings review karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Setup settings review karo<br/><strong>Privacy note: Recording mein kuch details jaan-boojhkar blur ki gayi hain. Tumhare apne installation mein ye details normally dikhegi.</strong></figcaption></figure>
 
 #### 21. Installation complete hone do
 
 File copying progress khatam hone ka wait karo. Video tez speed par hai.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/21-installation-progress.webp" width="1440" height="930" aria-label="Installation complete hone do"><source src="/media/docs/pagemaker-installation/21-installation-progress.mp4" type="video/mp4" /></video><figcaption>21. Installation complete hone do</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/21-installation-progress.webp?revision=163d367" width="1440" height="930" aria-label="Installation complete hone do"><source src="/media/docs/pagemaker-installation/21-installation-progress.mp4?revision=163d367" type="video/mp4" /></video><figcaption>21. Installation complete hone do</figcaption></figure>
 
 #### 22. Distiller notice padho
 
 Purane Acrobat Distiller ka message aaye toh padho aur **OK** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/22-distiller-notice.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/22-distiller-notice.webp" alt="Distiller notice padho" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>22. Distiller notice padho</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/22-distiller-notice.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/22-distiller-notice.webp?revision=163d367" alt="Distiller notice padho" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>22. Distiller notice padho</figcaption></figure>
 
 #### 23. Finish click karo
 
 Readme dekhna optional hai. **Finish** click karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/23-finish-installation.webp" width="1440" height="930" aria-label="Finish click karo"><source src="/media/docs/pagemaker-installation/23-finish-installation.mp4" type="video/mp4" /></video><figcaption>23. Finish click karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/23-finish-installation.webp?revision=163d367" width="1440" height="930" aria-label="Finish click karo"><source src="/media/docs/pagemaker-installation/23-finish-installation.mp4?revision=163d367" type="video/mp4" /></video><figcaption>23. Finish click karo</figcaption></figure>
 
 #### 24. OK click karke setup close karo
 
 Setup complete hai. Start se PageMaker kholkar blank publication save aur reopen karke verify karo.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/24-installation-complete.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/24-installation-complete.webp" alt="OK click karke setup close karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>24. OK click karke setup close karo</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/24-installation-complete.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/24-installation-complete.webp?revision=163d367" alt="OK click karke setup close karo" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>24. OK click karke setup close karo</figcaption></figure>
 
 Windows 10 par 32-bit ya 64-bit check karne ke liye **Settings → System → About → System type** kholo. System type note karo; sirf 64-bit Windows hone ka matlab ye nahi ki alag PageMaker installer chahiye.
 
@@ -202,37 +202,37 @@ Agar setup complete ho gaya hai lekin PageMaker crash ho raha hai, error aa raha
 
 Windows Search ya Start mein Adobe PageMaker 7.0 dhoondho aur right-click karo.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp" width="1440" height="930" aria-label="PageMaker 7.0 search karo"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4" type="video/mp4" /></video><figcaption>1. PageMaker 7.0 search karo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp?revision=163d367" width="1440" height="930" aria-label="PageMaker 7.0 search karo"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4?revision=163d367" type="video/mp4" /></video><figcaption>1. PageMaker 7.0 search karo</figcaption></figure>
 
 ### 2. Open file location
 
 **Open file location** par click karke PageMaker shortcut tak jao.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp?revision=163d367" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
 
 ### 3. Properties kholo
 
 Adobe PageMaker 7.0 shortcut par right-click karke **Properties** chuno. Target aam taur par Pm70.exe hota hai.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp" width="1440" height="930" aria-label="Properties kholo"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4" type="video/mp4" /></video><figcaption>3. Properties kholo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp?revision=163d367" width="1440" height="930" aria-label="Properties kholo"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Properties kholo</figcaption></figure>
 
 ### 4. Compatibility tab kholo
 
 Properties mein **Compatibility** tab kholo. Shortcut par tab na mile toh target executable ki Properties dekho.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp" width="1440" height="930" aria-label="Compatibility tab kholo"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4" type="video/mp4" /></video><figcaption>4. Compatibility tab kholo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp?revision=163d367" width="1440" height="930" aria-label="Compatibility tab kholo"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4?revision=163d367" type="video/mp4" /></video><figcaption>4. Compatibility tab kholo</figcaption></figure>
 
 ### 5. Compatibility options check karo
 
 **Run this program in compatibility mode for: Windows XP (Service Pack 3)** try karo. Zarurat ho toh **Reduced color mode: 8-bit (256) color** try karo. Recording mein administrator mode pehle se checked hai; sirf trusted licensed installation ke liye zarurat par try karo. Ek-ek change test karo aur jo help nahi kare use undo karo.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp" width="1440" height="930" aria-label="Compatibility options check karo"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4" type="video/mp4" /></video><figcaption>5. Compatibility options check karo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp?revision=163d367" width="1440" height="930" aria-label="Compatibility options check karo"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4?revision=163d367" type="video/mp4" /></video><figcaption>5. Compatibility options check karo</figcaption></figure>
 
 ### 6. Apply, OK aur phir test
 
 Options greyed out hon toh admin permission ke saath **Change settings for all users** available ho sakta hai. **Apply** active ho toh click karo, phir **OK**. PageMaker dobara kholo. Blank page naye naam se save karke reopen karo.
 
-<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp" alt="Apply, OK aur phir test" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply, OK aur phir test</figcaption></figure>
+<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp?revision=163d367" alt="Apply, OK aur phir test" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply, OK aur phir test</figcaption></figure>
 
 Phir bhi problem aaye toh exact error aur **Settings → System → About → System type** note karke lab ya IT support se poochho. Windows security disable mat karo. Recording pehle se selected settings dikhati hai; fresh fix successful hone ka proof nahi hai. Har system par guaranteed solution nahi hai.
 

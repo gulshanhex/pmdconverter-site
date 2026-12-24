@@ -49,14 +49,14 @@ faq:
 - Start ya Windows Search mein Adobe PageMaker 7.0 dhoondho.
 - App par right-click karo; Setup dobara run mat karo.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp" width="1440" height="930" aria-label="PageMaker 7.0 search karo"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4" type="video/mp4" /></video><figcaption>1. PageMaker 7.0 search karo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp?revision=163d367" width="1440" height="930" aria-label="PageMaker 7.0 search karo"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4?revision=163d367" type="video/mp4" /></video><figcaption>1. PageMaker 7.0 search karo</figcaption></figure>
 
 ## 2. Shortcut ki location kholo
 
 - **Open file location** choose karo taaki installed app ka shortcut mile.
 - Option na mile toh Start ya File Explorer se shortcut dhoondho.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp?revision=163d367" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
 
 ## 3. Shortcut Properties check karo
 
@@ -64,14 +64,14 @@ faq:
 - Target installed executable, usually Pm70.exe, hona chahiye.
 - Correct target path change mat karo.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp" width="1440" height="930" aria-label="Properties kholo"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4" type="video/mp4" /></video><figcaption>3. Properties kholo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp?revision=163d367" width="1440" height="930" aria-label="Properties kholo"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Properties kholo</figcaption></figure>
 
 ## 4. Compatibility tab kholo
 
 - Properties mein **Compatibility** tab kholo.
 - Shortcut par tab na mile toh target executable ki Properties dekho.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp" width="1440" height="930" aria-label="Compatibility tab kholo"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4" type="video/mp4" /></video><figcaption>4. Compatibility tab kholo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp?revision=163d367" width="1440" height="930" aria-label="Compatibility tab kholo"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4?revision=163d367" type="video/mp4" /></video><figcaption>4. Compatibility tab kholo</figcaption></figure>
 
 ## 5. Compatibility options ek-ek karke try karo
 
@@ -80,7 +80,7 @@ faq:
 - Recording mein Administrator mode pehle se select hai; sirf zaroorat par trusted installation ke liye try karo.
 - Original options note karo aur jo help nahi kare use undo karo.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp" width="1440" height="930" aria-label="Compatibility options check karo"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4" type="video/mp4" /></video><figcaption>5. Compatibility options check karo</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp?revision=163d367" width="1440" height="930" aria-label="Compatibility options check karo"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4?revision=163d367" type="video/mp4" /></video><figcaption>5. Compatibility options check karo</figcaption></figure>
 
 ## 6. Apply, OK aur app dobara test karo
 
@@ -88,7 +88,7 @@ faq:
 - **Apply** active ho toh click karo, phir **OK**.
 - PageMaker dobara kholo. Blank page naye naam se save karo aur test copy reopen karo.
 
-<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp" alt="Apply, OK aur phir test" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply, OK aur phir test</figcaption></figure>
+<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp?revision=163d367" alt="Apply, OK aur phir test" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply, OK aur phir test</figcaption></figure>
 
 ## Ab bhi PageMaker open nahi ho raha?
 

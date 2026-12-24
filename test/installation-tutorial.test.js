@@ -8,7 +8,7 @@ test('all installation languages have 24 annotated figures and 10 videos with po
   assert.equal([...body.matchAll(/class="media-figure compatibility-figure installation-figure"/g)].length,24);
   const assets=new Set([...body.matchAll(/(?:src|poster)="(\/media\/docs\/pagemaker-installation\/[^"]+)"/g)].map(m=>m[1]));
   assert.equal(assets.size,34);
-  for(const asset of assets) assert.ok(existsSync('public'+asset),asset);
+  for(const asset of assets) assert.ok(existsSync('public'+asset.split('?')[0]),asset);
   assert.equal([...body.matchAll(/<video[^>]*poster="\/media\/docs\/pagemaker-installation\//g)].length,10);
  }
  const c=readFileSync('src/components/site/PageMakerDownload.astro','utf8');

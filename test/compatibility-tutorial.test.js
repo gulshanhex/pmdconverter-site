@@ -22,6 +22,6 @@ test('all three install tutorials include six numbered figures and five silent-l
     assert.equal([...body.matchAll(/<figure class="media-figure compatibility-figure">/g)].length, 6, slug);
     const assets = [...body.matchAll(/(?:src|poster)="(\/media\/docs\/pagemaker-compatibility\/[^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(assets).size, 11, slug);
-    for (const asset of assets) assert.ok(existsSync(resolve('public', '.' + asset)), asset);
+    for (const asset of assets) assert.ok(existsSync(resolve('public', '.' + asset.split('?')[0])), asset);
   }
 });

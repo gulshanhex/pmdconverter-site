@@ -49,14 +49,14 @@ faq:
 - Start या Windows Search में Adobe PageMaker 7.0 खोजें।
 - ऐप पर राइट-क्लिक करें; Setup दोबारा न चलाएँ।
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp" width="1440" height="930" aria-label="PageMaker 7.0 खोजें"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4" type="video/mp4" /></video><figcaption>1. PageMaker 7.0 खोजें</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp?revision=163d367" width="1440" height="930" aria-label="PageMaker 7.0 खोजें"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4?revision=163d367" type="video/mp4" /></video><figcaption>1. PageMaker 7.0 खोजें</figcaption></figure>
 
 ## 2. Open file location चुनें
 
 - **Open file location** चुनें ताकि इंस्टॉल ऐप का शॉर्टकट मिले।
 - विकल्प न मिले तो Start या File Explorer में शॉर्टकट खोजें।
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp" width="1440" height="930" aria-label="Open file location चुनें"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4" type="video/mp4" /></video><figcaption>2. Open file location चुनें</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp?revision=163d367" width="1440" height="930" aria-label="Open file location चुनें"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Open file location चुनें</figcaption></figure>
 
 ## 3. शॉर्टकट की Properties खोलें
 
@@ -64,14 +64,14 @@ faq:
 - टारगेट इंस्टॉल ऐप की executable फ़ाइल है, आमतौर पर Pm70.exe।
 - सही टारगेट पाथ न बदलें।
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp" width="1440" height="930" aria-label="Properties खोलें"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4" type="video/mp4" /></video><figcaption>3. Properties खोलें</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp?revision=163d367" width="1440" height="930" aria-label="Properties खोलें"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Properties खोलें</figcaption></figure>
 
 ## 4. Compatibility टैब खोलें
 
 - Properties में **Compatibility** टैब खोलें।
 - शॉर्टकट पर टैब न मिले तो टारगेट executable की Properties खोलें।
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp" width="1440" height="930" aria-label="Compatibility टैब खोलें"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4" type="video/mp4" /></video><figcaption>4. Compatibility टैब खोलें</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp?revision=163d367" width="1440" height="930" aria-label="Compatibility टैब खोलें"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4?revision=163d367" type="video/mp4" /></video><figcaption>4. Compatibility टैब खोलें</figcaption></figure>
 
 ## 5. सेटिंग्स एक-एक करके आज़माएँ
 
@@ -80,7 +80,7 @@ faq:
 - रिकॉर्डिंग में Administrator mode पहले से चुना है; केवल जरूरत पर भरोसेमंद इंस्टॉलेशन में इसका प्रयोग करें।
 - पुराने विकल्प नोट कर लें और काम न करने वाले बदलाव वापस करें।
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp" width="1440" height="930" aria-label="Compatibility सेटिंग्स जाँचें"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4" type="video/mp4" /></video><figcaption>5. Compatibility सेटिंग्स जाँचें</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp?revision=163d367" width="1440" height="930" aria-label="Compatibility सेटिंग्स जाँचें"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4?revision=163d367" type="video/mp4" /></video><figcaption>5. Compatibility सेटिंग्स जाँचें</figcaption></figure>
 
 ## 6. Apply और OK करके ऐप टेस्ट करें
 
@@ -88,7 +88,7 @@ faq:
 - **Apply** सक्रिय हो तो दबाएँ, फिर **OK**।
 - PageMaker दोबारा खोलें। नया खाली पेज अलग नाम से सेव करें और टेस्ट कॉपी दोबारा खोलें।
 
-<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp" alt="Apply और OK करके दोबारा खोलें" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply और OK करके दोबारा खोलें</figcaption></figure>
+<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp?revision=163d367" alt="Apply और OK करके दोबारा खोलें" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply और OK करके दोबारा खोलें</figcaption></figure>
 
 ## फिर भी PageMaker नहीं खुल रहा?
 

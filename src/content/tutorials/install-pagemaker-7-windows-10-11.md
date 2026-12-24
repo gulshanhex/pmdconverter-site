@@ -27,31 +27,31 @@ Only need a PMD file? [Convert PDF to PageMaker 7 (.pmd)](/pdf-to-pagemaker-7-pm
 
 Right-click your legitimate installer ZIP and select Extract All.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/01-extract-zip.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/01-extract-zip.webp" alt="Extract the ZIP archive" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>1. Extract the ZIP archive</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/01-extract-zip.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/01-extract-zip.webp?revision=163d367" alt="Extract the ZIP archive" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>1. Extract the ZIP archive</figcaption></figure>
 
 #### 2. Choose an extraction folder
 
 Choose a destination, then click Extract.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="Choose an extraction folder"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. Choose an extraction folder<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp?revision=163d367" width="1440" height="930" aria-label="Choose an extraction folder"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Choose an extraction folder<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 3. Open the extracted folder
 
 Double-click the extracted folder on your desktop.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/03-open-extracted-folder.webp" width="1440" height="930" aria-label="Open the extracted folder"><source src="/media/docs/pagemaker-installation/03-open-extracted-folder.mp4" type="video/mp4" /></video><figcaption>3. Open the extracted folder</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/03-open-extracted-folder.webp?revision=163d367" width="1440" height="930" aria-label="Open the extracted folder"><source src="/media/docs/pagemaker-installation/03-open-extracted-folder.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Open the extracted folder</figcaption></figure>
 
 #### 4. Open the inner folder
 
 Open the inner installer folder if the archive contains one.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/04-open-inner-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/04-open-inner-folder.webp" alt="Open the inner folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>4. Open the inner folder</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/04-open-inner-folder.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/04-open-inner-folder.webp?revision=163d367" alt="Open the inner folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>4. Open the inner folder</figcaption></figure>
 
 #### 5. Open the PageMaker 7.0 folder
 
 Open the PageMaker installation folder.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="Open the PageMaker 7.0 folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. Open the PageMaker 7.0 folder<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp?revision=163d367" alt="Open the PageMaker 7.0 folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. Open the PageMaker 7.0 folder<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 ### Start Setup safely
 
@@ -59,25 +59,25 @@ Open the PageMaker installation folder.
 
 Select Setup with the file type Application, not the BMP or configuration file.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/06-select-setup.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/06-select-setup.webp" alt="Find Setup (Application)" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>6. Find Setup (Application)</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/06-select-setup.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/06-select-setup.webp?revision=163d367" alt="Find Setup (Application)" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>6. Find Setup (Application)</figcaption></figure>
 
 #### 7. Run the trusted installer as administrator
 
 Right-click Setup and select Run as administrator if required.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/07-run-as-admin.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/07-run-as-admin.webp" alt="Run the trusted installer as administrator" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>7. Run the trusted installer as administrator</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/07-run-as-admin.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/07-run-as-admin.webp?revision=163d367" alt="Run the trusted installer as administrator" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>7. Run the trusted installer as administrator</figcaption></figure>
 
 #### 8. Check Windows security prompt
 
 Only click Yes if you have verified that the installation media is trusted.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/08-uac-confirmation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/08-uac-confirmation.webp" alt="Check Windows security prompt" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>8. Check Windows security prompt</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/08-uac-confirmation.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/08-uac-confirmation.webp?revision=163d367" alt="Check Windows security prompt" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>8. Check Windows security prompt</figcaption></figure>
 
 #### 9. Start PageMaker Setup
 
 Close other applications, then click Next to continue.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/09-welcome-next.webp" width="1440" height="930" aria-label="Start PageMaker Setup"><source src="/media/docs/pagemaker-installation/09-welcome-next.mp4" type="video/mp4" /></video><figcaption>9. Start PageMaker Setup</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/09-welcome-next.webp?revision=163d367" width="1440" height="930" aria-label="Start PageMaker Setup"><source src="/media/docs/pagemaker-installation/09-welcome-next.mp4?revision=163d367" type="video/mp4" /></video><figcaption>9. Start PageMaker Setup</figcaption></figure>
 
 ### Configure the installation
 
@@ -85,25 +85,25 @@ Close other applications, then click Next to continue.
 
 Select the preferred available language, then click Next.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/10-choose-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/10-choose-language.webp" alt="Choose the installation language" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>10. Choose the installation language</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/10-choose-language.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/10-choose-language.webp?revision=163d367" alt="Choose the installation language" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>10. Choose the installation language</figcaption></figure>
 
 #### 11. Choose the license language
 
 Select your preferred license agreement language and click Next.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/11-license-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/11-license-language.webp" alt="Choose the license language" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>11. Choose the license language</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/11-license-language.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/11-license-language.webp?revision=163d367" alt="Choose the license language" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>11. Choose the license language</figcaption></figure>
 
 #### 12. Read the license terms
 
 Read the agreement and click Accept only if you agree to its terms.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/12-read-license.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/12-read-license.webp" alt="Read the license terms" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>12. Read the license terms</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/12-read-license.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/12-read-license.webp?revision=163d367" alt="Read the license terms" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>12. Read the license terms</figcaption></figure>
 
 #### 13. Choose the installation type
 
 Typical is the standard setup option. Review the destination, then click Next.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/13-typical-installation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/13-typical-installation.webp" alt="Choose the installation type" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>13. Choose the installation type</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/13-typical-installation.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/13-typical-installation.webp?revision=163d367" alt="Choose the installation type" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>13. Choose the installation type</figcaption></figure>
 
 ### Enter your licensed serial
 
@@ -111,31 +111,31 @@ Typical is the standard setup option. Review the destination, then click Next.
 
 Choose **Individual** or **Business** as appropriate. Enter your own **First Name**, **Last Name** and **Company** (if applicable). These are registration details; you do not need to use the example names shown in the recording.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Fill in your own user information" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Fill in your own user information<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp?revision=163d367" alt="Fill in your own user information" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Fill in your own user information<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 15. Locate your license information
 
 Find your own licensed serial. This recording shows a text document next to Setup.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="Locate your license information"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. Locate your license information<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp?revision=163d367" width="1440" height="930" aria-label="Locate your license information"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4?revision=163d367" type="video/mp4" /></video><figcaption>15. Locate your license information<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 16. Open your license document
 
 Use only the serial number issued for your own licensed copy. Details are blurred.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="Open your license document"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. Open your license document<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp?revision=163d367" width="1440" height="930" aria-label="Open your license document"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4?revision=163d367" type="video/mp4" /></video><figcaption>16. Open your license document<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 17. Enter the licensed serial number
 
 Enter the serial for your own licensed copy and click Next.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="Enter the licensed serial number"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. Enter the licensed serial number<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp?revision=163d367" width="1440" height="930" aria-label="Enter the licensed serial number"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4?revision=163d367" type="video/mp4" /></video><figcaption>17. Enter the licensed serial number<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 18. Confirm your details
 
 Check your information and click Yes if the displayed details are correct.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="Confirm your details"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. Confirm your details<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp?revision=163d367" width="1440" height="930" aria-label="Confirm your details"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4?revision=163d367" type="video/mp4" /></video><figcaption>18. Confirm your details<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 ### Install and finish
 
@@ -143,37 +143,37 @@ Check your information and click Yes if the displayed details are correct.
 
 Select the color profiles you need, then click Next.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/19-choose-color-profiles.webp" width="1440" height="930" aria-label="Select color profiles"><source src="/media/docs/pagemaker-installation/19-choose-color-profiles.mp4" type="video/mp4" /></video><figcaption>19. Select color profiles</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/19-choose-color-profiles.webp?revision=163d367" width="1440" height="930" aria-label="Select color profiles"><source src="/media/docs/pagemaker-installation/19-choose-color-profiles.mp4?revision=163d367" type="video/mp4" /></video><figcaption>19. Select color profiles</figcaption></figure>
 
 #### 20. Review the setup settings
 
 Confirm the installation settings and click Next to start copying files.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="Review the setup settings" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Review the setup settings<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp?revision=163d367" alt="Review the setup settings" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Review the setup settings<br/><strong>Privacy note: Some details in this recording are intentionally blurred. They will appear normally in your own installation.</strong></figcaption></figure>
 
 #### 21. Wait for installation
 
 Wait until Setup finishes copying files. This clip is sped up.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/21-installation-progress.webp" width="1440" height="930" aria-label="Wait for installation"><source src="/media/docs/pagemaker-installation/21-installation-progress.mp4" type="video/mp4" /></video><figcaption>21. Wait for installation</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/21-installation-progress.webp?revision=163d367" width="1440" height="930" aria-label="Wait for installation"><source src="/media/docs/pagemaker-installation/21-installation-progress.mp4?revision=163d367" type="video/mp4" /></video><figcaption>21. Wait for installation</figcaption></figure>
 
 #### 22. Acknowledge the Acrobat Distiller notice
 
 Read the legacy Acrobat Distiller message, then click OK.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/22-distiller-notice.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/22-distiller-notice.webp" alt="Acknowledge the Acrobat Distiller notice" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>22. Acknowledge the Acrobat Distiller notice</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/22-distiller-notice.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/22-distiller-notice.webp?revision=163d367" alt="Acknowledge the Acrobat Distiller notice" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>22. Acknowledge the Acrobat Distiller notice</figcaption></figure>
 
 #### 23. Finish PageMaker installation
 
 Choose whether to view the Readme, then click Finish.
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/23-finish-installation.webp" width="1440" height="930" aria-label="Finish PageMaker installation"><source src="/media/docs/pagemaker-installation/23-finish-installation.mp4" type="video/mp4" /></video><figcaption>23. Finish PageMaker installation</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/23-finish-installation.webp?revision=163d367" width="1440" height="930" aria-label="Finish PageMaker installation"><source src="/media/docs/pagemaker-installation/23-finish-installation.mp4?revision=163d367" type="video/mp4" /></video><figcaption>23. Finish PageMaker installation</figcaption></figure>
 
 #### 24. Installation completed
 
 Click OK. Launch PageMaker separately to check that it opens correctly.
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/24-installation-complete.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/24-installation-complete.webp" alt="Installation completed" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>24. Installation completed</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/24-installation-complete.webp?revision=163d367" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/24-installation-complete.webp?revision=163d367" alt="Installation completed" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>24. Installation completed</figcaption></figure>
 
 ## Adobe PageMaker 7.0 on Windows 10: 32-bit and 64-bit
 
@@ -193,37 +193,37 @@ If PageMaker 7.0 was installed successfully but now crashes, shows an error, or 
 
 Open Windows Search or Start, find Adobe PageMaker 7.0, then right-click the app.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp" width="1440" height="930" aria-label="Find Adobe PageMaker 7.0"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4" type="video/mp4" /></video><figcaption>1. Find Adobe PageMaker 7.0</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp?revision=163d367" width="1440" height="930" aria-label="Find Adobe PageMaker 7.0"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4?revision=163d367" type="video/mp4" /></video><figcaption>1. Find Adobe PageMaker 7.0</figcaption></figure>
 
 ### 2. Open file location
 
 Choose **Open file location** to find the installed PageMaker shortcut.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp?revision=163d367" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
 
 ### 3. Open Properties
 
 Right-click the Adobe PageMaker 7.0 shortcut and select **Properties**. The target is normally Pm70.exe.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp" width="1440" height="930" aria-label="Open Properties"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4" type="video/mp4" /></video><figcaption>3. Open Properties</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp?revision=163d367" width="1440" height="930" aria-label="Open Properties"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Open Properties</figcaption></figure>
 
 ### 4. Open Compatibility
 
 Select the **Compatibility** tab in Properties. If the shortcut has no such tab, use Properties on its target executable.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp" width="1440" height="930" aria-label="Open Compatibility"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4" type="video/mp4" /></video><figcaption>4. Open Compatibility</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp?revision=163d367" width="1440" height="930" aria-label="Open Compatibility"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4?revision=163d367" type="video/mp4" /></video><figcaption>4. Open Compatibility</figcaption></figure>
 
 ### 5. Check compatibility settings
 
 Try **Run this program in compatibility mode for: Windows XP (Service Pack 3)**. If needed, try **Reduced color mode: 8-bit (256) color**. The recording also shows administrator mode already selected; only test that option if required and you trust the licensed installation. Change one setting at a time; undo changes that do not help.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp" width="1440" height="930" aria-label="Check compatibility settings"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4" type="video/mp4" /></video><figcaption>5. Check compatibility settings</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp?revision=163d367" width="1440" height="930" aria-label="Check compatibility settings"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4?revision=163d367" type="video/mp4" /></video><figcaption>5. Check compatibility settings</figcaption></figure>
 
 ### 6. Apply and test again
 
 If the options are greyed out, **Change settings for all users** may be available with administrator permission. Click **Apply** if enabled, then **OK**. Close Properties and relaunch PageMaker. Create a blank publication, save it with a new name, and reopen it.
 
-<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp" alt="Apply and test again" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply and test again</figcaption></figure>
+<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp?revision=163d367" alt="Apply and test again" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply and test again</figcaption></figure>
 
 If PageMaker still does not open, note the exact error and **Settings → System → About → System type** before asking your lab or IT desk for help. Do not disable Windows security or approve unknown executables. These clips demonstrate where to find the settings and the existing values, not a newly applied fix. Compatibility varies by Windows build and architecture; this is not a guaranteed solution.
 

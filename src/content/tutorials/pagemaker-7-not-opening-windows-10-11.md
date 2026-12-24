@@ -49,14 +49,14 @@ faq:
 - Open Start or Windows Search and find Adobe PageMaker 7.0.
 - Right-click the app result. Do not rerun Setup.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp" width="1440" height="930" aria-label="Find Adobe PageMaker 7.0"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4" type="video/mp4" /></video><figcaption>1. Find Adobe PageMaker 7.0</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/01-find-pagemaker.webp?revision=163d367" width="1440" height="930" aria-label="Find Adobe PageMaker 7.0"><source src="/media/docs/pagemaker-compatibility/01-find-pagemaker.mp4?revision=163d367" type="video/mp4" /></video><figcaption>1. Find Adobe PageMaker 7.0</figcaption></figure>
 
 ## 2. Open the shortcut location
 
 - Choose **Open file location** to find the installed app shortcut.
 - If unavailable, locate the shortcut using Start or File Explorer.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/02-open-file-location.webp?revision=163d367" width="1440" height="930" aria-label="Open file location"><source src="/media/docs/pagemaker-compatibility/02-open-file-location.mp4?revision=163d367" type="video/mp4" /></video><figcaption>2. Open file location</figcaption></figure>
 
 ## 3. Inspect the application shortcut
 
@@ -64,14 +64,14 @@ faq:
 - Confirm the target is the installed executable, normally Pm70.exe.
 - Do not change a correct target path.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp" width="1440" height="930" aria-label="Open Properties"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4" type="video/mp4" /></video><figcaption>3. Open Properties</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/03-shortcut-properties.webp?revision=163d367" width="1440" height="930" aria-label="Open Properties"><source src="/media/docs/pagemaker-compatibility/03-shortcut-properties.mp4?revision=163d367" type="video/mp4" /></video><figcaption>3. Open Properties</figcaption></figure>
 
 ## 4. Find the Compatibility tab
 
 - Open the **Compatibility** tab in Properties.
 - If the shortcut lacks the tab, check Properties on the target executable instead.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp" width="1440" height="930" aria-label="Open Compatibility"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4" type="video/mp4" /></video><figcaption>4. Open Compatibility</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/04-compatibility-tab.webp?revision=163d367" width="1440" height="930" aria-label="Open Compatibility"><source src="/media/docs/pagemaker-compatibility/04-compatibility-tab.mp4?revision=163d367" type="video/mp4" /></video><figcaption>4. Open Compatibility</figcaption></figure>
 
 ## 5. Try compatibility options individually
 
@@ -80,7 +80,7 @@ faq:
 - The recording also shows administrator mode already selected; only try it if necessary for a trusted installation.
 - Note original values and undo any setting that does not help.
 
-<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp" width="1440" height="930" aria-label="Check compatibility settings"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4" type="video/mp4" /></video><figcaption>5. Check compatibility settings</figcaption></figure>
+<figure class="media-figure compatibility-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-compatibility/05-compatibility-settings.webp?revision=163d367" width="1440" height="930" aria-label="Check compatibility settings"><source src="/media/docs/pagemaker-compatibility/05-compatibility-settings.mp4?revision=163d367" type="video/mp4" /></video><figcaption>5. Check compatibility settings</figcaption></figure>
 
 ## 6. Apply the change and test PageMaker
 
@@ -88,7 +88,7 @@ faq:
 - Click **Apply** if active, then **OK**.
 - Restart PageMaker. If it opens, save a new blank publication and reopen the test copy.
 
-<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp" alt="Apply and test again" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply and test again</figcaption></figure>
+<figure class="media-figure compatibility-figure"><img src="/media/docs/pagemaker-compatibility/06-apply-and-reopen.webp?revision=163d367" alt="Apply and test again" width="1440" height="930" loading="lazy" decoding="async" /><figcaption>6. Apply and test again</figcaption></figure>
 
 ## If PageMaker still does not open
 

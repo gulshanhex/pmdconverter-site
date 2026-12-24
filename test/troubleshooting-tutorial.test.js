@@ -26,6 +26,6 @@ test('standalone troubleshooting guides are linked from installation and reuse s
     assert.equal([...guide.matchAll(/<video\b[^>]*data-compatibility-loop[^>]*>/g)].length, 5, troubleshoot);
     const assets = [...guide.matchAll(/(?:src|poster)="(\/media\/docs\/pagemaker-compatibility\/[^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(assets).size, 11, troubleshoot);
-    for (const asset of assets) assert.ok(existsSync(resolve('public', '.' + asset)), asset);
+    for (const asset of assets) assert.ok(existsSync(resolve('public', '.' + asset.split('?')[0])), asset);
   }
 });

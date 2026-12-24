@@ -11,7 +11,9 @@ updated: 2026-12-24
 
 ## How to install Adobe PageMaker 7.0 on a Windows PC or laptop
 
-Back up your existing `.pmd` files and linked images. Have your own valid license ready. The following 24 steps use an actual Windows 11 installation recording; the basic wizard steps are similar on Windows 7 and 10 if setup runs. Short clips loop silently when visible, or use the playback controls and larger screenshots. Private information is blurred. Installation completion is shown; launch and save/reopen are separate checks.
+**Windows 7, Windows 10 (including 64-bit) and Windows 11 follow the same basic installation steps below, as long as the installer runs on your system.**
+
+Back up your existing `.pmd` files and linked images. The 24 steps below use a real Windows 11 installation recording. Short clips loop silently when visible, or use the playback controls and larger screenshots. Private information is blurred. Installation completion is shown; launch and save/reopen are separate checks.
 
 Only need a PMD file? [Convert PDF to PageMaker 7 (.pmd)](/pdf-to-pagemaker-7-pmd-converter/) directly in your browser without installing PageMaker. The output contains flattened page images.
 

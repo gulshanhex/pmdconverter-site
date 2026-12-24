@@ -24,7 +24,9 @@ faq:
 
 ## PC ya laptop mein PageMaker 7 install kaise kare?
 
-Apni `.pmd` files aur linked images ka backup rakho aur apna valid license ready rakho. Neeche 24 chhote steps Windows 11 ki real installation recording se hain. Windows 7 aur 10 mein installer chalne par wizard ke basic steps same hain. Videos bina sound ke loop mein chalenge; pause aur bade screenshot ke options bhi hain. Private details blur hain. Setup completion aur app launch alag checks hain.
+**Windows 7, Windows 10 (64-bit bhi) aur Windows 11 ke liye neeche diye gaye basic installation steps same hain, agar tumhare PC par setup chalta hai.**
+
+Apni `.pmd` files aur linked images ka backup rakho. Neeche 24 chhote steps Windows 11 ki real installation recording se hain. Videos bina sound ke loop mein chalenge; pause aur bade screenshot ke options bhi hain. Private details blur hain. Setup completion aur app launch alag checks hain.
 
 Sirf PMD file banani hai? [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemaker-7-pmd-converter/) ya [Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) browser mein use karo. Exported PMD mein page flattened image hota hai.
 

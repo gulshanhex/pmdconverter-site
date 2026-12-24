@@ -13,7 +13,11 @@ updated: 2026-12-24
 
 **Windows 7, Windows 10 (including 64-bit) and Windows 11 follow the same basic installation steps below, as long as the installer runs on your system.**
 
-Back up your existing `.pmd` files and linked images. The 24 steps below use a real Windows 11 installation recording. Short clips loop silently when visible, or use the playback controls and larger screenshots. Private information is blurred. Installation completion is shown; launch and save/reopen are separate checks.
+- Back up existing `.pmd` files and linked images.
+- The 24 steps use a real Windows 11 installation recording.
+- The enlarged instructional cursor, arrows and boxes point to the controls to use. Private information is intentionally blurred.
+- Clips loop without sound. Hover briefly or tap to enlarge, and use playback controls to pause.
+- After installation, launch PageMaker and save/reopen a test publication.
 
 Only need a PMD file? [Convert PDF to PageMaker 7 (.pmd)](/pdf-to-pagemaker-7-pmd-converter/) directly in your browser without installing PageMaker. The output contains flattened page images.
 
@@ -180,6 +184,8 @@ Before installing on Windows 10, check **Settings → System → About → Syste
 The same licensed-media steps apply if setup runs on your Windows 7 machine. We have not verified a fresh Windows 7 installation. [Microsoft ended Windows 7 support](https://support.microsoft.com/en-gb/windows/deployment/updates-lifecycle/what-does-it-mean-if-windows-isn-t-supported), so do not install Windows 7 just to run PageMaker. If your assignment requires it, a licensed college lab machine is a better starting point.
 
 ## Windows 10 and 11 troubleshooting: PageMaker 7.0 installs but does not open
+
+**Installed successfully but the app will not start?** See the dedicated [PageMaker 7.0 Windows 10/11 troubleshooting guide](/tutorials/pagemaker-7-not-opening-windows-10-11/).
 
 If PageMaker 7.0 was installed successfully but now crashes, shows an error, or does not open, first note the exact message. This is different from an installer that never completed. Try the **Program Compatibility troubleshooter** in Windows Get Help, where available; see [Microsoft's guidance for older apps](https://support.microsoft.com/en-gb/windows/apps/make-older-apps-or-programs-compatible-with-the-latest-version-of-windows). The annotated clips below show an already-configured PageMaker shortcut on Windows 11. On Windows 10, try the same options if present. The clips loop silently when visible; use the playback controls to pause. The final step is a screenshot.
 

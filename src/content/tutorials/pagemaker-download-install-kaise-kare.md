@@ -26,7 +26,11 @@ faq:
 
 **Windows 7, Windows 10 (64-bit bhi) aur Windows 11 ke liye neeche diye gaye basic installation steps same hain, agar tumhare PC par setup chalta hai.**
 
-Apni `.pmd` files aur linked images ka backup rakho. Neeche 24 chhote steps Windows 11 ki real installation recording se hain. Videos bina sound ke loop mein chalenge; pause aur bade screenshot ke options bhi hain. Private details blur hain. Setup completion aur app launch alag checks hain.
+- Apni `.pmd` files aur linked images ka backup rakho.
+- Neeche 24 chhote steps Windows 11 ki real installation recording se hain.
+- Bada instructional cursor, arrows aur boxes sahi controls dikhate hain. Private details jaan-boojhkar blur hain.
+- Clips bina sound ke loop mein chalengi. Mouse thodi der rok kar ya tap karke preview bada karo; controls se pause karo.
+- Setup complete hone ke baad PageMaker kholo aur test publication save karke reopen karo.
 
 Sirf PMD file banani hai? [PDF to PageMaker 7 (.pmd) converter](/pdf-to-pagemaker-7-pmd-converter/) ya [Design Studio](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) browser mein use karo. Exported PMD mein page flattened image hota hai.
 
@@ -189,6 +193,8 @@ Windows 10 par 32-bit ya 64-bit check karne ke liye **Settings → System → Ab
 [Windows 7 ka Microsoft support khatam ho chuka hai](https://learn.microsoft.com/en-us/lifecycle/products/windows-7). Sirf PageMaker ke liye Windows 7 install mat karo. In steps ko har Windows build, 32-bit, 64-bit ya ARM setup par test nahi kiya gaya hai.
 
 ## Windows 10 aur 11 troubleshooting: PageMaker 7.0 open nahi ho raha?
+
+**Install ho gaya lekin app open nahi ho rahi?** Alag [PageMaker 7.0 Windows 10/11 troubleshooting guide](/tutorials/pagemaker-7-not-opening-windows-10-11-hinglish/) dekho.
 
 Agar setup complete ho gaya hai lekin PageMaker crash ho raha hai, error aa raha hai ya open nahi ho raha, pehle exact error note karo. Setup fail hona alag problem hai. Windows Get Help mein available **Program Compatibility troubleshooter** aur [Microsoft ke steps](https://support.microsoft.com/en-gb/windows/apps/make-older-apps-or-programs-compatible-with-the-latest-version-of-windows) try karo. Neeche Windows 11 ki real recording hai, jisme settings pehle se configured hain. Windows 10 mein same options available hon toh try karo. Clips bina sound ke loop mein chalengi; controls se pause kar sakte ho. Last step screenshot hai.
 

@@ -945,3 +945,53 @@
 .compatibility-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:10px; font-size:.875rem; }
 .compatibility-controls button { min-height:42px; border:1px solid var(--border); border-radius:var(--radius-input); background:var(--surface); color:var(--ink); padding:8px 14px; font:inherit; font-weight:700; cursor:pointer; }
 .compatibility-controls button:focus-visible, .compatibility-controls a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* Dwell-to-enlarge tutorial screenshots and clips. No cloning or restarted recordings. */
+.compatibility-figure img,
+.compatibility-figure video:not([controls]) { cursor: zoom-in; }
+.compatibility-figure .tutorial-media-preview-close { display: none; }
+.compatibility-figure.tutorial-media-preview-open {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  margin: auto;
+  width: min(1120px, calc(100vw - 24px), calc((100dvh - 142px) * 1.548));
+  max-height: calc(100dvh - 24px);
+  height: fit-content;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, .35), 0 0 0 100vmax rgba(10, 8, 15, .58);
+}
+.compatibility-figure.tutorial-media-preview-open:popover-open {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, .35);
+}
+.compatibility-figure.tutorial-media-preview-open::backdrop {
+  background: rgba(10, 8, 15, .58);
+  pointer-events: none;
+}
+.compatibility-figure.tutorial-media-preview-open .tutorial-media-preview-trigger { display: none; }
+.compatibility-figure.tutorial-media-preview-open .tutorial-media-preview-close {
+  display: block;
+  min-height: 40px;
+  margin: 0 0 8px auto;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.compatibility-figure.tutorial-media-preview-open .tutorial-media-preview-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.compatibility-figure.tutorial-media-preview-open img,
+.compatibility-figure.tutorial-media-preview-open video { cursor: default; }
+@media (max-width: 600px) {
+  .compatibility-figure.tutorial-media-preview-open { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+}

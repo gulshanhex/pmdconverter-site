@@ -41,7 +41,7 @@ ZIP पर राइट-क्लिक करके **Extract All** चुन�
 
 गंतव्य फ़ोल्डर चुनकर **Extract** दबाएँ। पूरी फ़ाइलें एक ही फ़ोल्डर में निकालें।
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="फ़ोल्डर चुनें"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. फ़ोल्डर चुनें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="फ़ोल्डर चुनें"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. फ़ोल्डर चुनें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 #### 3. निकाला गया फ़ोल्डर खोलें
 
@@ -59,7 +59,7 @@ Desktop या चुने हुए स्थान पर फ़ोल्ड�
 
 इंस्टॉलर के **Pagemaker 7.0** फ़ोल्डर में जाएँ।
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="PageMaker 7.0 फ़ोल्डर खोलें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. PageMaker 7.0 फ़ोल्डर खोलें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="PageMaker 7.0 फ़ोल्डर खोलें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. PageMaker 7.0 फ़ोल्डर खोलें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 ### Setup सुरक्षित तरीके से शुरू करें
 
@@ -119,31 +119,31 @@ Welcome स्क्रीन पर अन्य ऐप बंद करके 
 
 अपनी ज़रूरत के अनुसार **Individual** या **Business** चुनें। **First Name**, **Last Name** और **Company** में अपनी जानकारी भरें (कंपनी का नाम जहाँ लागू हो)। ये रजिस्ट्रेशन की जानकारी है; रिकॉर्डिंग में दिखाए गए नाम भरना ज़रूरी नहीं है।
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="अपनी जानकारी भरें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. अपनी जानकारी भरें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="अपनी जानकारी भरें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. अपनी जानकारी भरें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 #### 15. अपना लाइसेंस खोजें
 
 अपना वैध सीरियल तैयार रखें। रिकॉर्डिंग में Setup के पास टेक्स्ट दस्तावेज़ में लाइसेंस नोट है।
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="अपना लाइसेंस खोजें"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. अपना लाइसेंस खोजें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="अपना लाइसेंस खोजें"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. अपना लाइसेंस खोजें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 #### 16. लाइसेंस नोट खोलें
 
 अपना लाइसेंस नंबर अपने रिकॉर्ड से जाँचें। वीडियो में सीरियल को धुंधला किया गया है।
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="लाइसेंस नोट खोलें"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. लाइसेंस नोट खोलें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="लाइसेंस नोट खोलें"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. लाइसेंस नोट खोलें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 #### 17. सीरियल भरकर Next दबाएँ
 
 अपनी लाइसेंस वाली कॉपी का सीरियल भरें और **Next** दबाएँ।
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="सीरियल भरकर Next दबाएँ"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. सीरियल भरकर Next दबाएँ</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="सीरियल भरकर Next दबाएँ"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. सीरियल भरकर Next दबाएँ<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 #### 18. जानकारी की पुष्टि करें
 
 नाम, कंपनी और सीरियल जाँचें। सही होने पर **Yes** दबाएँ।
 
-<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="जानकारी की पुष्टि करें"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. जानकारी की पुष्टि करें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="जानकारी की पुष्टि करें"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. जानकारी की पुष्टि करें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 ### इंस्टॉलेशन पूरा करें
 
@@ -157,7 +157,7 @@ Welcome स्क्रीन पर अन्य ऐप बंद करके 
 
 कॉन्फ़िगरेशन और गंतव्य जाँचकर **Next** दबाएँ।
 
-<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="सेटअप सेटिंग जाँचें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. सेटअप सेटिंग जाँचें</figcaption></figure>
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="सेटअप सेटिंग जाँचें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. सेटअप सेटिंग जाँचें<br/><strong>गोपनीयता: रिकॉर्डिंग में कुछ जानकारी जानबूझकर धुंधली की गई है। आपके अपने इंस्टॉलेशन में जानकारी सामान्य रूप से दिखेगी।</strong></figcaption></figure>
 
 #### 21. इंस्टॉलेशन पूरा होने दें
 

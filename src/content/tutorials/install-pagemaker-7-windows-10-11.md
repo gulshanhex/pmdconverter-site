@@ -103,7 +103,7 @@ Typical is the standard setup option. Review the destination, then click Next.
 
 #### 14. Fill in your own user information
 
-Choose Individual or Business and enter your own details.
+Choose **Individual** or **Business** as appropriate. Enter your own **First Name**, **Last Name** and **Company** (if applicable). These are registration details; you do not need to use the example names shown in the recording.
 
 <figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Fill in your own user information" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Fill in your own user information</figcaption></figure>
 

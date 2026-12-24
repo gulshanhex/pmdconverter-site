@@ -1,6 +1,6 @@
 ---
 title: "Adobe PageMaker 7.0 डाउनलोड और इंस्टॉल कैसे करें? (Windows 7, 10 और 11)"
-description: "Adobe खाते में PageMaker 7.0 का डाउनलोड देखें, लाइसेंस वाले इंस्टॉलर से सेटअप करें और Windows 10 और 11 में ऐप न खुलने पर समस्या की जाँच करें।"
+description: "PageMaker 7.0 का डाउनलोड, Windows 7, 10 और 11 में इंस्टॉलेशन के 24 स्क्रीनशॉट और वीडियो स्टेप, और ऐप न खुलने पर समाधान।"
 slug: "adobe-pagemaker-7-download-install-hindi"
 language: hi
 cardTitle: "PageMaker 7.0 Hindi Install Guide"
@@ -21,17 +21,167 @@ faq:
     answer: "हमने अलग 32-bit या 64-bit डाउनलोड या सभी सिस्टम पर संगतता सत्यापित नहीं की है। Windows की Settings में System type देखें और अपने लाइसेंस वाले सेटअप की जानकारी जाँचें।"
 ---
 
-**सीधा जवाब:** अपने [Adobe खाते के Registered products](https://account.adobe.com/products) में PageMaker 7.0 देखें। हर पुराने Adobe प्रोडक्ट का डाउनलोड उपलब्ध नहीं है। अगर खाते में इंस्टॉलर नहीं मिलता तो अपना लाइसेंस वाला इंस्टॉलेशन मीडिया इस्तेमाल करें या कॉलेज की DTP लैब से पूछें।
-
-## PageMaker 7.0 की आधिकारिक वेबसाइट कौन-सी है?
-
-Adobe का [PageMaker Support Center](https://www.adobe.com/support/products/pagemaker.html) इस प्रोडक्ट का आधिकारिक पेज है। Adobe ने PageMaker का समर्थन बंद कर दिया है। पुराने प्रोडक्ट का डाउनलोड उपलब्ध हो तो वह कहाँ दिखेगा, इसके लिए [Adobe की डाउनलोड गाइड](https://helpx.adobe.com/in/download-install/apps/download-install-apps/creative-cloud-apps/download-previous-versions-non-subscription-apps.html) देखें। Support Center का लिंक होना इस बात का प्रमाण नहीं है कि सार्वजनिक इंस्टॉलर उपलब्ध है।
+**सीधा जवाब:** PageMaker 7.0 का इंस्टॉलेशन Windows में Setup wizard से होता है। नीचे डाउनलोड विकल्प, 24 वास्तविक स्क्रीनशॉट और वीडियो स्टेप, और Windows 10/11 में ऐप न खुलने का समाधान है। अपना वैध लाइसेंस इस्तेमाल करें।
 
 ## Windows 7, 10 या 11 में पेजमेकर 7.0 कैसे इंस्टॉल करें?
 
-1. अपनी .pmd फ़ाइलों और उनसे जुड़ी तस्वीरों का बैकअप रखें। लाइसेंस वाला इंस्टॉलर ZIP में है तो सभी फ़ाइलें एक फ़ोल्डर में निकालें। डिस्क है तो File Explorer से सेटअप खोलें।
-2. सेटअप के निर्देश पढ़ें। सीरियल नंबर माँगा जाए तो अपना लाइसेंस वाला नंबर ही डालें। सेटअप कहे तो कंप्यूटर रीस्टार्ट करें।
-3. Start मेनू से PageMaker खोलें। एक खाली पेज बनाएँ, नए नाम से सेव करें, फिर बंद करके दोबारा खोलें। इससे पता चलेगा कि सिर्फ ऐप नहीं, सेव और ओपन भी काम कर रहे हैं।
+अपनी `.pmd` फ़ाइलों और लिंक की हुई तस्वीरों का बैकअप रखें। अपना वैध लाइसेंस तैयार रखें। नीचे Windows 11 की असली रिकॉर्डिंग के 24 छोटे स्टेप हैं। Windows 7 और 10 पर सेटअप चलने पर यही बुनियादी प्रक्रिया है। वीडियो बिना आवाज़ के लूप में चलता है; कंट्रोल से रोकें या बड़ा स्क्रीनशॉट देखें। निजी जानकारी धुंधली है। इंस्टॉलेशन पूरा होना दिखाया गया है; ऐप को बाद में खोलकर जाँचें।
+
+केवल PMD बनानी है? [PDF से PageMaker 7 (.pmd) बनाएँ](/pdf-to-pagemaker-7-pmd-converter/) या [Design Studio खोलें](/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/)। दोनों ब्राउज़र में चलते हैं; PMD में फ़्लैट पेज इमेज होती है।
+
+### इंस्टॉलर निकालें और खोलें
+
+#### 1. ZIP फ़ाइल निकालें
+
+ZIP पर राइट-क्लिक करके **Extract All** चुनें।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/01-extract-zip.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/01-extract-zip.webp" alt="ZIP फ़ाइल निकालें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>1. ZIP फ़ाइल निकालें</figcaption></figure>
+
+#### 2. फ़ोल्डर चुनें
+
+गंतव्य फ़ोल्डर चुनकर **Extract** दबाएँ। पूरी फ़ाइलें एक ही फ़ोल्डर में निकालें।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="फ़ोल्डर चुनें"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. फ़ोल्डर चुनें</figcaption></figure>
+
+#### 3. निकाला गया फ़ोल्डर खोलें
+
+Desktop या चुने हुए स्थान पर फ़ोल्डर डबल-क्लिक करें।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/03-open-extracted-folder.webp" width="1440" height="930" aria-label="निकाला गया फ़ोल्डर खोलें"><source src="/media/docs/pagemaker-installation/03-open-extracted-folder.mp4" type="video/mp4" /></video><figcaption>3. निकाला गया फ़ोल्डर खोलें</figcaption></figure>
+
+#### 4. अंदर का फ़ोल्डर खोलें
+
+यदि ZIP में एक और फ़ोल्डर है तो उसे खोलें।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/04-open-inner-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/04-open-inner-folder.webp" alt="अंदर का फ़ोल्डर खोलें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>4. अंदर का फ़ोल्डर खोलें</figcaption></figure>
+
+#### 5. PageMaker 7.0 फ़ोल्डर खोलें
+
+इंस्टॉलर के **Pagemaker 7.0** फ़ोल्डर में जाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="PageMaker 7.0 फ़ोल्डर खोलें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. PageMaker 7.0 फ़ोल्डर खोलें</figcaption></figure>
+
+### Setup सुरक्षित तरीके से शुरू करें
+
+#### 6. Setup Application खोजें
+
+**Setup** की Application फ़ाइल चुनें, BMP चित्र या configuration फ़ाइल नहीं।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/06-select-setup.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/06-select-setup.webp" alt="Setup Application खोजें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>6. Setup Application खोजें</figcaption></figure>
+
+#### 7. Setup चलाएँ
+
+विश्वसनीय installer पर राइट-क्लिक करें। ज़रूरत हो तो **Run as administrator** चुनें।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/07-run-as-admin.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/07-run-as-admin.webp" alt="Setup चलाएँ" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>7. Setup चलाएँ</figcaption></figure>
+
+#### 8. Windows security prompt जाँचें
+
+Setup.exe का स्रोत सत्यापित होने पर ही **Yes** दबाएँ; संदेह हो तो No दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/08-uac-confirmation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/08-uac-confirmation.webp" alt="Windows security prompt जाँचें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>8. Windows security prompt जाँचें</figcaption></figure>
+
+#### 9. Setup wizard शुरू करें
+
+Welcome स्क्रीन पर अन्य ऐप बंद करके **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/09-welcome-next.webp" width="1440" height="930" aria-label="Setup wizard शुरू करें"><source src="/media/docs/pagemaker-installation/09-welcome-next.mp4" type="video/mp4" /></video><figcaption>9. Setup wizard शुरू करें</figcaption></figure>
+
+### इंस्टॉलेशन की सेटिंग
+
+#### 10. इंस्टॉलेशन की भाषा चुनें
+
+उपलब्ध भाषा चुनें। रिकॉर्डिंग में U.S. English है। **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/10-choose-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/10-choose-language.webp" alt="इंस्टॉलेशन की भाषा चुनें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>10. इंस्टॉलेशन की भाषा चुनें</figcaption></figure>
+
+#### 11. लाइसेंस की भाषा चुनें
+
+समझ आने वाली भाषा चुनकर **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/11-license-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/11-license-language.webp" alt="लाइसेंस की भाषा चुनें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>11. लाइसेंस की भाषा चुनें</figcaption></figure>
+
+#### 12. लाइसेंस की शर्तें पढ़ें
+
+सहमत होने पर ही **Accept** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/12-read-license.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/12-read-license.webp" alt="लाइसेंस की शर्तें पढ़ें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>12. लाइसेंस की शर्तें पढ़ें</figcaption></figure>
+
+#### 13. Typical इंस्टॉलेशन चुनें
+
+सामान्य सेटअप के लिए **Typical** चुनें। गंतव्य जाँचकर **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/13-typical-installation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/13-typical-installation.webp" alt="Typical इंस्टॉलेशन चुनें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>13. Typical इंस्टॉलेशन चुनें</figcaption></figure>
+
+### अपनी लाइसेंस जानकारी भरें
+
+#### 14. अपनी जानकारी भरें
+
+Individual या Business चुनें और अपनी जानकारी भरें। रिकॉर्डिंग में निजी जानकारी धुंधली है।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="अपनी जानकारी भरें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. अपनी जानकारी भरें</figcaption></figure>
+
+#### 15. अपना लाइसेंस खोजें
+
+अपना वैध सीरियल तैयार रखें। रिकॉर्डिंग में Setup के पास टेक्स्ट दस्तावेज़ में लाइसेंस नोट है।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="अपना लाइसेंस खोजें"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. अपना लाइसेंस खोजें</figcaption></figure>
+
+#### 16. लाइसेंस नोट खोलें
+
+अपना लाइसेंस नंबर अपने रिकॉर्ड से जाँचें। वीडियो में सीरियल को धुंधला किया गया है।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="लाइसेंस नोट खोलें"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. लाइसेंस नोट खोलें</figcaption></figure>
+
+#### 17. सीरियल भरकर Next दबाएँ
+
+अपनी लाइसेंस वाली कॉपी का सीरियल भरें और **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="सीरियल भरकर Next दबाएँ"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. सीरियल भरकर Next दबाएँ</figcaption></figure>
+
+#### 18. जानकारी की पुष्टि करें
+
+नाम, कंपनी और सीरियल जाँचें। सही होने पर **Yes** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="जानकारी की पुष्टि करें"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. जानकारी की पुष्टि करें</figcaption></figure>
+
+### इंस्टॉलेशन पूरा करें
+
+#### 19. कलर प्रोफ़ाइल चुनें
+
+ज़रूरत के अनुसार Input, Monitor, Printer और Proofer प्रोफ़ाइल चुनकर **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/19-choose-color-profiles.webp" width="1440" height="930" aria-label="कलर प्रोफ़ाइल चुनें"><source src="/media/docs/pagemaker-installation/19-choose-color-profiles.mp4" type="video/mp4" /></video><figcaption>19. कलर प्रोफ़ाइल चुनें</figcaption></figure>
+
+#### 20. सेटअप सेटिंग जाँचें
+
+कॉन्फ़िगरेशन और गंतव्य जाँचकर **Next** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="सेटअप सेटिंग जाँचें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. सेटअप सेटिंग जाँचें</figcaption></figure>
+
+#### 21. इंस्टॉलेशन पूरा होने दें
+
+फ़ाइल कॉपी होने तक प्रतीक्षा करें। वीडियो तेज गति में है।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/21-installation-progress.webp" width="1440" height="930" aria-label="इंस्टॉलेशन पूरा होने दें"><source src="/media/docs/pagemaker-installation/21-installation-progress.mp4" type="video/mp4" /></video><figcaption>21. इंस्टॉलेशन पूरा होने दें</figcaption></figure>
+
+#### 22. Distiller का संदेश पढ़ें
+
+पुराने Acrobat Distiller का संदेश पढ़कर **OK** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/22-distiller-notice.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/22-distiller-notice.webp" alt="Distiller का संदेश पढ़ें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>22. Distiller का संदेश पढ़ें</figcaption></figure>
+
+#### 23. Finish दबाएँ
+
+Readme देखना वैकल्पिक है। **Finish** दबाएँ।
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/23-finish-installation.webp" width="1440" height="930" aria-label="Finish दबाएँ"><source src="/media/docs/pagemaker-installation/23-finish-installation.mp4" type="video/mp4" /></video><figcaption>23. Finish दबाएँ</figcaption></figure>
+
+#### 24. OK दबाकर सेटअप बंद करें
+
+सेटअप पूरा हुआ। Start से PageMaker खोलें, एक खाली पब्लिकेशन सेव और दोबारा खोलकर जाँचें।
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/24-installation-complete.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/24-installation-complete.webp" alt="OK दबाकर सेटअप बंद करें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>24. OK दबाकर सेटअप बंद करें</figcaption></figure>
 
 Windows 10 के PC या लैपटॉप पर **Settings → System → About → System type** में 32-bit या 64-bit देखें। यह जानकारी संगतता जाँचने के लिए है; इसके आधार पर अलग PageMaker इंस्टॉलर उपलब्ध होने का दावा नहीं किया जा सकता।
 

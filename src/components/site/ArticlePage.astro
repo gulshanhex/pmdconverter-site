@@ -82,6 +82,13 @@ if (entry.collection === 'tutorials' && numberedTutorials.has(entry.data.slug)) 
   if (steps.length >= 2) structuredData.push(howToSchema(path, entry.data.title, steps, language));
 }
 const isPageMakerInstall = entry.collection === "tutorials" && entry.data.slug === "install-pagemaker-7-windows-10-11";
+const isInstallTutorial = entry.collection === "tutorials" && new Set(["install-pagemaker-7-windows-10-11", "adobe-pagemaker-7-download-install-hindi", "pagemaker-download-install-kaise-kare"]).has(entry.data.slug);
+if (isInstallTutorial) {
+  const body = entry.body ?? '';
+  const matches = [...body.matchAll(/^#### (\d+)\. +(.+)\r?\n(?:\r?\n)+([^\n]+)/gm)];
+  const steps = matches.map(match => ({ title: match[2].trim(), text: match[3].replace(/[*`]/g, '').trim() }));
+  if (steps.length === 24) structuredData.push(howToSchema(path, entry.data.title, steps, language));
+}
 const articleFaqs = [...(entry.data.faq ?? []), ...(isPageMakerInstall ? installAnswers : [])];
 if (articleFaqs.length) structuredData.push(topicFaqSchema(path, articleFaqs, language));
 
@@ -153,8 +160,8 @@ if (entry.data.video?.verified) {
           )}
 
           <div class="prose">
+            {isInstallTutorial && <PageMakerDownload language={language} />}
             <Content />
-            {isPageMakerInstall && <PageMakerDownload />}
             {entry.data.faq && <TopicAnswers id="article-questions" title={language === "hi" ? "अक्सर पूछे जाने वाले सवाल" : "FAQs"} entries={entry.data.faq} expanded={Boolean(entry.data.faqs)} />}
             {isPageMakerInstall && <TopicAnswers id="install-questions" title="PageMaker Download and Installation Questions" entries={installAnswers} />}
           </div>

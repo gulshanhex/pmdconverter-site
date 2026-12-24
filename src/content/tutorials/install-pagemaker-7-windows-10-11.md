@@ -9,20 +9,165 @@ updated: 2026-12-24
 
 **Quick answer:** Start with your own licensed Adobe PageMaker 7.0 installer. The basic setup steps are the same on Windows 7, 10 and 11 if the installer runs. If PageMaker installs but will not open on Windows 10 or 11, troubleshoot the installed app after setup. Adobe no longer supports PageMaker, and these steps are not a guarantee of compatibility with every Windows build.
 
-## Downloading / Sourcing PageMaker 7.0
-
-If you registered PageMaker with Adobe, check **Registered products** under your Adobe account. [Adobe's download instructions](https://helpx.adobe.com/in/download-install/apps/download-install-apps/creative-cloud-apps/download-previous-versions-non-subscription-apps.html) explain where older product downloads appear when available. We have not verified that Adobe offers a PageMaker 7.0 installer there. If no download is listed, use your original licensed Windows media or ask your college lab whether it has a licensed installation.
-
-The project has an [existing third-party installer archive listed below](#installer-download). It is not an official Adobe download, and its authenticity, license and compatibility have not been independently verified. Prefer your own licensed installation media, verify any archive you obtain before use, and never share a serial number. See [Adobe's PageMaker support notice](https://www.adobe.com/support/products/pagemaker.html).
-
-Only need to turn an existing PDF into a PageMaker file? Use our [PDF to PageMaker 7 (.pmd) Converter](/pdf-to-pagemaker-7-pmd-converter/) directly in your browser without installing PageMaker on your device. It creates a PageMaker 7 publication containing flattened page images, not editable text and shapes.
-
 ## How to install Adobe PageMaker 7.0 on a Windows PC or laptop
 
-1. Back up existing .pmd publications and any linked images. Have your original licensed setup files and your own license details ready.
-2. If your licensed setup came in an archive, extract all files to a local folder before opening the installer. If you have a disc, open its setup program in File Explorer.
-3. Follow the setup wizard. Enter your own serial only if prompted, and restart if setup asks you to.
-4. Open PageMaker from Start. Create a blank publication, save it in a folder you can write to, then close and reopen it. That checks more than just whether the app window appears.
+Back up your existing `.pmd` files and linked images. Have your own valid license ready. The following 24 steps use an actual Windows 11 installation recording; the basic wizard steps are similar on Windows 7 and 10 if setup runs. Short clips loop silently when visible, or use the playback controls and larger screenshots. Private information is blurred. Installation completion is shown; launch and save/reopen are separate checks.
+
+Only need a PMD file? [Convert PDF to PageMaker 7 (.pmd)](/pdf-to-pagemaker-7-pmd-converter/) directly in your browser without installing PageMaker. The output contains flattened page images.
+
+### Extract and locate the installer
+
+#### 1. Extract the ZIP archive
+
+Right-click your legitimate installer ZIP and select Extract All.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/01-extract-zip.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/01-extract-zip.webp" alt="Extract the ZIP archive" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>1. Extract the ZIP archive</figcaption></figure>
+
+#### 2. Choose an extraction folder
+
+Choose a destination, then click Extract.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/02-extract-destination.webp" width="1440" height="930" aria-label="Choose an extraction folder"><source src="/media/docs/pagemaker-installation/02-extract-destination.mp4" type="video/mp4" /></video><figcaption>2. Choose an extraction folder</figcaption></figure>
+
+#### 3. Open the extracted folder
+
+Double-click the extracted folder on your desktop.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/03-open-extracted-folder.webp" width="1440" height="930" aria-label="Open the extracted folder"><source src="/media/docs/pagemaker-installation/03-open-extracted-folder.mp4" type="video/mp4" /></video><figcaption>3. Open the extracted folder</figcaption></figure>
+
+#### 4. Open the inner folder
+
+Open the inner installer folder if the archive contains one.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/04-open-inner-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/04-open-inner-folder.webp" alt="Open the inner folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>4. Open the inner folder</figcaption></figure>
+
+#### 5. Open the PageMaker 7.0 folder
+
+Open the PageMaker installation folder.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/05-open-pagemaker-folder.webp" alt="Open the PageMaker 7.0 folder" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>5. Open the PageMaker 7.0 folder</figcaption></figure>
+
+### Start Setup safely
+
+#### 6. Find Setup (Application)
+
+Select Setup with the file type Application, not the BMP or configuration file.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/06-select-setup.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/06-select-setup.webp" alt="Find Setup (Application)" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>6. Find Setup (Application)</figcaption></figure>
+
+#### 7. Run the trusted installer as administrator
+
+Right-click Setup and select Run as administrator if required.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/07-run-as-admin.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/07-run-as-admin.webp" alt="Run the trusted installer as administrator" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>7. Run the trusted installer as administrator</figcaption></figure>
+
+#### 8. Check Windows security prompt
+
+Only click Yes if you have verified that the installation media is trusted.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/08-uac-confirmation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/08-uac-confirmation.webp" alt="Check Windows security prompt" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>8. Check Windows security prompt</figcaption></figure>
+
+#### 9. Start PageMaker Setup
+
+Close other applications, then click Next to continue.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/09-welcome-next.webp" width="1440" height="930" aria-label="Start PageMaker Setup"><source src="/media/docs/pagemaker-installation/09-welcome-next.mp4" type="video/mp4" /></video><figcaption>9. Start PageMaker Setup</figcaption></figure>
+
+### Configure the installation
+
+#### 10. Choose the installation language
+
+Select the preferred available language, then click Next.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/10-choose-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/10-choose-language.webp" alt="Choose the installation language" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>10. Choose the installation language</figcaption></figure>
+
+#### 11. Choose the license language
+
+Select your preferred license agreement language and click Next.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/11-license-language.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/11-license-language.webp" alt="Choose the license language" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>11. Choose the license language</figcaption></figure>
+
+#### 12. Read the license terms
+
+Read the agreement and click Accept only if you agree to its terms.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/12-read-license.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/12-read-license.webp" alt="Read the license terms" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>12. Read the license terms</figcaption></figure>
+
+#### 13. Choose the installation type
+
+Typical is the standard setup option. Review the destination, then click Next.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/13-typical-installation.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/13-typical-installation.webp" alt="Choose the installation type" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>13. Choose the installation type</figcaption></figure>
+
+### Enter your licensed serial
+
+#### 14. Fill in your own user information
+
+Choose Individual or Business and enter your own details.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="Fill in your own user information" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. Fill in your own user information</figcaption></figure>
+
+#### 15. Locate your license information
+
+Find your own licensed serial. This recording shows a text document next to Setup.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/15-locate-license-document.webp" width="1440" height="930" aria-label="Locate your license information"><source src="/media/docs/pagemaker-installation/15-locate-license-document.mp4" type="video/mp4" /></video><figcaption>15. Locate your license information</figcaption></figure>
+
+#### 16. Open your license document
+
+Use only the serial number issued for your own licensed copy. Details are blurred.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/16-view-license-document.webp" width="1440" height="930" aria-label="Open your license document"><source src="/media/docs/pagemaker-installation/16-view-license-document.mp4" type="video/mp4" /></video><figcaption>16. Open your license document</figcaption></figure>
+
+#### 17. Enter the licensed serial number
+
+Enter the serial for your own licensed copy and click Next.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/17-enter-licensed-serial.webp" width="1440" height="930" aria-label="Enter the licensed serial number"><source src="/media/docs/pagemaker-installation/17-enter-licensed-serial.mp4" type="video/mp4" /></video><figcaption>17. Enter the licensed serial number</figcaption></figure>
+
+#### 18. Confirm your details
+
+Check your information and click Yes if the displayed details are correct.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/18-confirm-registration.webp" width="1440" height="930" aria-label="Confirm your details"><source src="/media/docs/pagemaker-installation/18-confirm-registration.mp4" type="video/mp4" /></video><figcaption>18. Confirm your details</figcaption></figure>
+
+### Install and finish
+
+#### 19. Select color profiles
+
+Select the color profiles you need, then click Next.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/19-choose-color-profiles.webp" width="1440" height="930" aria-label="Select color profiles"><source src="/media/docs/pagemaker-installation/19-choose-color-profiles.mp4" type="video/mp4" /></video><figcaption>19. Select color profiles</figcaption></figure>
+
+#### 20. Review the setup settings
+
+Confirm the installation settings and click Next to start copying files.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/20-review-settings.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/20-review-settings.webp" alt="Review the setup settings" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>20. Review the setup settings</figcaption></figure>
+
+#### 21. Wait for installation
+
+Wait until Setup finishes copying files. This clip is sped up.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/21-installation-progress.webp" width="1440" height="930" aria-label="Wait for installation"><source src="/media/docs/pagemaker-installation/21-installation-progress.mp4" type="video/mp4" /></video><figcaption>21. Wait for installation</figcaption></figure>
+
+#### 22. Acknowledge the Acrobat Distiller notice
+
+Read the legacy Acrobat Distiller message, then click OK.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/22-distiller-notice.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/22-distiller-notice.webp" alt="Acknowledge the Acrobat Distiller notice" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>22. Acknowledge the Acrobat Distiller notice</figcaption></figure>
+
+#### 23. Finish PageMaker installation
+
+Choose whether to view the Readme, then click Finish.
+
+<figure class="media-figure compatibility-figure installation-figure"><video class="compatibility-clip" data-compatibility-loop controls muted loop playsinline preload="none" poster="/media/docs/pagemaker-installation/23-finish-installation.webp" width="1440" height="930" aria-label="Finish PageMaker installation"><source src="/media/docs/pagemaker-installation/23-finish-installation.mp4" type="video/mp4" /></video><figcaption>23. Finish PageMaker installation</figcaption></figure>
+
+#### 24. Installation completed
+
+Click OK. Launch PageMaker separately to check that it opens correctly.
+
+<figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/24-installation-complete.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/24-installation-complete.webp" alt="Installation completed" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>24. Installation completed</figcaption></figure>
 
 ## Adobe PageMaker 7.0 on Windows 10: 32-bit and 64-bit
 

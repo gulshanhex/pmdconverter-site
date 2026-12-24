@@ -1,15 +1,23 @@
 ---
+interface Props { language?: string }
+const { language = 'en' } = Astro.props;
 const downloadUrl = 'https://github.com/gulshanhex/pmdconverter-site/releases/download/v1.2.1/pm70-install.zip';
+const copy = language === 'hi' ? {
+ heading: 'Adobe PageMaker 7.0 डाउनलोड',
+ note: 'यह मौजूदा प्रोजेक्ट रिलीज़ ZIP है, Adobe का आधिकारिक डाउनलोड नहीं। इसकी प्रामाणिकता, लाइसेंस और सभी Windows संस्करणों से संगतता स्वतंत्र रूप से सत्यापित नहीं है। अपना वैध लाइसेंस इस्तेमाल करें और इंस्टॉलर का स्रोत जाँचें।',
+ label: 'PageMaker 7.0 ZIP डाउनलोड करें (128 MB)',
+} : language === 'hi-Latn' ? {
+ heading: 'Adobe PageMaker 7.0 Download',
+ note: 'Ye existing GitHub release ZIP hai, Adobe ka official download nahi. Iski authenticity, licensing aur har Windows version se compatibility independently verify nahi hui hai. Apna valid license use karo aur installer ka source check karo.',
+ label: 'PageMaker 7.0 ZIP Download (128 MB)',
+} : {
+ heading: 'Download Adobe PageMaker 7.0',
+ note: 'This is the existing GitHub release ZIP, not an official Adobe download. Authenticity, licensing and compatibility with every Windows version have not been independently verified. Use your own valid license and check the installer source.',
+ label: 'Download PageMaker 7.0 ZIP (128 MB)',
+};
 ---
 <div class="callout-cta" id="installer-download">
-  <h2>Existing PageMaker 7.0 installer archive</h2>
-  <p>This ZIP is hosted as an existing project release asset, not by Adobe. Its authenticity, licensing and Windows compatibility have not been independently verified. Use your own valid license and prefer original installation media.</p>
-  <a
-    class="btn-primary btn-compact"
-    href={downloadUrl}
-    download="pm70-install.zip"
-    rel="noopener noreferrer"
-  >
-    Download existing installer ZIP (128 MB)
-  </a>
+  <h2>{copy.heading}</h2>
+  <p>{copy.note}</p>
+  <a class="btn-primary btn-compact" href={downloadUrl} download="pm70-install.zip" rel="noopener noreferrer">{copy.label}</a>
 </div>

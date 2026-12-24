@@ -12,7 +12,7 @@ const slugs = [
 test('all three install tutorials include six numbered figures and five silent-loop videos', () => {
   for (const slug of slugs) {
     const body = readFileSync(resolve('src/content/tutorials', slug + '.md'), 'utf8');
-    const clips = [...body.matchAll(/<video\b[^>]*data-compatibility-loop[^>]*>/g)];
+    const clips = [...body.matchAll(/<video\b[^>]*data-compatibility-loop[^>]*>/g)].filter(m => m[0].includes("/pagemaker-compatibility/"));
     assert.equal(clips.length, 5, slug);
     for (const [tag] of clips) {
       for (const attr of ['muted', 'loop', 'playsinline', 'controls', 'preload="none"', 'poster=']) {

@@ -117,7 +117,7 @@ Welcome स्क्रीन पर अन्य ऐप बंद करके 
 
 #### 14. अपनी जानकारी भरें
 
-Individual या Business चुनें और अपनी जानकारी भरें। रिकॉर्डिंग में निजी जानकारी धुंधली है।
+अपनी ज़रूरत के अनुसार **Individual** या **Business** चुनें। **First Name**, **Last Name** और **Company** में अपनी जानकारी भरें (कंपनी का नाम जहाँ लागू हो)। ये रजिस्ट्रेशन की जानकारी है; रिकॉर्डिंग में दिखाए गए नाम भरना ज़रूरी नहीं है।
 
 <figure class="media-figure compatibility-figure installation-figure"><a href="/media/docs/pagemaker-installation/14-user-information.webp" target="_blank" rel="noopener"><img src="/media/docs/pagemaker-installation/14-user-information.webp" alt="अपनी जानकारी भरें" width="1440" height="930" loading="lazy" decoding="async" /></a><figcaption>14. अपनी जानकारी भरें</figcaption></figure>
 

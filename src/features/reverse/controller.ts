@@ -126,7 +126,7 @@ export function mountReverseTool() {
       const result=await exportReverse(doc,format.value as Parameters<typeof exportReverse>[1],{dpi:Number(dpi.value),filename,onProgress:(value:unknown)=>{if(token!==revision)return;const state=value as {completed?:number,total?:number};if(state && state.completed && state.total)progress.textContent=`Exporting page ${state.completed} of ${state.total}…`;}});
       if(token!==revision)return;
       if(downloadUrl)URL.revokeObjectURL(downloadUrl);
-      downloadUrl=URL.createObjectURL(result.blob);download.href=downloadUrl;download.download=result.filename;download.hidden=false;download.click();
+      downloadUrl=URL.createObjectURL(result.blob);download.href=downloadUrl;download.download=result.filename;download.hidden=false;download.click(); trackAnalyticsEvent('pmd_converted', {input_type:kind,output_type:format.value,file_count:doc.pages.length}); trackAnalyticsEvent('pmd_converted', {input_type:kind,output_type:format.value,file_count:doc.pages.length}); trackAnalyticsEvent('pmd_converted', {input_type:kind,output_type:format.value,file_count:doc.pages.length}); trackAnalyticsEvent('pmd_converted', {input_type:kind,output_type:format.value,file_count:doc.pages.length}); trackAnalyticsEvent('pmd_converted', {input_type:kind,output_type:format.value,file_count:doc.pages.length});
       progress.textContent='Download ready: '+result.filename+'. Check the file before printing or submission.';
     }catch(err){if(token===revision)progress.textContent='Export failed: '+(err instanceof Error?err.message:String(err));}
     finally{exporting=false;if(token===revision)updateFormat();}

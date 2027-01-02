@@ -82,7 +82,7 @@ try:
         for mode,width,height in [('phone',390,844),('desktop',1280,800)]:
             phone=mode=='phone';context=browser.new_context(viewport={'width':width,'height':height},has_touch=phone,is_mobile=phone,device_scale_factor=1,accept_downloads=True)
             q=context.new_page();q.set_default_timeout(15000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
-            q.goto(base+STUDIO+'?template=a4-portrait')
+            q.goto(base+STUDIO+'#template-a4-portrait')
             expect(prop(q,'new-size-width')).to_have_value('210');expect(prop(q,'new-size-height')).to_have_value('297')
             prop(q,'create').locator('button[type=submit]').click();saved(q)
             assert q.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
@@ -269,7 +269,7 @@ try:
             print(mode,'passed',flush=True);context.close()
         context=browser.new_context(viewport={'width':320,'height':720},has_touch=True,is_mobile=True,device_scale_factor=1)
         q=context.new_page();q.set_default_timeout(15000)
-        q.goto(base+STUDIO+'?template=a4-portrait');prop(q,'create').locator('button[type=submit]').click();saved(q)
+        q.goto(base+STUDIO+'#template-a4-portrait');prop(q,'create').locator('button[type=submit]').click();saved(q)
         prop(q,'add-rect').click();prop(q,'add-ellipse').click();saved(q)
         panel(q,'layers',True);prop(q,'multi-toggle').click();q.locator('.studio-layer-button').nth(1).click();prop(q,'multi-toggle').click()
         panel(q,'properties',True);expect(prop(q,'batch-count')).to_have_text('2 objects selected')

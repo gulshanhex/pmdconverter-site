@@ -4,6 +4,7 @@ import { imgDom, imgState, getImageOptions } from './state.js';
 import { convertImagePage } from './export-image.js';
 import { renderImageThumbs, updateImageSelectionSummary } from './thumbs.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
+import { trackAnalyticsEvent } from '../site/analytics.js';
 
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -122,6 +123,11 @@ export async function convertSelectedImages() {
   if (imgState.isConverting || !queue.length) return;
 
   imgState.isConverting = true;
+  trackAnalyticsEvent('file_convert_start', {
+    input_type: 'image',
+    output_type: 'pmd',
+    file_count: queue.length,
+  });
   revokeImageOutputs();
   imgDom.convertBtn.disabled = true;
   imgDom.addMoreBtn.disabled = true;
@@ -166,6 +172,14 @@ export async function convertSelectedImages() {
     const elapsed = ((performance.now() - start) / 1000).toFixed(2);
     const okCount = results.filter(r => r.ok).length;
     const failCount = results.length - okCount;
+    if (okCount > 0) {
+      trackAnalyticsEvent('pmd_converted', {
+        input_type: 'image',
+        output_type: 'pmd',
+        file_count: okCount,
+        failed_count: failCount,
+      });
+    }
     renderResults(results, zipEntries, elapsed);
     renderImageThumbs();
     setImageStatus(

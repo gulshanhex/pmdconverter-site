@@ -1,7 +1,7 @@
 
 # Design Studio: create, edit, back up and export
 
-[Open Design Studio](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/). Start from a blank preset, custom dimensions, or one of 50 editable publication families with 100 editions. [Open Editorial-purpose designs](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs) to filter the same catalog, not a separate editor. Print PDF downloads the original sample edition; Use this design creates a separate editable draft.
+[Open Design Studio](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/). Start from a blank preset, custom dimensions, or one of 50 editable publication families with 100 editions. The [Editorial Templates page](https://pmdconverter.app/editorial-templates/) lists editorial editions and links each one to its Studio gallery entry. Print PDF downloads the original sample edition; Use this design creates a separate editable draft.
 
 Studio cannot open, import or edit existing .pmd files. It opens its own saved projects and .pmd-studio.json backups. Export creates a new PMD with one flattened artwork image per Studio page.
 

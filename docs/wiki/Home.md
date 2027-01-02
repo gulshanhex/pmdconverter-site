@@ -17,7 +17,7 @@ Use the [hosted workspace](https://pmdconverter.app/) to turn documents or image
 
 ## Current workspace
 
-The homepage links to PDF, image and Word converters, Design Studio, blank-page presets, and the Editorial-purpose publication gallery. [Open Editorial layouts directly](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs). A Studio starter has editable text and art; a blank PMD is an empty native PageMaker publication. Studio exports are flattened images.
+The homepage links to PDF, image and Word converters, Design Studio, blank-page presets, and [Editorial templates](https://pmdconverter.app/editorial-templates/). The editorial page lists each design and opens it in Studio. A Studio starter has editable text and art; a blank PMD is an empty native PageMaker publication. Studio exports are flattened images.
 
 See [feature-by-feature illustrated tutorials](https://pmdconverter.app/tutorials/) or browse the [source repository](https://github.com/gulshanhex/pmdconverter-site).
 

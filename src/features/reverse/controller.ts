@@ -1,5 +1,6 @@
 import { consumePendingFiles, routeIncomingFiles, outputForFormat } from '../site/image-handoff.js';
 import { verifyOnline, offlineConversionMessage } from '../site/pwa.js';
+import { trackAnalyticsEvent } from '../site/analytics.js';
 
 export function mountReverseTool() {
  const root = document.querySelector<HTMLElement>('[data-reverse-tool]');
@@ -120,6 +121,7 @@ export function mountReverseTool() {
     const token=revision;const doc=recovered;exporting=true;updateFormat();progress.textContent='Preparing output…';
     try{
       if(!await verifyOnline())throw Error(offlineConversionMessage());
+      trackAnalyticsEvent('file_convert_start', {input_type:kind,output_type:format.value,file_count:doc.pages.length});
       const {exportReverse}=await import('pmd-converter/reverse');
       const result=await exportReverse(doc,format.value as Parameters<typeof exportReverse>[1],{dpi:Number(dpi.value),filename,onProgress:(value:unknown)=>{if(token!==revision)return;const state=value as {completed?:number,total?:number};if(state && state.completed && state.total)progress.textContent=`Exporting page ${state.completed} of ${state.total}…`;}});
       if(token!==revision)return;

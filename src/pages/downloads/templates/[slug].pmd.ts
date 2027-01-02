@@ -19,6 +19,7 @@ export const GET: APIRoute = async ({ props }) => {
     headers: {
       'Content-Type': 'application/octet-stream',
       'Cache-Control': 'public, max-age=31536000, immutable',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 };

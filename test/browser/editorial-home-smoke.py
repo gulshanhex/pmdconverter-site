@@ -37,7 +37,9 @@ try:
     im=Image.open(BytesIO(q.screenshot(animations='disabled'))).convert('RGB')
     im.save(ROOT/'public/media/docs'/f'{name}.webp',quality=88,method=6)
   q.set_viewport_size({'width':1280,'height':900});q.goto(base+'/');q.locator('[data-tool=editorial]').click()
-  q.wait_for_url('**/?purpose=Editorial#studio-designs')
+  q.wait_for_url('**/editorial-templates/')
+  q.locator('a[href$="#purpose-Editorial"]').click()
+  q.wait_for_url('**/#purpose-Editorial')
   expect(q.locator('#studio-design-purpose')).to_have_value('Editorial')
   expect(q.locator('.studio-design-card').first).to_be_visible()
   details=q.locator('.studio-design-card p').all_text_contents();assert details and all('Editorial' in x for x in details),details
@@ -45,7 +47,7 @@ try:
   q.locator('.studio-design-card button').first.click();expect(q.locator('#studio-save-state')).to_have_text('Saved on this device',timeout=30000)
   q.go_back();expect(q.locator('#studio-design-purpose')).to_have_value('Editorial')
   expect(q.locator('.studio-design-card')).to_have_count(count)
-  q.goto(base+STUDIO+'?purpose=invalid#studio-designs');expect(q.locator('.studio-design-card').first).to_be_visible();expect(q.locator('#studio-design-purpose')).to_have_value('all')
+  q.goto(base+STUDIO+'#purpose-invalid');expect(q.locator('.studio-design-card').first).to_be_visible();expect(q.locator('#studio-design-purpose')).to_have_value('all')
   assert not errors,errors
   print(json.dumps({'homepage_cases':cases,'editorial_families':count,'direct_filter':True,'new_draft_and_back':True,'errors':errors}))
   b.close()

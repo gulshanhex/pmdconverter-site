@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { absolute, staticPages } from '../config/site';
+import { absolute, indexableStaticPages } from '../config/site';
 import { pathFor, publishedEntries } from '../config/editorial';
 import { templatesList } from '../data/templates';
 
@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
   // Localized articles already emit reciprocal hreflang links in their HTML head.
   // Keep the XML sitemap in its native namespace so Chromium can display its XML tree.
   const urls: { loc: string; lastmod?: string }[] = [
-    ...staticPages.map(path => ({ loc: absolute(path), ...((path === '/' || path === '/faq/' || path === '/about/' || path.includes('-converter/') || path.includes('-file-converter/')) ? {lastmod: '2026-12-22'} : {}) })),
+    ...indexableStaticPages.map(path => ({ loc: absolute(path), ...((path === '/' || path === '/faq/' || path === '/about/' || path.includes('-converter/') || path.includes('-file-converter/')) ? {lastmod: '2026-12-22'} : {}) })),
     ...templatesList.map(tpl => ({ loc: absolute(tpl.pagePath) })),
     ...[...tutorials, ...blog].map(entry => ({
       loc: absolute(pathFor(entry)),

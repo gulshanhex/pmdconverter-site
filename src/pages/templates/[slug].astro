@@ -100,18 +100,18 @@ const structuredData: StructuredData[] = [
             {featured ? (
               <>
                 <a class="btn-primary" href={template.downloadHref} download={template.downloadFilename}>Download Blank .pmd</a>
-                <a class="btn-secondary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${template.slug}`}>Edit in Design Studio</a>
+                <a class="btn-secondary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-${template.slug}`}>Edit in Design Studio</a>
               </>
             ) : (
               <>
-                <a class="btn-primary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=${template.slug}`}>Start designing on {template.name}</a>
+              <a class="btn-primary" href={`/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-${template.slug}`}>Start designing on {template.name}</a>
                 <a class="tpl-dl-icon-btn tpl-detail-download" href={template.downloadHref} download={template.downloadFilename} aria-label={`Download ${template.name} blank .pmd`} title={`Download ${template.name} (.pmd)`}>
                   <Icon name="download" size={18} />
                   <span>Download</span>
                 </a>
               </>
             )}
-            <a class="btn-secondary" href={`/pdf-to-pagemaker-7-pmd-converter/?template=${template.slug}`}>
+            <a class="btn-secondary" href={`/pdf-to-pagemaker-7-pmd-converter/#template-${template.slug}`}>
               Convert PDF to {template.name} PMD
             </a>
           </div>

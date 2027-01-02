@@ -50,7 +50,7 @@ try:
        q.locator('.template-group').first.screenshot(path=str(OUT/f'{engine}-{width}-{theme}-cards.png'))
       report['cases']+=1
    # The stretched title link must not steal the Design action's click.
-   q.goto(base+'/pdf-to-pagemaker-7-pmd-converter/');q.locator('.template-design-btn').first.click();q.wait_for_url('**/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait');expect(q.locator('#studio-create')).to_be_visible()
+   q.goto(base+'/pdf-to-pagemaker-7-pmd-converter/');q.locator('.template-design-btn').first.click();q.wait_for_url('**/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-a4-portrait');expect(q.locator('#studio-create')).to_be_visible()
    for route in ['/pdf-to-pagemaker-7-pmd-converter/','/pagemaker-7-blank-templates/']:
     q.goto(base+route);q.locator('.tpl-dl-icon-btn').first.scroll_into_view_if_needed()
     with q.expect_download() as dl:q.locator('.tpl-dl-icon-btn').first.click()

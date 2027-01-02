@@ -42,7 +42,7 @@ export function bindFilePicker(openFiles = openPdfFiles) {
   bindSampleFile(kind, files=>openFiles(files), ()=>state.isOpening||state.isConverting||state.docs.length>0, setStatus);
   const target=document.getElementById("pdf-target-preset");
   if(target){
-    const slug=new URLSearchParams(location.search).get("template");
+    const slug=location.hash.startsWith('#template-') ? decodeURIComponent(location.hash.slice('#template-'.length)) : null;
     if([...target.options].some(o=>o.value===slug))target.value=slug;
     // Loaded previews must not silently change when the size selector changes.
     const refresh=()=>{target.disabled=state.docs.length>0 || state.isOpening || state.isConverting;};

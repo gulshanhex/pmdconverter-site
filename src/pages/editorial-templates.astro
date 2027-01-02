@@ -1,0 +1,74 @@
+---
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { absolute, type Crumb, type StructuredData } from '../config/site';
+
+const title = 'Editorial PageMaker Templates — Newspaper & Newsletter Layouts';
+const description = 'Browse editable editorial PageMaker layouts for newspapers, campus publications and newsletters. Open a design in PMD Converter Studio and export a new PageMaker 7 PMD.';
+const studioPath = '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/';
+const crumbs: Crumb[] = [
+  { label: 'Home', path: '/' },
+  { label: 'Editorial Templates', path: '/editorial-templates/' },
+];
+const catalog = JSON.parse(await readFile(resolve(process.cwd(), 'public/assets/designs/catalog.json'), 'utf8'));
+const editorialDesigns = catalog.designs.flatMap((family: any) =>
+  [family, family.alternate].filter((edition: any) => edition?.purpose === 'Editorial').map((edition: any) => ({
+    id: edition.id,
+    label: edition.label || 'Original edition',
+    title: family.document.title,
+    category: family.category,
+    thumbnail: edition.thumbnail,
+  })),
+);
+const structuredData: StructuredData[] = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Editable editorial PageMaker layouts',
+  itemListElement: editorialDesigns.map((design: any, index: number) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: design.title + ' — ' + design.label,
+    url: new URL(studioPath + '#design-' + design.id, absolute('/')).href,
+  })),
+}];
+---
+<BaseLayout crumbs={crumbs} title={title} description={description} canonicalPath="/editorial-templates/" structuredData={structuredData}>
+  <section class="page-section editorial-page">
+    <div class="container">
+      <header class="page-header">
+        <span class="eyebrow-badge">EDITABLE PAGE MAKER STYLE LAYOUTS</span>
+        <h1>Editorial PageMaker Templates</h1>
+        <p class="page-lead">Start with a newspaper or publication design, edit its text and artwork in your browser, then export a new PageMaker 7 PMD. Each design opens as a separate Studio draft.</p>
+        <a class="btn-primary" href={studioPath + '#purpose-Editorial'}>Browse all editorial designs in Studio</a>
+      </header>
+      <div class="editorial-design-grid">
+        {editorialDesigns.map((design: any) => (
+          <article class="editorial-design-card">
+            <img src={design.thumbnail} width="400" height="320" loading="lazy" alt={`${design.title} editorial layout preview`} />
+            <div>
+              <span class="editorial-design-category">{design.category.replaceAll('-', ' ')}</span>
+              <h2>{design.title}</h2>
+              <p>{design.label}</p>
+              <a class="btn-secondary btn-compact" href={studioPath + '#design-' + design.id}>Open this design in Studio</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="editorial-backlink">Need a blank page size? <a href="/pagemaker-7-blank-templates/">Browse the 22 blank PMD templates</a>. Need to recover an older file? See the <a href="/tutorials/recover-pagemaker-files-to-pdf-word-images/">PMD, PM6 and P65 recovery guide</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .editorial-page { padding-block: 2rem 3rem; }
+  .editorial-page .page-header { max-width: 760px; margin-inline: auto; }
+  .editorial-page .page-header .btn-primary { margin-top: .75rem; }
+  .editorial-design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin-top: 2rem; }
+  .editorial-design-card { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+  .editorial-design-card img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; background: var(--surface-tint); }
+  .editorial-design-card > div { padding: 1rem; }
+  .editorial-design-category { color: var(--text-muted); font-size: .75rem; font-weight: 700; text-transform: capitalize; }
+  .editorial-design-card h2 { margin: .35rem 0; font-size: 1.15rem; }
+  .editorial-design-card p { margin: 0 0 .8rem; color: var(--text-muted); }
+  .editorial-backlink { margin-top: 2rem; }
+</style>

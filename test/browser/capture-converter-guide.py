@@ -59,7 +59,7 @@ try:
      grab(q,kind+'-guide-desktop-workspace','#workbench',['#page-thumbs','#preview-paper'])
     q.close()
   q=b.new_page(viewport={'width':1280,'height':900})
-  q.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait')
+  q.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-a4-portrait')
   q.locator('#studio-create button[type=submit]').click();q.locator('#studio-add-text').click()
   q.locator('#studio-inline-text').fill('नमस्ते भारत');q.locator('#studio-inline-text').press('Escape')
   q.locator('#studio-font').select_option('Noto Sans Devanagari')

@@ -4,6 +4,7 @@ import { setProgress } from './progress.js';
 import { revokeOutputs } from './outputs.js';
 import { renderThumbnails } from './thumbnails.js';
 import { renderConversionResults } from './results.js';
+import { trackAnalyticsEvent } from '../site/analytics.js';
 import { loadPdfJs } from './pdf-loader.js';
 import { convertSinglePage } from './export-page.js';
 import { updateSelectionSummary } from './page-selection.js';
@@ -44,6 +45,12 @@ async function convertSelectedPages() {
   }
 
   state.isConverting = true;
+  trackAnalyticsEvent('file_convert_start', {
+    input_type: document.body.dataset.converterKind || 'pdf',
+    output_type: 'pmd',
+    file_count: state.docs.length,
+    page_count: queue.length,
+  });
   revokeOutputs();
   dom.convertBtn.disabled = true;
   dom.addMoreBtn.disabled = true;
@@ -107,6 +114,14 @@ async function convertSelectedPages() {
     const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
     const okCount = results.filter(r => r.ok).length;
     const failCount = results.length - okCount;
+    if (okCount > 0) {
+      trackAnalyticsEvent('pmd_converted', {
+        input_type: document.body.dataset.converterKind || 'pdf',
+        output_type: 'pmd',
+        file_count: okCount,
+        failed_count: failCount,
+      });
+    }
 
     renderConversionResults(results, zipEntries, elapsed);
     if (activeDoc()) renderThumbnails(activeDoc());

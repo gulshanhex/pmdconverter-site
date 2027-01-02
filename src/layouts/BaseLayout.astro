@@ -127,6 +127,7 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
   <ShareDialog url={new URL(noindex ? "/" : path, "https://pmdconverter.app").href} title={noindex ? "PMD Converter" : title} language={language} />
   <InfoPopover />
   <script>
+    import { initDownloadTracking } from '../features/site/analytics.js';
     import { setupFloatingInfoPopovers } from '../features/converter/help-popover.js';
     import { initSiteSearch } from '../features/site/search.js';
     import { initTemplateDownloads } from '../features/site/template-download.js';
@@ -135,6 +136,7 @@ const crumbs = Astro.props.crumbs || (path === '/' ? [{ label: 'Home', path: '/'
     initSiteSearch();
     initTemplateDownloads();
     initCopyCode();
+    initDownloadTracking();
   </script>
 </body>
 </html>

@@ -31,7 +31,8 @@ export const primaryLinks = [
   { href: '/contribute/', label: 'Contribute', icon: 'doc' },
   { href: '/terms/', label: 'Terms', icon: 'doc' },
 ] as const;
-export const staticPages = ['/', '/pdf-to-pagemaker-7-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/pagemaker-7-blank-templates/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', '/blog/', '/tutorials/', '/hi/', '/hinglish/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/', ...reversePaths];
+export const staticPages = ['/', '/pdf-to-pagemaker-7-pmd-converter/', '/word-doc-and-docx-to-pagemaker-7-pmd-converter/', '/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/', '/pagemaker-7-blank-templates/', '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/', '/editorial-templates/', '/blog/', '/tutorials/', '/hi/', '/hinglish/', '/faq/', '/about/', '/contribute/', '/privacy/', '/terms/', ...reversePaths];
+export const indexableStaticPages = staticPages.filter(path => !['/contribute/', '/privacy/', '/terms/'].includes(path));
 export type Crumb = { label: string; path: string };
 export type StructuredData = Record<string, unknown>;
 
@@ -69,6 +70,10 @@ export const discoveryHeaders: AstroIntegration = {
         '  Cache-Control: public, max-age=0, must-revalidate',
         '/assets/*',
         '  Cache-Control: public, max-age=0, must-revalidate',
+        '/assets/templates/*',
+        '  X-Robots-Tag: noindex, nofollow',
+        '/downloads/*',
+        '  X-Robots-Tag: noindex, nofollow',
       ];
       await writeFile(new URL('_headers', dir), lines.join('\n') + '\n');
       await buildRouteAliases(dir);

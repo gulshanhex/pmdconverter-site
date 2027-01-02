@@ -20,7 +20,7 @@ def editing_checks(page):
     def control(name):
         return page.locator('#studio-' + name)
 
-    page.goto(base + '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait')
+    page.goto(base + '/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-a4-portrait')
     page.get_by_role('button', name='Create from scratch').click()
     saved(page)
     control('zoom').select_option('1')
@@ -122,7 +122,7 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(headless=True,**({'executable_path':os.environ['PMD_TEST_CHROMIUM']} if os.environ.get('PMD_TEST_CHROMIUM') else {}))
   context=browser.new_context(accept_downloads=True,viewport={'width':1440,'height':1050});page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait')
+  page.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-a4-portrait')
   expect(page.locator('#studio-selected-preset')).to_contain_text('A4 Portrait');expect(page.locator('#studio-presets')).to_be_hidden()
   page.locator('#studio-category').select_option('visiting-card');page.locator('#studio-double').check();page.locator('#studio-new-title').fill('North Studio · visiting card');page.get_by_role('button',name='Create from scratch').click();saved(page)
   project_url=page.url

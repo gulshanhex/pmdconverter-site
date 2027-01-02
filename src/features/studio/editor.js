@@ -1695,6 +1695,9 @@ export async function initStudio() {
   }).observe($("stage"));
   let navigation = Promise.resolve();
   let restoreGalleryPurpose = () => {};
+  const purposeFromHash = hash => hash.startsWith("#purpose-") ? decodeURIComponent(hash.slice("#purpose-".length)) : null;
+  const editionFromHash = hash => hash.startsWith("#design-") ? decodeURIComponent(hash.slice("#design-".length)) : null;
+  const presetFromHash = hash => hash.startsWith("#template-") ? decodeURIComponent(hash.slice("#template-".length)) : null;
   window.addEventListener("popstate", () => {
     const target = new URL(location.href);
     navigation = navigation.then(async () => {
@@ -1708,8 +1711,8 @@ export async function initStudio() {
           window.history.pushState({ studioProject: true }, "", studioPath + "?project=" + encodeURIComponent(doc.id));
           return;
         }
-        if (target.hash === "#studio-designs") {
-          restoreGalleryPurpose(target.searchParams.get("purpose"));
+        if (target.hash === "#studio-designs" || purposeFromHash(target.hash) || editionFromHash(target.hash)) {
+          restoreGalleryPurpose(purposeFromHash(target.hash));
           requestAnimationFrame(() => $("designs").scrollIntoView({ block: "start" }));
         }
       }
@@ -1732,7 +1735,8 @@ export async function initStudio() {
       }
     } else {
       await renderDrafts();
-      if (query.has("template")) selectPreset(query.get("template"));
+      const preset = presetFromHash(location.hash);
+      if (preset) selectPreset(preset);
     }
   } catch (error) {
     message(error.message);
@@ -1772,7 +1776,8 @@ export async function initStudio() {
           title.textContent = name;
           edition.setAttribute("aria-label", name + " edition");
           for (const e of editions) edition.add(new Option(e.label || "Original", e.id));
-          if (editions.some(e => e.id === query.get("edition"))) edition.value = query.get("edition");
+          const requestedEdition = editionFromHash(location.hash) || query.get("edition");
+          if (editions.some(e => e.id === requestedEdition)) edition.value = requestedEdition;
           pdf.textContent = "Print PDF";
           pdf.className = "studio-edition-pdf";
           const update = () => {
@@ -1800,7 +1805,7 @@ export async function initStudio() {
               const data = await importBackup(file, presets);
               data.doc.title = selected.document.title;
               const activePurpose = purposeFilter.value;
-              window.history.replaceState({}, "", studioPath + (activePurpose === "all" ? "" : "?purpose=" + encodeURIComponent(activePurpose)) + "#studio-designs");
+              window.history.replaceState({}, "", studioPath + (activePurpose === "all" ? "#studio-designs" : "#purpose-" + encodeURIComponent(activePurpose)));
               await openProject(data.doc, data.assets);
               $("editor").scrollIntoView({ block: "start" });
             } catch (error) { message(error.message); }
@@ -1811,7 +1816,8 @@ export async function initStudio() {
         }
         $("design-count").textContent = matches ? matches + (matches === 1 ? " edition" : " editions") + " in " + list.childElementCount + (list.childElementCount === 1 ? " publication" : " publications") : "No matching editions. Try another search or clear the filters.";
       }
-      const selectedFamily = designs.find(d => d.id === query.get("edition") || d.alternate?.id === query.get("edition"));
+      const requestedEdition = editionFromHash(location.hash) || query.get("edition");
+      const selectedFamily = designs.find(d => d.id === requestedEdition || d.alternate?.id === requestedEdition);
       if (selectedFamily) $("design-search").value = selectedFamily.document.title;
       $("design-search").oninput = showDesigns;
       $("design-reset").onclick = () => {
@@ -1825,8 +1831,8 @@ export async function initStudio() {
         purposeFilter.value = purpose && purposes.has(purpose) ? purpose : "all";
         showDesigns();
       };
-      restoreGalleryPurpose(query.get("purpose"));
-      if (location.hash === "#studio-designs")
+      restoreGalleryPurpose(purposeFromHash(location.hash));
+      if (location.hash === "#studio-designs" || purposeFromHash(location.hash) || editionFromHash(location.hash))
         requestAnimationFrame(() => $("designs").scrollIntoView({ block: "start" }));
     })
     .catch(() => {});

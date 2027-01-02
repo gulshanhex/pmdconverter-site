@@ -24,7 +24,7 @@ try:
         for phone,w,h in [(True,390,844),(False,1280,900)]:
             c=b.new_context(viewport={'width':w,'height':h},is_mobile=phone,has_touch=phone,accept_downloads=True)
             q=c.new_page();q.set_default_timeout(15000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
-            q.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?template=a4-portrait')
+            q.goto(base+'/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/#template-a4-portrait')
             expect(prop(q,'new-size-width')).to_have_value('210');expect(prop(q,'new-size-height')).to_have_value('297')
             prop(q,'create').locator('button[type=submit]').click();saved(q)
             prop(q,'add-text').click();prop(q,'inline-text').fill('हिन्दी प्रकाशन');prop(q,'inline-text').press('Escape');saved(q)

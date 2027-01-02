@@ -2,6 +2,7 @@ import { convertImageToPmd, buildZip } from "pmd-converter";
 import { loadFonts } from "./fonts.js";
 import { paintPage, loadImages } from "./renderer.js";
 import { verifyOnline, offlineConversionMessage } from "../site/pwa.js";
+import { trackAnalyticsEvent } from "../site/analytics.js";
 export function studioRenderDpi(item) {
   return Math.min(150,Math.max(36,Math.floor(72*Math.sqrt(2_180_000/(item.width*item.height)))));
 }
@@ -27,6 +28,7 @@ export async function exportProject(doc, assets, onStage = () => {}, options = {
   const images = await loadImages(assets),
     entries = [];
   const indices = parsePageRange(options.range || "",doc.pages.length);
+  trackAnalyticsEvent("file_convert_start", {input_type:"studio",output_type:"pmd",file_count:indices.length});
   for (const i of indices) {
     const page = doc.pages[i], dpi = studioRenderDpi(doc.item),
       scale = dpi / 72;
@@ -69,7 +71,9 @@ export async function exportProject(doc, assets, onStage = () => {}, options = {
     }
   }
   const name = String(options.filename || "").trim().replace(/\.(pmd|zip)$/i,"").replace(/[^a-z0-9_-]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,100);
-  return entries.length === 1
+  const result = entries.length === 1
     ? { blob: new Blob([entries[0].bytes]), filename: (name||"design")+".pmd", entries }
     : { blob: buildZip(entries), filename: (name||"design-pages")+".zip", entries };
+  trackAnalyticsEvent("pmd_converted", {input_type:"studio",output_type:"pmd",file_count:entries.length});
+  return result;
 }

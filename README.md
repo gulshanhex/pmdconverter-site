@@ -21,7 +21,7 @@ The engine, CLI, standalone web fallback and reusable module live in the [pmdcon
 | Image → PMD | [Image converter](https://pmdconverter.app/jpg-png-jpeg-image-to-pagemaker-7-pmd-converter/) | Convert JPG, JPEG, PNG or SVG with real placement and quality presets |
 | Design Studio | [Design Studio](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/) | Create a new editable browser layout; retain a Studio backup |
 | Blank PMD Templates | [22 blank templates](https://pmdconverter.app/pagemaker-7-blank-templates/) | Download native blank publications or start a new draft at that size |
-| Editorial Templates | [Editorial gallery](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs) | Open the filtered Editorial-purpose editions in the same Studio gallery; choose an editable design or its sample print PDF |
+| Editorial Templates | [Editorial gallery](https://pmdconverter.app/editorial-templates/) | Browse editable editorial publications and open a selected edition in Design Studio |
 
 All three converters provide a **Try sample** action, preview, native-format PMD downloads, a ZIP for multiple outputs and a clear Convert another action. User document processing takes place locally; the hosted export requires an online same-origin verification. The packaged loopback app supports offline export once installed.
 
@@ -71,7 +71,7 @@ Drafts autosave into IndexedDB using versioned documents and atomic metadata/ima
 
 **Each PMD export page contains one image.** Editing elements remains possible in the Studio draft. Finished card size and selected sheet size are shown separately; a two-sided visiting card exports `front.pmd` and `back.pmd` at 85 × 55 mm.
 
-[![Editable Editorial publication catalog](public/media/docs/studio-guide-editorial.webp)](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs)
+[![Editable Editorial publication catalog](public/media/docs/studio-guide-editorial.webp)](https://pmdconverter.app/editorial-templates/)
 
 [![Studio phone canvas with compact panels](public/media/docs/studio-guide-phone-canvas.webp)](https://pmdconverter.app/tutorials/design-studio-phone/)
 
@@ -127,7 +127,7 @@ Both `pmdconverter` and `pmd-converter` open the same installed toolbox. The loc
 
 [![Six live homepage tools including Editorial Templates](public/media/docs/site-home-editorial.webp)](https://pmdconverter.app/)
 
-[![Dark phone view of the Editorial Templates card](public/media/docs/site-home-editorial-phone.webp)](https://pmdconverter.app/adobe-pagemaker-7-layout-maker-and-editor-online-in-browser/?purpose=Editorial#studio-designs)
+[![Dark phone view of the Editorial Templates card](public/media/docs/site-home-editorial-phone.webp)](https://pmdconverter.app/editorial-templates/)
 
 ![Current PDF web workspace](public/media/docs/site-home.png)
 
